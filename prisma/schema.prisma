@@ -144,6 +144,9 @@ model Industry {
   jobDescription        String?                @db.Text
   totalQuota            Int                    @default(0)
   department            String?
+  lastUpdatedByName     String?
+  lastUpdatedByRole     String?
+  lastUpdatedAt         DateTime?
   placements            InternshipPlacement[]
   monitoringAssignments MonitoringAssignment[]
   createdAt             DateTime               @default(now())

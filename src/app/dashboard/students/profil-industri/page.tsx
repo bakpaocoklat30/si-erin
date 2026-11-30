@@ -46,6 +46,9 @@ export default function StudentProfilIndustriPage() {
   const [contactPerson, setContactPerson] = useState('');
   const [contactPersonPhone, setContactPersonPhone] = useState('');
   const [contactPersonEmail, setContactPersonEmail] = useState('');
+  const [lastUpdatedByName, setLastUpdatedByName] = useState<string | null>(null);
+  const [lastUpdatedByRole, setLastUpdatedByRole] = useState<string | null>(null);
+  const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null);
 
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -76,6 +79,9 @@ export default function StudentProfilIndustriPage() {
           setContactPerson(ind.contactPerson || '');
           setContactPersonPhone(ind.contactPersonPhone || '');
           setContactPersonEmail(ind.contactPersonEmail || '');
+          setLastUpdatedByName(ind.lastUpdatedByName || null);
+          setLastUpdatedByRole(ind.lastUpdatedByRole || null);
+          setLastUpdatedAt(ind.lastUpdatedAt || ind.updatedAt || null);
         }
       } else {
         setErrorMsg(json.error || 'Gagal memuat profil industri.');
@@ -143,6 +149,11 @@ export default function StudentProfilIndustriPage() {
       });
       const json = await res.json();
       if (res.ok && json.success) {
+        if (json.data) {
+          setLastUpdatedByName(json.data.lastUpdatedByName || null);
+          setLastUpdatedByRole(json.data.lastUpdatedByRole || null);
+          setLastUpdatedAt(json.data.lastUpdatedAt || json.data.updatedAt || null);
+        }
         setSuccessMsg(json.message || 'Profil & identitas industri berhasil diperbarui!');
       } else {
         setErrorMsg(json.error || 'Gagal memperbarui profil industri.');
@@ -210,6 +221,34 @@ export default function StudentProfilIndustriPage() {
         </div>
       ) : (
         <>
+          {/* Status Terakhir Diubah */}
+          <div
+            className={`px-5 py-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
+              theme === 'dark' ? 'bg-slate-900/70 border-slate-800 text-slate-300' : 'bg-indigo-50/70 border-indigo-200/70 text-slate-700'
+            }`}
+          >
+            <div className="flex items-center space-x-2">
+              <UserCheck className="w-4 h-4 text-indigo-500 shrink-0" />
+              <span>
+                Terakhir diubah oleh:{' '}
+                <strong className="text-indigo-500">
+                  {lastUpdatedByName ? `${lastUpdatedByName} (${lastUpdatedByRole || 'USER'})` : 'Input Awal Pokja'}
+                </strong>
+              </span>
+            </div>
+            {lastUpdatedAt && (
+              <span className="text-[11px] text-slate-400 font-medium">
+                {new Date(lastUpdatedAt).toLocaleString('id-ID', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  hour: '2-digit',
+                  minute: '2-digit',
+                })}
+              </span>
+            )}
+          </div>
+
           {errorMsg && (
             <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold flex items-center space-x-2">
               <AlertCircle className="w-4 h-4 shrink-0" />

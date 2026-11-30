@@ -1734,10 +1734,15 @@ export default function PokjaIndustriesPage() {
                   </div>
 
                   {/* BOTTOM FOOTER ACTIONS */}
-                  <div className="pt-4 border-t border-inherit/40 flex justify-between items-center text-xs">
-                    <span className="text-[11px] text-slate-500 font-bold">
-                      HRD: {ind.contactPerson || '-'}
-                    </span>
+                  <div className="pt-4 border-t border-inherit/40 flex justify-between items-center gap-2 text-xs">
+                    <div className="min-w-0 space-y-0.5">
+                      <div className="text-[11px] text-slate-500 font-bold truncate">
+                        HRD: {ind.contactPerson || '-'}
+                      </div>
+                      <div className="text-[10px] text-indigo-500 font-bold truncate">
+                        Diubah: {ind.lastUpdatedByName ? `${ind.lastUpdatedByName} (${ind.lastUpdatedByRole || 'USER'})` : 'Pokja'}
+                      </div>
+                    </div>
 
                     <div className="flex items-center space-x-2">
                       <button
@@ -1920,6 +1925,10 @@ export default function PokjaIndustriesPage() {
                             >
                               <Phone className="w-3.5 h-3.5 shrink-0" />
                               <span>{ind.phone || '-'}</span>
+                            </div>
+                            <div className="text-[11px] font-bold text-indigo-500">
+                              Diubah: {ind.lastUpdatedByName ? `${ind.lastUpdatedByName} (${ind.lastUpdatedByRole || 'USER'})` : 'Pokja'}
+                              {ind.lastUpdatedAt ? ` • ${new Date(ind.lastUpdatedAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}
                             </div>
                           </div>
                         </td>

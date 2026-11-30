@@ -171,6 +171,9 @@ export async function PUT(req: Request) {
         contactPerson: String(body.contactPerson || '').trim() || null,
         contactPersonPhone: String(body.contactPersonPhone || '').trim() || null,
         contactPersonEmail: contactPersonEmail || null,
+        lastUpdatedByName: student.name || session.user?.name || student.nis || 'Siswa',
+        lastUpdatedByRole: 'SISWA',
+        lastUpdatedAt: new Date(),
       },
     });
 

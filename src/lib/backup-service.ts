@@ -766,7 +766,7 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
     ClassRoom: new Set(['id', 'name', 'departmentId', 'isAllowedPkl', 'periodId', 'createdAt', 'updatedAt']),
     InternshipCoefficient: new Set(['id', 'periodId', 'academicYear', 'periodName', 'totalClasses', 'hoursPerClass', 'totalStudents', 'coefficient', 'notes', 'createdAt', 'updatedAt']),
     IndustryCategory: new Set(['id', 'name', 'description', 'createdAt', 'updatedAt']),
-    Industry: new Set(['id', 'name', 'nib', 'sector', 'npwp', 'logoUrl', 'province', 'regency', 'address', 'rt', 'rw', 'dusun', 'desaKelurahan', 'subDistrict', 'postalCode', 'latitude', 'longitude', 'contactPerson', 'contactPersonPhone', 'contactPersonEmail', 'phone', 'fax', 'email', 'website', 'workType', 'jobDescription', 'totalQuota', 'createdAt', 'updatedAt']),
+    Industry: new Set(['id', 'name', 'nib', 'sector', 'npwp', 'logoUrl', 'province', 'regency', 'address', 'rt', 'rw', 'dusun', 'desaKelurahan', 'subDistrict', 'postalCode', 'latitude', 'longitude', 'contactPerson', 'contactPersonPhone', 'contactPersonEmail', 'phone', 'fax', 'email', 'website', 'workType', 'jobDescription', 'totalQuota', 'lastUpdatedByName', 'lastUpdatedByRole', 'lastUpdatedAt', 'createdAt', 'updatedAt']),
     Student: new Set(['id', 'userId', 'nis', 'nisn', 'name', 'className', 'department', 'phone', 'parentName', 'parentRelation', 'parentPhone', 'bpjsStatus', 'bpjsUrl', 'cvStatus', 'cvUrl', 'isAllowedPkl', 'teacherId', 'createdAt', 'updatedAt']),
     InternshipPlacement: new Set([
       'id', 'studentId', 'industryId', 'status', 'stage', 'notes',

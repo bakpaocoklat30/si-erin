@@ -101,6 +101,9 @@ export async function PUT(request: Request) {
         website: body.website || '',
         workType: body.workType || 'Onsite',
         jobDescription: body.jobDescription || '',
+        lastUpdatedByName: student.name || session.user?.name || student.nis || 'Siswa',
+        lastUpdatedByRole: 'SISWA',
+        lastUpdatedAt: new Date(),
       }
     });
 

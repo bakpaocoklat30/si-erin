@@ -275,7 +275,10 @@ export async function POST(request: Request) {
             workType: cleanRequiredString(item.workType, 'Onsite'),
             jobDescription: cleanOptionalString(item.jobDescription),
             totalQuota: cleanQuotaInteger(item.totalQuota || item.quota, item.isUnlimited),
-            department: cleanOptionalString(item.department) || (session.user as any)?.department || 'Semua Jurusan'
+            department: cleanOptionalString(item.department) || (session.user as any)?.department || 'Semua Jurusan',
+            lastUpdatedByName: session.user?.name || (session.user as any)?.username || 'Pokja',
+            lastUpdatedByRole: String((session.user as any)?.role || 'POKJA').toUpperCase(),
+            lastUpdatedAt: new Date(),
           };
 
           await db.industry.create({ data: payloadData });
@@ -329,7 +332,10 @@ export async function POST(request: Request) {
       workType: cleanRequiredString(body.workType, 'Onsite'),
       jobDescription: cleanOptionalString(body.jobDescription),
       totalQuota: cleanQuotaInteger(body.totalQuota, body.isUnlimited),
-      department: cleanOptionalString(body.department) || (session.user as any)?.department || 'Semua Jurusan'
+      department: cleanOptionalString(body.department) || (session.user as any)?.department || 'Semua Jurusan',
+      lastUpdatedByName: session.user?.name || (session.user as any)?.username || 'Pokja',
+      lastUpdatedByRole: String((session.user as any)?.role || 'POKJA').toUpperCase(),
+      lastUpdatedAt: new Date(),
     };
 
     const newIndustry = await db.industry.create({ data: singlePayload });
@@ -416,7 +422,10 @@ export async function PUT(request: Request) {
       workType: cleanRequiredString(body.workType, 'Onsite'),
       jobDescription: cleanOptionalString(body.jobDescription),
       totalQuota: cleanQuotaInteger(body.totalQuota, body.isUnlimited),
-      department: body.department !== undefined ? (cleanOptionalString(body.department) || 'Semua Jurusan') : undefined
+      department: body.department !== undefined ? (cleanOptionalString(body.department) || 'Semua Jurusan') : undefined,
+      lastUpdatedByName: session.user?.name || (session.user as any)?.username || 'Pokja',
+      lastUpdatedByRole: String((session.user as any)?.role || 'POKJA').toUpperCase(),
+      lastUpdatedAt: new Date(),
     };
 
     const updated = await db.industry.update({
