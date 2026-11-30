@@ -134,6 +134,8 @@ model Industry {
   latitude              String?
   longitude             String?
   contactPerson         String?
+  contactPersonPhone    String?
+  contactPersonEmail    String?
   phone                 String?
   fax                   String?
   email                 String?

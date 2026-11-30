@@ -89,6 +89,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
   
   const [isStudentAccepted, setIsStudentAccepted] = useState(false);
   const [hasActivePlacement, setHasActivePlacement] = useState(false);
+  const [canEditProfilIndustri, setCanEditProfilIndustri] = useState(false);
   const [hasSuratPenarikan, setHasSuratPenarikan] = useState(false);
 
   useEffect(() => {
@@ -105,7 +106,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           .catch(err => console.error('Error fetching class permission:', err));
       }
       
-      // Cek status penempatan untuk memunculkan menu Lengkapi Data Industri, Upload Foto, & Upload Sertifikat
+      // Cek status penempatan untuk memunculkan menu Lengkapi Data Industri, Profil Industri, Pelaksanaan PKL, Upload Foto, & Upload Sertifikat
       fetch('/api/students/apply')
         .then(res => res.json())
         .then(resData => {
@@ -116,6 +117,16 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
             if (st === 'DISETUJUI_INDUSTRI' || st === 'PEMBUATAN_SURAT' || st === 'SURAT_DITERBITKAN') {
               setIsStudentAccepted(true);
             }
+            const isDiterjunkan = Boolean(
+              (pl.suratPengantaranUrl && String(pl.suratPengantaranUrl).trim() !== '') ||
+              (pl.suratPenarikanUrl && String(pl.suratPenarikanUrl).trim() !== '') ||
+              ['PENGANTARAN_DITERBITKAN', 'PENERJUNAN_DITERBITKAN', 'REQUEST_PENARIKAN', 'MENUNGGU_PENARIKAN', 'PENARIKAN_DITERBITKAN', 'TELAH_DITARIK', 'COMPLETED', 'SELESAI_PKL'].includes(st)
+            );
+            const isCertUploaded = Boolean(
+              pl.sertifikatPdfUrl || (pl.sertifikatDepanUrl && pl.sertifikatBelakangUrl)
+            );
+            setCanEditProfilIndustri(isDiterjunkan && !isCertUploaded);
+
             if (
               (pl.suratPenarikanUrl && String(pl.suratPenarikanUrl).trim() !== '') ||
               ['PENARIKAN_DITERBITKAN', 'TELAH_DITARIK', 'COMPLETED', 'SELESAI_PKL', 'MENUNGGU_PENARIKAN'].includes(st)
@@ -189,6 +200,9 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         ] : []),
         ...(isStudentAccepted ? [
           { name: 'Lengkapi Data Industri', href: '/dashboard/students/industry-edit', icon: Building2 }
+        ] : []),
+        ...(canEditProfilIndustri ? [
+          { name: 'Profil Industri', href: '/dashboard/students/profil-industri', icon: Building2 }
         ] : []),
         { name: 'Teman Satu Kelompok', href: '/dashboard/students/kelompok', icon: Users },
         { name: 'Dokumen Persuratan', href: '/dashboard/students/surat-izin', icon: FileText },
