@@ -17,14 +17,9 @@ import { db } from '@/lib/db';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { loadPeriodContext, resolvePlacementPeriod, parseActiveIndustries } from '@/lib/period-resolver';
+import { buildXlsxBuffer } from '@/lib/xlsx-builder';
 
 const ALLOWED_ROLES = ['POKJA', 'TIM_POKJA', 'ADMIN', 'SUPER_ADMIN', 'TATA_USAHA', 'TATA USAHA', 'TU'];
-
-function escapeCsvCell(val: any): string {
-  if (val === undefined || val === null) return '""';
-  const str = String(val).trim().replace(/"/g, '""');
-  return `"${str}"`;
-}
 
 function formatFullAddress(ind: any): string {
   if (ind.address && ind.address !== 'Alamat Belum Diisi' && ind.address.trim().length > 5) {
@@ -227,7 +222,7 @@ export async function GET(request: Request) {
     }
 
     // 5. Jika format adalah JSON (untuk metadata dan pilihan di UI)
-    if (format !== 'csv') {
+    if (format !== 'xlsx' && format !== 'csv') {
       const departmentsSummary: any[] = [];
 
       for (const [deptName, indMap] of Array.from(deptIndustriesMap.entries())) {
@@ -238,7 +233,7 @@ export async function GET(request: Request) {
           name: deptName,
           industryCount: indMap.size,
           studentCount: totalStudents,
-          downloadUrl: `/api/pokja/periods/export-industries?periodId=${encodeURIComponent(period.id)}&department=${encodeURIComponent(deptName)}&format=csv`
+          downloadUrl: `/api/pokja/periods/export-industries?periodId=${encodeURIComponent(period.id)}&department=${encodeURIComponent(deptName)}&format=xlsx`
         });
       }
 
@@ -315,7 +310,7 @@ export async function GET(request: Request) {
       'Maksimal Siswa'
     ];
 
-    const csvRows = [headers.join(',')];
+    const dataRows: Array<Array<string | number>> = [];
 
     // Urutkan industri berdasarkan nama ascending
     const sortedIndustries = Array.from(exportIndMap.values()).sort((a, b) => 
@@ -327,7 +322,7 @@ export async function GET(request: Request) {
 
       // Hitung Maksimal Siswa (Prioritas: Quota Periode -> Quota Total DUDI -> Jumlah Siswa Ditempati)
       const quotaCfg = activeIndustriesConfig.find(x => x.industryId === ind.id);
-      let maxSiswa: number | string = item.studentCount;
+      let maxSiswa: number = item.studentCount;
       if (quotaCfg) {
         if (!quotaCfg.isUnlimited && quotaCfg.quota > 0) {
           maxSiswa = quotaCfg.quota;
@@ -352,39 +347,36 @@ export async function GET(request: Request) {
         : cleanPhone;
       const kontakPersonEmail = ind.contactPersonEmail?.trim() || cleanEmail;
 
-      const row = [
-        escapeCsvCell(ind.name || ''),
-        escapeCsvCell(kodePerusahaan),
-        escapeCsvCell(fullAddress),
-        escapeCsvCell(cleanPhone),
-        escapeCsvCell(cleanEmail),
-        escapeCsvCell(cleanWebsite),
-        coords.lat || '""', // Latitude desimal murni tanpa korupsi string/kutip ganda
-        coords.lng || '""', // Longitude desimal murni tanpa korupsi string/kutip ganda
-        '100', // Radius Geofencing default 100 meter
-        escapeCsvCell(jenisIndustri),
-        escapeCsvCell(deskripsi),
-        escapeCsvCell(kontakPerson),
-        escapeCsvCell(kontakPersonPhone), // Telepon Kontak Person
-        escapeCsvCell(kontakPersonEmail), // Email Kontak Person
-        typeof maxSiswa === 'number' ? String(maxSiswa) : escapeCsvCell(maxSiswa)
-      ];
-
-      csvRows.push(row.join(','));
+      dataRows.push([
+        ind.name || '',
+        kodePerusahaan,
+        fullAddress,
+        cleanPhone,
+        cleanEmail,
+        cleanWebsite,
+        coords.lat,
+        coords.lng,
+        100, // Radius (meter)
+        jenisIndustri,
+        deskripsi,
+        kontakPerson,
+        kontakPersonPhone,
+        kontakPersonEmail,
+        maxSiswa
+      ]);
     }
 
-    // Sertakan UTF-8 BOM (\uFEFF) agar Microsoft Excel membuka karakter bahasa Indonesia dengan sempurna
-    const csvContent = '\uFEFF' + csvRows.join('\r\n');
+    const xlsxBuffer = buildXlsxBuffer(period.name || 'Industri PKL', headers, dataRows);
 
     const periodSlug = sanitizeFilename(period.name);
     const deptSlug = targetDept ? sanitizeFilename(targetDept) : 'Semua_Jurusan';
     const timestamp = new Date().toISOString().split('T')[0];
-    const filename = `Industri_PKL_${periodSlug}_${deptSlug}_${timestamp}.csv`;
+    const filename = `Industri_PKL_${periodSlug}_${deptSlug}_${timestamp}.xlsx`;
 
-    return new Response(csvContent, {
+    return new Response(new Uint8Array(xlsxBuffer), {
       status: 200,
       headers: {
-        'Content-Type': 'text/csv; charset=utf-8',
+        'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
         'Content-Disposition': `attachment; filename="${filename}"`,
         'Cache-Control': 'no-store, no-cache, must-revalidate'
       }

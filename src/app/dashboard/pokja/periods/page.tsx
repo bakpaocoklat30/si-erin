@@ -451,12 +451,12 @@ export default function PokjaPeriodsPage() {
     }
   };
 
-  const handleDownloadCsv = (deptName?: string) => {
+  const handleDownloadXlsx = (deptName?: string) => {
     if (!activeExportPeriod) return;
     const targetDept = deptName || '';
     setDownloadingDept(targetDept || 'ALL');
 
-    const downloadUrl = `/api/pokja/periods/export-industries?periodId=${encodeURIComponent(activeExportPeriod.id)}&department=${encodeURIComponent(targetDept)}&format=csv`;
+    const downloadUrl = `/api/pokja/periods/export-industries?periodId=${encodeURIComponent(activeExportPeriod.id)}&department=${encodeURIComponent(targetDept)}&format=xlsx`;
 
     const link = document.createElement('a');
     link.href = downloadUrl;
@@ -467,7 +467,7 @@ export default function PokjaPeriodsPage() {
 
     setTimeout(() => {
       setDownloadingDept(null);
-      setSuccessMsg(`Berhasil mengunduh CSV industri periode "${activeExportPeriod.name}"!`);
+      setSuccessMsg(`Berhasil mengunduh file Excel (.xlsx) industri periode "${activeExportPeriod.name}"!`);
       setTimeout(() => setSuccessMsg(''), 4000);
     }, 1200);
   };
@@ -1063,7 +1063,7 @@ export default function PokjaPeriodsPage() {
 
             <div className="space-y-4 text-xs">
               <p className="text-slate-400 leading-relaxed">
-                Unduh data industri mitra yang ditempati siswa PKL pada periode <strong className="text-slate-200">{activeExportPeriod.name}</strong>. File CSV diformat lengkap dengan koordinat geofencing dan dipisahkan per Pokja jurusan.
+                Unduh data industri mitra yang ditempati siswa PKL pada periode <strong className="text-slate-200">{activeExportPeriod.name}</strong>. File Excel (.xlsx) diformat lengkap dengan koordinat geofencing dan dipisahkan per Pokja jurusan.
               </p>
 
               {/* Status Isolasi Jurusan Pokja */}
@@ -1127,7 +1127,7 @@ export default function PokjaPeriodsPage() {
 
                         <button
                           type="button"
-                          onClick={() => handleDownloadCsv(dept.name)}
+                          onClick={() => handleDownloadXlsx(dept.name)}
                           disabled={downloadingDept === dept.name}
                           className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 flex items-center justify-center space-x-1.5 transition-all cursor-pointer disabled:opacity-50 shrink-0"
                         >
@@ -1139,7 +1139,7 @@ export default function PokjaPeriodsPage() {
                           ) : (
                             <>
                               <Download className="w-3.5 h-3.5" />
-                              <span>Unduh CSV</span>
+                              <span>Unduh XLSX</span>
                             </>
                           )}
                         </button>
@@ -1149,12 +1149,12 @@ export default function PokjaPeriodsPage() {
                 </div>
               )}
 
-              {/* Informasi Struktur 15 Kolom CSV */}
+              {/* Informasi Struktur 15 Kolom XLSX */}
               <div className={`p-4 rounded-2xl border text-[11px] space-y-1.5 ${
                 theme === 'dark' ? 'bg-slate-950/40 border-slate-800/80 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
               }`}>
                 <span className="font-bold text-slate-300 block text-[10px] uppercase tracking-wider">
-                  Urutan 15 Kolom CSV Standar:
+                  Urutan 15 Kolom Excel (.xlsx) Standar:
                 </span>
                 <p className="font-mono text-[10px] leading-relaxed text-slate-400">
                   Nama Perusahaan, Kode Perusahaan, Alamat, Telepon, Email, Website, Latitude, Longitude, Radius (meter), Jenis Industri, Deskripsi, Nama Kontak Person, Telepon Kontak Person, Email Kontak Person, Maksimal Siswa
