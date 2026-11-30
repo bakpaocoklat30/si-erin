@@ -5,7 +5,7 @@ import { useSession } from 'next-auth/react';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTheme } from '@/app/theme-provider';
-import { Building2, Save, Loader2, AlertCircle, CheckCircle2, MapPin, Phone, Globe, Info, ExternalLink } from 'lucide-react';
+import { Building2, Save, Loader2, AlertCircle, CheckCircle2, MapPin, Phone, Globe, Info, ExternalLink, Navigation } from 'lucide-react';
 
 // 🛡️ DATA FALLBACK STATIS 38 PROVINSI SE-INDONESIA
 const STATIC_PROVINCES = [
@@ -217,6 +217,7 @@ export default function IndustryEditPage() {
   
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [gettingGps, setGettingGps] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
   
@@ -363,6 +364,48 @@ export default function IndustryEditPage() {
       return () => clearTimeout(t);
     }
   }, [loading, initOpenStreetMap, formData.latitude, formData.longitude]);
+
+  const handleGetGpsLocation = () => {
+    setErrorMsg('');
+    setSuccessMsg('');
+    if (!navigator.geolocation) {
+      setErrorMsg('Browser Anda tidak mendukung fitur GPS/Geolocation.');
+      return;
+    }
+    setGettingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const latStr = position.coords.latitude.toFixed(7);
+        const lngStr = position.coords.longitude.toFixed(7);
+        setFormData((prev: any) => ({
+          ...prev,
+          latitude: latStr,
+          longitude: lngStr,
+        }));
+        if (markerInstanceRef.current && mapInstanceRef.current) {
+          const lat = parseFloat(latStr);
+          const lng = parseFloat(lngStr);
+          markerInstanceRef.current.setLatLng([lat, lng]);
+          mapInstanceRef.current.setView([lat, lng], 16);
+        } else {
+          initOpenStreetMap(latStr, lngStr);
+        }
+        setSuccessMsg(`Koordinat GPS berhasil diambil (${latStr}, ${lngStr}). Jangan lupa klik Simpan!`);
+        setGettingGps(false);
+      },
+      (err) => {
+        if (err.code === 1) {
+          setErrorMsg('Izin akses lokasi ditolak. Aktifkan izin lokasi/GPS pada browser Anda.');
+        } else if (err.code === 2) {
+          setErrorMsg('Lokasi GPS tidak tersedia. Pastikan GPS perangkat aktif.');
+        } else {
+          setErrorMsg('Gagal mengambil lokasi GPS (timeout). Coba lagi.');
+        }
+        setGettingGps(false);
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+    );
+  };
 
 
   // FETCH REGIONS
@@ -864,11 +907,22 @@ export default function IndustryEditPage() {
             <div className={`p-4 rounded-2xl flex flex-col gap-4 items-start ${
               isDark ? 'bg-indigo-950/20 border border-indigo-500/20' : 'bg-indigo-50 border border-indigo-200'
             }`}>
-              <div className="flex items-start space-x-2">
-                <Info className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
-                <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
-                  Anda dapat menggeser (drag) penanda biru di peta atau mengklik di mana saja pada peta untuk mengatur koordinat tempat PKL.
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
+                <div className="flex items-start space-x-2">
+                  <Info className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+                  <p className="text-xs font-medium text-indigo-600 dark:text-indigo-400">
+                    Anda dapat menggeser (drag) penanda biru di peta, mengklik di peta, atau mengambil koordinat langsung dari GPS perangkat Anda.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleGetGpsLocation}
+                  disabled={gettingGps}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-indigo-600/20 inline-flex items-center space-x-2 shrink-0 cursor-pointer transition-all"
+                >
+                  {gettingGps ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5" />}
+                  <span>{gettingGps ? 'Mengambil GPS...' : 'Ambil Lokasi GPS Saya'}</span>
+                </button>
               </div>
 
               {/* CONTAINER PETA LEAFLET */}
