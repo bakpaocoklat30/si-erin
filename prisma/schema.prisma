@@ -212,6 +212,15 @@ model InternshipPlacement {
   sertifikatUploadedAt  DateTime?
   activityPhotos        StudentActivityPhoto[]
 
+  // FIELD PELAKSANAAN PKL (DIISI OLEH SISWA)
+  pembimbingIndustriName  String?
+  pembimbingIndustriPhone String?
+  pembimbingIndustriEmail String?
+  pklType                 String? // "On Site" | "Remote"
+  jadwalHariAktif         String? @db.Text // JSON array hari aktif: ["Senin","Selasa",...]
+  waktuMasukPkl           String? // Contoh: "08:00"
+  waktuPulangPkl          String? // Contoh: "17:00"
+
   startDate           DateTime?
   endDate             DateTime?
   groupId             String?

@@ -193,6 +193,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         { name: 'Teman Satu Kelompok', href: '/dashboard/students/kelompok', icon: Users },
         { name: 'Dokumen Persuratan', href: '/dashboard/students/surat-izin', icon: FileText },
         ...(hasActivePlacement ? [
+          { name: 'Pelaksanaan PKL', href: '/dashboard/students/pelaksanaan', icon: Briefcase },
           { name: 'Upload Foto Kegiatan', href: '/dashboard/students/foto-kegiatan', icon: Camera }
         ] : []),
         ...(hasSuratPenarikan ? [

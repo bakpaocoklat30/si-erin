@@ -724,34 +724,62 @@ export default function StudentDashboardPage() {
         );
       })()}
 
-      {/* 📸 KARTU UPLOAD FOTO KEGIATAN & DOKUMENTASI PKL */}
+      {/* 📸 KARTU PELAKSANAAN PKL & UPLOAD FOTO KEGIATAN */}
       {activePlacement && (
-        <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all ${
-          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-        }`}>
-          <div className="flex items-start space-x-4">
-            <div className="p-4 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 shrink-0">
-              <Camera className="w-7 h-7" />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between gap-4 transition-all ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className="flex items-start space-x-4">
+              <div className="p-3.5 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 shrink-0">
+                <Briefcase className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[11px] font-black uppercase tracking-wider text-indigo-500">
+                  Jadwal &amp; Pembimbing Industri
+                </span>
+                <h3 className="text-base font-black">Pelaksanaan PKL</h3>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                  Atur nama &amp; kontak pembimbing, tipe (On Site/Remote), hari aktif, serta jam masuk &amp; pulang PKL.
+                </p>
+              </div>
             </div>
-            <div className="space-y-1">
-              <span className="text-xs font-black uppercase tracking-wider text-indigo-500">
-                Dokumentasi PKL Siswa
-              </span>
-              <h3 className="text-lg font-black">Upload Foto Kegiatan &amp; Dokumentasi</h3>
-              <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-                Unggah minimal <strong>4 foto kegiatan PKL</strong> beserta foto penerjunan, monitoring, dan penarikan.
-              </p>
-            </div>
+            <Link
+              href="/dashboard/students/pelaksanaan"
+              className="px-4 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center space-x-2 transition-all"
+            >
+              <Briefcase className="w-4 h-4" />
+              <span>Atur Pelaksanaan PKL</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
 
-          <Link
-            href="/dashboard/students/foto-kegiatan"
-            className="px-5 py-3 rounded-2xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 flex items-center space-x-2 shrink-0 transition-all"
-          >
-            <Camera className="w-4 h-4" />
-            <span>Kelola Foto Kegiatan</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
+          <div className={`p-6 rounded-3xl border shadow-xl flex flex-col justify-between gap-4 transition-all ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className="flex items-start space-x-4">
+              <div className="p-3.5 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 shrink-0">
+                <Camera className="w-6 h-6" />
+              </div>
+              <div className="space-y-1">
+                <span className="text-[11px] font-black uppercase tracking-wider text-indigo-500">
+                  Dokumentasi PKL Siswa
+                </span>
+                <h3 className="text-base font-black">Upload Foto Kegiatan &amp; Dokumentasi</h3>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+                  Unggah minimal <strong>4 foto kegiatan PKL</strong> beserta foto penerjunan, monitoring, dan penarikan.
+                </p>
+              </div>
+            </div>
+            <Link
+              href="/dashboard/students/foto-kegiatan"
+              className="px-4 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/25 flex items-center justify-center space-x-2 transition-all"
+            >
+              <Camera className="w-4 h-4" />
+              <span>Kelola Foto Kegiatan</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       )}
 
