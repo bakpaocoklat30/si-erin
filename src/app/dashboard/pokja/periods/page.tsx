@@ -620,7 +620,7 @@ export default function PokjaPeriodsPage() {
                         title="Ekspor CSV Industri yang Ditempati Siswa PKL pada Periode Ini"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
-                        <span>Export Industri</span>
+                        <span>Ekspor Industri pada Periode Ini</span>
                       </button>
                       <button
                         type="button"

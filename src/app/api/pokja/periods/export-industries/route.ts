@@ -135,8 +135,14 @@ export async function GET(request: Request) {
     const periodCtx = await loadPeriodContext();
 
     const placements = await db.internshipPlacement.findMany({
+      where: {
+        status: {
+          notIn: ['DITOLAK', 'DITOLAK_POKJA', 'DITOLAK_INDUSTRI', 'BATAL', 'DIBATALKAN', 'REJECTED']
+        }
+      },
       select: {
         id: true,
+        status: true,
         groupId: true,
         industryId: true,
         startDate: true,
@@ -170,6 +176,8 @@ export async function GET(request: Request) {
             website: true,
             sector: true,
             contactPerson: true,
+            contactPersonPhone: true,
+            contactPersonEmail: true,
             totalQuota: true,
             jobDescription: true,
             department: true
@@ -339,6 +347,10 @@ export async function GET(request: Request) {
       const jenisIndustri = ind.sector?.trim() || 'Teknologi & Informasi';
       const deskripsi = (ind.jobDescription?.trim() || ind.sector?.trim() || ind.name?.trim() || '').replace(/[\r\n]+/g, ' ');
       const kontakPerson = ind.contactPerson?.trim() || 'HRD / Pembimbing Industri';
+      const kontakPersonPhone = (ind.contactPersonPhone && ind.contactPersonPhone.trim() !== '-')
+        ? ind.contactPersonPhone.trim()
+        : cleanPhone;
+      const kontakPersonEmail = ind.contactPersonEmail?.trim() || cleanEmail;
 
       const row = [
         escapeCsvCell(ind.name || ''),
@@ -353,8 +365,8 @@ export async function GET(request: Request) {
         escapeCsvCell(jenisIndustri),
         escapeCsvCell(deskripsi),
         escapeCsvCell(kontakPerson),
-        escapeCsvCell(cleanPhone), // Telepon Kontak Person
-        escapeCsvCell(cleanEmail), // Email Kontak Person
+        escapeCsvCell(kontakPersonPhone), // Telepon Kontak Person
+        escapeCsvCell(kontakPersonEmail), // Email Kontak Person
         typeof maxSiswa === 'number' ? String(maxSiswa) : escapeCsvCell(maxSiswa)
       ];
 
