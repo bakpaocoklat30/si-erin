@@ -216,8 +216,12 @@ async function resolveFileBuffer(fileSource: string | null | undefined): Promise
             if (cleanPath.endsWith('.jpg') || cleanPath.endsWith('.jpeg')) mimeType = 'image/jpeg';
             else if (cleanPath.endsWith('.png')) mimeType = 'image/png';
             else if (cleanPath.endsWith('.docx')) mimeType = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+            else if (cleanPath.endsWith('.doc')) mimeType = 'application/msword';
+            else if (cleanPath.endsWith('.pptx')) mimeType = 'application/vnd.openxmlformats-officedocument.presentationml.presentation';
+            else if (cleanPath.endsWith('.ppt')) mimeType = 'application/vnd.ms-powerpoint';
             const pdfBuffer = imageBufferToPdf(rawBuffer, mimeType);
-            return { buffer: pdfBuffer, mimeType: mimeType.includes('word') ? mimeType : 'application/pdf' };
+            const isOfficeDoc = mimeType.includes('word') || mimeType.includes('powerpoint') || mimeType.includes('presentation');
+            return { buffer: pdfBuffer, mimeType: isOfficeDoc ? mimeType : 'application/pdf' };
           }
         } catch (err) {
           console.warn(`[BACKUP SERVICE] Gagal membaca berkas lokal ${localPath}:`, err);
@@ -774,7 +778,7 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
       'suratBalasanUrl', 'suratBalasanStatus', 'suratPengantaranUrl', 'nomorPengantaran',
       'suratPenarikanUrl', 'nomorPenarikan',
       'sertifikatType', 'sertifikatDepanUrl', 'sertifikatBelakangUrl', 'sertifikatPdfUrl',
-      'nilaiAkhirIndustri', 'nilaiAkhirFileUrl', 'sertifikatUploadedAt',
+      'nilaiAkhirIndustri', 'nilaiIndustriDetail', 'nilaiAkhirFileUrl', 'laporanFileUrl', 'sertifikatUploadedAt',
       'pembimbingIndustriName', 'pembimbingIndustriPhone', 'pembimbingIndustriEmail',
       'pklType', 'jadwalHariAktif', 'waktuMasukPkl', 'waktuPulangPkl',
       'tujuanPembelajaran', 'tpUpdatedAt', 'nilaiUjian', 'kehadiranPersen',
@@ -1271,6 +1275,11 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
     }
     if (pAny.nilaiAkhirFileUrl && String(pAny.nilaiAkhirFileUrl).trim() !== '') {
       certFiles.push({ url: pAny.nilaiAkhirFileUrl, fileName: `nilai_akhir_${safeStudentName}.pdf` });
+    }
+    if (pAny.laporanFileUrl && String(pAny.laporanFileUrl).trim() !== '') {
+      const lapExt = String(pAny.laporanFileUrl).split('.').pop()?.toLowerCase();
+      const safeExt = lapExt && ['pdf', 'ppt', 'pptx', 'doc', 'docx'].includes(lapExt) ? lapExt : 'pdf';
+      certFiles.push({ url: pAny.laporanFileUrl, fileName: `laporan_presentasi_${safeStudentName}.${safeExt}` });
     }
     if (certFiles.length === 0) continue;
 
