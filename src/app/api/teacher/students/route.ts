@@ -93,7 +93,12 @@ export async function GET(request: Request) {
     });
 
     const students = rawStudents.map((s: any) => {
-      const resolvedP = s.placement ? resolvePlacementPeriod(s.placement, periodCtx) : null;
+      const resolvedP = s.placement
+        ? resolvePlacementPeriod(
+            { ...s.placement, student: { className: s.className, department: s.department } },
+            periodCtx
+          )
+        : null;
       const hasUploadedCert = Boolean(
         s.placement &&
           (s.placement.sertifikatPdfUrl ||
@@ -111,7 +116,7 @@ export async function GET(request: Request) {
       };
     });
 
-    const periodsList = periodCtx.allPeriods.map((p: any) => ({
+    const periodsList = (periodCtx.periods || []).map((p: any) => ({
       id: p.id,
       name: p.name,
       isActive: Boolean(p.isActive),

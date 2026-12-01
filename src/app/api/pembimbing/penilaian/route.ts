@@ -64,7 +64,12 @@ export async function GET() {
     });
 
     const students = rawStudents.map((s: any) => {
-      const resolvedP = s.placement ? resolvePlacementPeriod(s.placement, periodCtx) : null;
+      const resolvedP = s.placement
+        ? resolvePlacementPeriod(
+            { ...s.placement, student: { className: s.className, department: s.department } },
+            periodCtx
+          )
+        : null;
       return {
         ...s,
         periodId: resolvedP?.id || null,
@@ -75,7 +80,7 @@ export async function GET() {
     return NextResponse.json({
       success: true,
       students,
-      periods: periodCtx.allPeriods.map((p: any) => ({ id: p.id, name: p.name, isActive: Boolean(p.isActive) })),
+      periods: (periodCtx.periods || []).map((p: any) => ({ id: p.id, name: p.name, isActive: Boolean(p.isActive) })),
     });
   } catch (error: any) {
     console.error('Error GET /api/pembimbing/penilaian:', error);
