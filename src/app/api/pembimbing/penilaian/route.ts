@@ -37,6 +37,7 @@ export async function GET() {
             startDate: true,
             endDate: true,
             nilaiAkhirIndustri: true,
+            nilaiIndustriDetail: true,
             nilaiAkhirFileUrl: true,
             sertifikatType: true,
             sertifikatDepanUrl: true,

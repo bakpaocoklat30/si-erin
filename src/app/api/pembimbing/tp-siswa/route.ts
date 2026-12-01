@@ -77,6 +77,8 @@ export async function GET() {
             sertifikatDepanUrl: true,
             sertifikatBelakangUrl: true,
             sertifikatPdfUrl: true,
+            nilaiAkhirIndustri: true,
+            nilaiIndustriDetail: true,
             nilaiAkhirFileUrl: true,
             industry: {
               select: {
