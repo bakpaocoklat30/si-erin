@@ -207,7 +207,7 @@ export default function StudentProfilePage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -215,7 +215,7 @@ export default function StudentProfilePage() {
             <User className="w-3.5 h-3.5" />
             <span>Pusat Data Profil & Berkas Prakerin</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Update Profil & Dokumen 📄</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Update Profil & Dokumen 📄</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Lengkapi identitas diri, kontak orang tua, serta unggah dokumen CV dan Kartu BPJS Ketenagakerjaan Anda secara terpusat.
           </p>
@@ -223,7 +223,7 @@ export default function StudentProfilePage() {
 
         <Link
           href="/dashboard/students"
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Dashboard</span>
@@ -251,7 +251,7 @@ export default function StudentProfilePage() {
         <div className="lg:col-span-2 space-y-8">
           
           {/* SECTION 1: IDENTITAS DIRI & AKADEMIK */}
-          <div className={`p-8 rounded-3xl border shadow-xl space-y-6 ${
+          <div className={`p-8 rounded-2xl border shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="flex items-center space-x-3 border-b border-inherit pb-4">
@@ -282,7 +282,7 @@ export default function StudentProfilePage() {
                   value={nisn}
                   onChange={(e) => setNisn(e.target.value)}
                   placeholder="Masukkan NISN"
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -295,7 +295,7 @@ export default function StudentProfilePage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -329,7 +329,7 @@ export default function StudentProfilePage() {
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Contoh: 081234567890"
                   required
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -338,7 +338,7 @@ export default function StudentProfilePage() {
           </div>
 
           {/* SECTION 2: DATA ORANG TUA / WALI */}
-          <div className={`p-8 rounded-3xl border shadow-xl space-y-6 ${
+          <div className={`p-8 rounded-2xl border shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="flex items-center space-x-3 border-b border-inherit pb-4">
@@ -359,7 +359,7 @@ export default function StudentProfilePage() {
                   value={parentName}
                   onChange={(e) => setParentName(e.target.value)}
                   placeholder="Masukkan Nama Orang Tua/Wali"
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -372,7 +372,7 @@ export default function StudentProfilePage() {
                   value={parentRelation}
                   onChange={(e) => setParentRelation(e.target.value)}
                   placeholder="Contoh: Ayah / Ibu / Wali"
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -385,7 +385,7 @@ export default function StudentProfilePage() {
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
                   placeholder="Contoh: 081987654321"
-                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
                   }`}
                 />
@@ -398,7 +398,7 @@ export default function StudentProfilePage() {
         {/* KOLOM SAMPING: MANAJEMEN BERKAS CV & BPJS */}
         <div className="space-y-8">
           
-          <div className={`p-8 rounded-3xl border shadow-xl space-y-6 ${
+          <div className={`p-8 rounded-2xl border shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="flex items-center space-x-3 border-b border-inherit pb-4">
@@ -414,7 +414,7 @@ export default function StudentProfilePage() {
             {/* DOKUMEN 1: CV / RESUME */}
             <div className="space-y-3 p-4 rounded-2xl bg-slate-950/40 border border-slate-800">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-xs uppercase tracking-wider text-slate-300">1. Curriculum Vitae (CV)</span>
+                <span className="font-bold text-xs text-slate-300">1. Curriculum Vitae (CV)</span>
                 {cvStatus === 'DISETUJUI' && (
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center space-x-1">
                     <CheckCircle2 className="w-3 h-3" />
@@ -446,7 +446,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={() => cvInputRef.current?.click()}
-                  className="flex-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                  className="flex-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>{cvUrl ? 'Ganti File CV' : 'Unggah File CV'}</span>
@@ -459,7 +459,7 @@ export default function StudentProfilePage() {
                       setActivePreviewUrl(cvUrl);
                       setActivePreviewTitle('Pratinjau Curriculum Vitae (CV)');
                     }}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer"
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
                     title="Pratinjau CV"
                   >
                     <Eye className="w-4 h-4 text-emerald-400" />
@@ -471,7 +471,7 @@ export default function StudentProfilePage() {
             {/* DOKUMEN 2: BPJS KETENAGAKERJAAN */}
             <div className="space-y-3 p-4 rounded-2xl bg-slate-950/40 border border-slate-800">
               <div className="flex justify-between items-center">
-                <span className="font-bold text-xs uppercase tracking-wider text-slate-300">2. Kartu BPJS TK</span>
+                <span className="font-bold text-xs text-slate-300">2. Kartu BPJS TK</span>
                 {bpjsStatus === 'DISETUJUI' && (
                   <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center space-x-1">
                     <CheckCircle2 className="w-3 h-3" />
@@ -503,7 +503,7 @@ export default function StudentProfilePage() {
                 <button
                   type="button"
                   onClick={() => bpjsInputRef.current?.click()}
-                  className="flex-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                  className="flex-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-400 border border-indigo-500/30 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>{bpjsUrl ? 'Ganti Kartu BPJS' : 'Unggah Kartu BPJS'}</span>
@@ -516,7 +516,7 @@ export default function StudentProfilePage() {
                       setActivePreviewUrl(bpjsUrl);
                       setActivePreviewTitle('Pratinjau Kartu BPJS Ketenagakerjaan');
                     }}
-                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all cursor-pointer"
+                    className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer"
                     title="Pratinjau BPJS"
                   >
                     <Eye className="w-4 h-4 text-emerald-400" />
@@ -530,7 +530,7 @@ export default function StudentProfilePage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-2xl text-xs shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 transition-all cursor-pointer disabled:opacity-50"
+                className="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-2xl text-xs shadow-sm flex items-center justify-center space-x-2 transition-colors cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <>
@@ -555,7 +555,7 @@ export default function StudentProfilePage() {
       {/* MODAL PRATINJAU DOKUMEN LIVE INTERAKTIF */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             
@@ -567,7 +567,7 @@ export default function StudentProfilePage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -584,7 +584,7 @@ export default function StudentProfilePage() {
                 <img
                   src={activePreviewUrl}
                   alt="Document Preview"
-                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg"
+                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm"
                 />
               )}
             </div>
@@ -595,7 +595,7 @@ export default function StudentProfilePage() {
                 download="dokumen_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -603,7 +603,7 @@ export default function StudentProfilePage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 Tutup Pratinjau
               </button>

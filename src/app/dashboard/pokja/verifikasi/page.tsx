@@ -228,7 +228,7 @@ export default function PokjaVerifikasiPage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -236,7 +236,7 @@ export default function PokjaVerifikasiPage() {
             <Layers className="w-3.5 h-3.5" />
             <span>Pusat Verifikasi Ajuan Masuk</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Verifikasi Ajuan Prakerin 📋</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Verifikasi Ajuan Prakerin 📋</h1>
           <p className="text-sm text-slate-700 dark:text-slate-400 max-w-2xl font-medium">
             Verifikasi ajuan siswa berdasarkan kelompok **Industri & Periode**. Ajuan yang diverifikasi akan secara otomatis masuk ke menu **Kelompok Prakerin**.
           </p>
@@ -245,7 +245,7 @@ export default function PokjaVerifikasiPage() {
         <button
           type="button"
           onClick={fetchGroupedPlacements}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Refresh Data</span>
@@ -268,15 +268,15 @@ export default function PokjaVerifikasiPage() {
       )}
 
       {/* FILTER & SEARCH BAR */}
-      <div className={`p-6 rounded-3xl border shadow-lg flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
         theme === 'dark' ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <button
           type="button"
           onClick={handleSelectMasterAll}
-          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-colors cursor-pointer ${
             isMasterAllSelected
-              ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/30'
+              ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
               : theme === 'dark' ? 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800' : 'bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200'
           }`}
         >
@@ -291,7 +291,7 @@ export default function PokjaVerifikasiPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari Siswa, NIS, Industri, atau Periode..."
-            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800 text-slate-100 focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500 shadow-sm'
             }`}
           />
@@ -311,7 +311,7 @@ export default function PokjaVerifikasiPage() {
             return (
               <div
                 key={group.groupKey}
-                className={`rounded-3xl border shadow-xl overflow-hidden transition-all ${
+                className={`rounded-2xl border shadow-sm overflow-hidden transition-colors ${
                   theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
                 }`}
               >
@@ -323,7 +323,7 @@ export default function PokjaVerifikasiPage() {
                     <button
                       type="button"
                       onClick={() => handleSelectGroupAll(groupPlacements)}
-                      className="p-1.5 rounded-xl hover:bg-indigo-500/10 text-indigo-400 transition-all cursor-pointer"
+                      className="p-1.5 rounded-xl hover:bg-indigo-500/10 text-indigo-400 transition-colors cursor-pointer"
                       title="Centang Seluruh Siswa di Kelompok Ini"
                     >
                       {isGroupAllSelected ? (
@@ -336,8 +336,8 @@ export default function PokjaVerifikasiPage() {
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <Building2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                        <h3 className="font-extrabold text-base text-slate-900 dark:text-indigo-400">{group.industryName}</h3>
-                        <span className="px-3 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 flex items-center space-x-1">
+                        <h3 className="font-semibold text-base text-slate-900 dark:text-indigo-400">{group.industryName}</h3>
+                        <span className="px-3 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 flex items-center space-x-1">
                           <Calendar className="w-3 h-3" />
                           <span>{group.periodName}</span>
                         </span>
@@ -348,25 +348,25 @@ export default function PokjaVerifikasiPage() {
                       <div className="flex flex-wrap items-center gap-2.5 pt-1">
                         {/* BADGE STATUS KUOTA */}
                         {group.isUnlimited ? (
-                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30 flex items-center space-x-1.5 shadow-sm">
+                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30 flex items-center space-x-1.5 shadow-sm">
                             <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
                             <span>KUOTA BEBAS</span>
                             <span className="text-[10px] text-blue-800 dark:text-blue-300 font-bold">• Terisi {group.verifiedCount || 0} Siswa</span>
                           </span>
                         ) : group.isFull ? (
-                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30 flex items-center space-x-1.5 shadow-sm">
+                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30 flex items-center space-x-1.5 shadow-sm">
                             <AlertCircle className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                             <span>KUOTA PENUH</span>
                             <span className="text-[10px] text-rose-800 dark:text-rose-300 font-bold">• {group.verifiedCount}/{group.totalQuota} Siswa</span>
                           </span>
                         ) : (group.remainingNumber ?? 0) < groupPlacements.length ? (
-                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30 flex items-center space-x-1.5 shadow-sm">
+                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30 flex items-center space-x-1.5 shadow-sm">
                             <AlertTriangle className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400 shrink-0" />
                             <span>SISA KUOTA MENIPIS: {group.remainingQuota} Kursi</span>
                             <span className="text-[10px] text-amber-900 dark:text-amber-300 font-bold">• Terisi {group.verifiedCount}/{group.totalQuota}</span>
                           </span>
                         ) : (
-                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30 flex items-center space-x-1.5 shadow-sm">
+                          <span className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30 flex items-center space-x-1.5 shadow-sm">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                             <span>SISA KUOTA: {group.remainingQuota} Kursi</span>
                             <span className="text-[10px] text-emerald-900 dark:text-emerald-300 font-bold">• Terisi {group.verifiedCount}/{group.totalQuota}</span>
@@ -378,7 +378,7 @@ export default function PokjaVerifikasiPage() {
                           <div className="hidden sm:flex items-center space-x-2 bg-slate-100 dark:bg-slate-950/80 px-2.5 py-1 rounded-xl border border-slate-300 dark:border-slate-800">
                             <div className="w-16 bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
                               <div
-                                className={`h-full transition-all duration-300 ${
+                                className={`h-full transition-colors duration-300 ${
                                   group.isFull
                                     ? 'bg-rose-500'
                                     : (group.verifiedCount / group.quotaNumber) > 0.7
@@ -402,7 +402,7 @@ export default function PokjaVerifikasiPage() {
                               e.stopPropagation();
                               setQuotaModalGroup(group);
                             }}
-                            className="px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
+                            className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 border border-indigo-500/30 flex items-center space-x-1 transition-colors cursor-pointer shadow-sm"
                             title="Lihat siswa yang sudah disetujui di industri ini"
                           >
                             <Users className="w-3 h-3 text-indigo-600 dark:text-indigo-400" />
@@ -416,7 +416,7 @@ export default function PokjaVerifikasiPage() {
                   <div className="flex flex-col items-end gap-2 self-end md:self-auto text-xs">
                     {/* PERINGATAN OVER-QUOTA SAAT SISWA DIPILIH */}
                     {!group.isUnlimited && selectedInGroupCount > (group.remainingNumber ?? 0) && (
-                      <div className="px-2.5 py-1 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-[10px] font-black flex items-center space-x-1.5 animate-pulse">
+                      <div className="px-2.5 py-1 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-[10px] font-semibold flex items-center space-x-1.5 animate-pulse">
                         <AlertTriangle className="w-3.5 h-3.5 shrink-0 text-rose-600 dark:text-rose-400" />
                         <span>Pilihan ({selectedInGroupCount}) &gt; Sisa Kuota ({group.remainingQuota})!</span>
                       </div>
@@ -430,7 +430,7 @@ export default function PokjaVerifikasiPage() {
                       <button
                         type="button"
                         onClick={() => toggleGroupExpand(group.groupKey)}
-                        className={`p-2 rounded-xl transition-all cursor-pointer ${
+                        className={`p-2 rounded-xl transition-colors cursor-pointer ${
                           theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300'
                         }`}
                       >
@@ -444,7 +444,7 @@ export default function PokjaVerifikasiPage() {
                 {isExpanded && (
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
-                      <thead className={`border-b text-[10px] uppercase font-bold tracking-wider ${
+                      <thead className={`border-b text-[10px] uppercase font-bold ${
                         theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700'
                       }`}>
                         <tr>
@@ -468,7 +468,7 @@ export default function PokjaVerifikasiPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectIndividual(p.id)}
-                                  className="p-1 rounded-lg hover:bg-indigo-500/10 transition-all cursor-pointer"
+                                  className="p-1 rounded-lg hover:bg-indigo-500/10 transition-colors cursor-pointer"
                                 >
                                   {isSelected ? (
                                     <CheckSquare className="w-4 h-4 text-indigo-400" />
@@ -497,7 +497,7 @@ export default function PokjaVerifikasiPage() {
                                         setActivePreviewUrl(p.student.cvUrl);
                                         setActivePreviewTitle(`CV - ${p.student.name}`);
                                       }}
-                                      className="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 text-[10px] font-bold transition-all cursor-pointer"
+                                      className="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/20 text-[10px] font-bold transition-colors cursor-pointer"
                                     >
                                       CV
                                     </button>
@@ -512,7 +512,7 @@ export default function PokjaVerifikasiPage() {
                                         setActivePreviewUrl(p.student.bpjsUrl);
                                         setActivePreviewTitle(`BPJS - ${p.student.name}`);
                                       }}
-                                      className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold transition-all cursor-pointer"
+                                      className="px-2.5 py-1 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-[10px] font-bold transition-colors cursor-pointer"
                                     >
                                       BPJS
                                     </button>
@@ -526,7 +526,7 @@ export default function PokjaVerifikasiPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleSelectIndividual(p.id)}
-                                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
                                   title="Pilih Siswa Ini"
                                 >
                                   <Eye className="w-4 h-4 text-indigo-400" />
@@ -543,7 +543,7 @@ export default function PokjaVerifikasiPage() {
             );
           })
         ) : (
-          <div className={`p-12 text-center text-xs font-semibold rounded-3xl border ${
+          <div className={`p-12 text-center text-xs font-semibold rounded-2xl border ${
             theme === 'dark' ? 'text-slate-400 border-slate-800 bg-slate-900/40' : 'text-slate-700 border-slate-200 bg-white'
           }`}>
             Tidak ada ajuan prakerin baru yang perlu diverifikasi saat ini.
@@ -554,8 +554,8 @@ export default function PokjaVerifikasiPage() {
       {/* FLOATING ACTION DOCK (HANYA 2 TOMBOL SESUAI INSTRUKSI) */}
       {selectedPlacementIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-2xl px-4 animate-in slide-in-from-bottom-5 duration-200">
-          <div className="p-4 rounded-3xl bg-slate-900/95 border border-indigo-500/40 shadow-2xl backdrop-blur-xl flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-            <span className="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-extrabold text-xs">
+          <div className="p-4 rounded-2xl bg-slate-900/95 border border-indigo-500/40 shadow-sm backdrop-blur-xl flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+            <span className="px-3.5 py-1.5 rounded-full bg-indigo-600 text-white font-semibold text-xs">
               {selectedPlacementIds.length} Siswa Dicentang
             </span>
 
@@ -565,7 +565,7 @@ export default function PokjaVerifikasiPage() {
                 type="button"
                 disabled={submitting}
                 onClick={handleOpenVerifyModal}
-                className="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 rounded-2xl transition-all shadow-lg shadow-emerald-600/30 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 px-5 rounded-2xl transition-colors shadow-sm flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50"
               >
                 {submitting ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -584,7 +584,7 @@ export default function PokjaVerifikasiPage() {
                 type="button"
                 disabled={submitting}
                 onClick={() => handleBulkAction('DITOLAK_INDUSTRI')}
-                className="flex-1 sm:flex-none bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-4 rounded-2xl transition-all shadow-lg shadow-red-600/30 flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                className="flex-1 sm:flex-none bg-red-600 hover:bg-red-500 text-white font-bold py-3 px-4 rounded-2xl transition-colors shadow-sm flex items-center justify-center space-x-1.5 cursor-pointer disabled:opacity-50"
               >
                 <XCircle className="w-4 h-4" />
                 <span>Tolak Ajuan</span>
@@ -597,7 +597,7 @@ export default function PokjaVerifikasiPage() {
       {/* MODAL LIVE PREVIEW DOKUMEN */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-5 border-b border-inherit flex justify-between items-center">
@@ -608,7 +608,7 @@ export default function PokjaVerifikasiPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
@@ -620,7 +620,7 @@ export default function PokjaVerifikasiPage() {
               {!activePreviewUrl.startsWith('data:image/') && !activePreviewUrl.toLowerCase().endsWith('.png') && !activePreviewUrl.toLowerCase().endsWith('.jpg') && !activePreviewUrl.toLowerCase().endsWith('.jpeg') && !activePreviewUrl.toLowerCase().endsWith('.webp') ? (
                 <iframe src={activePreviewUrl} className="w-full h-[550px] rounded-2xl border border-slate-800" title="PDF Preview" />
               ) : (
-                <img src={activePreviewUrl} alt="Preview" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg" />
+                <img src={activePreviewUrl} alt="Preview" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm" />
               )}
             </div>
 
@@ -630,7 +630,7 @@ export default function PokjaVerifikasiPage() {
                 download="berkas_prakerin_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -638,7 +638,7 @@ export default function PokjaVerifikasiPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-200 hover:bg-slate-300 text-slate-800'
                 }`}
               >
@@ -652,24 +652,24 @@ export default function PokjaVerifikasiPage() {
       {/* 🌟 MODAL DAFTAR SISWA YANG SUDAH MENGISI KUOTA INDUSTRI */}
       {quotaModalGroup && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-2xl max-h-[85vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-2xl max-h-[85vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             {/* Header Modal */}
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
               <div className="space-y-1">
-                <div className="flex items-center space-x-2 text-indigo-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
+                <div className="flex items-center space-x-2 text-indigo-700 dark:text-indigo-400 text-xs font-bold">
                   <Building2 className="w-4 h-4" />
                   <span>Kapasitas & Siswa Terdaftar</span>
                 </div>
-                <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                   {quotaModalGroup.industryName}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setQuotaModalGroup(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -683,19 +683,19 @@ export default function PokjaVerifikasiPage() {
               <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-center">
                 <div className="space-y-0.5">
                   <span className="text-[10px] text-slate-700 dark:text-slate-400 font-bold uppercase">Total Kuota</span>
-                  <p className="text-base font-black text-indigo-700 dark:text-indigo-400">
+                  <p className="text-base font-semibold text-indigo-700 dark:text-indigo-400">
                     {quotaModalGroup.isUnlimited ? 'Bebas' : `${quotaModalGroup.totalQuota} Siswa`}
                   </p>
                 </div>
                 <div className="space-y-0.5 border-x border-inherit">
                   <span className="text-[10px] text-slate-700 dark:text-slate-400 font-bold uppercase">Sudah Terisi</span>
-                  <p className="text-base font-black text-emerald-700 dark:text-emerald-400">
+                  <p className="text-base font-semibold text-emerald-700 dark:text-emerald-400">
                     {quotaModalGroup.verifiedCount || 0} Siswa
                   </p>
                 </div>
                 <div className="space-y-0.5">
                   <span className="text-[10px] text-slate-700 dark:text-slate-400 font-bold uppercase">Sisa Kuota</span>
-                  <p className={`text-base font-black ${quotaModalGroup.isFull ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+                  <p className={`text-base font-semibold ${quotaModalGroup.isFull ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
                     {quotaModalGroup.isUnlimited ? 'Bebas' : `${quotaModalGroup.remainingQuota} Kursi`}
                   </p>
                 </div>
@@ -703,7 +703,7 @@ export default function PokjaVerifikasiPage() {
 
               {/* List Siswa */}
               <div className="space-y-2">
-                <h4 className="font-extrabold text-xs text-slate-800 dark:text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
+                <h4 className="font-semibold text-xs text-slate-800 dark:text-slate-400 flex items-center space-x-1.5">
                   <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Daftar Siswa yang Sudah Resmi Diterima / Terverifikasi ({quotaModalGroup.verifiedCount || 0} Siswa):</span>
                 </h4>
@@ -723,7 +723,7 @@ export default function PokjaVerifikasiPage() {
                             {st.className} • {st.department}
                           </span>
                         </div>
-                        <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
+                        <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
                           {st.status?.replace(/_/g, ' ') || 'TERVERIFIKASI'}
                         </span>
                       </div>
@@ -742,7 +742,7 @@ export default function PokjaVerifikasiPage() {
               <button
                 type="button"
                 onClick={() => setQuotaModalGroup(null)}
-                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 Tutup
               </button>
@@ -755,7 +755,7 @@ export default function PokjaVerifikasiPage() {
       {/* MODAL VERIFIKASI & ATUR WAKTU PKL */}
       {verifyModalOpen && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+          <div className={`w-full max-w-lg max-h-[90vh] sm:max-h-[85vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
             <div className="p-5 border-b border-inherit flex justify-between items-center bg-indigo-50 dark:bg-indigo-900/20">
               <h3 className="font-bold text-sm text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
                 <Calendar className="w-4 h-4" />
@@ -814,7 +814,7 @@ export default function PokjaVerifikasiPage() {
                   await handleBulkAction('PEMBUATAN_SURAT', verifyStartDate, verifyEndDate);
                   if (!errorMsg) setVerifyModalOpen(false);
                 }}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-md flex items-center space-x-2"
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-md flex items-center space-x-2"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                 <span>Konfirmasi & Verifikasi</span>

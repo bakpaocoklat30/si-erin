@@ -63,7 +63,7 @@ export default function PokjaPengajuanPage() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header Halaman */}
-      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-wide">Validasi & Approval Pengajuan Prakerin</h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -84,11 +84,11 @@ export default function PokjaPengajuanPage() {
       )}
 
       {/* Tabel Pengajuan */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/50 border-b border-slate-800 text-slate-400 text-xs uppercase tracking-wider">
+              <tr className="bg-slate-950/50 border-b border-slate-800 text-slate-400 text-xs">
                 <th className="p-4 font-semibold">Siswa & Kelas</th>
                 <th className="p-4 font-semibold">Industri Tujuan</th>
                 <th className="p-4 font-semibold">Dokumen CV</th>

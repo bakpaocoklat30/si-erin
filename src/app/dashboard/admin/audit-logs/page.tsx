@@ -114,7 +114,7 @@ export default function AdminAuditLogsPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -125,7 +125,7 @@ export default function AdminAuditLogsPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Dashboard Utama</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-3">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-3">
             <ShieldAlert className="w-8 h-8 text-indigo-500" />
             <span>Audit Trail & Activity Inspector</span>
           </h1>
@@ -138,7 +138,7 @@ export default function AdminAuditLogsPage() {
           type="button"
           onClick={fetchAuditLogs}
           disabled={loading}
-          className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all shrink-0"
+          className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors shrink-0"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh Logs</span>
@@ -147,48 +147,48 @@ export default function AdminAuditLogsPage() {
 
       {/* METRICS SUMMARY CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Jejak Audit</span>
+            <span className="text-[10px] font-semibold text-slate-400">Total Jejak Audit</span>
             <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-500">
               <Activity className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black">{metrics.totalLogs}</p>
+          <p className="text-3xl font-semibold">{metrics.totalLogs}</p>
           <p className="text-[11px] text-slate-500">Aktivitas terekam di database</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Aktivitas Hari Ini</span>
+            <span className="text-[10px] font-semibold text-slate-400">Aktivitas Hari Ini</span>
             <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-500">
               <Clock className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-emerald-400">{metrics.todayLogs}</p>
+          <p className="text-3xl font-semibold text-emerald-400">{metrics.todayLogs}</p>
           <p className="text-[11px] text-slate-500">Aktivitas tercatat sejak 00:00 WIB</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Keamanan Akses</span>
+            <span className="text-[10px] font-semibold text-slate-400">Keamanan Akses</span>
             <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-500">
               <Globe className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-400">RBAC Safe</p>
+          <p className="text-3xl font-semibold text-amber-400">RBAC Safe</p>
           <p className="text-[11px] text-slate-500">IP & User-Agent Trapped</p>
         </div>
       </div>
 
       {/* FILTER & SEARCH BAR */}
-      <div className={`p-5 rounded-3xl border shadow-lg flex flex-col md:flex-row gap-4 items-center justify-between ${
+      <div className={`p-5 rounded-2xl border shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         
@@ -199,9 +199,9 @@ export default function AdminAuditLogsPage() {
               key={m.value}
               type="button"
               onClick={() => setSelectedModule(m.value)}
-              className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold transition-all cursor-pointer ${
+              className={`px-3.5 py-2 rounded-2xl text-xs font-semibold transition-colors cursor-pointer ${
                 selectedModule === m.value
-                  ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                  ? 'bg-indigo-600 text-white shadow-md'
                   : theme === 'dark'
                   ? 'bg-slate-950 text-slate-400 hover:text-white border border-slate-800'
                   : 'bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200'
@@ -219,7 +219,7 @@ export default function AdminAuditLogsPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari user, aksi, detail..."
-            className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+            className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
               theme === 'dark'
                 ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500'
                 : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
@@ -231,11 +231,11 @@ export default function AdminAuditLogsPage() {
       </div>
 
       {/* LOGS TABLE SECTION */}
-      <div className={`rounded-3xl border shadow-xl overflow-hidden ${
+      <div className={`rounded-2xl border shadow-sm overflow-hidden ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="p-6 border-b border-inherit flex items-center justify-between">
-          <h3 className="text-base font-extrabold flex items-center space-x-2">
+          <h3 className="text-base font-semibold flex items-center space-x-2">
             <FileText className="w-5 h-5 text-indigo-500" />
             <span>Riwayat Log Aktivitas Sistem</span>
           </h3>
@@ -256,7 +256,7 @@ export default function AdminAuditLogsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className={`border-b border-inherit uppercase text-[10px] font-black tracking-wider ${
+                <tr className={`border-b border-inherit uppercase text-[10px] font-semibold ${
                   theme === 'dark' ? 'bg-slate-950/50 text-slate-400' : 'bg-slate-50 text-slate-500'
                 }`}>
                   <th className="p-4">Waktu</th>
@@ -277,7 +277,7 @@ export default function AdminAuditLogsPage() {
                         timeStyle: 'short'
                       })}
                     </td>
-                    <td className="p-4 font-extrabold text-slate-200">
+                    <td className="p-4 font-semibold text-slate-200">
                       {log.username}
                     </td>
                     <td className="p-4">
@@ -286,7 +286,7 @@ export default function AdminAuditLogsPage() {
                       </span>
                     </td>
                     <td className="p-4">
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black border ${getActionBadge(log.action)}`}>
+                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${getActionBadge(log.action)}`}>
                         {log.action}
                       </span>
                     </td>
@@ -300,7 +300,7 @@ export default function AdminAuditLogsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedLog(log)}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all text-[11px] font-bold cursor-pointer inline-flex items-center space-x-1"
+                        className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-colors text-[11px] font-bold cursor-pointer inline-flex items-center space-x-1"
                       >
                         <span>Inspeksi</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -317,19 +317,19 @@ export default function AdminAuditLogsPage() {
       {/* INSPECTION MODAL DETAIL */}
       {selectedLog && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg rounded-3xl border shadow-2xl p-6 sm:p-8 space-y-6 ${
+          <div className={`w-full max-w-lg rounded-2xl border shadow-sm p-6 sm:p-8 space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             
             <div className="flex items-center justify-between border-b border-inherit pb-4">
-              <h3 className="text-base font-extrabold flex items-center space-x-2">
+              <h3 className="text-base font-semibold flex items-center space-x-2">
                 <ShieldAlert className="w-5 h-5 text-indigo-500" />
                 <span>Inspeksi Detail Audit Log</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="p-1.5 rounded-xl bg-slate-800/50 text-slate-400 hover:text-white transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800/50 text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -352,7 +352,7 @@ export default function AdminAuditLogsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-slate-400 uppercase tracking-wider text-[10px] font-black">
+                <label className="text-slate-400 text-[10px] font-semibold">
                   Rincian Deskripsi Aktivitas:
                 </label>
                 <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 text-slate-200 leading-relaxed font-mono text-[11px]">
@@ -362,7 +362,7 @@ export default function AdminAuditLogsPage() {
 
               <div className="grid grid-cols-2 gap-3 pt-2">
                 <div className="p-3 rounded-2xl bg-slate-950/40 border border-slate-800 space-y-1">
-                  <p className="text-[10px] text-slate-400 font-black uppercase flex items-center space-x-1">
+                  <p className="text-[10px] text-slate-400 font-semibold uppercase flex items-center space-x-1">
                     <Globe className="w-3.5 h-3.5 text-indigo-500" />
                     <span>IP Address Client</span>
                   </p>
@@ -370,7 +370,7 @@ export default function AdminAuditLogsPage() {
                 </div>
 
                 <div className="p-3 rounded-2xl bg-slate-950/40 border border-slate-800 space-y-1">
-                  <p className="text-[10px] text-slate-400 font-black uppercase flex items-center space-x-1">
+                  <p className="text-[10px] text-slate-400 font-semibold uppercase flex items-center space-x-1">
                     <Monitor className="w-3.5 h-3.5 text-emerald-500" />
                     <span>User Agent Browser</span>
                   </p>
@@ -385,7 +385,7 @@ export default function AdminAuditLogsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedLog(null)}
-                className="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold cursor-pointer transition-all"
+                className="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold cursor-pointer transition-colors"
               >
                 Tutup Inspeksi
               </button>

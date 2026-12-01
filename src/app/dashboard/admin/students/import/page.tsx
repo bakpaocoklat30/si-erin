@@ -147,7 +147,7 @@ export default function AdminImportStudentsPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -157,7 +157,7 @@ export default function AdminImportStudentsPage() {
               <span>Bulk Student Import Wizard</span>
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Import CSV Siswa 🏛️</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Import CSV Siswa 🏛️</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Unggah daftar peserta didik secara massal. Sistem mewajibkan kolom <strong className="text-indigo-400">nis, nama, dan kelas</strong>. Password awal otomatis disamakan dengan NIS.
           </p>
@@ -165,7 +165,7 @@ export default function AdminImportStudentsPage() {
 
         <Link
           href="/dashboard/admin"
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Dashboard</span>
@@ -173,7 +173,7 @@ export default function AdminImportStudentsPage() {
       </div>
 
       {/* PETUNJUK FORMAT CSV */}
-      <div className={`p-6 rounded-3xl border shadow-lg flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ${
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ${
         theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="flex items-start space-x-3">
@@ -189,7 +189,7 @@ export default function AdminImportStudentsPage() {
         <button
           type="button"
           onClick={handleDownloadTemplate}
-          className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 flex items-center space-x-2 transition-all cursor-pointer shrink-0"
+          className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold shadow-md flex items-center space-x-2 transition-colors cursor-pointer shrink-0"
         >
           <Download className="w-4 h-4" />
           <span>Download Contoh Template CSV</span>
@@ -205,7 +205,7 @@ export default function AdminImportStudentsPage() {
 
       {/* HASIL REPORT UPLOAD (Didesain Aman & Kebal Error) */}
       {resultReport && (
-        <div className={`p-6 rounded-3xl border space-y-4 shadow-xl animate-in fade-in duration-300 ${
+        <div className={`p-6 rounded-2xl border space-y-4 shadow-sm animate-in fade-in duration-300 ${
           failedCount === 0 
             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
             : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
@@ -219,7 +219,7 @@ export default function AdminImportStudentsPage() {
               )}
               <h3 className="font-bold text-base">{resultReport.message}</h3>
             </div>
-            <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-950/60 border border-inherit">
+            <span className="px-3 py-1 rounded-full text-xs font-semibold bg-slate-950/60 border border-inherit">
               Total Diproses: {totalProcessed} Siswa
             </span>
           </div>
@@ -227,15 +227,15 @@ export default function AdminImportStudentsPage() {
           <div className="grid grid-cols-3 gap-4 text-center text-xs pt-2">
             <div className="p-3 rounded-2xl bg-slate-950/40 border border-inherit">
               <span className="block text-slate-400 text-[10px] uppercase font-bold">Siswa Baru</span>
-              <span className="text-xl font-extrabold text-emerald-400">+{importedCount}</span>
+              <span className="text-xl font-semibold text-emerald-400">+{importedCount}</span>
             </div>
             <div className="p-3 rounded-2xl bg-slate-950/40 border border-inherit">
               <span className="block text-slate-400 text-[10px] uppercase font-bold">Siswa Diperbarui</span>
-              <span className="text-xl font-extrabold text-blue-400">{updatedCount}</span>
+              <span className="text-xl font-semibold text-blue-400">{updatedCount}</span>
             </div>
             <div className="p-3 rounded-2xl bg-slate-950/40 border border-inherit">
               <span className="block text-slate-400 text-[10px] uppercase font-bold">Gagal / Dilewati</span>
-              <span className="text-xl font-extrabold text-red-400">{failedCount}</span>
+              <span className="text-xl font-semibold text-red-400">{failedCount}</span>
             </div>
           </div>
 
@@ -256,13 +256,13 @@ export default function AdminImportStudentsPage() {
       )}
 
       {/* FORM UPLOAD CSV */}
-      <form onSubmit={handleUploadCSV} className={`p-8 rounded-3xl border shadow-xl space-y-6 ${
+      <form onSubmit={handleUploadCSV} className={`p-8 rounded-2xl border shadow-sm space-y-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         
         <div 
           onClick={() => fileInputRef.current?.click()}
-          className={`border-2 border-dashed rounded-3xl p-10 text-center transition-all cursor-pointer flex flex-col items-center justify-center space-y-4 ${
+          className={`border-2 border-dashed rounded-2xl p-10 text-center transition-colors cursor-pointer flex flex-col items-center justify-center space-y-4 ${
             file 
               ? 'border-indigo-500 bg-indigo-500/5' 
               : theme === 'dark' ? 'border-slate-800 hover:border-slate-700 bg-slate-950/50' : 'border-slate-200 hover:border-slate-300 bg-slate-50'
@@ -290,7 +290,7 @@ export default function AdminImportStudentsPage() {
           {!file && (
             <button
               type="button"
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
             >
               Choose File
             </button>
@@ -300,7 +300,7 @@ export default function AdminImportStudentsPage() {
         {/* PRATINJAU DATA CSV */}
         {csvPreview.length > 0 && (
           <div className="space-y-3 pt-2">
-            <h4 className="font-bold text-xs uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+            <h4 className="font-bold text-xs text-slate-400 flex items-center space-x-1.5">
               <FileText className="w-4 h-4 text-indigo-400" />
               <span>Pratinjau Data CSV (Maksimal 5 Baris Pertama):</span>
             </h4>
@@ -316,7 +316,7 @@ export default function AdminImportStudentsPage() {
           <button
             type="submit"
             disabled={!file || loading}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-2xl text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-2xl text-xs font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? (
               <>

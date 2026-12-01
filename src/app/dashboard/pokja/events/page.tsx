@@ -658,7 +658,7 @@ export default function PokjaEventsPage() {
     }`}>
       {globalLoadingText && (
         <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm">
-          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-2xl flex flex-col items-center space-y-4">
+          <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm flex flex-col items-center space-y-4">
             <div className="w-10 h-10 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
             <p className="text-indigo-600 dark:text-indigo-400 font-medium animate-pulse">{globalLoadingText}</p>
           </div>
@@ -680,7 +680,7 @@ export default function PokjaEventsPage() {
         </div>
         <button
           onClick={() => setShowEventForm(true)}
-          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-medium transition-all shadow-md shadow-indigo-200 dark:shadow-none"
+          className="flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2.5 rounded-xl font-medium transition-colors shadow-md shadow-indigo-200 dark:shadow-none"
         >
           <Plus className="w-5 h-5" />
           Buat Kegiatan Baru
@@ -752,8 +752,8 @@ export default function PokjaEventsPage() {
               {events.length === 0 ? (
                 <p className="text-slate-500 py-6 col-span-full">Belum ada kegiatan. Buat baru di atas.</p>
               ) : events.map(ev => (
-                <div key={ev.id} onClick={() => loadEventStudents(ev)} className={`p-6 rounded-2xl border cursor-pointer transition-all ${
-                  theme === 'dark' ? 'bg-slate-900 border-slate-800 hover:border-indigo-500' : 'bg-white border-slate-200 hover:border-indigo-400 hover:shadow-lg'
+                <div key={ev.id} onClick={() => loadEventStudents(ev)} className={`p-6 rounded-2xl border cursor-pointer transition-colors ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800 hover:border-indigo-500' : 'bg-white border-slate-200 hover:border-indigo-400 hover:shadow-sm'
                 }`}>
                   <div className="flex justify-between items-start mb-3">
                     <h3 className="font-bold text-lg line-clamp-1" title={ev.name}>{ev.name}</h3>
@@ -817,7 +817,7 @@ export default function PokjaEventsPage() {
 
               {showSplitPdf && (
                 <div className="fixed inset-0 z-[999] flex items-center justify-center p-4 bg-black/50">
-                  <div className={`w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col rounded-2xl p-6 shadow-xl ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
+                  <div className={`w-full max-w-6xl max-h-[90vh] overflow-hidden flex flex-col rounded-2xl p-6 shadow-sm ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
                     <div className="flex justify-between items-center mb-4">
                       <h3 className="font-bold text-lg">Upload & Pisah PDF TTE</h3>
                       <button onClick={() => setShowSplitPdf(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5"/></button>
@@ -1124,7 +1124,7 @@ export default function PokjaEventsPage() {
           onClick={() => setShowPreview(false)}
         >
           <div
-            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -1150,7 +1150,7 @@ export default function PokjaEventsPage() {
                 <button
                   type="button"
                   onClick={() => setUseTte(!useTte)}
-                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     useTte
                       ? 'bg-indigo-600/20 text-indigo-400 border-indigo-500/30 shadow-inner'
                       : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -1164,7 +1164,7 @@ export default function PokjaEventsPage() {
                   type="button"
                   onClick={handlePrint}
                   disabled={loadingPreview}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Cetak A4</span>
@@ -1175,7 +1175,7 @@ export default function PokjaEventsPage() {
                   type="button"
                   onClick={handleOpenDocxPreviewInNewTab}
                   disabled={loadingPreview}
-                  className="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-white transition-all cursor-pointer disabled:opacity-50"
+                  className="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
                   title="Buka di Tab Baru"
                 >
                   <Eye className="w-4 h-4" />
@@ -1184,7 +1184,7 @@ export default function PokjaEventsPage() {
                 <button
                   type="button"
                   onClick={() => setShowPreview(false)}
-                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-600 dark:text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-all cursor-pointer shadow-sm ml-1"
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-600 dark:text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-colors cursor-pointer shadow-sm ml-1"
                 >
                   <X className="w-4 h-4" />
                   <span>Tutup</span>
@@ -1200,7 +1200,7 @@ export default function PokjaEventsPage() {
                 <iframe
                   title="Document Preview"
                   srcDoc={generateSuratEventHtml(previewData, useTte)}
-                  className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-2xl border border-slate-300 dark:border-slate-800"
+                  className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-sm border border-slate-300 dark:border-slate-800"
                 />
               )}
             </div>
@@ -1216,7 +1216,7 @@ export default function PokjaEventsPage() {
                   type="button"
                   onClick={handlePrint}
                   disabled={loadingPreview}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer disabled:opacity-50"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Cetak</span>
@@ -1236,7 +1236,7 @@ export default function PokjaEventsPage() {
 
         {showEditEvent && (
           <div className="fixed inset-0 bg-black/50 z-[999] flex items-center justify-center p-4">
-              <div className={`w-full max-w-lg rounded-2xl p-6 shadow-xl ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
+              <div className={`w-full max-w-lg rounded-2xl p-6 shadow-sm ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
                 <div className="flex justify-between items-center mb-4">
                   <h3 className="font-bold text-lg">Edit Kegiatan & Pengantar Surat</h3>
                   <button onClick={() => setShowEditEvent(false)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5"/></button>
@@ -1285,7 +1285,7 @@ export default function PokjaEventsPage() {
 
       {editingParticipant && (
         <div className="fixed inset-0 bg-black/50 z-[999] flex items-center justify-center p-4">
-            <div className={`w-full max-w-md rounded-2xl p-6 shadow-xl ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
+            <div className={`w-full max-w-md rounded-2xl p-6 shadow-sm ${theme === 'dark' ? 'bg-slate-900 text-slate-100' : 'bg-white text-slate-900'}`}>
               <div className="flex justify-between items-center mb-4">
                 <h3 className="font-bold text-lg">Edit Detail Siswa</h3>
                 <button onClick={() => setEditingParticipant(null)} className="text-slate-400 hover:text-slate-600"><X className="w-5 h-5"/></button>

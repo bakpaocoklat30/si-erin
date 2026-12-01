@@ -205,12 +205,12 @@ export default function PokjaClassesPage() {
       
       {/* DONUT CHART STATISTIK GLOBAL */}
       {stats && (
-        <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row items-center gap-8 ${
+        <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row items-center gap-8 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex-1 space-y-4 text-center md:text-left">
             <div className="flex flex-col sm:flex-row items-center gap-4">
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight flex items-center justify-center md:justify-start space-x-2">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight flex items-center justify-center md:justify-start space-x-2">
                 <span className="text-indigo-500">📊</span>
                 <span>Status Penempatan</span>
               </h2>
@@ -322,7 +322,7 @@ export default function PokjaClassesPage() {
       )}
 
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -330,7 +330,7 @@ export default function PokjaClassesPage() {
             <Layers className="w-3.5 h-3.5" />
             <span>Manajemen Relasi Kelas & Periode</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Manajemen Kelas Pokja 🏫</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Manajemen Kelas Pokja 🏫</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Atur izin pengajuan PKL dan tetapkan Periode Prakerin aktif untuk masing-masing kelas.
           </p>
@@ -339,7 +339,7 @@ export default function PokjaClassesPage() {
         <button
           type="button"
           onClick={fetchData}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Refresh Data</span>
@@ -362,15 +362,15 @@ export default function PokjaClassesPage() {
       )}
 
       {/* CONTROL BAR */}
-      <div className={`p-6 rounded-3xl border shadow-lg flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
         theme === 'dark' ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <button
           type="button"
           onClick={handleSelectAll}
-          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-colors cursor-pointer ${
             isAllSelected
-              ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-600/30'
+              ? 'bg-indigo-600 border-indigo-500 text-white shadow-sm'
               : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800'
           }`}
         >
@@ -385,7 +385,7 @@ export default function PokjaClassesPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari Nama Kelas, Jurusan, atau Periode..."
-            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
             }`}
           />
@@ -393,12 +393,12 @@ export default function PokjaClassesPage() {
       </div>
 
       {/* TABEL KELAS */}
-      <div className={`rounded-3xl border shadow-xl overflow-hidden ${
+      <div className={`rounded-2xl border shadow-sm overflow-hidden ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className={`border-b text-[10px] uppercase font-bold tracking-wider ${
+            <thead className={`border-b text-[10px] uppercase font-bold ${
               theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
             }`}>
               <tr>
@@ -422,7 +422,7 @@ export default function PokjaClassesPage() {
                         <button
                           type="button"
                           onClick={() => handleSelectIndividual(c.id)}
-                          className="p-1 rounded-lg hover:bg-indigo-500/10 transition-all cursor-pointer"
+                          className="p-1 rounded-lg hover:bg-indigo-500/10 transition-colors cursor-pointer"
                         >
                           {isSelected ? (
                             <CheckSquare className="w-4 h-4 text-indigo-400" />
@@ -446,7 +446,7 @@ export default function PokjaClassesPage() {
                           type="button"
                           onClick={() => handleTogglePklPermission(c)}
                           disabled={submitting}
-                          className={`px-3 py-1 rounded-full text-[10px] font-extrabold border flex items-center space-x-1.5 transition-all cursor-pointer ${
+                          className={`px-3 py-1 rounded-full text-[10px] font-semibold border flex items-center space-x-1.5 transition-colors cursor-pointer ${
                             c.isAllowedPkl
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
                               : 'bg-amber-500/10 text-amber-400 border-amber-500/30 hover:bg-amber-500/20'
@@ -459,7 +459,7 @@ export default function PokjaClassesPage() {
 
                       <td className="p-4">
                         {c.period ? (
-                          <span className="px-3 py-1 rounded-full text-[11px] font-extrabold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 flex items-center space-x-1 w-fit">
+                          <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 flex items-center space-x-1 w-fit">
                             <Calendar className="w-3.5 h-3.5" />
                             <span>{c.period.name}</span>
                           </span>
@@ -478,7 +478,7 @@ export default function PokjaClassesPage() {
                             setTargetPeriodId(c.periodId || 'NONE');
                             setShowAssignModal(true);
                           }}
-                          className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer"
+                          className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer"
                         >
                           Atur Periode
                         </button>
@@ -501,8 +501,8 @@ export default function PokjaClassesPage() {
       {/* FLOATING ACTION BAR DOCK */}
       {selectedClassIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-xl px-4 animate-in slide-in-from-bottom-5 duration-200">
-          <div className="p-4 rounded-3xl bg-slate-900/95 border border-indigo-500/40 shadow-2xl backdrop-blur-xl flex justify-between items-center gap-4 text-xs">
-            <span className="px-3 py-1 rounded-full bg-indigo-600 text-white font-extrabold text-xs">
+          <div className="p-4 rounded-2xl bg-slate-900/95 border border-indigo-500/40 shadow-sm backdrop-blur-xl flex justify-between items-center gap-4 text-xs">
+            <span className="px-3 py-1 rounded-full bg-indigo-600 text-white font-semibold text-xs">
               {selectedClassIds.length} Kelas Dicentang
             </span>
 
@@ -512,7 +512,7 @@ export default function PokjaClassesPage() {
                 setTargetPeriodId('NONE');
                 setShowAssignModal(true);
               }}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-2xl transition-all shadow-lg flex items-center space-x-2 cursor-pointer"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 px-5 rounded-2xl transition-colors shadow-sm flex items-center space-x-2 cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               <span>Tetapkan Periode Massal</span>
@@ -524,7 +524,7 @@ export default function PokjaClassesPage() {
       {/* MODAL ASSIGN PERIODE */}
       {showAssignModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center">
@@ -535,7 +535,7 @@ export default function PokjaClassesPage() {
               <button
                 type="button"
                 onClick={() => setShowAssignModal(false)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -570,14 +570,14 @@ export default function PokjaClassesPage() {
                 <button
                   type="button"
                   onClick={() => setShowAssignModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Simpan Perubahan</span>

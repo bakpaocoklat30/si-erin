@@ -238,7 +238,7 @@ export default function InternshipCoefficientPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -249,7 +249,7 @@ export default function InternshipCoefficientPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Master Data</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-3">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-3">
             <Calculator className="w-8 h-8 text-indigo-500" />
             <span>Perhitungan Koefisien Jam PKL</span>
           </h1>
@@ -262,7 +262,7 @@ export default function InternshipCoefficientPage() {
           <button
             type="button"
             onClick={fetchData}
-            className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all"
+            className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Reload</span>
@@ -271,7 +271,7 @@ export default function InternshipCoefficientPage() {
           <button
             type="button"
             onClick={() => handleOpenModal()}
-            className="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center space-x-2 cursor-pointer shadow-lg shadow-indigo-600/30 transition-all"
+            className="px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-2 cursor-pointer shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Perhitungan</span>
@@ -293,42 +293,42 @@ export default function InternshipCoefficientPage() {
 
       {/* SUMMARY STATS CARDS */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Periode Terkalkulasi</span>
+            <span className="text-[10px] font-semibold text-slate-400">Total Periode Terkalkulasi</span>
             <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-500">
               <Calendar className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black">{coefficients.length}</p>
+          <p className="text-3xl font-semibold">{coefficients.length}</p>
           <p className="text-[11px] text-slate-500">Periode terdaftar dengan koefisien</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Standar Jam Per Kelas</span>
+            <span className="text-[10px] font-semibold text-slate-400">Standar Jam Per Kelas</span>
             <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-500">
               <Clock className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-400">18 Jam</p>
+          <p className="text-3xl font-semibold text-amber-400">18 Jam</p>
           <p className="text-[11px] text-slate-500">Beban kurikulum standar PKL</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Rata-Rata Koefisien</span>
+            <span className="text-[10px] font-semibold text-slate-400">Rata-Rata Koefisien</span>
             <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-500">
               <Calculator className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-emerald-400">
+          <p className="text-3xl font-semibold text-emerald-400">
             {coefficients.length > 0
               ? (coefficients.reduce((acc, curr) => acc + (Number(curr.coefficient) || 0), 0) / coefficients.length).toFixed(2)
               : '0.00'}
@@ -338,11 +338,11 @@ export default function InternshipCoefficientPage() {
       </div>
 
       {/* TABLE DATA KOEFISIEN */}
-      <div className={`rounded-3xl border shadow-xl overflow-hidden ${
+      <div className={`rounded-2xl border shadow-sm overflow-hidden ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="p-6 border-b border-inherit flex items-center justify-between">
-          <h3 className="text-base font-extrabold flex items-center space-x-2">
+          <h3 className="text-base font-semibold flex items-center space-x-2">
             <FileText className="w-5 h-5 text-indigo-500" />
             <span>Daftar Perhitungan Koefisien PKL</span>
           </h3>
@@ -365,7 +365,7 @@ export default function InternshipCoefficientPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className={`border-b border-inherit uppercase text-[10px] font-black tracking-wider ${
+                <tr className={`border-b border-inherit uppercase text-[10px] font-semibold ${
                   theme === 'dark' ? 'bg-slate-950/50 text-slate-400' : 'bg-slate-50 text-slate-500'
                 }`}>
                   <th className="p-4">Tahun Pelajaran</th>
@@ -381,7 +381,7 @@ export default function InternshipCoefficientPage() {
                 {coefficients.map((item) => (
                   <tr key={item.id} className="hover:bg-slate-500/5 transition-colors">
                     {/* 🛡️ DIJAMIN AMAN DARI OBJECT REACT CHILD ERROR */}
-                    <td className="p-4 font-extrabold text-indigo-400">
+                    <td className="p-4 font-semibold text-indigo-400">
                       {formatSafeString(item.academicYear)}
                     </td>
                     <td className="p-4 font-bold text-slate-200">
@@ -391,7 +391,7 @@ export default function InternshipCoefficientPage() {
                     <td className="p-4 text-center">{item.hoursPerClass || 18} Jam</td>
                     <td className="p-4 text-center">{item.totalStudents || 0} Siswa</td>
                     <td className="p-4 text-center">
-                      <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-black">
+                      <span className="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-semibold">
                         {item.coefficient || 0}
                       </span>
                     </td>
@@ -399,7 +399,7 @@ export default function InternshipCoefficientPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenModal(item)}
-                        className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500/20 transition-colors cursor-pointer"
                         title="Edit Data"
                       >
                         <Edit3 className="w-4 h-4" />
@@ -407,7 +407,7 @@ export default function InternshipCoefficientPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(item.id)}
-                        className="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 transition-colors cursor-pointer"
                         title="Hapus Data"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -424,19 +424,19 @@ export default function InternshipCoefficientPage() {
       {/* MODAL FORM CREATE / EDIT */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg rounded-3xl border shadow-2xl p-6 sm:p-8 space-y-6 ${
+          <div className={`w-full max-w-lg rounded-2xl border shadow-sm p-6 sm:p-8 space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             
             <div className="flex items-center justify-between border-b border-inherit pb-4">
-              <h3 className="text-base font-extrabold flex items-center space-x-2">
+              <h3 className="text-base font-semibold flex items-center space-x-2">
                 <Calculator className="w-5 h-5 text-indigo-500" />
                 <span>{editingId ? 'Edit Perhitungan Koefisien' : 'Tambah Perhitungan Koefisien'}</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="p-1.5 rounded-xl bg-slate-800/50 text-slate-400 hover:text-white transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800/50 text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -445,7 +445,7 @@ export default function InternshipCoefficientPage() {
             <form onSubmit={handleSubmit} className="space-y-4">
               
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-slate-400 block">
                   Pilih Periode PKL
                 </label>
                 <select
@@ -466,7 +466,7 @@ export default function InternshipCoefficientPage() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-slate-400 block">
                   Tahun Pelajaran
                 </label>
                 <select
@@ -491,7 +491,7 @@ export default function InternshipCoefficientPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-400 block">
                     Total Kelas PKL
                   </label>
                   <input
@@ -507,7 +507,7 @@ export default function InternshipCoefficientPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-400 block">
                     Jam Per Kelas
                   </label>
                   <input
@@ -525,7 +525,7 @@ export default function InternshipCoefficientPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-400 block">
                     Total Siswa PKL
                   </label>
                   <input
@@ -541,7 +541,7 @@ export default function InternshipCoefficientPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                  <label className="text-xs font-bold text-slate-400 block">
                     Hasil Koefisien (Otomatis)
                   </label>
                   <input
@@ -549,13 +549,13 @@ export default function InternshipCoefficientPage() {
                     step="0.01"
                     readOnly
                     value={form.coefficient}
-                    className="w-full px-4 py-3 rounded-2xl text-xs font-black bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 outline-none"
+                    className="w-full px-4 py-3 rounded-2xl text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 outline-none"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-wider block">
+                <label className="text-xs font-bold text-slate-400 block">
                   Catatan / Keterangan (Opsional)
                 </label>
                 <textarea
@@ -581,7 +581,7 @@ export default function InternshipCoefficientPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-extrabold flex items-center space-x-2 shadow-lg shadow-indigo-600/30 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-2 shadow-sm cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>{submitting ? 'Menyimpan...' : 'Simpan Data'}</span>

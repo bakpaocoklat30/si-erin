@@ -182,7 +182,7 @@ export default function PembimbingPenilaianPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Siswa Bimbingan</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
           <ClipboardList className="w-7 h-7 text-indigo-500" />
           <span>Input Nilai Ujian &amp; Kehadiran</span>
         </h1>
@@ -257,7 +257,7 @@ export default function PembimbingPenilaianPage() {
       <div className="space-y-4">
         {filteredStudents.length === 0 ? (
           <div
-            className={`p-10 rounded-3xl border text-center text-xs text-slate-400 ${
+            className={`p-10 rounded-2xl border text-center text-xs text-slate-400 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
@@ -273,14 +273,14 @@ export default function PembimbingPenilaianPage() {
             return (
               <div
                 key={s.id}
-                className={`p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4 ${
+                className={`p-5 sm:p-6 rounded-2xl border shadow-sm space-y-4 ${
                   theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
                 }`}
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-inherit pb-4">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="text-base font-black">{s.name}</h3>
+                      <h3 className="text-base font-semibold">{s.name}</h3>
                       <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-500">
                         {s.className}
                       </span>
@@ -295,7 +295,7 @@ export default function PembimbingPenilaianPage() {
                   {/* Badge Nilai dari Sertifikat */}
                   <div className="flex flex-wrap items-center gap-2">
                     <div
-                      className={`px-3.5 py-2 rounded-2xl border text-xs font-extrabold flex items-center space-x-2 ${
+                      className={`px-3.5 py-2 rounded-2xl border text-xs font-semibold flex items-center space-x-2 ${
                         hasCertScore
                           ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
                           : 'bg-slate-500/10 border-slate-500/20 text-slate-400'
@@ -444,7 +444,7 @@ export default function PembimbingPenilaianPage() {
                       type="button"
                       disabled={savingId === pl.id}
                       onClick={() => handleSaveStudent(s)}
-                      className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-black shadow-md shadow-indigo-600/20 flex items-center justify-center space-x-1.5 cursor-pointer"
+                      className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       {savingId === pl.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                       <span>Simpan</span>
@@ -461,12 +461,12 @@ export default function PembimbingPenilaianPage() {
       {previewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
           <div
-            className={`w-full max-w-4xl rounded-3xl overflow-hidden border shadow-2xl ${
+            className={`w-full max-w-4xl rounded-2xl overflow-hidden border shadow-sm ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
             <div className="flex items-center justify-between p-4 border-b border-inherit">
-              <h3 className="text-sm font-extrabold">{previewModal.title}</h3>
+              <h3 className="text-sm font-semibold">{previewModal.title}</h3>
               <div className="flex items-center space-x-2">
                 <a
                   href={previewModal.url}
@@ -513,11 +513,11 @@ export default function PembimbingPenilaianPage() {
                 return (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                      <h4 className="text-xs font-semibold text-slate-400">
                         Rincian Nilai & Deskripsi Kompetensi Industri
                       </h4>
                       {pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined && (
-                        <span className="px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+                        <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
                           Nilai Akhir: {pl.nilaiAkhirIndustri}
                         </span>
                       )}
@@ -526,7 +526,7 @@ export default function PembimbingPenilaianPage() {
                       <div className={`overflow-x-auto rounded-2xl border ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className={`text-[11px] font-black uppercase tracking-wider border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                            <tr className={`text-[11px] font-semibold border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                               <th className="py-2.5 px-3 w-10 text-center">No.</th>
                               <th className="py-2.5 px-3">Aspek Penilaian Kompetensi</th>
                               <th className="py-2.5 px-3 w-20 text-center">Nilai</th>
@@ -538,7 +538,7 @@ export default function PembimbingPenilaianPage() {
                               <tr key={idx}>
                                 <td className="py-2.5 px-3 text-center font-bold text-slate-400">{item.no ?? idx + 1}.</td>
                                 <td className="py-2.5 px-3 font-bold">{item.aspect}</td>
-                                <td className="py-2.5 px-3 text-center font-black text-indigo-500">{item.score}</td>
+                                <td className="py-2.5 px-3 text-center font-semibold text-indigo-500">{item.score}</td>
                                 <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300">{item.description || '-'}</td>
                               </tr>
                             ))}

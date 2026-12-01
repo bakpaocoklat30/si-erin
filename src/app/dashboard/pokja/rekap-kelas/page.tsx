@@ -436,15 +436,15 @@ export default function PokjaRekapKelasPage() {
     }`}>
       
       {/* HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div>
-          <h1 className="text-3xl font-black tracking-tight flex items-center space-x-3">
+          <h1 className="text-3xl font-semibold tracking-tight flex items-center space-x-3">
             <div className="p-3 bg-indigo-600/10 rounded-2xl">
               <BarChart3 className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
             </div>
-            <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">
+            <span className="bg-blue-600 hover:bg-blue-700 bg-clip-text text-transparent">
               Rekapitulasi Siswa Per Kelas
             </span>
           </h1>
@@ -459,7 +459,7 @@ export default function PokjaRekapKelasPage() {
             type="button"
             onClick={handleExportExcel}
             disabled={filteredStudents.length === 0 || exporting !== null}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
             title="Unduh data dalam format Microsoft Excel (.xls)"
           >
             {exporting === 'excel' ? (
@@ -474,7 +474,7 @@ export default function PokjaRekapKelasPage() {
             type="button"
             onClick={handleExportCSV}
             disabled={filteredStudents.length === 0 || exporting !== null}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-sm shadow-lg shadow-indigo-600/20 transition-all cursor-pointer"
+            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
             title="Unduh data dalam format CSV (.csv)"
           >
             {exporting === 'csv' ? (
@@ -507,7 +507,7 @@ export default function PokjaRekapKelasPage() {
                 setSelectedAcademicYear(e.target.value);
                 setSelectedClassRoom('ALL');
               }}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-all ${
+              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
                 theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
               }`}
             >
@@ -523,7 +523,7 @@ export default function PokjaRekapKelasPage() {
             <select
               value={selectedClassRoom}
               onChange={(e) => setSelectedClassRoom(e.target.value)}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-all ${
+              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
                 theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
               }`}
             >
@@ -539,7 +539,7 @@ export default function PokjaRekapKelasPage() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-all ${
+              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
                 theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
               }`}
             >
@@ -560,7 +560,7 @@ export default function PokjaRekapKelasPage() {
                 placeholder="Cari nama, NIS, atau industri..." 
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
-                className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-all ${
+                className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
                   theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
                 }`}
               />
@@ -590,38 +590,38 @@ export default function PokjaRekapKelasPage() {
             <h3 className="font-bold mb-4 text-lg">Statistik Kelas ({stats.total} Siswa)</h3>
             
             <div className="w-full h-6 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner mb-6">
-              <div style={{ width: `${stats.pctDiterima}%` }} className="h-full bg-emerald-500 transition-all duration-500" title="Diterima Industri"></div>
-              <div style={{ width: `${stats.pctMenunggu}%` }} className="h-full bg-amber-500 transition-all duration-500" title="Menunggu Balasan PKL"></div>
-              <div style={{ width: `${stats.pctMengajukan}%` }} className="h-full bg-blue-500 transition-all duration-500" title="Mengajukan PKL"></div>
-              <div style={{ width: `${stats.pctBelumMendaftar}%` }} className="h-full bg-slate-300 dark:bg-slate-600 transition-all duration-500" title="Belum Mendaftar PKL"></div>
+              <div style={{ width: `${stats.pctDiterima}%` }} className="h-full bg-emerald-500 transition-colors duration-500" title="Diterima Industri"></div>
+              <div style={{ width: `${stats.pctMenunggu}%` }} className="h-full bg-amber-500 transition-colors duration-500" title="Menunggu Balasan PKL"></div>
+              <div style={{ width: `${stats.pctMengajukan}%` }} className="h-full bg-blue-500 transition-colors duration-500" title="Mengajukan PKL"></div>
+              <div style={{ width: `${stats.pctBelumMendaftar}%` }} className="h-full bg-slate-300 dark:bg-slate-600 transition-colors duration-500" title="Belum Mendaftar PKL"></div>
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               <div className="p-4 rounded-xl border bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Belum Mendaftar</span>
+                <span className="text-xs font-bold text-slate-500 mb-1">Belum Mendaftar</span>
                 <div className="flex items-end gap-2">
-                  <span className="text-2xl font-black text-slate-700 dark:text-slate-300">{stats.belumMendaftar}</span>
+                  <span className="text-2xl font-semibold text-slate-700 dark:text-slate-300">{stats.belumMendaftar}</span>
                   <span className="text-sm font-medium text-slate-400 mb-1">({stats.pctBelumMendaftar.toFixed(1)}%)</span>
                 </div>
               </div>
               <div className="p-4 rounded-xl border bg-blue-50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/30 flex flex-col">
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider mb-1">Mengajukan PKL</span>
+                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 mb-1">Mengajukan PKL</span>
                 <div className="flex items-end gap-2">
-                  <span className="text-2xl font-black text-blue-700 dark:text-blue-300">{stats.mengajukan}</span>
+                  <span className="text-2xl font-semibold text-blue-700 dark:text-blue-300">{stats.mengajukan}</span>
                   <span className="text-sm font-medium text-blue-500 mb-1">({stats.pctMengajukan.toFixed(1)}%)</span>
                 </div>
               </div>
               <div className="p-4 rounded-xl border bg-amber-50 dark:bg-amber-900/10 border-amber-100 dark:border-amber-900/30 flex flex-col">
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-1">Menunggu Balasan</span>
+                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">Menunggu Balasan</span>
                 <div className="flex items-end gap-2">
-                  <span className="text-2xl font-black text-amber-700 dark:text-amber-300">{stats.menunggu}</span>
+                  <span className="text-2xl font-semibold text-amber-700 dark:text-amber-300">{stats.menunggu}</span>
                   <span className="text-sm font-medium text-amber-500 mb-1">({stats.pctMenunggu.toFixed(1)}%)</span>
                 </div>
               </div>
               <div className="p-4 rounded-xl border bg-emerald-50 dark:bg-emerald-900/10 border-emerald-100 dark:border-emerald-900/30 flex flex-col">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-1">Diterima Industri</span>
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">Diterima Industri</span>
                 <div className="flex items-end gap-2">
-                  <span className="text-2xl font-black text-emerald-700 dark:text-emerald-300">{stats.diterima}</span>
+                  <span className="text-2xl font-semibold text-emerald-700 dark:text-emerald-300">{stats.diterima}</span>
                   <span className="text-sm font-medium text-emerald-500 mb-1">({stats.pctDiterima.toFixed(1)}%)</span>
                 </div>
               </div>

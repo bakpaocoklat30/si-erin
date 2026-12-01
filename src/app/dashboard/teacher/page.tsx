@@ -70,12 +70,11 @@ export default function TeacherDashboardPage() {
     }`}>
       
       {/* 🌟 WELCOME BANNER GURU */}
-      <div className={`p-8 rounded-3xl border shadow-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border-emerald-500/30 text-white' 
-          : 'bg-gradient-to-r from-emerald-50 via-white to-white border-emerald-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3.5 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-100 border-emerald-200 text-emerald-700'
@@ -83,7 +82,7 @@ export default function TeacherDashboardPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Portal Guru Pembimbing ({teacherRole})</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Selamat Datang, <span className="text-emerald-600 dark:text-emerald-400">{teacherName}</span>! 👋
           </h1>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -94,8 +93,8 @@ export default function TeacherDashboardPage() {
         <div className="flex items-center space-x-4 relative z-10 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-2xl">
           <Users className="w-8 h-8 text-emerald-500 shrink-0" />
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Bimbingan</p>
-            <p className="text-2xl font-black text-emerald-500">{totalStudents} <span className="text-xs font-normal">Siswa</span></p>
+            <p className="text-[10px] font-bold text-slate-400">Total Bimbingan</p>
+            <p className="text-2xl font-semibold text-emerald-500">{totalStudents} <span className="text-xs font-normal">Siswa</span></p>
           </div>
         </div>
       </div>
@@ -108,12 +107,12 @@ export default function TeacherDashboardPage() {
       )}
 
       {/* 📚 MENU SISWA BIMBINGAN (DAFTAR KELAS) */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="flex justify-between items-center border-b pb-4 border-inherit">
           <div className="space-y-1">
-            <h3 className="text-lg font-extrabold flex items-center space-x-2">
+            <h3 className="text-lg font-semibold flex items-center space-x-2">
               <BookOpen className="w-5 h-5 text-emerald-500" />
               <span>Daftar Rombongan Belajar (Kelas) Bimbingan</span>
             </h3>
@@ -134,15 +133,14 @@ export default function TeacherDashboardPage() {
               <Link
                 key={cls.className}
                 href={`/dashboard/teacher/classes/${encodeURIComponent(cls.className)}`}
-                className={`border rounded-2xl p-6 shadow-md transition-all hover:scale-[1.02] cursor-pointer relative overflow-hidden flex flex-col justify-between space-y-4 ${
+                className={`border rounded-2xl p-6 shadow-md transition-colors cursor-pointer relative overflow-hidden flex flex-col justify-between space-y-4 ${
                   theme === 'dark' ? 'bg-slate-950/60 border-slate-800 hover:border-emerald-500/50' : 'bg-slate-50 border-slate-200 hover:border-emerald-500/50'
                 }`}
               >
-                <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 w-24 h-24 bg-emerald-600/10 rounded-full blur-xl pointer-events-none"></div>
 
                 <div className="space-y-1 relative z-10">
-                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Rombongan Belajar</span>
-                  <h4 className="text-xl font-extrabold">{cls.className}</h4>
+                  <span className="text-[10px] font-semibold text-emerald-400">Rombongan Belajar</span>
+                  <h4 className="text-xl font-semibold">{cls.className}</h4>
                 </div>
 
                 <div className="space-y-2 relative z-10 text-xs">

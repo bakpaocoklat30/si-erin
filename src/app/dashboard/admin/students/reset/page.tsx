@@ -164,7 +164,7 @@ export default function AdminResetProgressPage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -172,7 +172,7 @@ export default function AdminResetProgressPage() {
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Kontrol Administrator</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Reset Progress Siswa 🔄</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Reset Progress Siswa 🔄</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Kembalikan status pengajuan tempat PKL siswa ke tahap awal agar siswa dapat memilih DUDI baru jika ada kesalahan penempatan.
           </p>
@@ -181,7 +181,7 @@ export default function AdminResetProgressPage() {
         <div className="flex items-center space-x-3">
           <Link
             href="/dashboard/admin/users"
-            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kelola Pengguna</span>
@@ -190,7 +190,7 @@ export default function AdminResetProgressPage() {
           <button
             type="button"
             onClick={fetchStudentsAndClasses}
-            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 p-2.5 rounded-2xl transition-all shrink-0 cursor-pointer shadow-md"
+            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 p-2.5 rounded-2xl transition-colors shrink-0 cursor-pointer shadow-md"
             title="Refresh Data"
           >
             <RefreshCw className="w-4 h-4" />
@@ -214,15 +214,15 @@ export default function AdminResetProgressPage() {
       )}
 
       {/* FILTER & CONTROL BAR */}
-      <div className={`p-6 rounded-3xl border shadow-lg flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
         theme === 'dark' ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <button
           type="button"
           onClick={handleSelectAll}
-          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-all cursor-pointer ${
+          className={`px-4 py-3 rounded-2xl border text-xs font-bold flex items-center space-x-2.5 transition-colors cursor-pointer ${
             isAllSelected
-              ? 'bg-rose-600 border-rose-500 text-white shadow-lg shadow-rose-600/30'
+              ? 'bg-rose-600 border-rose-500 text-white shadow-sm'
               : 'bg-slate-800/60 border-slate-700 text-slate-300 hover:bg-slate-800'
           }`}
         >
@@ -239,7 +239,7 @@ export default function AdminResetProgressPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari Nama, NIS, atau Jurusan..."
-              className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+              className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                 theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-rose-500' : 'bg-slate-50 border-slate-200 focus:border-rose-500'
               }`}
             />
@@ -262,12 +262,12 @@ export default function AdminResetProgressPage() {
       </div>
 
       {/* TABEL SISWA & STATUS PENGAJUAN */}
-      <div className={`rounded-3xl border shadow-xl overflow-hidden ${
+      <div className={`rounded-2xl border shadow-sm overflow-hidden ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className={`border-b text-[10px] uppercase font-bold tracking-wider ${
+            <thead className={`border-b text-[10px] uppercase font-bold ${
               theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
             }`}>
               <tr>
@@ -291,7 +291,7 @@ export default function AdminResetProgressPage() {
                         <button
                           type="button"
                           onClick={() => handleSelectIndividual(s.id)}
-                          className="p-1 rounded-lg hover:bg-rose-500/10 transition-all cursor-pointer"
+                          className="p-1 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer"
                         >
                           {isSelected ? (
                             <CheckSquare className="w-4 h-4 text-rose-400" />
@@ -324,7 +324,7 @@ export default function AdminResetProgressPage() {
 
                       <td className="p-4">
                         {placement ? (
-                          <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold border ${
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-semibold border ${
                             placement.status === 'DISETUJUI_INDUSTRI'
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                               : placement.status === 'DITOLAK_INDUSTRI'
@@ -348,7 +348,7 @@ export default function AdminResetProgressPage() {
                             setResetType('HARD_RESET');
                             setShowConfirmModal(true);
                           }}
-                          className="bg-rose-600/80 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer flex items-center space-x-1 mx-auto"
+                          className="bg-rose-600/80 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer flex items-center space-x-1 mx-auto"
                         >
                           <RotateCcw className="w-3.5 h-3.5" />
                           <span>Reset Siswa Ini</span>
@@ -372,8 +372,8 @@ export default function AdminResetProgressPage() {
       {/* FLOATING ACTION DOCK (RESET MASSAL KELOMPOK / TERPILIH) */}
       {selectedStudentIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-full max-w-xl px-4 animate-in slide-in-from-bottom-5 duration-200">
-          <div className="p-4 rounded-3xl bg-slate-900/95 border border-rose-500/40 shadow-2xl backdrop-blur-xl flex justify-between items-center gap-4 text-xs">
-            <span className="px-3.5 py-1.5 rounded-full bg-rose-600 text-white font-extrabold text-xs">
+          <div className="p-4 rounded-2xl bg-slate-900/95 border border-rose-500/40 shadow-sm backdrop-blur-xl flex justify-between items-center gap-4 text-xs">
+            <span className="px-3.5 py-1.5 rounded-full bg-rose-600 text-white font-semibold text-xs">
               {selectedStudentIds.length} Siswa Dicentang
             </span>
 
@@ -383,7 +383,7 @@ export default function AdminResetProgressPage() {
                 setResetType('HARD_RESET');
                 setShowConfirmModal(true);
               }}
-              className="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 px-5 rounded-2xl transition-all shadow-lg flex items-center space-x-2 cursor-pointer"
+              className="bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 px-5 rounded-2xl transition-colors shadow-sm flex items-center space-x-2 cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset Progress Siswa Terpilih</span>
@@ -395,7 +395,7 @@ export default function AdminResetProgressPage() {
       {/* MODAL KONFIRMASI RESET PROGRESS */}
       {showConfirmModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center">
@@ -406,7 +406,7 @@ export default function AdminResetProgressPage() {
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -414,7 +414,7 @@ export default function AdminResetProgressPage() {
 
             <form onSubmit={handleExecuteReset} className="p-6 space-y-6 text-xs">
               <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-300 space-y-2">
-                <span className="font-extrabold text-sm flex items-center space-x-1.5">
+                <span className="font-semibold text-sm flex items-center space-x-1.5">
                   <AlertTriangle className="w-4 h-4 shrink-0" />
                   <span>Peringatan Tindakan Administrator!</span>
                 </span>
@@ -426,7 +426,7 @@ export default function AdminResetProgressPage() {
               <div className="space-y-3">
                 <label className="font-bold text-slate-400 uppercase">Pilih Jenis Reset:</label>
                 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-rose-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-rose-500 transition-colors">
                   <input
                     type="radio"
                     name="resetTypeOption"
@@ -441,7 +441,7 @@ export default function AdminResetProgressPage() {
                   </div>
                 </label>
 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-rose-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-rose-500 transition-colors">
                   <input
                     type="radio"
                     name="resetTypeOption"
@@ -461,14 +461,14 @@ export default function AdminResetProgressPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-all shadow-lg flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <RotateCcw className="w-4 h-4" />}
                   <span>Eksekusi Reset Sekarang</span>

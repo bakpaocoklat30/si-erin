@@ -156,12 +156,11 @@ export default function TeacherDashboardPage() {
     }`}>
       
       {/* WELCOME BANNER GURU & RINGKASAN METRIK */}
-      <div className={`p-8 rounded-3xl border shadow-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border-indigo-500/30 text-white' 
-          : 'bg-gradient-to-r from-indigo-50 via-white to-white border-indigo-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3.5 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' : 'bg-indigo-100 border-indigo-200 text-indigo-700'
@@ -169,7 +168,7 @@ export default function TeacherDashboardPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Portal Guru Pembimbing ({teacherRole})</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             Selamat Datang, <span className="text-indigo-600 dark:text-indigo-400">{teacherName}</span>! 👋
           </h1>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -182,16 +181,16 @@ export default function TeacherDashboardPage() {
           <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center space-x-3">
             <Users className="w-6 h-6 text-indigo-500 shrink-0" />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Siswa Bimbingan</p>
-              <p className="text-xl font-black text-indigo-500">{filteredMetrics.totalStudents} <span className="text-xs font-normal">Siswa</span></p>
+              <p className="text-[10px] font-bold text-slate-400">Siswa Bimbingan</p>
+              <p className="text-xl font-semibold text-indigo-500">{filteredMetrics.totalStudents} <span className="text-xs font-normal">Siswa</span></p>
             </div>
           </div>
 
           <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center space-x-3">
             <CheckCircle2 className="w-6 h-6 text-amber-500 shrink-0" />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Upload Sertifikat</p>
-              <p className="text-xl font-black text-amber-500">
+              <p className="text-[10px] font-bold text-slate-400">Upload Sertifikat</p>
+              <p className="text-xl font-semibold text-amber-500">
                 {filteredMetrics.uploadedCertCount} <span className="text-xs font-normal text-slate-400">/ {filteredMetrics.totalStudents}</span>
               </p>
             </div>
@@ -200,8 +199,8 @@ export default function TeacherDashboardPage() {
           <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center space-x-3">
             <Award className="w-6 h-6 text-purple-500 shrink-0" />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sudah Dinilai</p>
-              <p className="text-xl font-black text-purple-500">
+              <p className="text-[10px] font-bold text-slate-400">Sudah Dinilai</p>
+              <p className="text-xl font-semibold text-purple-500">
                 {filteredMetrics.gradedCount} <span className="text-xs font-normal text-slate-400">/ {filteredMetrics.totalStudents}</span>
               </p>
             </div>
@@ -210,8 +209,8 @@ export default function TeacherDashboardPage() {
           <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center space-x-3">
             <Clock className="w-6 h-6 text-emerald-500 shrink-0" />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jam PKL Real</p>
-              <p className="text-xl font-black text-emerald-500">
+              <p className="text-[10px] font-bold text-slate-400">Jam PKL Real</p>
+              <p className="text-xl font-semibold text-emerald-500">
                 {filteredMetrics.realHours} <span className="text-xs font-normal">Jam</span>
               </p>
               <p className="text-[10px] text-slate-400 mt-0.5">
@@ -230,12 +229,12 @@ export default function TeacherDashboardPage() {
       )}
 
       {/* SEARCH BAR & HEADER KELAS */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-4 border-inherit">
           <div className="space-y-1">
-            <h3 className="text-lg font-extrabold flex items-center space-x-2">
+            <h3 className="text-lg font-semibold flex items-center space-x-2">
               <BookOpen className="w-5 h-5 text-indigo-500" />
               <span>Daftar Siswa Bimbingan Per Kelas</span>
             </h3>
@@ -279,7 +278,7 @@ export default function TeacherDashboardPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari nama, NIS, no WA, industri..."
-              className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-medium border outline-none transition-all ${
+              className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-medium border outline-none transition-colors ${
                 theme === 'dark' 
                   ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500' 
                   : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-indigo-600'
@@ -321,7 +320,7 @@ export default function TeacherDashboardPage() {
               return (
                 <div 
                   key={cls.className}
-                  className={`rounded-2xl border transition-all overflow-hidden ${
+                  className={`rounded-2xl border transition-colors overflow-hidden ${
                     theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50/80 border-slate-200 shadow-sm'
                   }`}
                 >
@@ -333,12 +332,12 @@ export default function TeacherDashboardPage() {
                     }`}
                   >
                     <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-black text-sm shrink-0 border border-indigo-500/20">
+                      <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-semibold text-sm shrink-0 border border-indigo-500/20">
                         {cls.className.substring(0, 3)}
                       </div>
                       <div>
                         <div className="flex items-center space-x-2">
-                          <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                          <h4 className="text-base font-semibold text-slate-900 dark:text-white">
                             Kelas {cls.className}
                           </h4>
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
@@ -355,7 +354,7 @@ export default function TeacherDashboardPage() {
                     <div className="flex items-center space-x-3 w-full sm:w-auto justify-between sm:justify-end">
                       <div className="text-right">
                         <span className="text-[10px] uppercase font-bold text-slate-400 block">Jam Real Guru:</span>
-                        <span className="text-sm font-black text-emerald-500">
+                        <span className="text-sm font-semibold text-emerald-500">
                           {classRealHours} Jam
                         </span>
                         <span className="text-[11px] text-slate-400 font-normal ml-1.5">
@@ -378,7 +377,7 @@ export default function TeacherDashboardPage() {
                       ) : (
                         <div className="overflow-x-auto">
                           <table className="w-full text-left text-xs">
-                            <thead className={`border-b border-inherit uppercase text-[10px] font-bold tracking-wider ${
+                            <thead className={`border-b border-inherit uppercase text-[10px] font-bold ${
                               theme === 'dark' ? 'bg-slate-900/60 text-slate-400' : 'bg-slate-100 text-slate-600'
                             }`}>
                               <tr>
@@ -472,7 +471,7 @@ export default function TeacherDashboardPage() {
                                           href={waLink}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-all shadow-sm shadow-emerald-600/30 cursor-pointer"
+                                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm cursor-pointer"
                                           title={`Kirim pesan WhatsApp ke ${student.name}`}
                                         >
                                           <MessageSquare className="w-3.5 h-3.5" />
@@ -500,4 +499,4 @@ export default function TeacherDashboardPage() {
 
     </div>
   );
-}
+}

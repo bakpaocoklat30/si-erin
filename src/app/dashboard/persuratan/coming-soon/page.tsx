@@ -40,10 +40,10 @@ function ComingSoonContent() {
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-100/80 text-slate-900'
     }`}>
       
-      <div className={`max-w-2xl w-full p-8 sm:p-12 rounded-3xl border shadow-2xl text-center space-y-6 transition-all ${
+      <div className={`max-w-2xl w-full p-8 sm:p-12 rounded-2xl border shadow-sm text-center space-y-6 transition-colors ${
         theme === 'dark' 
-          ? 'bg-slate-900 border-slate-800 shadow-indigo-950/40' 
-          : 'bg-white border-slate-200 shadow-slate-300/60'
+          ? 'bg-slate-900 border-slate-800' 
+          : 'bg-white border-slate-200'
       }`}>
         
         {/* BADGE HAK CIPTA */}
@@ -54,7 +54,7 @@ function ComingSoonContent() {
 
         {/* JUDUL MENU DENGAN KONTRAS TINGGI */}
         <div className="space-y-2">
-          <h1 className="text-2xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-4xl font-semibold tracking-tight text-slate-900 dark:text-white">
             {titleParam}
           </h1>
           <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-400 max-w-lg mx-auto font-medium leading-relaxed">
@@ -69,7 +69,7 @@ function ComingSoonContent() {
           <div className="p-4 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400">
             <Clock className="w-10 h-10 animate-spin" />
           </div>
-          <span className="text-xs font-extrabold text-slate-800 dark:text-slate-200">
+          <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
             Fitur Siap Diluncurkan Pada Update Berikutnya
           </span>
           <p className="text-[11px] text-slate-600 dark:text-slate-400 max-w-xs font-medium">
@@ -82,7 +82,7 @@ function ComingSoonContent() {
           <button
             type="button"
             onClick={() => router.back()}
-            className={`w-full sm:w-auto px-6 py-3 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer border ${
+            className={`w-full sm:w-auto px-6 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer border ${
               theme === 'dark'
                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                 : 'bg-slate-200 hover:bg-slate-300 text-slate-900 border-slate-300'
@@ -96,7 +96,7 @@ function ComingSoonContent() {
             type="button"
             onClick={() => setSubscribed(true)}
             disabled={subscribed}
-            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black transition-all shadow-lg shadow-indigo-600/30 flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-75"
+            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors shadow-sm flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-75"
           >
             {subscribed ? (
               <>

@@ -1419,10 +1419,10 @@ export default function PokjaIndustriesPage() {
     }`}>
       
       {/* HEADER TITLE */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-all ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-colors ${
         isDark 
           ? 'bg-slate-900 border-slate-800 text-slate-100' 
-          : 'bg-white border-slate-200/80 text-slate-900 shadow-slate-200/50'
+          : 'bg-white border-slate-200/80 text-slate-900'
       }`}>
         <div className="space-y-2">
           <span className={`px-3.5 py-1 rounded-full text-xs font-bold border flex items-center space-x-1.5 w-fit ${
@@ -1433,7 +1433,7 @@ export default function PokjaIndustriesPage() {
             <Building2 className="w-3.5 h-3.5" />
             <span>Manajemen DUDI Mitra Pokja</span>
           </span>
-          <h1 className={`text-3xl font-extrabold tracking-tight ${
+          <h1 className={`text-3xl font-semibold tracking-tight ${
             isDark ? 'text-white' : 'text-slate-900'
           }`}>
             Kelola Industri Mitra (DUDI) 🏢
@@ -1450,7 +1450,7 @@ export default function PokjaIndustriesPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className={`px-4 py-3 rounded-2xl text-xs font-extrabold border transition-all flex items-center space-x-2 cursor-pointer shadow-sm ${
+            className={`px-4 py-3 rounded-2xl text-xs font-semibold border transition-colors flex items-center space-x-2 cursor-pointer shadow-sm ${
               isDark
                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                 : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'
@@ -1464,7 +1464,7 @@ export default function PokjaIndustriesPage() {
           <button
             type="button"
             onClick={() => setShowImportModal(true)}
-            className={`px-4 py-3 rounded-2xl text-xs font-extrabold border transition-all flex items-center space-x-2 cursor-pointer shadow-sm ${
+            className={`px-4 py-3 rounded-2xl text-xs font-semibold border transition-colors flex items-center space-x-2 cursor-pointer shadow-sm ${
               isDark
                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                 : 'bg-white hover:bg-slate-50 text-slate-800 border-slate-300'
@@ -1477,7 +1477,7 @@ export default function PokjaIndustriesPage() {
           <button
             type="button"
             onClick={handleOpenCreateModal}
-            className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+            className="px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Industri Baru</span>
@@ -1510,7 +1510,7 @@ export default function PokjaIndustriesPage() {
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Cari NIB, nama industri, bidang, atau alamat..."
-              className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+              className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                 isDark 
                   ? 'bg-slate-900 border-slate-800 text-slate-100 focus:border-indigo-500' 
                   : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -1530,7 +1530,7 @@ export default function PokjaIndustriesPage() {
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`p-2 rounded-xl transition-all flex items-center space-x-1 text-xs font-bold cursor-pointer ${
+                className={`p-2 rounded-xl transition-colors flex items-center space-x-1 text-xs font-bold cursor-pointer ${
                   viewMode === 'grid'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-100'
@@ -1544,7 +1544,7 @@ export default function PokjaIndustriesPage() {
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`p-2 rounded-xl transition-all flex items-center space-x-1 text-xs font-bold cursor-pointer ${
+                className={`p-2 rounded-xl transition-colors flex items-center space-x-1 text-xs font-bold cursor-pointer ${
                   viewMode === 'table'
                     ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-100'
@@ -1567,7 +1567,7 @@ export default function PokjaIndustriesPage() {
           <button
             type="button"
             onClick={() => setSelectedDeptFilter('ALL')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border ${
               selectedDeptFilter === 'ALL'
                 ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
                 : isDark
@@ -1592,7 +1592,7 @@ export default function PokjaIndustriesPage() {
                 key={dept}
                 type="button"
                 onClick={() => setSelectedDeptFilter(dept)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer border flex items-center space-x-1 ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border flex items-center space-x-1 ${
                   isSelected
                     ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
                     : isDark
@@ -1601,7 +1601,7 @@ export default function PokjaIndustriesPage() {
                 }`}
               >
                 <span>{isMyDept ? `Jurusan Saya (${dept})` : dept}</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-extrabold ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-500/10 text-slate-400'}`}>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-slate-500/10 text-slate-400'}`}>
                   {count}
                 </span>
               </button>
@@ -1625,21 +1625,21 @@ export default function PokjaIndustriesPage() {
                 return (
                 <div
                   key={ind.id}
-                  className={`p-6 rounded-3xl border shadow-xl space-y-5 transition-all relative overflow-hidden flex flex-col justify-between ${
+                  className={`p-6 rounded-2xl border shadow-sm space-y-5 transition-colors relative overflow-hidden flex flex-col justify-between ${
                     isAddressIncomplete
                       ? isDark 
                         ? 'bg-rose-950/30 border-rose-500/50 text-slate-100 hover:border-rose-400' 
-                        : 'bg-rose-50 border-rose-300 text-slate-900 shadow-rose-200/50 hover:border-rose-400'
+                        : 'bg-rose-50 border-rose-300 text-slate-900 hover:border-rose-400'
                       : isDark
                         ? 'bg-slate-900 border-slate-800 text-slate-100 hover:border-slate-700'
-                        : 'bg-white border-slate-200/90 text-slate-900 shadow-slate-200/50 hover:border-indigo-300'
+                        : 'bg-white border-slate-200/90 text-slate-900 hover:border-indigo-300'
                   }`}
                 >
                   <div className="space-y-4">
                     {/* TOP BRAND HEADER + LOGO */}
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center space-x-3.5 overflow-hidden">
-                        <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm shrink-0 flex items-center justify-center p-1.5 transition-all group-hover:border-indigo-300">
+                        <div className="w-14 h-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm shrink-0 flex items-center justify-center p-1.5 transition-colors group-hover:border-indigo-300">
                           {ind.logoUrl ? (
                             <img
                               src={ind.logoUrl}
@@ -1652,7 +1652,7 @@ export default function PokjaIndustriesPage() {
                             />
                           ) : null}
                           <div 
-                            className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name)} flex items-center justify-center text-white font-black text-lg shadow-inner ${
+                            className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name)} flex items-center justify-center text-white font-semibold text-lg shadow-inner ${
                               ind.logoUrl ? 'hidden' : 'flex'
                             }`}
                           >
@@ -1662,14 +1662,14 @@ export default function PokjaIndustriesPage() {
 
                         <div className="space-y-0.5 overflow-hidden">
                           <div className="flex items-center space-x-1.5 flex-wrap gap-1">
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block truncate">
+                            <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 block truncate">
                               {ind.sector || 'Umum'}
                             </span>
                             <span className="text-[9px] px-2 py-0.5 rounded-full font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                               {ind.department || 'Semua Jurusan'}
                             </span>
                           </div>
-                          <h3 className={`font-black text-base leading-snug truncate ${
+                          <h3 className={`font-semibold text-base leading-snug truncate ${
                             isDark ? 'text-white' : 'text-slate-900'
                           }`}>
                             {ind.name}
@@ -1693,7 +1693,7 @@ export default function PokjaIndustriesPage() {
                       )}
 
                       <div className="flex items-center space-x-1.5">
-                        <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${
+                        <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold ${
                           ind.workType === 'Remote' 
                             ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                             : ind.workType === 'Hybrid'
@@ -1748,7 +1748,7 @@ export default function PokjaIndustriesPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenEditModal(ind)}
-                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-300 transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-300 transition-colors cursor-pointer"
                         title="Edit Data DUDI"
                       >
                         <Edit3 className="w-4 h-4" />
@@ -1757,7 +1757,7 @@ export default function PokjaIndustriesPage() {
                       <button
                         type="button"
                         onClick={() => handleDeleteIndustry(ind.id, ind.name)}
-                        className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-600 hover:text-white text-rose-600 dark:text-rose-400 transition-colors cursor-pointer"
                         title="Hapus Industri"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -1770,13 +1770,13 @@ export default function PokjaIndustriesPage() {
             </div>
           ) : (
             /* 2. TAMPILAN TABEL LIST */
-            <div className={`rounded-3xl border-2 shadow-2xl overflow-hidden transition-all ${
+            <div className={`rounded-2xl border-2 shadow-sm overflow-hidden transition-colors ${
               isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-300'
             }`}>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse">
                   <thead>
-                    <tr className={`border-b-2 text-xs font-black uppercase tracking-wider ${
+                    <tr className={`border-b-2 text-xs font-semibold ${
                       isDark 
                         ? 'bg-slate-950 text-slate-200 border-slate-800' 
                         : 'bg-slate-200 text-slate-950 border-slate-300'
@@ -1822,7 +1822,7 @@ export default function PokjaIndustriesPage() {
                                 />
                               ) : null}
                               <div 
-                                className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name)} flex items-center justify-center text-white font-black text-lg ${
+                                className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name)} flex items-center justify-center text-white font-semibold text-lg ${
                                   ind.logoUrl ? 'hidden' : 'flex'
                                 }`}
                               >
@@ -1832,7 +1832,7 @@ export default function PokjaIndustriesPage() {
                             
                             <div className="space-y-1">
                               <h4 
-                                className="font-black text-sm md:text-base leading-snug tracking-tight"
+                                className="font-semibold text-sm md:text-base leading-snug tracking-tight"
                                 style={{ color: textColorPrimary, opacity: 1 }}
                               >
                                 {ind.name || 'Nama Perusahaan Belum Diisi'}
@@ -1843,7 +1843,7 @@ export default function PokjaIndustriesPage() {
                                   href={ind.website.startsWith('http') ? ind.website : `https://${ind.website}`} 
                                   target="_blank" 
                                   rel="noreferrer" 
-                                  className="text-xs font-black hover:underline flex items-center space-x-1"
+                                  className="text-xs font-semibold hover:underline flex items-center space-x-1"
                                   style={{ color: textColorLink, opacity: 1 }}
                                 >
                                   <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -1861,7 +1861,7 @@ export default function PokjaIndustriesPage() {
                           <div className="space-y-1">
                             <div className="flex items-center space-x-1.5 flex-wrap gap-1">
                               <span 
-                                className="text-xs font-black uppercase tracking-wider block"
+                                className="text-xs font-semibold block"
                                 style={{ color: isDark ? '#a5b4fc' : '#312e81' }}
                               >
                                 {ind.sector || 'Umum'}
@@ -1871,7 +1871,7 @@ export default function PokjaIndustriesPage() {
                               </span>
                             </div>
                             {ind.nib ? (
-                              <code className="font-mono text-xs bg-slate-950 text-white dark:bg-slate-800 dark:text-indigo-200 px-2 py-0.5 rounded-md font-black inline-block border border-slate-700">
+                              <code className="font-mono text-xs bg-slate-950 text-white dark:bg-slate-800 dark:text-indigo-200 px-2 py-0.5 rounded-md font-semibold inline-block border border-slate-700">
                                 NIB: {ind.nib}
                               </code>
                             ) : (
@@ -1880,7 +1880,7 @@ export default function PokjaIndustriesPage() {
                               </span>
                             )}
                             
-                            <span className={`px-2 py-0.5 mt-1 rounded-md text-[9px] font-bold uppercase tracking-wider block w-max ${
+                            <span className={`px-2 py-0.5 mt-1 rounded-md text-[9px] font-bold block w-max ${
                               ind.workType === 'Remote' 
                                 ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                                 : ind.workType === 'Hybrid'
@@ -1895,7 +1895,7 @@ export default function PokjaIndustriesPage() {
                         {/* 📍 3. ALAMAT & KODE POS */}
                         <td className="p-4 max-w-xs">
                           <div 
-                            className="text-xs md:text-sm font-extrabold leading-relaxed line-clamp-2"
+                            className="text-xs md:text-sm font-semibold leading-relaxed line-clamp-2"
                             style={{ color: textColorSecondary, opacity: 1 }}
                           >
                             {ind.address || 'Alamat Belum Diisi'}
@@ -1914,13 +1914,13 @@ export default function PokjaIndustriesPage() {
                         <td className="p-4">
                           <div className="space-y-1 text-xs md:text-sm">
                             <div 
-                              className="font-black"
+                              className="font-semibold"
                               style={{ color: textColorPrimary, opacity: 1 }}
                             >
                               {ind.contactPerson || 'HRD Perusahaan'}
                             </div>
                             <div 
-                              className="text-xs font-black flex items-center space-x-1"
+                              className="text-xs font-semibold flex items-center space-x-1"
                               style={{ color: textColorPhone, opacity: 1 }}
                             >
                               <Phone className="w-3.5 h-3.5 shrink-0" />
@@ -1939,7 +1939,7 @@ export default function PokjaIndustriesPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(ind)}
-                              className="p-2 rounded-xl bg-slate-200 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 text-slate-950 dark:text-slate-200 transition-all cursor-pointer border border-slate-300 dark:border-slate-700 shadow-sm"
+                              className="p-2 rounded-xl bg-slate-200 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 text-slate-950 dark:text-slate-200 transition-colors cursor-pointer border border-slate-300 dark:border-slate-700 shadow-sm"
                               title="Edit Data DUDI"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -1948,7 +1948,7 @@ export default function PokjaIndustriesPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteIndustry(ind.id, ind.name)}
-                              className="p-2 rounded-xl bg-rose-100 hover:bg-rose-600 hover:text-white dark:bg-rose-500/20 text-rose-800 dark:text-rose-400 transition-all cursor-pointer border border-rose-300 dark:border-rose-800 shadow-sm"
+                              className="p-2 rounded-xl bg-rose-100 hover:bg-rose-600 hover:text-white dark:bg-rose-500/20 text-rose-800 dark:text-rose-400 transition-colors cursor-pointer border border-rose-300 dark:border-rose-800 shadow-sm"
                               title="Hapus Industri"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -1964,7 +1964,7 @@ export default function PokjaIndustriesPage() {
             </div>
           )
         ) : (
-          <div className={`p-16 text-center text-xs font-semibold rounded-3xl border space-y-2 ${
+          <div className={`p-16 text-center text-xs font-semibold rounded-2xl border space-y-2 ${
             isDark ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-500'
           }`}>
             <Building2 className="w-10 h-10 mx-auto text-slate-400" />
@@ -1976,18 +1976,18 @@ export default function PokjaIndustriesPage() {
       {/* 🛑 MODAL FORM TAMBAH / EDIT INDUSTRI DUDI DAPODIK */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[92vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden transition-all ${
+          <div className={`w-full max-w-4xl max-h-[92vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden transition-colors ${
             isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10 shrink-0">
-              <h3 className="font-extrabold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
                 <Building2 className="w-5 h-5" />
                 <span>{editingId ? 'Edit Data Industri DUDI' : 'Tambah Industri DUDI Baru'}</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1997,7 +1997,7 @@ export default function PokjaIndustriesPage() {
               
               {/* UPLOAD & PASTE LOGO PERUSAHAAN */}
               <div className="space-y-2">
-                <label className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center justify-between">
+                <label className="font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between">
                   <span className="flex items-center space-x-1.5">
                     <ImageIcon className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     <span>Logo Industri / DUDI (Opsional)</span>
@@ -2029,7 +2029,7 @@ export default function PokjaIndustriesPage() {
                       <button
                         type="button"
                         onClick={() => logoInputRef.current?.click()}
-                        className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm"
+                        className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer shadow-sm"
                       >
                         <Upload className="w-3.5 h-3.5" />
                         <span>{formData.logoUrl ? 'Ganti File' : 'Upload File Logo'}</span>
@@ -2038,7 +2038,7 @@ export default function PokjaIndustriesPage() {
                       <button
                         type="button"
                         onClick={handlePasteFromClipboardButton}
-                        className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer border shadow-sm ${
+                        className={`px-4 py-2 rounded-xl font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer border shadow-sm ${
                           isDark
                             ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                             : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
@@ -2056,7 +2056,7 @@ export default function PokjaIndustriesPage() {
                             setFormData(prev => ({ ...prev, logoUrl: '', removeLogo: true }));
                             if (logoInputRef.current) logoInputRef.current.value = '';
                           }}
-                          className="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 font-bold text-xs flex items-center space-x-1.5 transition-all cursor-pointer border border-rose-200 dark:border-rose-800 shadow-sm"
+                          className="px-4 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60 font-bold text-xs flex items-center space-x-1.5 transition-colors cursor-pointer border border-rose-200 dark:border-rose-800 shadow-sm"
                           title="Hapus Logo Industri"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -2071,7 +2071,7 @@ export default function PokjaIndustriesPage() {
 
               {/* SEKSI 1: IDENTITAS UTAMA DUDI */}
               <div className="space-y-4 pt-2 border-t border-inherit">
-                <h4 className="font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <h4 className="font-semibold text-xs text-indigo-600 dark:text-indigo-400">
                   1. Identitas Utama Perusahaan
                 </h4>
 
@@ -2104,7 +2104,7 @@ export default function PokjaIndustriesPage() {
                         setIsSectorDropdownOpen(prev => !prev);
                         setSectorSearchQuery('');
                       }}
-                      className={`w-full px-4 py-2.5 rounded-2xl border outline-none font-semibold text-left flex justify-between items-center transition-all cursor-pointer ${
+                      className={`w-full px-4 py-2.5 rounded-2xl border outline-none font-semibold text-left flex justify-between items-center transition-colors cursor-pointer ${
                         isDark 
                           ? 'bg-slate-950 border-slate-800 text-white hover:border-indigo-500' 
                           : 'bg-slate-50 border-slate-300 text-slate-900 hover:border-indigo-600'
@@ -2119,10 +2119,10 @@ export default function PokjaIndustriesPage() {
                     </button>
 
                     {isSectorDropdownOpen && (
-                      <div className={`absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl border shadow-2xl p-2 space-y-2 animate-in fade-in duration-150 ${
+                      <div className={`absolute top-full left-0 right-0 mt-2 z-50 rounded-2xl border shadow-sm p-2 space-y-2 animate-in fade-in duration-150 ${
                         isDark 
-                          ? 'bg-slate-900 border-slate-800 text-white shadow-slate-950/80' 
-                          : 'bg-white border-slate-200 text-slate-900 shadow-slate-300/60'
+                          ? 'bg-slate-900 border-slate-800 text-white' 
+                          : 'bg-white border-slate-200 text-slate-900'
                       }`}>
                         <div className="relative">
                           <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -2225,7 +2225,7 @@ export default function PokjaIndustriesPage() {
               {/* 🌐 SEKSI 2: RELASI WILAYAH INDONESIA AKTIFF DROPDOWN (PROVINSI, KOTA, KECAMATAN, KELURAHAN) */}
               <div className="space-y-4 pt-2 border-t border-inherit">
                 <div className="flex justify-between items-center">
-                  <h4 className="font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
+                  <h4 className="font-semibold text-xs text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
                     <Navigation className="w-4 h-4" />
                     <span>2. Wilayah Administratif Indonesia (Dropdown Terintegrasi)</span>
                   </h4>
@@ -2319,7 +2319,7 @@ export default function PokjaIndustriesPage() {
                           desaKelurahan: ''
                         }));
                       }}
-                      className={`w-full px-4 py-2.5 rounded-2xl border outline-none font-bold cursor-pointer transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
+                      className={`w-full px-4 py-2.5 rounded-2xl border outline-none font-bold cursor-pointer transition-colors disabled:opacity-60 disabled:cursor-not-allowed ${
                         isDark ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                       }`}
                     >
@@ -2539,7 +2539,7 @@ export default function PokjaIndustriesPage() {
               {/* 🗺️ SEKSI 3: OPENSTREETMAP INTERAKTIF (DENGAN SMART CASCADING SEARCH) */}
               <div className="space-y-4 pt-2 border-t border-inherit">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <h4 className="font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
+                  <h4 className="font-semibold text-xs text-indigo-600 dark:text-indigo-400 flex items-center space-x-1.5">
                     <MapIcon className="w-4 h-4 shrink-0" />
                     <span>3. Peta Koordinat Presisi OpenStreetMap</span>
                   </h4>
@@ -2549,7 +2549,7 @@ export default function PokjaIndustriesPage() {
                     type="button"
                     onClick={() => executeSearchMapLocation()}
                     disabled={isMapSearching}
-                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-all cursor-pointer shadow-md shrink-0 disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center space-x-2 transition-colors cursor-pointer shadow-md shrink-0 disabled:opacity-50"
                   >
                     {isMapSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                     <span>Cari Lokasi dari Alamat</span>
@@ -2585,7 +2585,7 @@ export default function PokjaIndustriesPage() {
                       executeSearchMapLocation(q || undefined);
                     }}
                     disabled={isMapSearching}
-                    className="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center space-x-1.5 transition-all cursor-pointer shadow-md shrink-0 disabled:opacity-50"
+                    className="px-4 py-2.5 rounded-2xl bg-slate-700 hover:bg-slate-600 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm flex items-center justify-center space-x-1.5 transition-colors cursor-pointer shadow-md shrink-0 disabled:opacity-50"
                   >
                     {isMapSearching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
                     <span className="hidden sm:inline">Cari</span>
@@ -2607,7 +2607,7 @@ export default function PokjaIndustriesPage() {
                     <button
                       type="button"
                       onClick={handleOpenGoogleMaps}
-                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-[11px] flex items-center justify-center space-x-1.5 transition-all shadow-md shrink-0 cursor-pointer self-end sm:self-auto"
+                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-[11px] flex items-center justify-center space-x-1.5 transition-colors shadow-md shrink-0 cursor-pointer self-end sm:self-auto"
                       title="Buka lokasi koordinat ini di tab baru Google Maps"
                     >
                       <MapPin className="w-3.5 h-3.5 text-emerald-200" />
@@ -2656,7 +2656,7 @@ export default function PokjaIndustriesPage() {
 
               {/* SEKSI 4: KONTAK & KUOTA PENEMPATAN */}
               <div className="space-y-4 pt-2 border-t border-inherit">
-                <h4 className="font-black text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                <h4 className="font-semibold text-xs text-indigo-600 dark:text-indigo-400">
                   4. Kontak Perusahaan & Total Kuota PKL
                 </h4>
 
@@ -2762,7 +2762,7 @@ export default function PokjaIndustriesPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className={`px-5 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-5 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -2771,7 +2771,7 @@ export default function PokjaIndustriesPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-2 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                   <span>{editingId ? 'Simpan Perubahan' : 'Tambah Industri DUDI'}</span>
@@ -2786,11 +2786,11 @@ export default function PokjaIndustriesPage() {
       {/* 🛑 MODAL IMPORT BULK CSV DUDI */}
       {showImportModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-xl rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-xl rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-emerald-500/10">
-              <h3 className="font-extrabold text-base text-emerald-700 dark:text-emerald-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-emerald-700 dark:text-emerald-400 flex items-center space-x-2">
                 <FileSpreadsheet className="w-5 h-5" />
                 <span>Import Massal CSV Industri DUDI</span>
               </h3>
@@ -2801,7 +2801,7 @@ export default function PokjaIndustriesPage() {
                   setCsvFile(null);
                   setParsedCsvItems([]);
                 }}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2842,7 +2842,7 @@ export default function PokjaIndustriesPage() {
                 <button
                   type="button"
                   onClick={() => csvInputRef.current?.click()}
-                  className="w-full py-6 rounded-2xl border-2 border-dashed border-indigo-400 dark:border-indigo-600 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-bold flex flex-col items-center justify-center space-y-2 transition-all cursor-pointer"
+                  className="w-full py-6 rounded-2xl border-2 border-dashed border-indigo-400 dark:border-indigo-600 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-bold flex flex-col items-center justify-center space-y-2 transition-colors cursor-pointer"
                 >
                   <Upload className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
                   <span className="text-xs font-semibold">{csvFile ? csvFile.name : 'Klik untuk Memilih File CSV DUDI'}</span>
@@ -2851,7 +2851,7 @@ export default function PokjaIndustriesPage() {
 
                 {csvPreviewCount > 0 && (
                   <div className="space-y-2">
-                    <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-extrabold flex items-center justify-between">
+                    <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 font-semibold flex items-center justify-between">
                       <span>Data Siap Diimpor:</span>
                       <span className="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-xs">
                         {csvPreviewCount} DUDI Valid
@@ -2882,7 +2882,7 @@ export default function PokjaIndustriesPage() {
                     setCsvFile(null);
                     setParsedCsvItems([]);
                   }}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     isDark ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -2892,7 +2892,7 @@ export default function PokjaIndustriesPage() {
                   type="button"
                   onClick={handleImportSubmit}
                   disabled={importing || parsedCsvItems.length === 0}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-all shadow-lg shadow-emerald-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {importing ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSpreadsheet className="w-4 h-4" />}
                   <span>Proses Import Massal</span>

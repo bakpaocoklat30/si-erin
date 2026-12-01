@@ -106,15 +106,15 @@ export default function LandingPage() {
 
       {/* 🌐 FLOATING GLASSMORPHISM NAVBAR */}
       <header className="sticky top-0 z-50 px-4 sm:px-8 py-4">
-        <div className={`max-w-7xl mx-auto rounded-3xl border backdrop-blur-xl px-6 py-3.5 flex items-center justify-between shadow-2xl transition-all ${
+        <div className={`max-w-7xl mx-auto rounded-2xl border backdrop-blur-xl px-6 py-3.5 flex items-center justify-between shadow-sm transition-colors ${
           theme === 'dark' 
-            ? 'bg-slate-900/80 border-slate-800/80 text-white shadow-slate-950/50' 
-            : 'bg-white/80 border-slate-200/80 text-slate-900 shadow-slate-200/60'
+            ? 'bg-slate-900/80 border-slate-800/80 text-white' 
+            : 'bg-white/80 border-slate-200/80 text-slate-900'
         }`}>
           
           {/* BRANDING LOGO & NAMA SEKOLAH DINAMIS */}
           <Link href="/" className="flex items-center space-x-3.5 group cursor-pointer">
-            <div className={`w-11 h-11 rounded-2xl border p-1.5 flex items-center justify-center transition-transform group-hover:scale-105 ${
+            <div className={`w-11 h-11 rounded-2xl border p-1.5 flex items-center justify-center transition-transform group- ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
             }`}>
               <img 
@@ -130,10 +130,10 @@ export default function LandingPage() {
 
             <div>
               <div className="flex items-center space-x-1.5">
-                <span className="font-black text-base tracking-tight leading-none">
+                <span className="font-semibold text-base tracking-tight leading-none">
                   SI-<span className="text-blue-600 dark:text-blue-400">ERIN</span>
                 </span>
-                <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20">
                   v3.0
                 </span>
               </div>
@@ -149,7 +149,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={toggleTheme}
-              className={`p-2.5 rounded-2xl border transition-all cursor-pointer ${
+              className={`p-2.5 rounded-2xl border transition-colors cursor-pointer ${
                 theme === 'dark' 
                   ? 'bg-slate-800/80 border-slate-700 text-amber-400 hover:bg-slate-800' 
                   : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
@@ -163,7 +163,7 @@ export default function LandingPage() {
             {status === 'authenticated' ? (
               <Link
                 href={getUserDashboardRoute()}
-                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer active:scale-95"
+                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer active:scale-95"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 <span className="hidden sm:inline">Buka Dashboard</span>
@@ -171,7 +171,7 @@ export default function LandingPage() {
             ) : (
               <Link
                 href="/login"
-                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer active:scale-95"
+                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer active:scale-95"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Masuk Portal</span>
@@ -194,7 +194,7 @@ export default function LandingPage() {
 
           {/* MAIN HEADLINE */}
           <div className="space-y-4 max-w-4xl mx-auto">
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight leading-tight sm:leading-none">
+            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-tight sm:leading-none">
               Sistem Informasi Praktik Kerja Lapangan{' '}
               <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
                 Digital & Terintegrasi
@@ -210,7 +210,7 @@ export default function LandingPage() {
             {status === 'authenticated' ? (
               <Link
                 href={getUserDashboardRoute()}
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm shadow-xl shadow-indigo-600/30 flex items-center justify-center space-x-3 transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center space-x-3 transition-colors cursor-pointer active:scale-95"
               >
                 <LayoutDashboard className="w-5 h-5" />
                 <span>Masuk ke Dashboard Saya</span>
@@ -219,7 +219,7 @@ export default function LandingPage() {
             ) : (
               <Link
                 href="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-black text-sm shadow-xl shadow-indigo-600/30 flex items-center justify-center space-x-3 transition-all cursor-pointer hover:scale-105 active:scale-95"
+                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center space-x-3 transition-colors cursor-pointer active:scale-95"
               >
                 <LogIn className="w-5 h-5" />
                 <span>Masuk ke Portal SI-ERIN</span>
@@ -229,7 +229,7 @@ export default function LandingPage() {
 
             <a
               href="#fitur"
-              className={`w-full sm:w-auto px-8 py-4 rounded-2xl border font-bold text-sm transition-all flex items-center justify-center space-x-2 ${
+              className={`w-full sm:w-auto px-8 py-4 rounded-2xl border font-bold text-sm transition-colors flex items-center justify-center space-x-2 ${
                 theme === 'dark' 
                   ? 'bg-slate-900/80 border-slate-800 text-slate-200 hover:bg-slate-800' 
                   : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
@@ -242,7 +242,7 @@ export default function LandingPage() {
 
           {/* LOGO SEKOLAH BIG BANNER DISPLAY */}
           <div className="pt-8 flex justify-center">
-            <div className={`p-6 sm:p-8 rounded-3xl border shadow-2xl backdrop-blur-xl flex flex-col sm:flex-row items-center gap-6 max-w-2xl text-left ${
+            <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm backdrop-blur-xl flex flex-col sm:flex-row items-center gap-6 max-w-2xl text-left ${
               theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white/90 border-slate-200'
             }`}>
               <div className="w-24 h-24 rounded-2xl bg-slate-950 p-3 border border-slate-800 flex items-center justify-center shrink-0">
@@ -257,8 +257,8 @@ export default function LandingPage() {
                 />
               </div>
               <div className="space-y-1.5">
-                <span className="text-xs font-black text-blue-500 uppercase tracking-wider">Instansi Penyelenggara</span>
-                <h3 className="text-lg font-black">{schoolInfo.name}</h3>
+                <span className="text-xs font-semibold text-blue-500">Instansi Penyelenggara</span>
+                <h3 className="text-lg font-semibold">{schoolInfo.name}</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex items-center space-x-1">
                   <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
                   <span>{schoolInfo.address}</span>
@@ -279,7 +279,7 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto space-y-10">
           
           <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black">Akses Pengguna SI-ERIN</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold">Akses Pengguna SI-ERIN</h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
               Sistem ini dirancang khusus dengan pembagian hak akses terintegrasi sesuai kebutuhan ekosistem PKL SMK.
             </p>
@@ -288,14 +288,14 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             
             {/* ROLE 1: SISWA */}
-            <div className={`p-6 rounded-3xl border shadow-xl space-y-4 transition-all hover:-translate-y-1 group ${
+            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
               theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="p-3.5 rounded-2xl bg-blue-500/10 text-blue-500 w-fit border border-blue-500/20 group-hover:scale-110 transition-transform">
+              <div className="p-3.5 rounded-2xl bg-blue-500/10 text-blue-500 w-fit border border-blue-500/20 group- transition-transform">
                 <GraduationCap className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold">Siswa PKL</h3>
+                <h3 className="text-base font-semibold">Siswa PKL</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Pengajuan tempat PKL, melihat teman kelompok, cetak surat tugas, dan pembaruan berkas CV/BPJS.
                 </p>
@@ -309,14 +309,14 @@ export default function LandingPage() {
             </div>
 
             {/* ROLE 2: GURU PEMBIMBING */}
-            <div className={`p-6 rounded-3xl border shadow-xl space-y-4 transition-all hover:-translate-y-1 group ${
+            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
               theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-500 w-fit border border-emerald-500/20 group-hover:scale-110 transition-transform">
+              <div className="p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-500 w-fit border border-emerald-500/20 group- transition-transform">
                 <BookOpen className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold">Guru Pembimbing</h3>
+                <h3 className="text-base font-semibold">Guru Pembimbing</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Monitoring siswa bimbingan di industri, rekap jam bimbingan, dan verifikasi laporan kegiatan.
                 </p>
@@ -330,14 +330,14 @@ export default function LandingPage() {
             </div>
 
             {/* ROLE 3: TIM POKJA */}
-            <div className={`p-6 rounded-3xl border shadow-xl space-y-4 transition-all hover:-translate-y-1 group ${
+            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
               theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 text-amber-500 w-fit border border-amber-500/20 group-hover:scale-110 transition-transform">
+              <div className="p-3.5 rounded-2xl bg-amber-500/10 text-amber-500 w-fit border border-amber-500/20 group- transition-transform">
                 <Building2 className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold">Tim Pokja Hubin</h3>
+                <h3 className="text-base font-semibold">Tim Pokja Hubin</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Verifikasi pengajuan PKL, kelola kuota mitra DUDI, manajemen periode, dan pembagian jam bimbingan.
                 </p>
@@ -351,14 +351,14 @@ export default function LandingPage() {
             </div>
 
             {/* ROLE 4: ADMIN SISTEM */}
-            <div className={`p-6 rounded-3xl border shadow-xl space-y-4 transition-all hover:-translate-y-1 group ${
+            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
               theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="p-3.5 rounded-2xl bg-purple-500/10 text-purple-500 w-fit border border-purple-500/20 group-hover:scale-110 transition-transform">
+              <div className="p-3.5 rounded-2xl bg-purple-500/10 text-purple-500 w-fit border border-purple-500/20 group- transition-transform">
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold">Administrator</h3>
+                <h3 className="text-base font-semibold">Administrator</h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                   Pengaturan identitas & logo sekolah, impor master data CSV, manajemen akun, dan backup data.
                 </p>
@@ -381,8 +381,8 @@ export default function LandingPage() {
         <div className="max-w-6xl mx-auto space-y-12">
           
           <div className="text-center space-y-2">
-            <span className="text-xs font-black text-blue-500 uppercase tracking-widest">Fitur Unggulan</span>
-            <h2 className="text-2xl sm:text-3xl font-black">Alur Kerja Praktis & Transparan</h2>
+            <span className="text-xs font-semibold text-blue-500">Fitur Unggulan</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold">Alur Kerja Praktis & Transparan</h2>
             <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
               Meminimalkan birokrasi manual dengan sistem verifikasi digital otomatis.
             </p>
@@ -390,37 +390,37 @@ export default function LandingPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             
-            <div className={`p-8 rounded-3xl border shadow-xl space-y-4 ${
+            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-indigo-600/30">
+              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
                 1
               </div>
-              <h3 className="text-lg font-black">Pengajuan Online & Mandiri</h3>
+              <h3 className="text-lg font-semibold">Pengajuan Online & Mandiri</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Siswa mengajukan lokasi PKL mitra DUDI secara cepat melalui portal dengan pengecekan kuota realtime.
               </p>
             </div>
 
-            <div className={`p-8 rounded-3xl border shadow-xl space-y-4 ${
+            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-emerald-600/30">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
                 2
               </div>
-              <h3 className="text-lg font-black">Verifikasi Berjenjang Pokja</h3>
+              <h3 className="text-lg font-semibold">Verifikasi Berjenjang Pokja</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Tim Pokja memverifikasi berkas, menerbitkan Surat Tugas, dan merekap Surat Balasan dari industri.
               </p>
             </div>
 
-            <div className={`p-8 rounded-3xl border shadow-xl space-y-4 ${
+            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}>
-              <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-black text-lg shadow-lg shadow-amber-600/30">
+              <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
                 3
               </div>
-              <h3 className="text-lg font-black">Monitoring Pembimbing & Nilai</h3>
+              <h3 className="text-lg font-semibold">Monitoring Pembimbing & Nilai</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 Guru pembimbing memantau kehadiran, jurnal harian, dan mengalokasikan jam bimbingan sesuai regulasi.
               </p>
@@ -454,7 +454,7 @@ export default function LandingPage() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-white">{schoolInfo.name}</h3>
+                  <h3 className="text-base font-semibold text-white">{schoolInfo.name}</h3>
                   <p className="text-[11px] font-bold text-emerald-400">SI-ERIN (Sistem Informasi Prakerin v3.0)</p>
                 </div>
               </div>
@@ -465,7 +465,7 @@ export default function LandingPage() {
 
             {/* KONTAK RESMI */}
             <div className="md:col-span-6 space-y-2 text-xs">
-              <h4 className="text-xs font-black uppercase tracking-wider text-white">Kontak Resmi Sekolah</h4>
+              <h4 className="text-xs font-semibold text-white">Kontak Resmi Sekolah</h4>
               <p className="flex items-center space-x-2 text-slate-400">
                 <Phone className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span>{schoolInfo.phone}</span>

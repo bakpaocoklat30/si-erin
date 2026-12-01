@@ -185,7 +185,7 @@ export default function StudentProfilIndustriPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Dashboard</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
           <Building2 className="w-7 h-7 text-indigo-500" />
           <span>Profil Industri</span>
         </h1>
@@ -196,14 +196,14 @@ export default function StudentProfilIndustriPage() {
 
       {!canEdit ? (
         <div
-          className={`p-8 rounded-3xl border shadow-xl text-center space-y-4 ${
+          className={`p-8 rounded-2xl border shadow-sm text-center space-y-4 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
         >
           <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
             <Lock className="w-8 h-8" />
           </div>
-          <h2 className="text-lg font-extrabold">
+          <h2 className="text-lg font-semibold">
             {isCertUploaded ? 'Menu Profil Industri Terkunci' : 'Menu Belum Tersedia'}
           </h2>
           <p className={`text-sm max-w-md mx-auto ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -213,7 +213,7 @@ export default function StudentProfilIndustriPage() {
           </p>
           <Link
             href="/dashboard/students"
-            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Dashboard</span>
@@ -265,7 +265,7 @@ export default function StudentProfilIndustriPage() {
 
           <form
             onSubmit={handleSubmit}
-            className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+            className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
@@ -273,7 +273,7 @@ export default function StudentProfilIndustriPage() {
             <div className="space-y-4">
               <div className="flex items-center space-x-2 border-b border-inherit pb-2.5">
                 <Building2 className="w-4 h-4 text-indigo-500" />
-                <h2 className="text-sm font-extrabold">1. Identitas Umum Perusahaan / Instansi</h2>
+                <h2 className="text-sm font-semibold">1. Identitas Umum Perusahaan / Instansi</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -395,7 +395,7 @@ export default function StudentProfilIndustriPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-inherit pb-2.5">
                 <div className="flex items-center space-x-2">
                   <Compass className="w-4 h-4 text-indigo-500" />
-                  <h2 className="text-sm font-extrabold">2. Titik Koordinat &amp; Deskripsi Pekerjaan</h2>
+                  <h2 className="text-sm font-semibold">2. Titik Koordinat &amp; Deskripsi Pekerjaan</h2>
                 </div>
                 <button
                   type="button"
@@ -462,7 +462,7 @@ export default function StudentProfilIndustriPage() {
             <div className="space-y-4 pt-2 border-t border-inherit">
               <div className="flex items-center space-x-2 border-b border-inherit pb-2.5">
                 <UserCheck className="w-4 h-4 text-indigo-500" />
-                <h2 className="text-sm font-extrabold">3. Informasi Kontak Person Industri</h2>
+                <h2 className="text-sm font-semibold">3. Informasi Kontak Person Industri</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -517,7 +517,7 @@ export default function StudentProfilIndustriPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer transition-all"
+                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center space-x-2 cursor-pointer transition-colors"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>{submitting ? 'Menyimpan...' : 'Simpan Perubahan Profil Industri'}</span>

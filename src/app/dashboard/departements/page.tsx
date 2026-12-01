@@ -296,12 +296,11 @@ export default function AdminDepartmentsHierarchyPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* Header Banner */}
-      <div className={`border rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-indigo-950/60 via-slate-900 to-slate-900 border-indigo-500/30 text-white' 
-          : 'bg-gradient-to-r from-indigo-50 via-white to-white border-indigo-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' : 'bg-indigo-100 border-indigo-200 text-indigo-700'
@@ -309,7 +308,7 @@ export default function AdminDepartmentsHierarchyPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Monitoring Akademik & Progress PKL</span>
           </div>
-          <h2 className={`text-2xl sm:text-4xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+          <h2 className={`text-2xl sm:text-4xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             Eksplorasi <span className="text-indigo-600 dark:text-indigo-400">Jurusan & Kelas</span> 🏛️
           </h2>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -319,7 +318,7 @@ export default function AdminDepartmentsHierarchyPage() {
 
         <a
           href="/dashboard"
-          className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-all cursor-pointer ${
+          className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-colors cursor-pointer ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800' : 'bg-white border-slate-200 text-slate-800 shadow-sm hover:bg-slate-50'
           }`}
         >
@@ -376,19 +375,19 @@ export default function AdminDepartmentsHierarchyPage() {
             <div
               key={dept.id}
               onClick={() => setSelectedDepartment(dept)}
-              className={`border rounded-3xl p-6 shadow-xl transition-all duration-300 cursor-pointer group hover:-translate-y-1 relative overflow-hidden ${
+              className={`border rounded-2xl p-6 shadow-sm transition-colors duration-300 cursor-pointer group hover:-translate-y-1 relative overflow-hidden ${
                 theme === 'dark' 
                   ? 'bg-slate-900 border-slate-800 hover:border-indigo-500/50 hover:bg-slate-800/50' 
-                  : 'bg-white border-slate-200 hover:border-indigo-500/50 hover:shadow-2xl'
+                  : 'bg-white border-slate-200 hover:border-indigo-500/50 hover:shadow-sm'
               }`}
             >
-              <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 w-32 h-32 bg-indigo-600/10 rounded-full blur-2xl group-hover:bg-indigo-600/20 transition-all"></div>
+              <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 w-32 h-32 bg-indigo-600/10 rounded-full blur-2xl group-hover:bg-indigo-600/20 transition-colors"></div>
               
               <div className="flex justify-between items-start mb-4 relative z-10">
-                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 group-hover:scale-110 transition-transform">
+                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-sm group- transition-transform">
                   <BookOpen className="w-6 h-6" />
                 </div>
-                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                <span className="px-3 py-1 rounded-full text-xs font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                   {dept.code}
                 </span>
               </div>
@@ -412,7 +411,7 @@ export default function AdminDepartmentsHierarchyPage() {
                 </div>
                 <div className={`w-full h-2 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-100'}`}>
                   <div 
-                    className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-colors duration-500"
                     style={{ width: `${dept.progressPercentage || 0}%` }}
                   ></div>
                 </div>
@@ -430,7 +429,7 @@ export default function AdminDepartmentsHierarchyPage() {
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className={`text-xl font-extrabold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+              <h3 className={`text-xl font-semibold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
                 Daftar Kelas: {selectedDepartment.name}
               </h3>
               <p className="text-xs text-slate-400">Pilih kelas di bawah untuk melihat rincian peserta didik dan status Prakerin.</p>
@@ -438,7 +437,7 @@ export default function AdminDepartmentsHierarchyPage() {
             <button
               type="button"
               onClick={() => setSelectedDepartment(null)}
-              className={`px-4 py-2 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-colors cursor-pointer ${
                 theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800' : 'bg-white border-slate-200 text-slate-700 shadow-sm'
               }`}
             >
@@ -448,7 +447,7 @@ export default function AdminDepartmentsHierarchyPage() {
           </div>
 
           {selectedDepartment.classes?.length === 0 ? (
-            <div className={`border rounded-3xl p-12 text-center space-y-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'}`}>
+            <div className={`border rounded-2xl p-12 text-center space-y-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'}`}>
               <Layers className="w-12 h-12 text-slate-500 mx-auto opacity-50" />
               <p className="text-sm font-semibold text-slate-400">Belum ada kelas yang terdaftar pada jurusan ini.</p>
             </div>
@@ -458,17 +457,17 @@ export default function AdminDepartmentsHierarchyPage() {
                 <div
                   key={cls.id}
                   onClick={() => setSelectedClass(cls)}
-                  className={`border rounded-2xl p-5 shadow-lg transition-all duration-300 cursor-pointer group hover:-translate-y-1 space-y-4 ${
+                  className={`border rounded-2xl p-5 shadow-sm transition-colors duration-300 cursor-pointer group hover:-translate-y-1 space-y-4 ${
                     theme === 'dark'
                       ? 'bg-slate-900 border-slate-800 hover:border-indigo-500'
-                      : 'bg-white border-slate-200 hover:border-indigo-500 hover:shadow-xl'
+                      : 'bg-white border-slate-200 hover:border-indigo-500 hover:shadow-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                       <Layers className="w-5 h-5" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span className="text-[10px] font-bold text-slate-400">
                       {cls.totalStudents || 0} Siswa
                     </span>
                   </div>
@@ -487,7 +486,7 @@ export default function AdminDepartmentsHierarchyPage() {
                     </div>
                     <div className={`w-full h-1.5 rounded-full overflow-hidden ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-100'}`}>
                       <div 
-                        className="h-full bg-emerald-500 rounded-full transition-all duration-500"
+                        className="h-full bg-emerald-500 rounded-full transition-colors duration-500"
                         style={{ width: `${cls.progressPercentage || 0}%` }}
                       ></div>
                     </div>
@@ -502,21 +501,21 @@ export default function AdminDepartmentsHierarchyPage() {
       {/* LEVEL 3: MODAL DETAIL KELAS */}
       {selectedClass && (
         <div className="fixed inset-0 z-[9999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-5xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[85vh] flex flex-col relative z-[10000000] ${
+          <div className={`w-full max-w-5xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[85vh] flex flex-col relative z-[10000000] ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             
             {/* Modal Header */}
             <div className="flex justify-between items-center border-b pb-4 border-inherit shrink-0">
               <div className="space-y-0.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Manajemen Peserta Didik Kelas</span>
-                <h3 className="text-xl font-extrabold">{selectedClass.name}</h3>
+                <span className="text-[10px] font-bold text-indigo-500">Manajemen Peserta Didik Kelas</span>
+                <h3 className="text-xl font-semibold">{selectedClass.name}</h3>
               </div>
               <div className="flex items-center space-x-3 flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setShowExistingModal(true)}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-md shadow-emerald-600/30 cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-md cursor-pointer"
                 >
                   <UserCheck className="w-4 h-4" />
                   <span>Ambil dari Daftar Siswa</span>
@@ -524,7 +523,7 @@ export default function AdminDepartmentsHierarchyPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddStudentModal(true)}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-md shadow-indigo-600/30 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-md cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>Tambah Baru</span>
@@ -563,7 +562,7 @@ export default function AdminDepartmentsHierarchyPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-sm">
-                    <thead className={`border-b text-xs uppercase tracking-wider ${theme === 'dark' ? 'border-slate-800 text-slate-400 bg-slate-950/50' : 'border-slate-200 text-slate-500 bg-slate-50'}`}>
+                    <thead className={`border-b text-xs ${theme === 'dark' ? 'border-slate-800 text-slate-400 bg-slate-950/50' : 'border-slate-200 text-slate-500 bg-slate-50'}`}>
                       <tr>
                         <th className="p-3">No</th>
                         <th className="p-3">Nama Siswa</th>
@@ -594,7 +593,7 @@ export default function AdminDepartmentsHierarchyPage() {
                               <button
                                 type="button"
                                 onClick={() => { setActiveStudentDetail(student); setShowDetailModal(true); }}
-                                className="p-1.5 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white transition-all cursor-pointer inline-flex items-center shadow-sm"
+                                className="p-1.5 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white transition-colors cursor-pointer inline-flex items-center shadow-sm"
                                 title="Lihat Detail Profil & Dokumen BPJS"
                               >
                                 <Eye className="w-4 h-4" />
@@ -611,7 +610,7 @@ export default function AdminDepartmentsHierarchyPage() {
                                   });
                                   setShowEditModal(true);
                                 }}
-                                className="p-1.5 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all cursor-pointer inline-flex items-center shadow-sm"
+                                className="p-1.5 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-colors cursor-pointer inline-flex items-center shadow-sm"
                                 title="Edit Data Siswa"
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -620,7 +619,7 @@ export default function AdminDepartmentsHierarchyPage() {
                               <button
                                 type="button"
                                 onClick={() => handleRemoveFromClass(student.id, student.name)}
-                                className="p-1.5 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all cursor-pointer inline-flex items-center shadow-sm"
+                                className="p-1.5 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors cursor-pointer inline-flex items-center shadow-sm"
                                 title="Keluarkan dari Kelas Ini"
                               >
                                 <UserMinus className="w-4 h-4" />
@@ -639,7 +638,7 @@ export default function AdminDepartmentsHierarchyPage() {
               <button
                 type="button"
                 onClick={() => setSelectedClass(null)}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
+                className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer"
               >
                 Tutup Jendela
               </button>
@@ -652,7 +651,7 @@ export default function AdminDepartmentsHierarchyPage() {
       {/* MODAL 360° DETAIL SISWA & DOKUMEN BPJS */}
       {showDetailModal && activeStudentDetail && (
         <div className="fixed inset-0 z-[999999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] flex flex-col ${
+          <div className={`w-full max-w-xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[90vh] flex flex-col ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit shrink-0">
@@ -724,7 +723,7 @@ export default function AdminDepartmentsHierarchyPage() {
                       href={activeStudentDetail.bpjsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold inline-flex items-center space-x-1 transition-all"
+                      className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-bold inline-flex items-center space-x-1 transition-colors"
                     >
                       <span>Lihat Dokumen</span>
                       <ExternalLink className="w-3 h-3" />
@@ -740,7 +739,7 @@ export default function AdminDepartmentsHierarchyPage() {
               <button
                 type="button"
                 onClick={() => setShowDetailModal(false)}
-                className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md cursor-pointer"
+                className="bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer"
               >
                 Tutup Detail
               </button>
@@ -752,7 +751,7 @@ export default function AdminDepartmentsHierarchyPage() {
       {/* MODAL EDIT KOMPREHENSIF SISWA */}
       {showEditModal && (
         <div className="fixed inset-0 z-[999999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className={`w-full max-w-lg border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] flex flex-col ${
+          <div className={`w-full max-w-lg border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[90vh] flex flex-col ${
             theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit shrink-0">
@@ -767,7 +766,7 @@ export default function AdminDepartmentsHierarchyPage() {
 
             <form onSubmit={handleEditStudentSubmit} className="flex-1 overflow-y-auto space-y-4 text-xs pr-1">
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Lengkap Siswa</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nama Lengkap Siswa</label>
                 <input
                   type="text"
                   required
@@ -781,7 +780,7 @@ export default function AdminDepartmentsHierarchyPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">NIS / Username</label>
+                  <label className="block font-semibold text-slate-400 mb-1">NIS / Username</label>
                   <input
                     type="text"
                     required
@@ -793,7 +792,7 @@ export default function AdminDepartmentsHierarchyPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">No. Telepon Siswa</label>
+                  <label className="block font-semibold text-slate-400 mb-1">No. Telepon Siswa</label>
                   <input
                     type="text"
                     value={editForm.phone}
@@ -818,7 +817,7 @@ export default function AdminDepartmentsHierarchyPage() {
                 <button
                   type="submit"
                   disabled={submittingEdit}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl font-bold transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl font-bold transition-colors shadow-md cursor-pointer"
                 >
                   {submittingEdit ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
@@ -831,7 +830,7 @@ export default function AdminDepartmentsHierarchyPage() {
       {/* SUB-MODAL: AMBIL DARI DAFTAR SISWA EKSISTING */}
       {showExistingModal && (
         <div className="fixed inset-0 z-[99999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className={`w-full max-w-2xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[80vh] flex flex-col ${
+          <div className={`w-full max-w-2xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[80vh] flex flex-col ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit shrink-0">
@@ -865,7 +864,7 @@ export default function AdminDepartmentsHierarchyPage() {
                   {availableExistingStudents
                     .filter((s: any) => s.name?.toLowerCase().includes(searchExisting.toLowerCase()) || s.nis?.includes(searchExisting))
                     .map((student: any) => (
-                      <div key={student.id} className={`flex items-center justify-between p-3 rounded-2xl border transition-all ${
+                      <div key={student.id} className={`flex items-center justify-between p-3 rounded-2xl border transition-colors ${
                         theme === 'dark' ? 'bg-slate-950/50 border-slate-800 hover:border-indigo-500' : 'bg-slate-50 border-slate-200 hover:border-indigo-500'
                       }`}>
                         <div>
@@ -903,7 +902,7 @@ export default function AdminDepartmentsHierarchyPage() {
       {/* SUB-MODAL 2: TAMBAH SISWA BARU MANUAL */}
       {showAddStudentModal && (
         <div className="fixed inset-0 z-[99999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -915,7 +914,7 @@ export default function AdminDepartmentsHierarchyPage() {
 
             <form onSubmit={handleAddStudentSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Lengkap Siswa</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nama Lengkap Siswa</label>
                 <input
                   type="text"
                   required
@@ -929,7 +928,7 @@ export default function AdminDepartmentsHierarchyPage() {
               </div>
 
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">NIS / Username</label>
+                <label className="block font-semibold text-slate-400 mb-1">NIS / Username</label>
                 <input
                   type="text"
                   required
@@ -943,7 +942,7 @@ export default function AdminDepartmentsHierarchyPage() {
               </div>
 
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nomor Telepon</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nomor Telepon</label>
                 <input
                   type="text"
                   value={studentForm.phone}
@@ -968,7 +967,7 @@ export default function AdminDepartmentsHierarchyPage() {
                 <button
                   type="submit"
                   disabled={submittingStudent}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-xl font-bold transition-all shadow-md shadow-indigo-600/30 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-xl font-bold transition-colors shadow-md cursor-pointer"
                 >
                   {submittingStudent ? 'Menyimpan...' : 'Simpan Siswa'}
                 </button>

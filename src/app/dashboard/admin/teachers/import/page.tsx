@@ -110,19 +110,18 @@ export default function AdminImportTeacherPage() {
     <div className="space-y-6">
       
       {/* HEADER */}
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2">
             <Link href="/dashboard/admin/teachers" className="inline-flex items-center space-x-2 text-xs font-bold text-blue-300 hover:text-white transition-colors mb-2">
               <ArrowLeft className="w-4 h-4" />
               <span>Kembali ke Manajemen Guru</span>
             </Link>
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
               <UserPlus className="w-3.5 h-3.5" />
               <span>Dapodik & Kepegawaian Integration</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Import Data Guru & Pembimbing Massal
             </h1>
             <p className="text-blue-200 text-xs sm:text-sm max-w-xl leading-relaxed">
@@ -132,7 +131,7 @@ export default function AdminImportTeacherPage() {
 
           <button
             onClick={handleDownloadTemplate}
-            className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-black text-xs uppercase tracking-wider shadow-lg flex items-center space-x-2 transition-all cursor-pointer hover:scale-105 active:scale-95 self-start md:self-auto"
+            className="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer active:scale-95 self-start md:self-auto"
           >
             <Download className="w-4 h-4 text-emerald-400" />
             <span>Unduh Template CSV</span>
@@ -153,7 +152,7 @@ export default function AdminImportTeacherPage() {
             <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-rose-600 dark:text-rose-400" />
           )}
           <div className="space-y-1">
-            <h4 className="text-sm font-black">{resultMessage.text}</h4>
+            <h4 className="text-sm font-semibold">{resultMessage.text}</h4>
             {resultMessage.details?.errors?.length > 0 && (
               <ul className="text-xs list-disc list-inside space-y-0.5 text-rose-600 dark:text-rose-400 pt-2">
                 {resultMessage.details.errors.map((err: string, i: number) => (
@@ -173,7 +172,7 @@ export default function AdminImportTeacherPage() {
           <div>
             <div className="flex items-center space-x-2 mb-2">
               <FileSpreadsheet className="w-5 h-5 text-indigo-500" />
-              <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">Metode 1: Unggah Berkas .CSV</h3>
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Metode 1: Unggah Berkas .CSV</h3>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
               Pilih file format CSV yang berisi kolom: <span className="font-semibold text-slate-700 dark:text-slate-300">Nama Lengkap, NIP, Jenis Kepegawaian (PNS/PPPK/HONORER), Jabatan Fungsional (Guru/Tata Usaha/Staff), Pangkat, Golongan, Nomor WhatsApp, Jurusan / Mapel, Role</span>.
@@ -202,7 +201,7 @@ export default function AdminImportTeacherPage() {
           <div>
             <div className="flex items-center space-x-2 mb-2">
               <UploadCloud className="w-5 h-5 text-emerald-500" />
-              <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">Metode 2: Tempel Teks CSV</h3>
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Metode 2: Tempel Teks CSV</h3>
             </div>
             <p className="text-xs text-slate-500 leading-relaxed">
               Buka berkas di Excel / Google Sheets, salin teks (Ctrl+C), lalu tempel (Ctrl+V) langsung ke kolom di bawah ini.
@@ -239,17 +238,17 @@ export default function AdminImportTeacherPage() {
         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden animate-fade-in">
           <div className="p-5 border-b border-inherit flex items-center justify-between">
             <div>
-              <h3 className="text-sm font-black text-slate-800 dark:text-slate-100">Pratinjau Data Guru yang Akan Diimport</h3>
+              <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Pratinjau Data Guru yang Akan Diimport</h3>
               <p className="text-[11px] text-slate-400">Periksa kembali data di bawah sebelum disimpan ke database</p>
             </div>
 
             <button
               onClick={handleExecuteImport}
               disabled={loading}
-              className={`px-6 py-3 rounded-xl font-black text-xs uppercase tracking-wider shadow-lg flex items-center space-x-2 transition-all cursor-pointer ${
+              className={`px-6 py-3 rounded-xl font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer ${
                 loading
                   ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/20 hover:scale-105 active:scale-95'
+                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 active:scale-95'
               }`}
             >
               {loading ? (
@@ -268,7 +267,7 @@ export default function AdminImportTeacherPage() {
 
           <div className="overflow-x-auto max-h-96">
             <table className="w-full text-left text-xs border-collapse">
-              <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 border-b border-inherit text-slate-400 uppercase text-[10px] tracking-wider font-extrabold z-10">
+              <thead className="sticky top-0 bg-slate-50 dark:bg-slate-950 border-b border-inherit text-slate-400 uppercase text-[10px] font-semibold z-10">
                 <tr>
                   <th className="p-4">No</th>
                   <th className="p-4">Nama Lengkap</th>
@@ -289,7 +288,7 @@ export default function AdminImportTeacherPage() {
                     <td className="p-4 font-bold text-slate-800 dark:text-slate-100">{item.name}</td>
                     <td className="p-4 font-mono text-slate-500 dark:text-slate-400">{item.nip || <span className="text-amber-500 italic">Non-NIP</span>}</td>
                     <td className="p-4">
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${
                         item.employeeType === 'PNS' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' :
                         item.employeeType === 'PPPK' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30' :
                         'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/30'
@@ -303,7 +302,7 @@ export default function AdminImportTeacherPage() {
                     <td className="p-4 font-mono text-emerald-500">{item.phone || '-'}</td>
                     <td className="p-4 text-slate-600 dark:text-slate-300">{item.subject}</td>
                     <td className="p-4 text-center">
-                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                      <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold ${
                         item.role === 'POKJA' 
                           ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30' 
                           : 'bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/30'

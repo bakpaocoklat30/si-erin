@@ -339,36 +339,34 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
 
       {/* SIDEBAR MAIN CONTAINER */}
       <aside
-        className={`fixed inset-y-0 left-0 z-[99999] border-r flex flex-col justify-between transition-all duration-300 ease-in-out pointer-events-auto ${
-          isCollapsed ? 'w-20' : 'w-72'
+        className={`fixed inset-y-0 left-0 z-[99999] border-r flex flex-col justify-between transition-[width,transform] duration-200 ease-out pointer-events-auto ${
+          isCollapsed ? 'w-20' : 'w-64'
         } ${
           theme === 'dark'
-            ? 'bg-slate-950 border-slate-800 text-slate-100'
-            : 'bg-white border-slate-200/90 text-slate-900 shadow-xl shadow-slate-200/40'
+            ? 'bg-slate-950 border-white/10 text-slate-100'
+            : 'bg-white border-slate-200 text-slate-900'
         } ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
       >
         {/* SIDEBAR HEADER */}
-        <div className={`p-5 border-b flex items-center justify-between shrink-0 ${
-          theme === 'dark' ? 'border-slate-800' : 'border-slate-200'
+        <div className={`h-14 px-4 border-b flex items-center justify-between shrink-0 ${
+          theme === 'dark' ? 'border-white/10' : 'border-slate-200'
         }`}>
           <Link 
             href="/dashboard"
             onClick={() => setIsOpen(false)}
-            className="flex items-center space-x-3 cursor-pointer group overflow-hidden"
+            className="flex items-center space-x-2.5 cursor-pointer overflow-hidden"
           >
-            <div className="bg-indigo-600 text-white p-2.5 rounded-2xl font-black text-base flex items-center justify-center shadow-lg shadow-indigo-600/30 shrink-0 group-hover:scale-105 transition-transform">
+            <div className="bg-blue-600 text-white w-8 h-8 rounded-lg font-semibold text-xs flex items-center justify-center shrink-0">
               SI
             </div>
             {!isCollapsed && (
-              <div>
-                <h1 className={`font-black tracking-wider text-base ${
+              <div className="min-w-0">
+                <h1 className={`font-semibold text-sm leading-tight ${
                   theme === 'dark' ? 'text-white' : 'text-slate-900'
                 }`}>
                   SI-ERIN
                 </h1>
-                <p className={`text-[10px] font-bold tracking-widest uppercase ${
-                  theme === 'dark' ? 'text-indigo-400' : 'text-indigo-600'
-                }`}>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
                   Prakerin SMK
                 </p>
               </div>
@@ -380,49 +378,47 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
               <button
                 type="button"
                 onClick={() => setIsCollapsed(!isCollapsed)}
-                className={`hidden lg:flex p-1.5 rounded-xl border transition-all cursor-pointer ${
+                className={`hidden lg:flex p-1.5 rounded-lg border transition-colors cursor-pointer ${
                   theme === 'dark'
-                    ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
-                    : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900'
+                    ? 'bg-slate-900 border-white/10 text-slate-400 hover:text-white'
+                    : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900'
                 }`}
                 title={isCollapsed ? "Buka Sidebar" : "Sembunyikan Sidebar"}
               >
-                <ChevronLeft className={`w-4 h-4 transition-transform ${isCollapsed ? 'rotate-180' : ''}`} />
+                <ChevronLeft className={`w-4 h-4 stroke-[1.5] transition-transform ${isCollapsed ? 'rotate-180' : ''}`} />
               </button>
             )}
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className={`lg:hidden p-1.5 rounded-xl border transition-all cursor-pointer ${
+              className={`lg:hidden p-1.5 rounded-lg border transition-colors cursor-pointer ${
                 theme === 'dark'
-                  ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white'
-                  : 'bg-slate-100 border-slate-200 text-slate-600 hover:text-slate-900'
+                  ? 'bg-slate-900 border-white/10 text-slate-400 hover:text-white'
+                  : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-900'
               }`}
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4 stroke-[1.5]" />
             </button>
           </div>
         </div>
 
         {/* SIDEBAR SCROLLABLE CONTENT */}
-        <div className="flex-1 px-3 py-6 space-y-6 overflow-y-auto relative z-10 custom-scrollbar">
+        <div className="flex-1 px-3 py-4 space-y-4 overflow-y-auto relative z-10 custom-scrollbar">
           {!mounted || status === 'loading' ? (
-            <div className="space-y-3 animate-pulse">
+            <div className="space-y-2">
               {[1, 2, 3, 4, 5, 6].map((s) => (
-                <div key={s} className={`h-11 rounded-2xl ${
+                <div key={s} className={`h-9 rounded-lg ${
                   theme === 'dark' ? 'bg-slate-900' : 'bg-slate-100'
                 }`}></div>
               ))}
             </div>
           ) : (
             menuGroups.map((group, groupIdx) => (
-              <div key={groupIdx} className="space-y-1.5">
+              <div key={groupIdx} className="space-y-0.5">
                 {/* GROUP SECTION LABEL */}
                 {!isCollapsed && group.groupLabel && (
-                  <div className="px-3 pt-2 pb-1 flex items-center justify-between">
-                    <p className={`text-[10px] font-black uppercase tracking-widest ${
-                      theme === 'dark' ? 'text-indigo-400/80' : 'text-indigo-600/80'
-                    }`}>
+                  <div className="px-2.5 pt-2 pb-1.5">
+                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
                       {group.groupLabel}
                     </p>
                   </div>
@@ -450,16 +446,20 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                       href={item.href}
                       title={isCollapsed ? item.name : undefined}
                       onClick={() => { if (typeof window !== 'undefined' && window.innerWidth < 1024) setIsOpen(false); }}
-                      className={`flex items-center space-x-3 px-3.5 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer relative z-20 ${
+                      className={`flex items-center space-x-2.5 h-9 px-2.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer relative z-20 ${
                         isActive
-                          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                          ? theme === 'dark'
+                            ? 'bg-blue-500/15 text-blue-300 border border-blue-500/25'
+                            : 'bg-blue-50 text-blue-700 border border-blue-200/80'
                           : theme === 'dark' 
-                            ? 'text-slate-400 hover:bg-slate-900 hover:text-slate-100' 
-                            : 'text-slate-700 hover:bg-slate-100 hover:text-slate-900'
+                            ? 'text-slate-400 hover:bg-slate-900 hover:text-slate-100 border border-transparent' 
+                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent'
                       }`}
                     >
-                      <IconComponent className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-white' : theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                      <IconComponent className={`w-4 h-4 stroke-[1.5] shrink-0 ${
+                        isActive
+                          ? theme === 'dark' ? 'text-blue-400' : 'text-blue-600'
+                          : 'text-slate-400 dark:text-slate-500'
                       }`} />
                       {!isCollapsed && <span className="truncate">{item.name}</span>}
                     </Link>
@@ -468,8 +468,8 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
 
                 {/* DIVIDER ANTAR KELOMPOK */}
                 {groupIdx < menuGroups.length - 1 && (
-                  <div className={`my-3 border-b ${
-                    theme === 'dark' ? 'border-slate-800/60' : 'border-slate-200/60'
+                  <div className={`my-2 border-b ${
+                    theme === 'dark' ? 'border-white/5' : 'border-slate-100'
                   }`} />
                 )}
               </div>
@@ -478,26 +478,24 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
 
           {/* PREFERENSI TAMPILAN */}
           {!isCollapsed && (
-            <div className="space-y-1 pt-4 border-t border-inherit">
-              <p className={`px-3 text-[10px] font-black uppercase tracking-widest mb-2 ${
-                theme === 'dark' ? 'text-slate-500' : 'text-slate-400'
-              }`}>
-                Preferensi Tema
+            <div className={`space-y-1.5 pt-3 border-t ${theme === 'dark' ? 'border-white/10' : 'border-slate-200'}`}>
+              <p className="px-2.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Tampilan
               </p>
               <button
                 type="button"
                 onClick={toggleTheme}
-                className={`w-full flex items-center justify-between px-4 py-3 rounded-2xl text-xs font-bold transition-all border cursor-pointer relative z-20 ${
+                className={`w-full flex items-center justify-between h-9 px-2.5 rounded-lg text-[13px] font-medium transition-colors border cursor-pointer relative z-20 ${
                   theme === 'dark' 
-                    ? 'bg-slate-900 border-slate-800 text-amber-400 hover:bg-slate-800' 
-                    : 'bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200'
+                    ? 'bg-slate-900 border-white/10 text-slate-200 hover:bg-slate-800' 
+                    : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                <span className="flex items-center space-x-2">
-                  {mounted && theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-amber-500" />}
-                  <span>{mounted && theme === 'dark' ? 'Mode Terang' : 'Mode Gelap'}</span>
+                <span className="flex items-center space-x-2.5">
+                  {mounted && theme === 'dark' ? <Sun className="w-4 h-4 stroke-[1.5] text-slate-400" /> : <Moon className="w-4 h-4 stroke-[1.5] text-slate-500" />}
+                  <span>{mounted && theme === 'dark' ? 'Mode terang' : 'Mode gelap'}</span>
                 </span>
-                <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+                <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                   {mounted ? theme : '...'}
                 </span>
               </button>
@@ -506,8 +504,8 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         </div>
 
         {/* SIDEBAR FOOTER (LOGOUT) */}
-        <div className={`p-4 border-t shrink-0 relative z-10 ${
-          theme === 'dark' ? 'border-slate-800 bg-slate-950' : 'border-slate-200 bg-slate-50/50'
+        <div className={`p-3 border-t shrink-0 relative z-10 ${
+          theme === 'dark' ? 'border-white/10 bg-slate-950' : 'border-slate-200 bg-slate-50/70'
         }`}>
           
           {session?.user?.isImpersonating && (
@@ -518,20 +516,20 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                 window.location.href = '/dashboard/admin/users';
               }}
               title={isCollapsed ? "Kembali ke Akses Asli" : undefined}
-              className="w-full bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer relative z-20 mb-3"
+              className="w-full bg-amber-500/10 hover:bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/25 h-9 px-3 rounded-lg text-xs font-medium transition-colors flex items-center justify-center space-x-2 cursor-pointer relative z-20 mb-2"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
-              {!isCollapsed && <span>Kembali ke Asli</span>}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4 shrink-0"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+              {!isCollapsed && <span>Kembali ke asli</span>}
             </button>
           )}
           <button
             type="button"
             onClick={() => signOut({ callbackUrl: '/login' })}
             title={isCollapsed ? "Keluar Sistem" : undefined}
-            className="w-full bg-red-500/10 hover:bg-red-500/20 text-red-600 dark:text-red-400 border border-red-500/30 px-3 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer relative z-20"
+            className="w-full bg-red-500/10 hover:bg-red-500/15 text-red-600 dark:text-red-400 border border-red-500/20 h-9 px-3 rounded-lg text-xs font-medium transition-colors flex items-center justify-center space-x-2 cursor-pointer relative z-20"
           >
-            <LogOut className="w-4 h-4 shrink-0" />
-            {!isCollapsed && <span>Keluar Sistem</span>}
+            <LogOut className="w-4 h-4 stroke-[1.5] shrink-0" />
+            {!isCollapsed && <span>Keluar sistem</span>}
           </button>
         </div>
 

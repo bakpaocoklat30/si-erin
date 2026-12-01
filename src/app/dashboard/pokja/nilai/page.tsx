@@ -196,10 +196,10 @@ export default function PokjaNilaiSiswaPage() {
     >
       {/* Header Banner */}
       <div
-        className={`border rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+        className={`border rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
           theme === 'dark'
-            ? 'bg-gradient-to-r from-indigo-950/60 via-slate-900 to-slate-900 border-indigo-500/30 text-white'
-            : 'bg-gradient-to-r from-indigo-50 via-white to-white border-indigo-200 text-slate-900'
+            ? 'bg-slate-900 border-white/10 text-white'
+            : 'bg-white border-slate-200 text-slate-900'
         }`}
       >
         <div className="space-y-2 relative z-10">
@@ -207,7 +207,7 @@ export default function PokjaNilaiSiswaPage() {
             <Award className="w-3.5 h-3.5" />
             <span>Portal Pokja Prakerin ({userRole})</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             Rekap <span className="text-indigo-600 dark:text-indigo-400">Nilai Siswa PKL</span>
           </h1>
           <p className={`text-xs sm:text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -218,7 +218,7 @@ export default function PokjaNilaiSiswaPage() {
         <button
           type="button"
           onClick={handleExportXlsx}
-          className="px-5 py-3 rounded-2xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center space-x-2 shadow-lg shadow-emerald-600/30 cursor-pointer shrink-0"
+          className="px-5 py-3 rounded-2xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
         >
           <Download className="w-4 h-4" />
           <span>Ekspor XLSX</span>
@@ -236,8 +236,8 @@ export default function PokjaNilaiSiswaPage() {
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Siswa</p>
-            <p className="text-xl font-black text-indigo-600 dark:text-indigo-400">{stats.total}</p>
+            <p className="text-[10px] font-bold text-slate-400">Total Siswa</p>
+            <p className="text-xl font-semibold text-indigo-600 dark:text-indigo-400">{stats.total}</p>
           </div>
         </div>
 
@@ -250,8 +250,8 @@ export default function PokjaNilaiSiswaPage() {
             <FileCheck2 className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Upload Sertifikat</p>
-            <p className="text-xl font-black text-amber-600 dark:text-amber-400">
+            <p className="text-[10px] font-bold text-slate-400">Upload Sertifikat</p>
+            <p className="text-xl font-semibold text-amber-600 dark:text-amber-400">
               {stats.uploadedCert} <span className="text-xs font-normal text-slate-400">/ {stats.total}</span>
             </p>
           </div>
@@ -266,8 +266,8 @@ export default function PokjaNilaiSiswaPage() {
             <CheckCircle2 className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sudah Dinilai Ujian</p>
-            <p className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+            <p className="text-[10px] font-bold text-slate-400">Sudah Dinilai Ujian</p>
+            <p className="text-xl font-semibold text-emerald-600 dark:text-emerald-400">
               {stats.graded} <span className="text-xs font-normal text-slate-400">/ {stats.total}</span>
             </p>
           </div>
@@ -282,8 +282,8 @@ export default function PokjaNilaiSiswaPage() {
             <Calculator className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rata-rata (Sertif / Ujian)</p>
-            <p className="text-lg font-black text-purple-600 dark:text-purple-400">
+            <p className="text-[10px] font-bold text-slate-400">Rata-rata (Sertif / Ujian)</p>
+            <p className="text-lg font-semibold text-purple-600 dark:text-purple-400">
               {stats.avgCert} <span className="text-slate-400 font-normal">/</span> {stats.avgExam}
             </p>
           </div>
@@ -371,7 +371,7 @@ export default function PokjaNilaiSiswaPage() {
 
       {/* Tabel Data Nilai */}
       <div
-        className={`rounded-3xl border shadow-xl overflow-hidden ${
+        className={`rounded-2xl border shadow-sm overflow-hidden ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}
       >
@@ -379,7 +379,7 @@ export default function PokjaNilaiSiswaPage() {
           <table className="w-full text-left border-collapse">
             <thead>
               <tr
-                className={`text-[11px] font-black uppercase tracking-wider border-b ${
+                className={`text-[11px] font-semibold border-b ${
                   theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
                 }`}
               >
@@ -451,7 +451,7 @@ export default function PokjaNilaiSiswaPage() {
                           )}
 
                           {hasCertScore && (
-                            <span className="px-2 py-0.5 rounded-md text-[11px] font-black bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                               Nilai: {pl.nilaiAkhirIndustri}
                             </span>
                           )}
@@ -461,7 +461,7 @@ export default function PokjaNilaiSiswaPage() {
 
                       <td className="py-3.5 px-4">
                         {hasExamScore ? (
-                          <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-black bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                          <span className="inline-flex items-center px-2.5 py-1 rounded-xl text-xs font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
                             {pl.nilaiUjian}
                           </span>
                         ) : (
@@ -477,7 +477,7 @@ export default function PokjaNilaiSiswaPage() {
                       <td className="py-3.5 px-4">
                         {hasAttendance ? (
                           <div>
-                            <span className="font-black text-emerald-600 dark:text-emerald-400">
+                            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
                               {pl.kehadiranPersen}%
                             </span>
                             {(pl.hadirHari !== null || pl.sakitHari !== null || pl.izinHari !== null || pl.alpaHari !== null) && (
@@ -531,7 +531,7 @@ export default function PokjaNilaiSiswaPage() {
       {previewModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div
-            className={`w-full max-w-4xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
+            className={`w-full max-w-4xl rounded-2xl border shadow-sm overflow-hidden flex flex-col max-h-[90vh] ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -572,11 +572,11 @@ export default function PokjaNilaiSiswaPage() {
                 return (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                      <h4 className="text-xs font-semibold text-slate-400">
                         Rincian Nilai & Deskripsi Kompetensi Industri
                       </h4>
                       {pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined && (
-                        <span className="px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+                        <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
                           Nilai Akhir: {pl.nilaiAkhirIndustri}
                         </span>
                       )}
@@ -585,7 +585,7 @@ export default function PokjaNilaiSiswaPage() {
                       <div className={`overflow-x-auto rounded-2xl border ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className={`text-[11px] font-black uppercase tracking-wider border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                            <tr className={`text-[11px] font-semibold border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                               <th className="py-2.5 px-3 w-10 text-center">No.</th>
                               <th className="py-2.5 px-3">Aspek Penilaian Kompetensi</th>
                               <th className="py-2.5 px-3 w-20 text-center">Nilai</th>
@@ -597,7 +597,7 @@ export default function PokjaNilaiSiswaPage() {
                               <tr key={idx}>
                                 <td className="py-2.5 px-3 text-center font-bold text-slate-400">{item.no ?? idx + 1}.</td>
                                 <td className="py-2.5 px-3 font-bold">{item.aspect}</td>
-                                <td className="py-2.5 px-3 text-center font-black text-indigo-500">{item.score}</td>
+                                <td className="py-2.5 px-3 text-center font-semibold text-indigo-500">{item.score}</td>
                                 <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300">{item.description || '-'}</td>
                               </tr>
                             ))}
@@ -621,7 +621,7 @@ export default function PokjaNilaiSiswaPage() {
       {tpModalStudent && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div
-            className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[85vh] ${
+            className={`w-full max-w-2xl rounded-2xl border shadow-sm overflow-hidden flex flex-col max-h-[85vh] ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -649,7 +649,7 @@ export default function PokjaNilaiSiswaPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                       {tp.kode}
                     </span>
                     {tp.capaian && (

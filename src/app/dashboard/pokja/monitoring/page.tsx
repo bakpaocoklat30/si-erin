@@ -1449,15 +1449,14 @@ export default function PokjaMonitoringPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-16">
       {/* 🚀 HEADER UTAMA */}
-      <div className="bg-gradient-to-r from-blue-900 via-indigo-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-72 h-72 bg-blue-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-300 text-xs font-semibold">
               <ClipboardCheck className="w-3.5 h-3.5" />
               <span>Tim Pokja Prakerin — SI-ERIN</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Jadwal & Penugasan Monitoring Guru
             </h1>
             <p className="text-sm text-slate-300 max-w-2xl leading-relaxed">
@@ -1470,7 +1469,7 @@ export default function PokjaMonitoringPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={handleOpenAddModal}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-xl shadow-indigo-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-sm transition-colors active:scale-95 cursor-pointer"
             >
               <Plus className="w-5 h-5" />
               <span>Jadwalkan Monitoring</span>
@@ -1478,7 +1477,7 @@ export default function PokjaMonitoringPage() {
 
             <button
               onClick={handleOpenCustomModal}
-              className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-purple-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+              className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-colors active:scale-95 cursor-pointer"
               title="Buat Surat Tugas untuk keperluan khusus / kegiatan kedinasan lainnya dengan tujuan bebas atau mitra DUDI"
             >
               <FileText className="w-5 h-5" />
@@ -1487,7 +1486,7 @@ export default function PokjaMonitoringPage() {
 
               <button
                 onClick={handleExportCsv}
-                className="inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-xl shadow-emerald-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                className="inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-sm transition-colors active:scale-95 cursor-pointer"
                 title="Export data ke CSV"
               >
                 <Download className="w-4 h-4" />
@@ -1495,7 +1494,7 @@ export default function PokjaMonitoringPage() {
               </button>
               <button
                 onClick={() => fileInputRefCsv.current?.click()}
-                className="inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-xl shadow-sky-600/30 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                className="inline-flex items-center space-x-2 px-4 py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm shadow-sky-600/30 transition-colors active:scale-95 cursor-pointer"
                 title="Import penugasan dari CSV"
               >
                 <Upload className="w-4 h-4" />
@@ -1508,7 +1507,7 @@ export default function PokjaMonitoringPage() {
             <button
               onClick={fetchData}
               disabled={loading}
-              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 text-white transition-all cursor-pointer"
+              className="p-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/10 text-white transition-colors cursor-pointer"
               title="Segarkan Data"
             >
               <RefreshCw className={`w-5 h-5 ${loading ? 'animate-spin' : ''}`} />
@@ -1520,7 +1519,7 @@ export default function PokjaMonitoringPage() {
       {/* ALERT NOTIFIKASI */}
       {message && (
         <div
-          className={`p-4 rounded-2xl flex items-center space-x-3 text-sm font-semibold transition-all ${
+          className={`p-4 rounded-2xl flex items-center space-x-3 text-sm font-semibold transition-colors ${
             message.type === 'success'
               ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
               : 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
@@ -1534,12 +1533,12 @@ export default function PokjaMonitoringPage() {
       {/* 📊 STATISTIK CARDS */}
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <div
-          className={`p-5 rounded-2xl border transition-all ${
+          className={`p-5 rounded-2xl border transition-colors ${
             theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Penugasan</p>
+            <p className="text-xs font-semibold text-slate-400">Total Penugasan</p>
             <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500">
               <ClipboardCheck className="w-5 h-5" />
             </div>
@@ -1549,12 +1548,12 @@ export default function PokjaMonitoringPage() {
         </div>
 
         <div
-          className={`p-5 rounded-2xl border transition-all ${
+          className={`p-5 rounded-2xl border transition-colors ${
             theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Terjadwal</p>
+            <p className="text-xs font-semibold text-slate-400">Terjadwal</p>
             <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500">
               <Clock className="w-5 h-5" />
             </div>
@@ -1564,12 +1563,12 @@ export default function PokjaMonitoringPage() {
         </div>
 
         <div
-          className={`p-5 rounded-2xl border transition-all ${
+          className={`p-5 rounded-2xl border transition-colors ${
             theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Terbit TTE</p>
+            <p className="text-xs font-semibold text-slate-400">Terbit TTE</p>
             <div className="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-500">
               <ShieldCheck className="w-5 h-5" />
             </div>
@@ -1579,12 +1578,12 @@ export default function PokjaMonitoringPage() {
         </div>
 
         <div
-          className={`p-5 rounded-2xl border transition-all ${
+          className={`p-5 rounded-2xl border transition-colors ${
             theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Industri Tujuan</p>
+            <p className="text-xs font-semibold text-slate-400">Industri Tujuan</p>
             <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500">
               <Building2 className="w-5 h-5" />
             </div>
@@ -1594,12 +1593,12 @@ export default function PokjaMonitoringPage() {
         </div>
 
         <div
-          className={`p-5 rounded-2xl border transition-all ${
+          className={`p-5 rounded-2xl border transition-colors ${
             theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
           }`}
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Monitoring Selesai</p>
+            <p className="text-xs font-semibold text-slate-400">Monitoring Selesai</p>
             <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
               <CheckCircle2 className="w-5 h-5" />
             </div>
@@ -1621,7 +1620,7 @@ export default function PokjaMonitoringPage() {
             <>
               <button
                 onClick={handleRequestTteBulk}
-              className="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-all"
+              className="px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-colors"
             >
               <FileSignature className="w-4 h-4" />
               Minta TTE ({selectedAssignments.length})
@@ -1629,14 +1628,14 @@ export default function PokjaMonitoringPage() {
 
               <button
                 onClick={() => setBulkUploadModal(prev => ({ ...prev, isOpen: true, targetTaskIds: selectedAssignments }))}
-                className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-all"
+                className="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-colors"
               >
                 <UploadCloud className="w-4 h-4" />
                 Unggah Massal Hasil ({selectedAssignments.length})
               </button>
                 <button
                   onClick={handlePrintMassalLaporan}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-all"
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-sm font-bold rounded-xl flex items-center gap-2 shadow-sm transition-colors"
                 >
                   <Printer className="w-4 h-4" />
                   Cetak Massal Laporan ({selectedAssignments.length})
@@ -1707,7 +1706,7 @@ export default function PokjaMonitoringPage() {
 
       {/* 📋 TABEL DAFTAR PENUGASAN MONITORING */}
       <div
-        className={`rounded-3xl border overflow-hidden transition-all ${
+        className={`rounded-2xl border overflow-hidden transition-colors ${
           theme === 'dark' ? 'bg-slate-900/50 border-slate-800' : 'bg-white border-slate-200 shadow-md'
         }`}
       >
@@ -1884,7 +1883,7 @@ export default function PokjaMonitoringPage() {
                           return (
                             <div className="flex flex-col items-center">
                               <span
-                                className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${aType.badgeClass}`}
+                                className={`inline-flex items-center space-x-1 px-2.5 py-1 rounded-full text-[10px] font-semibold border ${aType.badgeClass}`}
                                 title={assignment.purpose || ''}
                               >
                                 <span>{aType.icon}</span>
@@ -1917,7 +1916,7 @@ export default function PokjaMonitoringPage() {
                           return (
                             <div className="flex flex-col items-center gap-1.5">
                               <span
-                                className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${sBadge.badgeClass}`}
+                                className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold border ${sBadge.badgeClass}`}
                               >
                                 {sBadge.label}
                               </span>
@@ -1948,11 +1947,11 @@ export default function PokjaMonitoringPage() {
                         <div className="flex flex-col space-y-3">
                           {/* 1. Surat Tugas */}
                           <div className="flex flex-col space-y-1">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">1. Surat Tugas</span>
+                            <span className="text-[10px] font-bold text-slate-400">1. Surat Tugas</span>
                             <div className="flex items-center space-x-1.5">
                               <button
                                 onClick={() => setPreviewModal({ isOpen: true, type: 'SURAT_TUGAS', assignment, useTteTags: true })}
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-600/15 hover:bg-blue-600 text-blue-400 hover:text-white text-[10px] font-bold border border-blue-500/30 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-600/15 hover:bg-blue-600 text-blue-400 hover:text-white text-[10px] font-bold border border-blue-500/30 transition-colors cursor-pointer"
                                 title="Pratinjau"
                               >
                                 <Eye className="w-3 h-3" /> <span>Preview</span>
@@ -1960,7 +1959,7 @@ export default function PokjaMonitoringPage() {
                               <a
                                 href={`/api/pokja/monitoring/${assignment.id}/download-docx?type=tugas&tte=true`}
                                 download
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-600 text-blue-400 hover:text-white text-[10px] font-bold border border-blue-500/20 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-600 text-blue-400 hover:text-white text-[10px] font-bold border border-blue-500/20 transition-colors cursor-pointer"
                                 title="Unduh DOCX"
                               >
                                 <Download className="w-3 h-3" /> <span>DOCX</span>
@@ -1976,7 +1975,7 @@ export default function PokjaMonitoringPage() {
                                       subtitle: `Petugas: ${assignment.teacher?.name || 'Guru'}`,
                                     })
                                   }
-                                  className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-600 text-emerald-400 hover:text-white text-[10px] font-bold border border-emerald-500/30 transition-all cursor-pointer"
+                                  className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-emerald-500/15 hover:bg-emerald-600 text-emerald-400 hover:text-white text-[10px] font-bold border border-emerald-500/30 transition-colors cursor-pointer"
                                   title="Lihat PDF TTE Resmi"
                                 >
                                   <ShieldCheck className="w-3 h-3" /> <span>Hasil TTE</span>
@@ -1987,11 +1986,11 @@ export default function PokjaMonitoringPage() {
 
                           {/* 2. SPPD */}
                           <div className="flex flex-col space-y-1">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">2. SPPD</span>
+                            <span className="text-[10px] font-bold text-slate-400">2. SPPD</span>
                             <div className="flex items-center space-x-1.5">
                               <button
                                 onClick={() => setPreviewModal({ isOpen: true, type: 'SPPD', assignment, useTteTags: true })}
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-purple-600/15 hover:bg-purple-600 text-purple-400 hover:text-white text-[10px] font-bold border border-purple-500/30 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-purple-600/15 hover:bg-purple-600 text-purple-400 hover:text-white text-[10px] font-bold border border-purple-500/30 transition-colors cursor-pointer"
                                 title="Pratinjau"
                               >
                                 <Eye className="w-3 h-3" /> <span>Preview</span>
@@ -1999,7 +1998,7 @@ export default function PokjaMonitoringPage() {
                               <a
                                 href={`/api/pokja/monitoring/${assignment.id}/download-docx?type=sppd&tte=true`}
                                 download
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-600 text-purple-400 hover:text-white text-[10px] font-bold border border-purple-500/20 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-purple-500/10 hover:bg-purple-600 text-purple-400 hover:text-white text-[10px] font-bold border border-purple-500/20 transition-colors cursor-pointer"
                                 title="Unduh DOCX"
                               >
                                 <Download className="w-3 h-3" /> <span>DOCX</span>
@@ -2015,7 +2014,7 @@ export default function PokjaMonitoringPage() {
                                       subtitle: `Petugas: ${assignment.teacher?.name || 'Guru'}`,
                                     })
                                   }
-                                  className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-600 text-teal-400 hover:text-white text-[10px] font-bold border border-teal-500/30 transition-all cursor-pointer"
+                                  className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-600 text-teal-400 hover:text-white text-[10px] font-bold border border-teal-500/30 transition-colors cursor-pointer"
                                   title="Lihat PDF TTE Resmi"
                                 >
                                   <ShieldCheck className="w-3 h-3" /> <span>Hasil TTE</span>
@@ -2026,7 +2025,7 @@ export default function PokjaMonitoringPage() {
 
                           {/* 3. Laporan Kunjungan */}
                           <div className="flex flex-col space-y-1">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">3. Laporan Kunjungan</span>
+                            <span className="text-[10px] font-bold text-slate-400">3. Laporan Kunjungan</span>
                             <div className="flex items-center flex-wrap gap-1.5">
                               {/* Tombol Lihat Hasil Scan Unggahan (Jika sudah diunggah) */}
                               {assignment.laporanUrl && (
@@ -2040,7 +2039,7 @@ export default function PokjaMonitoringPage() {
                                       subtitle: `Petugas: ${assignment.teacher?.name || 'Guru'} • Laporan Resmi Telah Diunggah`,
                                     })
                                   }
-                                  className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold shadow-md shadow-emerald-600/30 transition-all cursor-pointer animate-in fade-in"
+                                  className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold shadow-md transition-colors cursor-pointer animate-in fade-in"
                                   title="Buka Dokumen Hasil Scan yang Telah Diunggah"
                                 >
                                   <FileCheck2 className="w-3.5 h-3.5" /> <span>Hasil Scan</span>
@@ -2050,7 +2049,7 @@ export default function PokjaMonitoringPage() {
                               {/* Tombol Format Blanko Cetak A4 */}
                               <button
                                 onClick={() => setPreviewModal({ isOpen: true, type: 'LAPORAN', assignment, useTteTags: false })}
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-600 text-amber-500 hover:text-white text-[10px] font-bold border border-amber-500/30 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-600 text-amber-500 hover:text-white text-[10px] font-bold border border-amber-500/30 transition-colors cursor-pointer"
                                 title="Pratinjau Format Blanko Cetak A4"
                               >
                                 <Eye className="w-3 h-3" /> <span>{assignment.laporanUrl ? "Format A4" : "Preview"}</span>
@@ -2060,7 +2059,7 @@ export default function PokjaMonitoringPage() {
                               <a
                                 href={`/api/pokja/monitoring/${assignment.id}/download-docx?type=laporan&tte=false`}
                                 download
-                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-600 text-amber-500 hover:text-white text-[10px] font-bold border border-amber-500/20 transition-all cursor-pointer"
+                                className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg bg-amber-500/10 hover:bg-amber-600 text-amber-500 hover:text-white text-[10px] font-bold border border-amber-500/20 transition-colors cursor-pointer"
                                 title="Unduh DOCX Format Laporan"
                               >
                                 <Download className="w-3 h-3" /> <span>DOCX</span>
@@ -2070,7 +2069,7 @@ export default function PokjaMonitoringPage() {
 
                           {/* 4. Dokumentasi Foto Kegiatan */}
                           <div className="flex flex-col space-y-1">
-                            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">4. Foto Kegiatan</span>
+                            <span className="text-[10px] font-bold text-slate-400">4. Foto Kegiatan</span>
                             <div className="flex items-center flex-wrap gap-1.5">
                               {(() => {
                                 const rawPhotos = assignment.activityPhotos;
@@ -2100,7 +2099,7 @@ export default function PokjaMonitoringPage() {
                                           uploadingPhoto: false,
                                         });
                                       }}
-                                      className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg text-[10px] font-bold border transition-all cursor-pointer bg-emerald-600/15 hover:bg-emerald-600 text-emerald-400 hover:text-white border-emerald-500/30 shadow-sm"
+                                      className="inline-flex items-center space-x-1 px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer bg-emerald-600/15 hover:bg-emerald-600 text-emerald-400 hover:text-white border-emerald-500/30 shadow-sm"
                                       title="Buka Modal Upload & Atur Keterangan Foto Kegiatan"
                                     >
                                       <Camera className="w-3 h-3" />
@@ -2119,7 +2118,7 @@ export default function PokjaMonitoringPage() {
                                             useTteTags: false,
                                           })
                                         }
-                                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-extrabold shadow-md shadow-indigo-600/30 transition-all cursor-pointer animate-in fade-in"
+                                        className="inline-flex items-center space-x-1 px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[10px] font-semibold shadow-md transition-colors cursor-pointer animate-in fade-in"
                                         title="Cetak Dokumentasi Kegiatan (Format F4, Maks 2 Foto/Halaman)"
                                       >
                                         <Printer className="w-3 h-3" />
@@ -2149,7 +2148,7 @@ export default function PokjaMonitoringPage() {
                                             activeIndex: 0,
                                           })
                                         }
-                                        className="inline-flex items-center space-x-1 px-1.5 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-600 text-teal-400 hover:text-white text-[10px] font-bold border border-teal-500/20 transition-all cursor-pointer"
+                                        className="inline-flex items-center space-x-1 px-1.5 py-1 rounded-lg bg-teal-500/10 hover:bg-teal-600 text-teal-400 hover:text-white text-[10px] font-bold border border-teal-500/20 transition-colors cursor-pointer"
                                         title="Lihat Galeri Foto Kegiatan"
                                       >
                                         <ImageIcon className="w-3 h-3" />
@@ -2187,7 +2186,7 @@ export default function PokjaMonitoringPage() {
                                 uploadingPhoto: false,
                               });
                             }}
-                            className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-all cursor-pointer shadow-sm border border-slate-200 dark:border-slate-700"
+                            className="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer shadow-sm border border-slate-200 dark:border-slate-700"
                             title="Unggah Dokumen & Foto Kegiatan"
                           >
                             <Upload className="w-4 h-4" />
@@ -2204,7 +2203,7 @@ export default function PokjaMonitoringPage() {
                                   subtitle: `Petugas: ${assignment.teacher?.name || 'Guru'}`,
                                 })
                               }
-                              className="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-600 text-emerald-400 hover:text-white transition-all cursor-pointer shadow-sm border border-emerald-500/30"
+                              className="p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-600 text-emerald-400 hover:text-white transition-colors cursor-pointer shadow-sm border border-emerald-500/30"
                               title="Buka Dokumen Hasil Scan (Unggahan)"
                             >
                               <FileCheck2 className="w-4 h-4" />
@@ -2234,7 +2233,7 @@ export default function PokjaMonitoringPage() {
                                   }
                                 } catch(e) {}
                               }}
-                              className="p-2 rounded-xl bg-blue-500/10 hover:bg-blue-600 text-blue-500 hover:text-white transition-all cursor-pointer"
+                              className="p-2 rounded-xl bg-blue-500/10 hover:bg-blue-600 text-blue-500 hover:text-white transition-colors cursor-pointer"
                               title="Minta TTE"
                             >
                               <FileSignature className="w-3.5 h-3.5" />
@@ -2244,14 +2243,14 @@ export default function PokjaMonitoringPage() {
 
                           <button
                             onClick={() => handleOpenEditModal(assignment)}
-                            className="p-2 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white transition-all cursor-pointer"
+                            className="p-2 rounded-xl bg-slate-800 hover:bg-indigo-600 text-slate-300 hover:text-white transition-colors cursor-pointer"
                             title="Ubah Rincian Jadwal"
                           >
                             <Edit3 className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={() => setDeleteTarget(assignment)}
-                            className="p-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white transition-all cursor-pointer"
+                            className="p-2 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white transition-colors cursor-pointer"
                             title="Hapus Jadwal"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -2273,7 +2272,7 @@ export default function PokjaMonitoringPage() {
       {showFormModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
           <div
-            className={`w-full max-w-3xl max-h-[92vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+            className={`w-full max-w-3xl max-h-[92vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -2303,7 +2302,7 @@ export default function PokjaMonitoringPage() {
               <button
                 type="button"
                 onClick={() => setShowFormModal(false)}
-                className="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-all cursor-pointer"
+                className="p-2 rounded-xl hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -2315,7 +2314,7 @@ export default function PokjaMonitoringPage() {
               {isCustomDuty && (
                 <div className="p-4 rounded-2xl border border-purple-500/30 bg-purple-500/5 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-wider text-purple-400 flex items-center space-x-2">
+                    <label className="text-xs font-bold text-purple-400 flex items-center space-x-2">
                       <FileText className="w-4 h-4" />
                       <span>Kepentingan / Keperluan Penugasan <span className="text-rose-500">*</span></span>
                     </label>
@@ -2346,7 +2345,7 @@ export default function PokjaMonitoringPage() {
                         key={item}
                         type="button"
                         onClick={() => setFormPurpose(`Melaksanakan kegiatan ${item}`)}
-                        className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-purple-500/10 hover:bg-purple-500/25 text-purple-300 border border-purple-500/20 transition-all cursor-pointer"
+                        className="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-purple-500/10 hover:bg-purple-500/25 text-purple-300 border border-purple-500/20 transition-colors cursor-pointer"
                       >
                         + {item}
                       </button>
@@ -2358,7 +2357,7 @@ export default function PokjaMonitoringPage() {
               {/* BARIS PILIHAN TEMPAT / INSTANSI TUJUAN */}
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <label className="text-xs font-bold text-slate-400">
                     Tempat / Instansi Tujuan <span className="text-rose-500">*</span>
                   </label>
                   {/* Toggle Pilihan Tujuan: Mitra Industri vs Ketik Manual */}
@@ -2375,7 +2374,7 @@ export default function PokjaMonitoringPage() {
                           }
                         }
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                         destinationMode === 'SELECT'
                           ? 'bg-indigo-600 text-white shadow-md'
                           : 'text-slate-400 hover:text-white'
@@ -2392,7 +2391,7 @@ export default function PokjaMonitoringPage() {
                           setManualDestinationAddress(formIndustryAddress);
                         }
                       }}
-                      className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                      className={`px-3 py-1.5 rounded-lg transition-colors cursor-pointer ${
                         destinationMode === 'MANUAL'
                           ? 'bg-purple-600 text-white shadow-md'
                           : 'text-slate-400 hover:text-white'
@@ -2407,7 +2406,7 @@ export default function PokjaMonitoringPage() {
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {/* Kolom Kiri: Dropdown Pilih Industri Mitra Utama */}
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <label className="text-xs font-bold text-slate-400">
                         Industri Mitra Tujuan Utama (DUDI) <span className="text-rose-500">*</span>
                       </label>
                       <select
@@ -2432,7 +2431,7 @@ export default function PokjaMonitoringPage() {
                     {/* Kolom Kanan: Alamat Industri Langsung Muncul di Sebelahnya */}
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <label className="text-xs font-bold text-slate-400">
                           Alamat Industri Tujuan
                         </label>
                         <span className="text-[10px] text-indigo-400 font-semibold bg-indigo-500/10 px-2 py-0.5 rounded-full">
@@ -2457,7 +2456,7 @@ export default function PokjaMonitoringPage() {
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3 p-4 rounded-2xl border border-purple-500/30 bg-purple-500/5">
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-purple-400">
+                      <label className="text-xs font-bold text-purple-400">
                         Nama Tempat / Instansi / Lembaga Tujuan <span className="text-rose-500">*</span>
                       </label>
                       <input
@@ -2479,7 +2478,7 @@ export default function PokjaMonitoringPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-xs font-bold uppercase tracking-wider text-purple-400">
+                      <label className="text-xs font-bold text-purple-400">
                         Alamat / Kota Tempat Tujuan
                       </label>
                       <input
@@ -2507,7 +2506,7 @@ export default function PokjaMonitoringPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center space-x-2">
                       <Building className="w-4 h-4 text-indigo-400" />
-                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                      <span className="text-xs font-bold text-indigo-400">
                         Industri Tambahan / Rute Sekaligus ({targetIndustries.length})
                       </span>
                     </div>
@@ -2531,7 +2530,7 @@ export default function PokjaMonitoringPage() {
                       <button
                         type="button"
                         onClick={handleAddCustomTargetIndustry}
-                        className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                        className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Ketik Manual</span>
@@ -2572,7 +2571,7 @@ export default function PokjaMonitoringPage() {
                           <button
                             type="button"
                             onClick={() => handleRemoveTargetIndustry(idx)}
-                            className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white transition-all cursor-pointer self-end sm:self-center"
+                            className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white transition-colors cursor-pointer self-end sm:self-center"
                             title="Hapus Industri Rute"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
@@ -2588,7 +2587,7 @@ export default function PokjaMonitoringPage() {
               <div className="space-y-1.5">
                 <div className="flex flex-col sm:flex-row items-stretch sm:items-end gap-2.5">
                   <div className="flex-1 space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <label className="text-xs font-bold text-slate-400">
                       Guru Petugas Utama Monitoring <span className="text-rose-500">*</span>
                     </label>
                     <select
@@ -2611,7 +2610,7 @@ export default function PokjaMonitoringPage() {
                   </div>
 
                   <div className="w-full sm:w-56 space-y-1.5">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                    <label className="text-xs font-bold text-slate-400 flex items-center justify-between">
                       <span>Pangkat / Golongan</span>
                       <span className="text-[10px] font-normal text-indigo-400">(Muncul di SPPD)</span>
                     </label>
@@ -2643,7 +2642,7 @@ export default function PokjaMonitoringPage() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center space-x-2">
                     <Users className="w-4 h-4 text-emerald-400" />
-                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    <span className="text-xs font-bold text-emerald-400">
                       Guru Pendamping / Anggota Rombongan ({companions.length})
                     </span>
                   </div>
@@ -2669,7 +2668,7 @@ export default function PokjaMonitoringPage() {
                     <button
                       type="button"
                       onClick={handleAddCompanion}
-                      className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white text-xs font-semibold transition-all cursor-pointer"
+                      className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Ketik Manual</span>
@@ -2744,7 +2743,7 @@ export default function PokjaMonitoringPage() {
                         <button
                           type="button"
                           onClick={() => handleRemoveCompanion(idx)}
-                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white transition-all cursor-pointer self-end sm:self-center"
+                          className="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white transition-colors cursor-pointer self-end sm:self-center"
                           title="Hapus Guru Pendamping"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -2758,7 +2757,7 @@ export default function PokjaMonitoringPage() {
               {/* BARIS 4: TANGGAL MONITORING & TANGGAL HARUS KEMBALI */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <label className="text-xs font-bold text-slate-400">
                     Tanggal Pelaksanaan / Berangkat <span className="text-rose-500">*</span>
                   </label>
                   <input
@@ -2778,7 +2777,7 @@ export default function PokjaMonitoringPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  <label className="text-xs font-bold text-slate-400">
                     Tanggal Harus Kembali (SPPD)
                   </label>
                   <input
@@ -2809,7 +2808,7 @@ export default function PokjaMonitoringPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <label className="text-xs font-bold text-slate-400">
                       Nomor Surat Tugas
                     </label>
                     <span className="text-[10px] text-blue-400 font-mono">TTE: {'${nomor_naskah}'}</span>
@@ -2827,7 +2826,7 @@ export default function PokjaMonitoringPage() {
 
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    <label className="text-xs font-bold text-slate-400">
                       Nomor SPPD
                     </label>
                     <span className="text-[10px] text-blue-400 font-mono">TTE: {'${nomor_naskah}'}</span>
@@ -2849,7 +2848,7 @@ export default function PokjaMonitoringPage() {
                 {!isCustomDuty && (
                   <div className="space-y-1.5 sm:col-span-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-wider">Maksud Perjalanan Dinas</label>
+                      <label className="text-xs font-bold text-slate-400">Maksud Perjalanan Dinas</label>
                       <button
                         type="button"
                         onClick={() => setIsCustomDuty(true)}
@@ -2878,7 +2877,7 @@ export default function PokjaMonitoringPage() {
                 )}
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Alat Angkut</label>
+                  <label className="text-xs font-bold text-slate-400">Alat Angkut</label>
                   <select
                     value={formTransportType}
                     onChange={(e) => setFormTransportType(e.target.value)}
@@ -2895,7 +2894,7 @@ export default function PokjaMonitoringPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Instansi Pembebanan</label>
+                  <label className="text-xs font-bold text-slate-400">Instansi Pembebanan</label>
                   <input
                     type="text"
                     value={formBudgetSource}
@@ -2907,7 +2906,7 @@ export default function PokjaMonitoringPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Akun Anggaran</label>
+                  <label className="text-xs font-bold text-slate-400">Akun Anggaran</label>
                   <input
                     type="text"
                     value={formBudgetAccount}
@@ -2922,7 +2921,7 @@ export default function PokjaMonitoringPage() {
               {/* BARIS 7: STATUS & CATATAN */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Status Penugasan</label>
+                  <label className="text-xs font-bold text-slate-400">Status Penugasan</label>
                   <select
                     value={formStatus}
                     onChange={(e) => setFormStatus(e.target.value)}
@@ -2937,7 +2936,7 @@ export default function PokjaMonitoringPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">Catatan Lain-Lain</label>
+                  <label className="text-xs font-bold text-slate-400">Catatan Lain-Lain</label>
                   <input
                     type="text"
                     placeholder="Contoh: Bawa instrumen penilaian / format monitoring"
@@ -2955,17 +2954,17 @@ export default function PokjaMonitoringPage() {
                 <button
                   type="button"
                   onClick={() => setShowFormModal(false)}
-                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`inline-flex items-center space-x-2 px-6 py-2.5 rounded-xl text-white text-xs font-bold shadow-lg transition-all cursor-pointer ${
+                  className={`inline-flex items-center space-x-2 px-6 py-2.5 rounded-xl text-white text-xs font-bold shadow-sm transition-colors cursor-pointer ${
                     isCustomDuty
-                      ? 'bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-purple-600/30'
-                      : 'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-600/30'
+                      ? 'bg-blue-600 hover:bg-blue-700'
+                      : 'bg-indigo-600 hover:bg-indigo-500'
                   }`}
                 >
                   {submitting ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
@@ -2994,7 +2993,7 @@ export default function PokjaMonitoringPage() {
           onClick={() => setPreviewModal((prev) => ({ ...prev, isOpen: false }))}
         >
           <div
-            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -3042,7 +3041,7 @@ export default function PokjaMonitoringPage() {
                         useTteTags: !prev.useTteTags,
                       }))
                     }
-                    className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                    className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                       previewModal.useTteTags
                         ? 'bg-blue-600/20 text-blue-400 border-blue-500/30 shadow-inner'
                         : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -3060,7 +3059,7 @@ export default function PokjaMonitoringPage() {
                   onClick={() =>
                     handlePrintDocument(previewModal.type, previewModal.assignment!, previewModal.useTteTags)
                   }
-                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>{previewModal.type === 'FOTO_DOKUMENTASI' ? 'Cetak F4 (Folio)' : 'Cetak A4'}</span>
@@ -3077,7 +3076,7 @@ export default function PokjaMonitoringPage() {
                         : 'laporan'
                     }&tte=${previewModal.useTteTags}`}
                     download
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                     title="Unduh berkas resmi Microsoft Word (.docx)"
                   >
                     <Download className="w-4 h-4" />
@@ -3091,7 +3090,7 @@ export default function PokjaMonitoringPage() {
                   onClick={() =>
                     handleOpenInNewTab(previewModal.type, previewModal.assignment!, previewModal.useTteTags)
                   }
-                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+                  className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
                   title="Buka di Tab Baru"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -3101,7 +3100,7 @@ export default function PokjaMonitoringPage() {
                 <button
                   type="button"
                   onClick={() => setPreviewModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-all cursor-pointer shadow-sm ml-1"
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-colors cursor-pointer shadow-sm ml-1"
                   title="Tutup Pratinjau (Esc)"
                 >
                   <X className="w-4 h-4" />
@@ -3115,7 +3114,7 @@ export default function PokjaMonitoringPage() {
               <iframe
                 title="Document Preview"
                 srcDoc={previewHtml}
-                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-2xl border border-slate-300 dark:border-slate-800"
+                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-sm border border-slate-300 dark:border-slate-800"
               />
             </div>
 
@@ -3135,7 +3134,7 @@ export default function PokjaMonitoringPage() {
                   onClick={() =>
                     handlePrintDocument(previewModal.type, previewModal.assignment!, previewModal.useTteTags)
                   }
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white text-xs font-semibold border border-indigo-500/30 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white text-xs font-semibold border border-indigo-500/30 transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>{previewModal.type === 'FOTO_DOKUMENTASI' ? 'Cetak F4 (Folio)' : 'Cetak A4'}</span>
@@ -3150,7 +3149,7 @@ export default function PokjaMonitoringPage() {
                         : 'laporan'
                     }&tte=${previewModal.useTteTags}`}
                     download
-                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs font-semibold border border-blue-500/30 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600/20 hover:bg-blue-600 text-blue-300 hover:text-white text-xs font-semibold border border-blue-500/30 transition-colors cursor-pointer"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>Unduh DOCX</span>
@@ -3159,7 +3158,7 @@ export default function PokjaMonitoringPage() {
                 <button
                   type="button"
                   onClick={() => setPreviewModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-md shadow-rose-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                   <span>Tutup</span>
@@ -3176,7 +3175,7 @@ export default function PokjaMonitoringPage() {
       {deleteTarget && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
           <div
-            className={`w-full max-w-md p-6 rounded-3xl border shadow-2xl space-y-4 ${
+            className={`w-full max-w-md p-6 rounded-2xl border shadow-sm space-y-4 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -3205,7 +3204,7 @@ export default function PokjaMonitoringPage() {
                 type="button"
                 onClick={handleConfirmDelete}
                 disabled={isDeleting}
-                className="inline-flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-lg shadow-rose-600/30 cursor-pointer"
+                className="inline-flex items-center space-x-1.5 px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow-sm cursor-pointer"
               >
                 {isDeleting ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                 <span>Ya, Hapus</span>
@@ -3218,7 +3217,7 @@ export default function PokjaMonitoringPage() {
         {/* MODAL UNGGAH HASIL KUNJUNGAN & FOTO DOKUMENTASI */}
         {uploadModal.isOpen && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-            <div className={`w-full max-w-lg rounded-3xl border shadow-2xl p-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+            <div className={`w-full max-w-lg rounded-2xl border shadow-sm p-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
               <div className="flex items-center justify-between mb-5">
                 <div className="flex items-center space-x-3">
                   <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-500">
@@ -3231,7 +3230,7 @@ export default function PokjaMonitoringPage() {
                 </div>
                 <button
                   onClick={() => !uploadModal.uploading && !uploadModal.uploadingPhoto && setUploadModal(prev => ({ ...prev, isOpen: false }))}
-                  className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 transition-all cursor-pointer"
+                  className="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -3256,7 +3255,7 @@ export default function PokjaMonitoringPage() {
                             subtitle: `Petugas: ${uploadModal.teacherName} • Berkas Tersimpan`,
                           })
                         }
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-[11px] font-bold border border-indigo-500/30 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white text-[11px] font-bold border border-indigo-500/30 transition-colors cursor-pointer"
                         title="Lihat Berkas Hasil Scan"
                       >
                         <Eye className="w-3.5 h-3.5" />
@@ -3265,7 +3264,7 @@ export default function PokjaMonitoringPage() {
                     )}
                   </div>
 
-                  <label className="cursor-pointer flex flex-col items-center justify-center w-full py-4 px-3 border-2 border-dashed rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all">
+                  <label className="cursor-pointer flex flex-col items-center justify-center w-full py-4 px-3 border-2 border-dashed rounded-xl border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/40 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
                     <Upload className={`w-6 h-6 mb-1.5 ${uploadModal.uploading ? 'text-indigo-400 animate-bounce' : 'text-slate-400'}`} />
                     <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 text-center">
                       {uploadModal.uploading ? 'Sedang mengunggah...' : uploadModal.laporanUrl ? 'Ganti Berkas Laporan (PDF)' : 'Unggah Berkas Laporan (PDF/Scan)'}
@@ -3332,7 +3331,7 @@ export default function PokjaMonitoringPage() {
                                   <img
                                     src={getSafeFileUrl(photoUrl)}
                                     alt={`Foto Kegiatan ${slotIndex + 1}`}
-                                    className="w-full h-full object-cover cursor-pointer transition-transform group-hover:scale-105"
+                                    className="w-full h-full object-cover cursor-pointer transition-transform group-"
                                     onClick={() =>
                                       setGalleryModal({
                                         isOpen: true,
@@ -3346,7 +3345,7 @@ export default function PokjaMonitoringPage() {
                                     type="button"
                                     onClick={() => handleDeletePhoto(photoUrl)}
                                     disabled={uploadModal.uploadingPhoto}
-                                    className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-rose-600/90 text-white hover:bg-rose-600 transition-all cursor-pointer opacity-90 group-hover:opacity-100 shadow"
+                                    className="absolute top-1.5 right-1.5 p-1 rounded-lg bg-rose-600/90 text-white hover:bg-rose-600 transition-colors cursor-pointer opacity-90 group-hover:opacity-100 shadow"
                                     title="Hapus foto ini"
                                   >
                                     <Trash2 className="w-3.5 h-3.5" />
@@ -3397,7 +3396,7 @@ export default function PokjaMonitoringPage() {
                                           type="button"
                                           onClick={() => handleSavePhotoCaption(photoUrl, editCaptionValue)}
                                           disabled={savingCaption}
-                                          className="px-2.5 py-1 text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-all cursor-pointer"
+                                          className="px-2.5 py-1 text-[10px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg transition-colors cursor-pointer"
                                         >
                                           {savingCaption ? 'Menyimpan...' : 'Simpan'}
                                         </button>
@@ -3498,7 +3497,7 @@ export default function PokjaMonitoringPage() {
 
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
                             {/* Tombol 1: Pilih & Crop Foto dengan Rasio F4 (4:3) */}
-                            <label className="cursor-pointer flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 text-xs font-bold transition-all shadow-sm">
+                            <label className="cursor-pointer flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-indigo-500/40 bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 text-xs font-bold transition-colors shadow-sm">
                               <Crop className="w-4 h-4" />
                               <span>+ Pilih & Crop Foto (Aspek Rasio F4)</span>
                               <input
@@ -3528,7 +3527,7 @@ export default function PokjaMonitoringPage() {
                             </label>
 
                             {/* Tombol 2: Upload Langsung (Multi Foto) */}
-                            <label className="cursor-pointer flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-dashed border-emerald-500/40 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 text-xs font-bold transition-all">
+                            <label className="cursor-pointer flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-dashed border-emerald-500/40 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-500 text-xs font-bold transition-colors">
                               <Camera className={`w-4 h-4 ${uploadModal.uploadingPhoto ? 'animate-bounce' : ''}`} />
                               <span>{uploadModal.uploadingPhoto ? 'Mengunggah...' : '+ Upload Langsung (Bisa >1 Foto)'}</span>
                               <input
@@ -3564,7 +3563,7 @@ export default function PokjaMonitoringPage() {
                           });
                         }
                       }}
-                      className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/30 transition-all cursor-pointer"
+                      className="inline-flex items-center space-x-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                       title="Cetak Dokumentasi Foto Kegiatan (Format F4)"
                     >
                       <Printer className="w-4 h-4" />
@@ -3575,7 +3574,7 @@ export default function PokjaMonitoringPage() {
                 <button
                   type="button"
                   onClick={() => setUploadModal(prev => ({ ...prev, isOpen: false }))}
-                  className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-all cursor-pointer"
+                  className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold transition-colors cursor-pointer"
                 >
                   Selesai / Tutup
                 </button>
@@ -3605,7 +3604,7 @@ export default function PokjaMonitoringPage() {
                   </div>
                   <button
                     onClick={() => setGalleryModal(prev => ({ ...prev, isOpen: false }))}
-                    className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-all"
+                    className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white cursor-pointer transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -3633,7 +3632,7 @@ export default function PokjaMonitoringPage() {
                             activeIndex: (prev.activeIndex - 1 + prev.photos.length) % prev.photos.length,
                           }))
                         }
-                        className="absolute left-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer transition-all border border-white/20"
+                        className="absolute left-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer transition-colors border border-white/20"
                         title="Sebelumnya"
                       >
                         <ChevronLeft className="w-5 h-5" />
@@ -3645,7 +3644,7 @@ export default function PokjaMonitoringPage() {
                             activeIndex: (prev.activeIndex + 1) % prev.photos.length,
                           }))
                         }
-                        className="absolute right-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer transition-all border border-white/20"
+                        className="absolute right-3 p-2 rounded-full bg-black/60 hover:bg-black/80 text-white cursor-pointer transition-colors border border-white/20"
                         title="Selanjutnya"
                       >
                         <ChevronRight className="w-5 h-5" />
@@ -3662,7 +3661,7 @@ export default function PokjaMonitoringPage() {
                         <button
                           key={idx}
                           onClick={() => setGalleryModal(prev => ({ ...prev, activeIndex: idx }))}
-                          className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition-all cursor-pointer ${
+                          className={`shrink-0 w-14 h-10 rounded-lg overflow-hidden border-2 transition-colors cursor-pointer ${
                             galleryModal.activeIndex === idx ? 'border-indigo-500 scale-105' : 'border-transparent opacity-60 hover:opacity-100'
                           }`}
                         >
@@ -3684,7 +3683,7 @@ export default function PokjaMonitoringPage() {
             onClick={() => setDocViewerModal((prev) => ({ ...prev, isOpen: false }))}
           >
             <div
-              className={`w-full max-w-5xl h-[94vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+              className={`w-full max-w-5xl h-[94vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
                 theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
               }`}
               onClick={(e) => e.stopPropagation()}
@@ -3698,7 +3697,7 @@ export default function PokjaMonitoringPage() {
                   <div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                       <span>{docViewerModal.title}</span>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                         Dokumen Hasil Scan
                       </span>
                     </h3>
@@ -3712,7 +3711,7 @@ export default function PokjaMonitoringPage() {
                   <a
                     href={getSafeFileUrl(docViewerModal.url)}
                     download
-                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                    className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                     title="Unduh Berkas Scan"
                   >
                     <Download className="w-4 h-4" />
@@ -3722,7 +3721,7 @@ export default function PokjaMonitoringPage() {
                     href={getSafeFileUrl(docViewerModal.url)}
                     target="_blank"
                     rel="noreferrer"
-                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+                    className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors cursor-pointer"
                     title="Buka di Tab Baru"
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -3730,7 +3729,7 @@ export default function PokjaMonitoringPage() {
                   <button
                     type="button"
                     onClick={() => setDocViewerModal((prev) => ({ ...prev, isOpen: false }))}
-                    className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-all cursor-pointer shadow-sm ml-1"
+                    className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-colors cursor-pointer shadow-sm ml-1"
                     title="Tutup (Esc)"
                   >
                     <X className="w-4 h-4" />
@@ -3749,12 +3748,12 @@ export default function PokjaMonitoringPage() {
                   <img
                     src={getSafeFileUrl(docViewerModal.url)}
                     alt="Dokumen Hasil Scan"
-                    className="max-h-full max-w-full object-contain rounded-2xl shadow-2xl border border-slate-700"
+                    className="max-h-full max-w-full object-contain rounded-2xl shadow-sm border border-slate-700"
                   />
                 ) : (
                   <iframe
                     src={getSafeFileUrl(docViewerModal.url)}
-                    className="w-full h-full rounded-2xl bg-white shadow-2xl border border-slate-700"
+                    className="w-full h-full rounded-2xl bg-white shadow-sm border border-slate-700"
                     title="Pratinjau Dokumen PDF"
                   />
                 )}

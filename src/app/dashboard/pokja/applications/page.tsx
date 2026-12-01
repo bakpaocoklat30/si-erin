@@ -110,7 +110,7 @@ export default function PokjaApplicationsPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -118,7 +118,7 @@ export default function PokjaApplicationsPage() {
             <UserCheck className="w-4 h-4" />
             <span>Verifikasi Pengajuan PKL</span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Manajemen Pengajuan Siswa</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Manajemen Pengajuan Siswa</h1>
           <p className="text-sm text-slate-400">Setujui atau tolak permohonan penempatan tempat Prakerin peserta didik.</p>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function PokjaApplicationsPage() {
       </div>
 
       {/* TABLE */}
-      <div className={`rounded-2xl border overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xl'}`}>
+      <div className={`rounded-2xl border overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-4">
             <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
@@ -164,7 +164,7 @@ export default function PokjaApplicationsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
+              <thead className={`text-xs ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
                 <tr>
                   <th className="px-6 py-4 font-bold">No</th>
                   <th className="px-6 py-4 font-bold">Nama Siswa & Kelas</th>
@@ -182,7 +182,7 @@ export default function PokjaApplicationsPage() {
                     app.nis?.includes(search)
                   )
                   .map((app: any, idx: number) => (
-                    <tr key={app.id || idx} className={`transition-all ${theme === 'dark' ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50'}`}>
+                    <tr key={app.id || idx} className={`transition-colors ${theme === 'dark' ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50'}`}>
                       <td className="px-6 py-4 text-slate-500 font-medium">{idx + 1}</td>
                       <td className="px-6 py-4">
                         <p className="font-bold">{app.studentName}</p>
@@ -196,7 +196,7 @@ export default function PokjaApplicationsPage() {
                         {app.createdAt || '2026-06-01'}
                       </td>
                       <td className="px-6 py-4 text-center">
-                        <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                        <span className={`px-3 py-1 rounded-full text-[10px] font-bold ${
                           app.status === 'DISETUJUI' || app.status === 'PEMBUATAN_SURAT' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' :
                           app.status === 'DITOLAK' || app.status === 'DITOLAK_INDUSTRI' ? 'bg-red-500/10 text-red-500 border border-red-500/20' :
                           'bg-amber-500/10 text-amber-500 border border-amber-500/20'
@@ -215,7 +215,7 @@ export default function PokjaApplicationsPage() {
                             <button
                               type="button"
                               onClick={() => handleVerify(app.id, 'PEMBUATAN_SURAT')}
-                              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all shadow-sm cursor-pointer inline-flex items-center space-x-1"
+                              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors shadow-sm cursor-pointer inline-flex items-center space-x-1"
                             >
                               <CheckCircle2 className="w-3.5 h-3.5" />
                               <span>Setujui</span>
@@ -223,7 +223,7 @@ export default function PokjaApplicationsPage() {
                             <button
                               type="button"
                               onClick={() => handleVerify(app.id, 'DITOLAK_INDUSTRI')}
-                              className="px-3 py-1.5 rounded-xl bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 text-xs font-bold transition-all cursor-pointer inline-flex items-center space-x-1"
+                              className="px-3 py-1.5 rounded-xl bg-red-600/10 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/30 text-xs font-bold transition-colors cursor-pointer inline-flex items-center space-x-1"
                             >
                               <XCircle className="w-3.5 h-3.5" />
                               <span>Tolak</span>

@@ -108,22 +108,22 @@ function CustomDatePicker({ value, onChange, placeholder }: { value: string; onC
       </div>
 
       {isOpen && (
-        <div className="absolute z-[999999] mt-2 p-4 w-72 rounded-2xl shadow-2xl border bg-slate-900 border-slate-700 text-slate-100 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute z-[999999] mt-2 p-4 w-72 rounded-2xl shadow-sm border bg-slate-900 border-slate-700 text-slate-100 animate-in fade-in zoom-in-95 duration-150">
           <div className="flex items-center justify-between mb-4">
             <button
               type="button"
               onClick={handlePrevMonth}
-              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition-all cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+            <span className="text-xs font-bold text-indigo-400">
               {monthNames[month]} {year}
             </span>
             <button
               type="button"
               onClick={handleNextMonth}
-              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition-all cursor-pointer"
+              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300 transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -155,9 +155,9 @@ function CustomDatePicker({ value, onChange, placeholder }: { value: string; onC
                   key={day}
                   type="button"
                   onClick={() => handleSelectDay(day)}
-                  className={`py-2 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`py-2 rounded-xl font-bold transition-colors cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30'
+                      ? 'bg-indigo-600 text-white shadow-sm'
                       : 'hover:bg-slate-800 text-slate-200'
                   }`}
                 >
@@ -511,7 +511,7 @@ export default function PokjaPeriodsPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -520,7 +520,7 @@ export default function PokjaPeriodsPage() {
               Pengaturan Akademik
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Pengaturan Periode & Kuota Industri</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Pengaturan Periode & Kuota Industri</h1>
           <p className="text-sm text-slate-400">Atur jadwal pelaksanaan Prakerin serta tentukan kuota penempatan per industri untuk setiap periode.</p>
         </div>
 
@@ -530,7 +530,7 @@ export default function PokjaPeriodsPage() {
             setFormData({ id: '', name: '', startDate: '', endDate: '', isActive: true, activeIndustries: [] });
             setShowAddModal(true);
           }}
-          className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer shrink-0"
+          className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Periode Baru</span>
@@ -552,7 +552,7 @@ export default function PokjaPeriodsPage() {
       )}
 
       {/* TABLE SECTION */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
         <div>
           <h3 className="text-lg font-bold flex items-center space-x-2">
             <Calendar className="w-5 h-5 text-indigo-500" />
@@ -568,7 +568,7 @@ export default function PokjaPeriodsPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
+              <thead className={`text-xs ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
                 <tr>
                   <th className="p-4">Nama Periode</th>
                   <th className="p-4">Tanggal Mulai</th>
@@ -599,13 +599,13 @@ export default function PokjaPeriodsPage() {
                         title="Klik untuk mengubah status aktif / non-aktif"
                       >
                         <span
-                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
+                          className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
                             p.isActive ? 'translate-x-5' : 'translate-x-0'
                           }`}
                         />
                       </button>
                       <div className="mt-1">
-                        <span className={`text-[10px] font-extrabold uppercase tracking-wider ${
+                        <span className={`text-[10px] font-semibold ${
                           p.isActive ? 'text-emerald-500' : 'text-slate-400'
                         }`}>
                           {p.isActive ? 'Aktif' : 'Non-Aktif'}
@@ -616,7 +616,7 @@ export default function PokjaPeriodsPage() {
                       <button
                         type="button"
                         onClick={() => openExportModal(p)}
-                        className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-500 dark:text-amber-400 font-bold transition-all inline-flex items-center space-x-1 cursor-pointer shadow-sm"
+                        className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-500 dark:text-amber-400 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer shadow-sm"
                         title="Ekspor CSV Industri yang Ditempati Siswa PKL pada Periode Ini"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -625,7 +625,7 @@ export default function PokjaPeriodsPage() {
                       <button
                         type="button"
                         onClick={() => openEditModal(p)}
-                        className="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500 hover:text-white text-indigo-400 font-bold transition-all inline-flex items-center space-x-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500 hover:text-white text-indigo-400 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer"
                         title="Edit Nama & Tanggal Periode"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -634,7 +634,7 @@ export default function PokjaPeriodsPage() {
                       <button
                         type="button"
                         onClick={() => openManageIndustryModal(p)}
-                        className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-white text-emerald-400 font-bold transition-all inline-flex items-center space-x-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-white text-emerald-400 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer"
                         title="Atur Industri Aktif & Kuota"
                       >
                         <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -643,7 +643,7 @@ export default function PokjaPeriodsPage() {
                       <button
                         type="button"
                         onClick={() => handleDeletePeriod(p.id, p.name)}
-                        className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 font-bold transition-all inline-flex items-center space-x-1 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer"
                         title="Hapus Periode"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
@@ -661,13 +661,13 @@ export default function PokjaPeriodsPage() {
       {/* 🛑 MODAL KELOLA INDUSTRI & KUOTA (DENGAN TOMBOL CARI MERAH & REALTIME FILTER) */}
       {showManageIndustryModal && activePeriodForIndustry && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-2xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 max-h-[92vh] overflow-y-auto ${
+          <div className={`w-full max-w-2xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-5 max-h-[92vh] overflow-y-auto ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Konfigurasi Penempatan</span>
-                <h3 className="text-base font-extrabold">Kelola Industri & Kuota — {activePeriodForIndustry.name}</h3>
+                <span className="text-[10px] font-bold text-indigo-400">Konfigurasi Penempatan</span>
+                <h3 className="text-base font-semibold">Kelola Industri & Kuota — {activePeriodForIndustry.name}</h3>
               </div>
               <button onClick={() => setShowManageIndustryModal(false)} className="text-slate-400 hover:text-red-500 cursor-pointer">
                 <X className="w-5 h-5" />
@@ -690,7 +690,7 @@ export default function PokjaPeriodsPage() {
                         setAppliedSearchTerm(e.target.value); // Realtime instant search
                       }}
                       placeholder="Ketik nama industri, bidang usaha, atau alamat..."
-                      className={`w-full pl-10 pr-9 py-2.5 rounded-2xl border text-xs outline-none font-semibold transition-all ${
+                      className={`w-full pl-10 pr-9 py-2.5 rounded-2xl border text-xs outline-none font-semibold transition-colors ${
                         theme === 'dark'
                           ? 'bg-slate-950 border-slate-700 text-white focus:border-rose-500'
                           : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-rose-600'
@@ -710,7 +710,7 @@ export default function PokjaPeriodsPage() {
                   {/* 🔴 TOMBOL CARI DIWARNA MERAH (MENCOLOK & MUDAH DILIHAT POKJA) */}
                   <button
                     type="submit"
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-extrabold text-xs shadow-lg shadow-rose-600/30 flex items-center justify-center space-x-2 transition-all cursor-pointer shrink-0"
+                    className="w-full sm:w-auto px-5 py-2.5 rounded-2xl bg-rose-600 hover:bg-rose-500 active:bg-rose-700 text-white font-semibold text-xs shadow-sm flex items-center justify-center space-x-2 transition-colors cursor-pointer shrink-0"
                   >
                     <Search className="w-4 h-4" />
                     <span>Cari Industri</span>
@@ -728,7 +728,7 @@ export default function PokjaPeriodsPage() {
                     <button
                       type="button"
                       onClick={() => setFilterSelectionState('all')}
-                      className={`px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-xl font-bold transition-colors cursor-pointer ${
                         filterSelectionState === 'all'
                           ? 'bg-rose-600 text-white shadow-sm'
                           : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -739,7 +739,7 @@ export default function PokjaPeriodsPage() {
                     <button
                       type="button"
                       onClick={() => setFilterSelectionState('selected')}
-                      className={`px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-xl font-bold transition-colors cursor-pointer ${
                         filterSelectionState === 'selected'
                           ? 'bg-emerald-600 text-white shadow-sm'
                           : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -750,7 +750,7 @@ export default function PokjaPeriodsPage() {
                     <button
                       type="button"
                       onClick={() => setFilterSelectionState('unselected')}
-                      className={`px-3 py-1 rounded-xl font-bold transition-all cursor-pointer ${
+                      className={`px-3 py-1 rounded-xl font-bold transition-colors cursor-pointer ${
                         filterSelectionState === 'unselected'
                           ? 'bg-slate-700 text-white shadow-sm'
                           : 'bg-slate-800 text-slate-400 hover:text-white'
@@ -789,7 +789,7 @@ export default function PokjaPeriodsPage() {
                       <div 
                         key={ind.id} 
                         onClick={() => handleToggleIndustry(ind.id)}
-                        className={`p-3.5 rounded-2xl border transition-all space-y-2 cursor-pointer ${
+                        className={`p-3.5 rounded-2xl border transition-colors space-y-2 cursor-pointer ${
                           isSelected 
                             ? 'bg-indigo-600/10 border-indigo-500/40 text-white shadow-md' 
                             : 'border-slate-800/40 opacity-70 hover:opacity-100 hover:bg-slate-800/20'
@@ -802,7 +802,7 @@ export default function PokjaPeriodsPage() {
                               <span>{ind.name}</span>
                             </span>
                             {ind.sector && (
-                              <span className="text-[10px] text-indigo-400 font-extrabold uppercase tracking-wider block pl-6">
+                              <span className="text-[10px] text-indigo-400 font-semibold block pl-6">
                                 {ind.sector}
                               </span>
                             )}
@@ -861,7 +861,7 @@ export default function PokjaPeriodsPage() {
                 type="button"
                 onClick={handleSavePeriodIndustries}
                 disabled={submitting}
-                className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-colors shadow-md cursor-pointer disabled:opacity-50"
               >
                 {submitting ? 'Menyimpan...' : 'Simpan Pengaturan Industri'}
               </button>
@@ -873,7 +873,7 @@ export default function PokjaPeriodsPage() {
       {/* MODAL TAMBAH PERIODE */}
       {showAddModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${
+          <div className={`w-full max-w-lg border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -888,7 +888,7 @@ export default function PokjaPeriodsPage() {
 
             <form onSubmit={handleAddPeriod} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Periode</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nama Periode</label>
                 <input
                   type="text"
                   required
@@ -903,7 +903,7 @@ export default function PokjaPeriodsPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Tanggal Mulai (Pop-up)</label>
+                  <label className="block font-semibold text-slate-400 mb-1">Tanggal Mulai (Pop-up)</label>
                   <CustomDatePicker
                     value={formData.startDate}
                     onChange={(dateStr) => setFormData({ ...formData, startDate: dateStr })}
@@ -911,7 +911,7 @@ export default function PokjaPeriodsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Tanggal Selesai (Pop-up)</label>
+                  <label className="block font-semibold text-slate-400 mb-1">Tanggal Selesai (Pop-up)</label>
                   <CustomDatePicker
                     value={formData.endDate}
                     onChange={(dateStr) => setFormData({ ...formData, endDate: dateStr })}
@@ -944,7 +944,7 @@ export default function PokjaPeriodsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-colors shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan Periode'}
                 </button>
@@ -957,7 +957,7 @@ export default function PokjaPeriodsPage() {
       {/* MODAL EDIT PERIODE (NAMA & TANGGAL) */}
       {showEditModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${
+          <div className={`w-full max-w-lg border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -972,7 +972,7 @@ export default function PokjaPeriodsPage() {
 
             <form onSubmit={handleUpdatePeriod} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Periode</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nama Periode</label>
                 <input
                   type="text"
                   required
@@ -986,7 +986,7 @@ export default function PokjaPeriodsPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Tanggal Mulai (Pop-up)</label>
+                  <label className="block font-semibold text-slate-400 mb-1">Tanggal Mulai (Pop-up)</label>
                   <CustomDatePicker
                     value={formData.startDate}
                     onChange={(dateStr) => setFormData({ ...formData, startDate: dateStr })}
@@ -994,7 +994,7 @@ export default function PokjaPeriodsPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Tanggal Selesai (Pop-up)</label>
+                  <label className="block font-semibold text-slate-400 mb-1">Tanggal Selesai (Pop-up)</label>
                   <CustomDatePicker
                     value={formData.endDate}
                     onChange={(dateStr) => setFormData({ ...formData, endDate: dateStr })}
@@ -1027,7 +1027,7 @@ export default function PokjaPeriodsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-colors shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
@@ -1040,7 +1040,7 @@ export default function PokjaPeriodsPage() {
       {/* 📊 MODAL EKSPOR CSV INDUSTRI PER PERIODE & PER JURUSAN POKJA */}
       {showExportModal && activeExportPeriod && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto ${
+          <div className={`w-full max-w-xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[90vh] overflow-y-auto ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -1049,8 +1049,8 @@ export default function PokjaPeriodsPage() {
                   <FileSpreadsheet className="w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-amber-500">Ekspor Data Penempatan</span>
-                  <h3 className="text-base font-extrabold">Ekspor Industri PKL — {activeExportPeriod.name}</h3>
+                  <span className="text-[10px] font-bold text-amber-500">Ekspor Data Penempatan</span>
+                  <h3 className="text-base font-semibold">Ekspor Industri PKL — {activeExportPeriod.name}</h3>
                 </div>
               </div>
               <button 
@@ -1094,7 +1094,7 @@ export default function PokjaPeriodsPage() {
               ) : (
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-300 uppercase tracking-wider text-[10px]">
+                    <span className="font-bold text-slate-300 text-[10px]">
                       Pilih Jurusan Pokja untuk Ekspor:
                     </span>
                     <span className="text-[10px] text-slate-400 font-mono">
@@ -1106,12 +1106,12 @@ export default function PokjaPeriodsPage() {
                     {exportSummary.departments.map((dept: any) => (
                       <div 
                         key={dept.name}
-                        className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                        className={`p-4 rounded-2xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                           theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
                         }`}
                       >
                         <div className="space-y-1">
-                          <span className="font-extrabold text-sm block text-slate-100">
+                          <span className="font-semibold text-sm block text-slate-100">
                             Pokja {dept.name}
                           </span>
                           <div className="flex flex-wrap items-center gap-2 text-[10px]">
@@ -1129,7 +1129,7 @@ export default function PokjaPeriodsPage() {
                           type="button"
                           onClick={() => handleDownloadXlsx(dept.name)}
                           disabled={downloadingDept === dept.name}
-                          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-xs shadow-lg shadow-amber-500/25 flex items-center justify-center space-x-1.5 transition-all cursor-pointer disabled:opacity-50 shrink-0"
+                          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-semibold text-xs shadow-sm flex items-center justify-center space-x-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                         >
                           {downloadingDept === dept.name ? (
                             <>
@@ -1153,7 +1153,7 @@ export default function PokjaPeriodsPage() {
               <div className={`p-4 rounded-2xl border text-[11px] space-y-1.5 ${
                 theme === 'dark' ? 'bg-slate-950/40 border-slate-800/80 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
               }`}>
-                <span className="font-bold text-slate-300 block text-[10px] uppercase tracking-wider">
+                <span className="font-bold text-slate-300 block text-[10px]">
                   Urutan 15 Kolom Excel (.xlsx) Standar:
                 </span>
                 <p className="font-mono text-[10px] leading-relaxed text-slate-400">
@@ -1166,7 +1166,7 @@ export default function PokjaPeriodsPage() {
               <button
                 type="button"
                 onClick={() => setShowExportModal(false)}
-                className={`px-6 py-2.5 rounded-xl font-bold border cursor-pointer text-xs transition-all ${
+                className={`px-6 py-2.5 rounded-xl font-bold border cursor-pointer text-xs transition-colors ${
                   theme === 'dark' ? 'border-slate-800 text-slate-400 hover:bg-slate-800 hover:text-white' : 'border-slate-300 text-slate-600 hover:bg-slate-100'
                 }`}
               >

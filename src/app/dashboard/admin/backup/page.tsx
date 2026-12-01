@@ -270,15 +270,14 @@ export default function AdminBackupPage() {
     <div className="space-y-6">
       
       {/* TOP HEADER BANNER SECTION */}
-      <div className="bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
           <div className="space-y-2">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-semibold">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Full-Schema Disaster Recovery Engine</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
               Pencadangan & Pemulihan (Backup & Restore)
             </h1>
             <p className="text-indigo-200 text-xs sm:text-sm max-w-xl leading-relaxed">
@@ -290,7 +289,7 @@ export default function AdminBackupPage() {
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={() => setShowSettingsModal(true)}
-              className="px-5 py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs uppercase tracking-wider flex items-center space-x-2 transition-all cursor-pointer shadow-lg active:scale-95"
+              className="px-5 py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-200 font-bold text-xs flex items-center space-x-2 transition-colors cursor-pointer shadow-sm active:scale-95"
             >
               <Settings className="w-4 h-4 text-indigo-400" />
               <span>Atur Kredensial</span>
@@ -299,10 +298,10 @@ export default function AdminBackupPage() {
             <button
               onClick={handleCreateBackup}
               disabled={isBackingUp}
-              className={`px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl flex items-center justify-center space-x-3 transition-all cursor-pointer ${
+              className={`px-6 py-4 rounded-2xl font-semibold text-xs shadow-sm flex items-center justify-center space-x-3 transition-colors cursor-pointer ${
                 isBackingUp
                   ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
-                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/30 hover:scale-105 active:scale-95'
+                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 active:scale-95'
               }`}
             >
               {isBackingUp ? (
@@ -322,7 +321,7 @@ export default function AdminBackupPage() {
       </div>
 
       {/* BANNER STATUS KREDENSIAL GDRIVE */}
-      <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center justify-between gap-4 transition-all ${
+      <div className={`p-4 rounded-2xl border text-xs font-bold flex items-center justify-between gap-4 transition-colors ${
         isCredentialReady 
           ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400' 
           : 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
@@ -342,7 +341,7 @@ export default function AdminBackupPage() {
 
         <button
           onClick={() => setShowSettingsModal(true)}
-          className="px-3.5 py-1.5 rounded-xl border border-current hover:opacity-80 transition-opacity text-[11px] font-extrabold uppercase tracking-wider cursor-pointer shrink-0"
+          className="px-3.5 py-1.5 rounded-xl border border-current hover:opacity-80 transition-opacity text-[11px] font-semibold cursor-pointer shrink-0"
         >
           {isCredentialReady ? 'Ubah' : 'Atur Sekarang'}
         </button>
@@ -350,7 +349,7 @@ export default function AdminBackupPage() {
 
       
       {/* AUTO BACKUP SETTINGS */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-sm">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-start space-x-4">
             <div className="p-3 bg-indigo-50 dark:bg-indigo-500/10 rounded-2xl text-indigo-500 shrink-0">
@@ -418,14 +417,14 @@ export default function AdminBackupPage() {
 
       {/* LAST BACKUP SYNC BREAKDOWN CARD */}
       {lastBackupResult && (
-        <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-white space-y-4 animate-fade-in shadow-xl">
+        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-white space-y-4 animate-fade-in shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
             <div className="flex items-center space-x-3">
               <div className="p-2.5 bg-emerald-500/20 text-emerald-400 rounded-xl">
                 <CheckCircle2 className="w-5 h-5" />
               </div>
               <div>
-                <h3 className="text-sm font-black">Rincian Hasil Sinkronisasi Dokumen Google Drive</h3>
+                <h3 className="text-sm font-semibold">Rincian Hasil Sinkronisasi Dokumen Google Drive</h3>
                 <p className="text-xs text-slate-400">Status berkas di folder Google Drive dan data di database SI-ERIN</p>
               </div>
             </div>
@@ -439,8 +438,8 @@ export default function AdminBackupPage() {
 
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 text-xs">
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Surat Pengajuan</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Surat Pengajuan</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.placementsWithSuratTugas || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalPlacements || 0} DUDI</span>
               </span>
@@ -448,8 +447,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Surat Balasan</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Surat Balasan</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.placementsWithSuratBalasan || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalPlacements || 0} DUDI</span>
               </span>
@@ -457,8 +456,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">CV Siswa</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">CV Siswa</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.studentsWithCv || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalStudents || 0} Siswa</span>
               </span>
@@ -466,8 +465,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Kartu BPJS TK</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Kartu BPJS TK</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.studentsWithBpjs || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalStudents || 0} Siswa</span>
               </span>
@@ -475,8 +474,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Surat Tugas & SPPD</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Surat Tugas & SPPD</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {(lastBackupResult.stats?.assignmentsWithTugas || 0) + (lastBackupResult.stats?.assignmentsWithSppd || 0)}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalAssignments || 0} Tugas</span>
               </span>
@@ -484,8 +483,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Scan Lap. Hasil</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Scan Lap. Hasil</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.assignmentsWithLaporan || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalAssignments || 0} Tugas</span>
               </span>
@@ -493,8 +492,8 @@ export default function AdminBackupPage() {
             </div>
 
             <div className="bg-slate-950 p-3.5 rounded-2xl border border-slate-800/80">
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Dokumentasi Foto</span>
-              <span className="text-lg font-black text-white mt-1 block">
+              <span className="text-[10px] font-bold text-slate-400 block">Dokumentasi Foto</span>
+              <span className="text-lg font-semibold text-white mt-1 block">
                 {lastBackupResult.stats?.assignmentsWithDokumentasi || 0}
                 <span className="text-xs text-slate-400 font-normal"> / {lastBackupResult.stats?.totalAssignments || 0} Tugas</span>
               </span>
@@ -542,8 +541,8 @@ export default function AdminBackupPage() {
             <Database className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Database Coverage</p>
-            <p className="text-sm font-black text-slate-800 dark:text-slate-100">Full-Schema Prisma PostgreSQL</p>
+            <p className="text-[10px] font-semibold text-slate-400">Database Coverage</p>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">Full-Schema Prisma PostgreSQL</p>
           </div>
         </div>
 
@@ -552,8 +551,8 @@ export default function AdminBackupPage() {
             <HardDrive className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Folder Storage Terproteksi</p>
-            <p className="text-sm font-black text-slate-800 dark:text-slate-100">public/uploads (.zip)</p>
+            <p className="text-[10px] font-semibold text-slate-400">Folder Storage Terproteksi</p>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">public/uploads (.zip)</p>
           </div>
         </div>
 
@@ -562,8 +561,8 @@ export default function AdminBackupPage() {
             <FileArchive className="w-6 h-6" />
           </div>
           <div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Arsip Google Drive</p>
-            <p className="text-sm font-black text-slate-800 dark:text-slate-100">{backups.length} File Tersimpan</p>
+            <p className="text-[10px] font-semibold text-slate-400">Total Arsip Google Drive</p>
+            <p className="text-sm font-semibold text-slate-800 dark:text-slate-100">{backups.length} File Tersimpan</p>
           </div>
         </div>
       </div>
@@ -572,7 +571,7 @@ export default function AdminBackupPage() {
       <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm space-y-4">
         <div className="flex items-center space-x-2 border-b border-inherit pb-3">
           <ShieldCheck className="w-5 h-5 text-emerald-500" />
-          <h3 className="text-xs font-black text-slate-800 dark:text-slate-100 uppercase tracking-wider">
+          <h3 className="text-xs font-semibold text-slate-800 dark:text-slate-100">
             Cakupan Proteksi Data SI-ERIN (100% Full-Coverage)
           </h3>
         </div>
@@ -583,7 +582,7 @@ export default function AdminBackupPage() {
               <Check className="w-4 h-4 text-emerald-500 shrink-0" />
               <div className="overflow-hidden">
                 <p className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate">{item.name}</p>
-                <span className="text-[9px] font-extrabold text-indigo-500 dark:text-indigo-400 uppercase tracking-tight">{item.count}</span>
+                <span className="text-[9px] font-semibold text-indigo-500 dark:text-indigo-400 uppercase tracking-tight">{item.count}</span>
               </div>
             </div>
           ))}
@@ -595,12 +594,12 @@ export default function AdminBackupPage() {
         <div className="p-5 border-b border-inherit flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <Clock className="w-4 h-4 text-indigo-500" />
-            <h2 className="text-sm font-black text-slate-800 dark:text-slate-100">Riwayat Berkas Full Backup di Google Drive</h2>
+            <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-100">Riwayat Berkas Full Backup di Google Drive</h2>
           </div>
           <button
             onClick={fetchBackups}
             disabled={loading}
-            className="p-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center space-x-1.5 cursor-pointer"
+            className="p-2 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors flex items-center space-x-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Segarkan</span>
@@ -619,7 +618,7 @@ export default function AdminBackupPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-inherit bg-slate-50 dark:bg-slate-950/50 text-slate-400 uppercase text-[10px] tracking-wider font-extrabold">
+                <tr className="border-b border-inherit bg-slate-50 dark:bg-slate-950/50 text-slate-400 uppercase text-[10px] font-semibold">
                   <th className="p-4">Nama Arsip Backup</th>
                   <th className="p-4">Waktu Dibuat</th>
                   <th className="p-4">Ukuran File</th>
@@ -646,7 +645,7 @@ export default function AdminBackupPage() {
                       <button
                         onClick={() => handleRestoreBackup(file.id, file.name)}
                         disabled={restoringId === file.id || deletingId === file.id}
-                        className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl font-extrabold text-[11px] transition-all cursor-pointer ${
+                        className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl font-semibold text-[11px] transition-colors cursor-pointer ${
                           restoringId === file.id
                             ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
                             : 'bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400'
@@ -660,7 +659,7 @@ export default function AdminBackupPage() {
                         href={file.webViewLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-extrabold text-[11px] transition-all cursor-pointer"
+                        className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-semibold text-[11px] transition-colors cursor-pointer"
                       >
                         <span>Drive</span>
                         <ExternalLink className="w-3 h-3" />
@@ -669,7 +668,7 @@ export default function AdminBackupPage() {
                       <button
                         onClick={() => handleDeleteBackup(file.id, file.name)}
                         disabled={deletingId === file.id || restoringId === file.id}
-                        className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl font-extrabold text-[11px] transition-all cursor-pointer ${
+                        className={`inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl font-semibold text-[11px] transition-colors cursor-pointer ${
                           deletingId === file.id
                             ? 'bg-slate-700 text-slate-400 cursor-not-allowed'
                             : 'bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400'
@@ -691,14 +690,14 @@ export default function AdminBackupPage() {
       {/* MODAL FORM PENGATURAN KREDENSIAL GOOGLE DRIVE */}
       {showSettingsModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in">
-          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl space-y-6">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-sm space-y-6">
             <div className="flex items-center justify-between border-b border-inherit pb-4">
               <div className="flex items-center space-x-3">
                 <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-500">
                   <Key className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-800 dark:text-slate-100">Pengaturan Kredensial Google Drive</h3>
+                  <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Pengaturan Kredensial Google Drive</h3>
                   <p className="text-xs text-slate-400">Konfigurasi Service Account tanpa mengedit file .env di server</p>
                 </div>
               </div>
@@ -713,7 +712,7 @@ export default function AdminBackupPage() {
 
             <form onSubmit={handleSaveCredentials} className="space-y-4 text-xs font-semibold">
               <div>
-                <label className="block uppercase tracking-wider text-slate-400 text-[10px] font-black mb-1">
+                <label className="block text-slate-400 text-[10px] font-semibold mb-1">
                   Google Service Account Client Email <span className="text-rose-500">*</span>
                 </label>
                 <input
@@ -728,7 +727,7 @@ export default function AdminBackupPage() {
 
               <div>
                 <div className="flex items-center justify-between mb-1">
-                  <label className="block uppercase tracking-wider text-slate-400 text-[10px] font-black">
+                  <label className="block text-slate-400 text-[10px] font-semibold">
                     Google Service Account Private Key <span className="text-rose-500">*</span>
                   </label>
                   <button
@@ -751,7 +750,7 @@ export default function AdminBackupPage() {
               </div>
 
               <div>
-                <label className="block uppercase tracking-wider text-slate-400 text-[10px] font-black mb-1">
+                <label className="block text-slate-400 text-[10px] font-semibold mb-1">
                   Folder ID Google Drive (Wajib)
                 </label>
                 <input
@@ -766,7 +765,7 @@ export default function AdminBackupPage() {
               </div>
 
               <div>
-                <label className="block uppercase tracking-wider text-slate-400 text-[10px] font-black mb-1">
+                <label className="block text-slate-400 text-[10px] font-semibold mb-1">
                   Google Workspace User to Impersonate (Opsional - Domain Delegation)
                 </label>
                 <input
@@ -791,7 +790,7 @@ export default function AdminBackupPage() {
                 <button
                   type="submit"
                   disabled={savingSettings}
-                  className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold uppercase tracking-wider transition-all cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {savingSettings ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Simpan Kredensial</span>

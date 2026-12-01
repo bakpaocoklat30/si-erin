@@ -90,7 +90,7 @@ export default function TataUsahaDashboardPage() {
           <ShieldCheck className="w-8 h-8" />
         </div>
         <div>
-          <h1 className="text-2xl font-black tracking-tight">Portal Tata Usaha</h1>
+          <h1 className="text-2xl font-semibold tracking-tight">Portal Tata Usaha</h1>
           <p className="text-sm font-semibold text-slate-500 mt-1">
             Pusat manajemen administrasi dan persuratan PKL
           </p>
@@ -100,15 +100,15 @@ export default function TataUsahaDashboardPage() {
       {/* NOTIFIKASI REQUEST DARI POKJA */}
       <div className="space-y-3">
         {(counts.penerjunan ?? 0) > 0 && (
-          <div className="p-4 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-indigo-500/10 border border-emerald-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm animate-in fade-in duration-500">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-500/15 via-teal-500/10 to-indigo-500/10 border border-emerald-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm animate-in fade-in duration-500">
             <div className="flex items-center space-x-3.5">
-              <div className="p-3 rounded-2xl bg-emerald-500 text-white shadow-lg shadow-emerald-500/30 shrink-0">
+              <div className="p-3 rounded-2xl bg-emerald-500 text-white shadow-sm shrink-0">
                 <Truck className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Request Surat Penerjunan dari Pokja Masuk</span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500 text-white animate-pulse">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500 text-white animate-pulse">
                     {counts.penerjunan} Siswa
                   </span>
                 </h4>
@@ -119,7 +119,7 @@ export default function TataUsahaDashboardPage() {
             </div>
             <Link
               href="/dashboard/persuratan/penerjunan"
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-2xl shadow-md shadow-emerald-600/30 transition-all flex items-center gap-2 shrink-0 cursor-pointer"
+              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-2xl shadow-md transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <span>Buka Surat Penerjunan</span>
               <ChevronRight className="w-4 h-4" />
@@ -128,15 +128,15 @@ export default function TataUsahaDashboardPage() {
         )}
 
         {(counts.penarikan ?? 0) > 0 && (
-          <div className="p-4 rounded-3xl bg-gradient-to-r from-purple-500/15 via-fuchsia-500/10 to-amber-500/10 border border-purple-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm animate-in fade-in duration-500">
+          <div className="p-4 rounded-2xl bg-gradient-to-r from-purple-500/15 via-fuchsia-500/10 to-amber-500/10 border border-purple-500/30 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 shadow-sm animate-in fade-in duration-500">
             <div className="flex items-center space-x-3.5">
-              <div className="p-3 rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-500/30 shrink-0">
+              <div className="p-3 rounded-2xl bg-purple-600 text-white shadow-sm shrink-0">
                 <Award className="w-6 h-6" />
               </div>
               <div>
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>Request Surat Penarikan dari Pokja Masuk</span>
-                  <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-purple-600 text-white animate-pulse">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-purple-600 text-white animate-pulse">
                     {counts.penarikan} Siswa
                   </span>
                 </h4>
@@ -147,7 +147,7 @@ export default function TataUsahaDashboardPage() {
             </div>
             <Link
               href="/dashboard/persuratan/penarikan"
-              className="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-black rounded-2xl shadow-md shadow-purple-600/30 transition-all flex items-center gap-2 shrink-0 cursor-pointer"
+              className="px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold rounded-2xl shadow-md transition-colors flex items-center gap-2 shrink-0 cursor-pointer"
             >
               <span>Buka Surat Penarikan</span>
               <ChevronRight className="w-4 h-4" />
@@ -160,23 +160,23 @@ export default function TataUsahaDashboardPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
         {menuItems.map((item, idx) => (
           <Link href={item.href} key={idx} className="block group">
-            <div className={`relative overflow-hidden rounded-3xl border transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-2xl ${
+            <div className={`relative overflow-hidden rounded-2xl border transition-colors duration-300 transform group-hover:-translate-y-1 group-hover:shadow-sm ${
               theme === 'dark' 
                 ? 'bg-slate-900 border-slate-800 group-hover:border-slate-700' 
                 : 'bg-white border-slate-200 group-hover:border-slate-300'
             }`}>
               
               {/* Background Gradient Decorative */}
-              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.color} opacity-10 rounded-bl-full transform group-hover:scale-110 transition-transform duration-500`} />
+              <div className={`absolute top-0 right-0 w-32 h-32 bg-gradient-to-br ${item.color} opacity-10 rounded-bl-full transform group- transition-transform duration-500`} />
               
               <div className="p-8 flex items-start justify-between">
                 <div className="space-y-4">
                   <div className="flex items-center gap-3">
-                    <div className={`inline-flex p-3 rounded-2xl bg-gradient-to-br ${item.color} shadow-lg`}>
+                    <div className={`inline-flex p-3 rounded-2xl bg-gradient-to-br ${item.color} shadow-sm`}>
                       <item.icon className={`w-7 h-7 ${item.iconColor}`} />
                     </div>
                     {item.badgeCount !== undefined && item.badgeCount > 0 && (
-                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black shadow-md ${
+                      <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold shadow-md ${
                         item.title === 'Surat Penerjunan' 
                           ? 'bg-emerald-500 text-white animate-pulse' 
                           : item.title === 'Surat Penarikan'
@@ -190,7 +190,7 @@ export default function TataUsahaDashboardPage() {
                   </div>
                   
                   <div>
-                    <h3 className="text-lg font-extrabold tracking-tight mb-2 group-hover:text-indigo-500 transition-colors">
+                    <h3 className="text-lg font-semibold tracking-tight mb-2 group-hover:text-indigo-500 transition-colors">
                       {item.title}
                     </h3>
                     <p className="text-sm font-medium text-slate-500 leading-relaxed max-w-xs">
@@ -199,7 +199,7 @@ export default function TataUsahaDashboardPage() {
                   </div>
                 </div>
                 
-                <div className="mt-4 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:bg-indigo-500 group-hover:text-white transition-all duration-300">
+                <div className="mt-4 p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors duration-300">
                   <ChevronRight className="w-5 h-5" />
                 </div>
               </div>
@@ -210,9 +210,9 @@ export default function TataUsahaDashboardPage() {
 
       {/* SETTINGS CARD */}
       <div className="mt-8">
-        <h2 className="text-sm font-black text-slate-400 uppercase tracking-wider mb-4 pl-2">Pengaturan Sistem</h2>
+        <h2 className="text-sm font-semibold text-slate-400 mb-4 pl-2">Pengaturan Sistem</h2>
         <Link href="/dashboard/settings" className="block group">
-          <div className={`flex items-center justify-between p-6 rounded-3xl border transition-all duration-300 ${
+          <div className={`flex items-center justify-between p-6 rounded-2xl border transition-colors duration-300 ${
             theme === 'dark' 
               ? 'bg-slate-900 border-slate-800 hover:bg-slate-800/50' 
               : 'bg-white border-slate-200 hover:bg-slate-50'
@@ -222,7 +222,7 @@ export default function TataUsahaDashboardPage() {
                 <Settings className="w-6 h-6" />
               </div>
               <div>
-                <h3 className="text-base font-extrabold">Ubah Sandi & Pengaturan Akun</h3>
+                <h3 className="text-base font-semibold">Ubah Sandi & Pengaturan Akun</h3>
                 <p className="text-xs font-semibold text-slate-500 mt-1">Sesuaikan profil dan amankan kredensial login Anda.</p>
               </div>
             </div>

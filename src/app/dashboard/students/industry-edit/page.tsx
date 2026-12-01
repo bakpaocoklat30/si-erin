@@ -661,16 +661,16 @@ export default function IndustryEditPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-all ${
-        isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-colors ${
+        isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
       }`}>
         <div className="space-y-2">
-          <span className={`px-3 py-1 rounded-full text-[10px] font-black border uppercase tracking-wider ${
+          <span className={`px-3 py-1 rounded-full text-[10px] font-semibold border ${
             isDark ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20' : 'bg-indigo-50 text-indigo-700 border-indigo-200'
           }`}>
             Lengkapi Identitas Industri
           </span>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight">
             Data Tempat PKL
           </h1>
           <p className={`text-sm font-medium ${isDark ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -694,12 +694,12 @@ export default function IndustryEditPage() {
       )}
 
       {/* FORM DATA */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl transition-all ${
-        isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm transition-colors ${
+        isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
       }`}>
         <div className="flex items-center space-x-3 mb-6 border-b pb-4 border-inherit">
           <Building2 className={`w-6 h-6 ${isDark ? 'text-indigo-400' : 'text-indigo-600'}`} />
-          <h2 className="text-lg font-extrabold">{formData.name || 'Nama Industri'}</h2>
+          <h2 className="text-lg font-semibold">{formData.name || 'Nama Industri'}</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-8">
@@ -785,7 +785,7 @@ export default function IndustryEditPage() {
             {/* DROP DOWN RELASIONAL WILAYAH */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-slate-500 flex items-center justify-between">
                     <span>Provinsi</span>
                     {loadingProvinces && <Loader2 className="w-3 h-3 animate-spin text-indigo-500" />}
                   </label>
@@ -805,7 +805,7 @@ export default function IndustryEditPage() {
                 </div>
                 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-slate-500 flex items-center justify-between">
                     <span>Kabupaten/Kota</span>
                     {loadingRegencies && <Loader2 className="w-3 h-3 animate-spin text-indigo-500" />}
                   </label>
@@ -826,7 +826,7 @@ export default function IndustryEditPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-slate-500 flex items-center justify-between">
                     <span>Kecamatan</span>
                     {loadingDistricts && <Loader2 className="w-3 h-3 animate-spin text-indigo-500" />}
                   </label>
@@ -847,7 +847,7 @@ export default function IndustryEditPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center justify-between">
+                  <label className="text-[11px] font-bold text-slate-500 flex items-center justify-between">
                     <span>Desa/Kelurahan</span>
                     {loadingVillages && <Loader2 className="w-3 h-3 animate-spin text-indigo-500" />}
                   </label>
@@ -918,7 +918,7 @@ export default function IndustryEditPage() {
                   type="button"
                   onClick={handleGetGpsLocation}
                   disabled={gettingGps}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md shadow-indigo-600/20 inline-flex items-center space-x-2 shrink-0 cursor-pointer transition-all"
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold shadow-md inline-flex items-center space-x-2 shrink-0 cursor-pointer transition-colors"
                 >
                   {gettingGps ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5" />}
                   <span>{gettingGps ? 'Mengambil GPS...' : 'Ambil Lokasi GPS Saya'}</span>
@@ -1021,7 +1021,7 @@ export default function IndustryEditPage() {
             <button
               type="submit"
               disabled={saving}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-2xl font-bold flex items-center space-x-2 transition-all shadow-xl shadow-indigo-500/20 disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3 rounded-2xl font-bold flex items-center space-x-2 transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {saving ? (
                 <>

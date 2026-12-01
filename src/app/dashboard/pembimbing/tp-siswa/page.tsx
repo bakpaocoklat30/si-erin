@@ -205,7 +205,7 @@ export default function PembimbingTpSiswaPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Siswa Bimbingan</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
           <BookOpen className="w-7 h-7 text-indigo-500" />
           <span>TP Siswa (Tujuan Pembelajaran)</span>
         </h1>
@@ -231,7 +231,7 @@ export default function PembimbingTpSiswaPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Panel Kiri: Kelompok Per Industri -> Siswa */}
         <div
-          className={`lg:col-span-5 p-5 rounded-3xl border shadow-xl space-y-4 ${
+          className={`lg:col-span-5 p-5 rounded-2xl border shadow-sm space-y-4 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
         >
@@ -302,7 +302,7 @@ export default function PembimbingTpSiswaPage() {
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center space-x-1.5 text-indigo-500">
                         <Building2 className="w-4 h-4 shrink-0" />
-                        <span className="text-xs font-black truncate">{grp.industryName}</span>
+                        <span className="text-xs font-semibold truncate">{grp.industryName}</span>
                       </div>
                       {grp.sector && (
                         <div className="text-[11px] text-slate-400 truncate pl-5">
@@ -310,7 +310,7 @@ export default function PembimbingTpSiswaPage() {
                         </div>
                       )}
                     </div>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-indigo-500/15 text-indigo-500 shrink-0">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-indigo-500/15 text-indigo-500 shrink-0">
                       {grp.students.length} Siswa
                     </span>
                   </div>
@@ -328,16 +328,16 @@ export default function PembimbingTpSiswaPage() {
                           type="button"
                           disabled={!hasPlacement}
                           onClick={() => handleSelectStudent(s, grp.students.length > 1)}
-                          className={`w-full p-2.5 rounded-xl border text-left transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 ${
+                          className={`w-full p-2.5 rounded-xl border text-left transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-between gap-2 ${
                             isSelected
-                              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/20'
+                              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
                               : theme === 'dark'
                               ? 'bg-slate-900/80 border-slate-800 hover:border-slate-600'
                               : 'bg-white border-slate-200 hover:border-indigo-300'
                           }`}
                         >
                           <div className="min-w-0">
-                            <div className="text-xs font-extrabold truncate">{s.name}</div>
+                            <div className="text-xs font-semibold truncate">{s.name}</div>
                             <div
                               className={`text-[10px] ${
                                 isSelected ? 'text-indigo-100' : 'text-slate-400'
@@ -347,7 +347,7 @@ export default function PembimbingTpSiswaPage() {
                             </div>
                           </div>
                           <span
-                            className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${
                               isSelected
                                 ? 'bg-white/20 text-white'
                                 : !hasPlacement
@@ -371,14 +371,14 @@ export default function PembimbingTpSiswaPage() {
 
         {/* Panel Kanan: Editor TP 1 - TP 6 */}
         <div
-          className={`lg:col-span-7 p-6 rounded-3xl border shadow-xl ${
+          className={`lg:col-span-7 p-6 rounded-2xl border shadow-sm ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
         >
           {!selectedStudent ? (
             <div className="h-full min-h-[380px] flex flex-col items-center justify-center text-center space-y-3">
               <Users className="w-10 h-10 text-slate-400" />
-              <h3 className="text-base font-extrabold">Pilih Industri &amp; Siswa Bimbingan</h3>
+              <h3 className="text-base font-semibold">Pilih Industri &amp; Siswa Bimbingan</h3>
               <p className="text-xs text-slate-400 max-w-sm">
                 Klik nama siswa di bawah kelompok industri pada panel sebelah kiri untuk mengisi TP 1 – TP 6.
               </p>
@@ -389,11 +389,11 @@ export default function PembimbingTpSiswaPage() {
               <div className="border-b border-inherit pb-4 space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500 flex items-center space-x-1">
+                    <div className="text-[11px] font-bold text-indigo-500 flex items-center space-x-1">
                       <Building2 className="w-3.5 h-3.5" />
                       <span>{selectedStudent.placement?.industry?.name}</span>
                     </div>
-                    <h2 className="text-lg font-black">{selectedStudent.name}</h2>
+                    <h2 className="text-lg font-semibold">{selectedStudent.name}</h2>
                     <p className="text-xs text-slate-400">
                       NIS {selectedStudent.nis} • {selectedStudent.className}
                     </p>
@@ -480,7 +480,7 @@ export default function PembimbingTpSiswaPage() {
               >
                 <Info className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <div className="font-extrabold">Petunjuk Pengisian TP 1 – TP 6:</div>
+                  <div className="font-semibold">Petunjuk Pengisian TP 1 – TP 6:</div>
                   <p className="leading-relaxed opacity-90">
                     <strong>TP 1 sampai TP 3</strong> sudah terisi secara standar. Untuk{' '}
                     <strong>TP 4, TP 5, dan TP 6</strong>, silakan lengkapi kalimat{' '}
@@ -510,7 +510,7 @@ export default function PembimbingTpSiswaPage() {
                     >
                       <div className="flex items-center justify-between">
                         <span
-                          className={`text-xs font-black ${
+                          className={`text-xs font-semibold ${
                             isStandard ? 'text-slate-500 dark:text-slate-300' : 'text-indigo-500'
                           }`}
                         >
@@ -558,7 +558,7 @@ export default function PembimbingTpSiswaPage() {
                   className="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
                 />
                 <div className="text-xs">
-                  <span className="font-extrabold flex items-center space-x-1.5">
+                  <span className="font-semibold flex items-center space-x-1.5">
                     <CopyCheck className="w-3.5 h-3.5 text-indigo-500" />
                     <span>
                       Terapkan TP 1–6 ini ke seluruh siswa bimbingan di {selectedStudent.placement?.industry?.name}
@@ -574,7 +574,7 @@ export default function PembimbingTpSiswaPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-black shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer"
+                  className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-sm flex items-center space-x-2 cursor-pointer"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>{saving ? 'Menyimpan...' : 'Simpan TP 1–6'}</span>
@@ -589,12 +589,12 @@ export default function PembimbingTpSiswaPage() {
       {previewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
           <div
-            className={`w-full max-w-4xl rounded-3xl overflow-hidden border shadow-2xl ${
+            className={`w-full max-w-4xl rounded-2xl overflow-hidden border shadow-sm ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
             <div className="flex items-center justify-between p-4 border-b border-inherit">
-              <h3 className="text-sm font-extrabold">{previewModal.title}</h3>
+              <h3 className="text-sm font-semibold">{previewModal.title}</h3>
               <div className="flex items-center space-x-2">
                 <a
                   href={previewModal.url}
@@ -644,11 +644,11 @@ export default function PembimbingTpSiswaPage() {
                 return (
                   <div className="space-y-3">
                     <div className="flex items-center justify-between">
-                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                      <h4 className="text-xs font-semibold text-slate-400">
                         Rincian Nilai & Deskripsi Kompetensi Industri
                       </h4>
                       {pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined && (
-                        <span className="px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+                        <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
                           Nilai Akhir: {pl.nilaiAkhirIndustri}
                         </span>
                       )}
@@ -657,7 +657,7 @@ export default function PembimbingTpSiswaPage() {
                       <div className={`overflow-x-auto rounded-2xl border ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
                         <table className="w-full text-left border-collapse text-xs">
                           <thead>
-                            <tr className={`text-[11px] font-black uppercase tracking-wider border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                            <tr className={`text-[11px] font-semibold border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
                               <th className="py-2.5 px-3 w-10 text-center">No.</th>
                               <th className="py-2.5 px-3">Aspek Penilaian Kompetensi</th>
                               <th className="py-2.5 px-3 w-20 text-center">Nilai</th>
@@ -669,7 +669,7 @@ export default function PembimbingTpSiswaPage() {
                               <tr key={idx}>
                                 <td className="py-2.5 px-3 text-center font-bold text-slate-400">{item.no ?? idx + 1}.</td>
                                 <td className="py-2.5 px-3 font-bold">{item.aspect}</td>
-                                <td className="py-2.5 px-3 text-center font-black text-indigo-500">{item.score}</td>
+                                <td className="py-2.5 px-3 text-center font-semibold text-indigo-500">{item.score}</td>
                                 <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300">{item.description || '-'}</td>
                               </tr>
                             ))}

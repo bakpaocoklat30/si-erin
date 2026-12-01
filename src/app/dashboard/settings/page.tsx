@@ -156,7 +156,7 @@ export default function UserSettingsPage() {
     }`}>
 
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="space-y-2">
@@ -164,7 +164,7 @@ export default function UserSettingsPage() {
             <UserCheck className="w-3.5 h-3.5" />
             <span>Manajemen Pengaturan Akun Pengguna</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Pengaturan Profil & Keamanan Akun
           </h1>
           <p className="text-xs text-slate-700 dark:text-slate-400 max-w-2xl font-medium">
@@ -197,22 +197,22 @@ export default function UserSettingsPage() {
       <form onSubmit={handleUpdateProfile} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* KOLOM KIRI: DOKUMEN PROFIL PENGGUNA */}
-        <div className={`lg:col-span-6 p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
-          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-slate-200/50'
+        <div className={`lg:col-span-6 p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
+          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center space-x-3 border-b border-inherit pb-4">
             <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
               <User className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Informasi Pribadi</h3>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Informasi Pribadi</h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Perbarui identitas pengguna yang tersimpan di database.</p>
             </div>
           </div>
 
           <div className="space-y-4 text-xs">
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Username (Fixed Login ID):</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Username (Fixed Login ID):</label>
               <input
                 type="text"
                 disabled
@@ -227,14 +227,14 @@ export default function UserSettingsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Nama Lengkap Pengguna: *</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Nama Lengkap Pengguna: *</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Masukkan Nama Lengkap Anda"
-                className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-all ${
+                className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-colors ${
                   theme === 'dark'
                     ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-indigo-500'
                     : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -243,7 +243,7 @@ export default function UserSettingsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Nomor WhatsApp / Telepon:</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Nomor WhatsApp / Telepon:</label>
               <div className="relative">
                 <Phone className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -251,7 +251,7 @@ export default function UserSettingsPage() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="081234567890"
-                  className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+                  className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                     theme === 'dark'
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-indigo-500'
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -262,7 +262,7 @@ export default function UserSettingsPage() {
 
             {department && (
               <div className="space-y-1.5">
-                <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Jurusan Naungan:</label>
+                <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Jurusan Naungan:</label>
                 <div className="flex items-center space-x-2 px-4 py-3 rounded-2xl bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20 font-bold">
                   <Building className="w-4 h-4 shrink-0" />
                   <span>{department}</span>
@@ -273,22 +273,22 @@ export default function UserSettingsPage() {
         </div>
 
         {/* KOLOM KANAN: KEAMANAN KATA SANDI */}
-        <div className={`lg:col-span-6 p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
-          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-slate-200/50'
+        <div className={`lg:col-span-6 p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
+          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center space-x-3 border-b border-inherit pb-4">
             <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
               <KeyRound className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Ganti Kata Sandi</h3>
+              <h3 className="text-base font-semibold text-slate-900 dark:text-white">Ganti Kata Sandi</h3>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">Kosongkan bagian ini jika tidak ingin mengubah password.</p>
             </div>
           </div>
 
           <div className="space-y-4 text-xs">
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Password Saat Ini:</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Password Saat Ini:</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -296,7 +296,7 @@ export default function UserSettingsPage() {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder="Password lama Anda"
-                  className={`w-full pl-10 pr-10 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+                  className={`w-full pl-10 pr-10 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                     theme === 'dark'
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-amber-500'
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-amber-600 shadow-sm'
@@ -313,7 +313,7 @@ export default function UserSettingsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Password Baru:</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Password Baru:</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -321,7 +321,7 @@ export default function UserSettingsPage() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Minimal 6 Karakter"
-                  className={`w-full pl-10 pr-10 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+                  className={`w-full pl-10 pr-10 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                     theme === 'dark'
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-amber-500'
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-amber-600 shadow-sm'
@@ -338,7 +338,7 @@ export default function UserSettingsPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase">Konfirmasi Password Baru:</label>
+              <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase">Konfirmasi Password Baru:</label>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
@@ -346,7 +346,7 @@ export default function UserSettingsPage() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Ulangi password baru"
-                  className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+                  className={`w-full pl-10 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
                     theme === 'dark'
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-amber-500'
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-amber-600 shadow-sm'
@@ -360,7 +360,7 @@ export default function UserSettingsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-2xl text-xs font-black transition-all shadow-xl shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer disabled:opacity-50"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-3.5 rounded-2xl text-xs font-semibold transition-colors shadow-sm flex items-center space-x-2 cursor-pointer disabled:opacity-50"
             >
               {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
               <span>Simpan Perubahan Profil</span>

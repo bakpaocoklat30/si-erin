@@ -251,13 +251,13 @@ export default function AdminManageUsersPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* HEADER SECTION */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
         <div className="space-y-2">
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
             <Users className="w-4 h-4" />
             <span>Manajemen Sistem</span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Kelola Akun Pengguna</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Kelola Akun Pengguna</h1>
           <p className="text-sm text-slate-500">Atur hak akses, tentukan jurusan penugasan Pokja/Tata Usaha, dan kelola seluruh user sistem.</p>
         </div>
         
@@ -265,7 +265,7 @@ export default function AdminManageUsersPage() {
         <div className="flex flex-wrap items-center gap-3">
           <Link
             href="/dashboard/admin/teachers/import"
-            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
             <UploadCloud className="w-4 h-4" />
             <span>Import Guru & Pokja</span>
@@ -275,7 +275,7 @@ export default function AdminManageUsersPage() {
               setFormData({ id: '', name: '', username: '', role: 'SISWA', phone: '', department: '', className: '', password: '', nip: '', rank: '', jobTitle: '' });
               setShowAddModal(true);
             }}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Pengguna Baru</span>
@@ -353,14 +353,14 @@ export default function AdminManageUsersPage() {
 
       {/* BULK ACTION FLOATING BAR (Jika ada yang dicentang) */}
       {selectedIds.length > 0 && (
-        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex items-center justify-between shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex items-center justify-between shadow-sm animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center space-x-3 text-sm font-bold">
             <CheckSquare className="w-5 h-5" />
             <span>{selectedIds.length} pengguna dipilih pada halaman ini</span>
           </div>
           <button
             onClick={handleBulkDelete}
-            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider shadow-md transition-all flex items-center space-x-2 cursor-pointer"
+            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-colors flex items-center space-x-2 cursor-pointer"
           >
             <Trash2 className="w-4 h-4" />
             <span>Hapus Terpilih ({selectedIds.length})</span>
@@ -369,7 +369,7 @@ export default function AdminManageUsersPage() {
       )}
 
       {/* TABLE LIST USERS */}
-      <div className={`rounded-2xl border overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xl'}`}>
+      <div className={`rounded-2xl border overflow-hidden ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
         {loading ? (
           <div className="py-20 flex flex-col items-center justify-center space-y-4">
             <div className="w-8 h-8 border-4 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
@@ -383,7 +383,7 @@ export default function AdminManageUsersPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
+              <thead className={`text-xs ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
                 <tr>
                   <th className="px-4 py-4 w-10 text-center">
                     <input 
@@ -405,7 +405,7 @@ export default function AdminManageUsersPage() {
                   const absoluteIndex = (currentPage - 1) * itemsPerPage + idx + 1;
                   const isSelected = selectedIds.includes(user.id);
                   return (
-                    <tr key={user.id} className={`transition-all ${isSelected ? (theme === 'dark' ? 'bg-indigo-950/30' : 'bg-indigo-50/60') : (theme === 'dark' ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50')}`}>
+                    <tr key={user.id} className={`transition-colors ${isSelected ? (theme === 'dark' ? 'bg-indigo-950/30' : 'bg-indigo-50/60') : (theme === 'dark' ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50')}`}>
                       <td className="px-4 py-4 text-center">
                         <input 
                           type="checkbox"
@@ -424,7 +424,7 @@ export default function AdminManageUsersPage() {
                       <td className="px-6 py-4 font-mono text-xs">{user.username}</td>
                       <td className="px-6 py-4 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider inline-block ${
+                          <span className={`px-3 py-1 rounded-full text-[10px] font-bold inline-block ${
                             user.role === 'ADMIN' ? 'bg-purple-500/10 text-purple-500 border border-purple-500/20' : 
                             user.role === 'POKJA' ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 
                             user.role === 'TATA_USAHA' || user.role === 'TU' ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20' :
@@ -455,7 +455,7 @@ export default function AdminManageUsersPage() {
                       <td className="px-6 py-4 text-right space-x-2 whitespace-nowrap">
                         <button
                           onClick={() => { setActiveUser(user); setShowDetailModal(true); }}
-                          className="p-2 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white transition-all cursor-pointer shadow-sm inline-flex items-center"
+                          className="p-2 rounded-xl bg-blue-500/10 text-blue-500 hover:bg-blue-500 hover:text-white transition-colors cursor-pointer shadow-sm inline-flex items-center"
                           title="Lihat Detail Profil"
                         >
                           <Eye className="w-4 h-4" />
@@ -463,21 +463,21 @@ export default function AdminManageUsersPage() {
                         {user.id !== session?.user?.id && (
                           <button
                             onClick={() => handleImpersonate(user)}
-                            className="p-2 rounded-xl bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white transition-all cursor-pointer shadow-sm inline-flex items-center"
+                            className="p-2 rounded-xl bg-amber-500/10 text-amber-500 hover:bg-amber-500 hover:text-white transition-colors cursor-pointer shadow-sm inline-flex items-center"
                             title="Tukar Akses (Login Sebagai)"
                           >
                             <UserCircle className="w-4 h-4" />
                           </button>
                         )}
                         <button onClick={() => openEditModal(user)}
-                          className="p-2 rounded-xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all cursor-pointer shadow-sm inline-flex items-center"
+                          className="p-2 rounded-xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-colors cursor-pointer shadow-sm inline-flex items-center"
                           title="Edit Data Pengguna"
                         >
                           <Edit3 className="w-4 h-4" />
                         </button>
                         <button
                           onClick={() => handleDelete(user.id, user.name)}
-                          className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all cursor-pointer shadow-sm inline-flex items-center"
+                          className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors cursor-pointer shadow-sm inline-flex items-center"
                           title="Hapus Pengguna"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -502,7 +502,7 @@ export default function AdminManageUsersPage() {
               <button
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center space-x-1"
+                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center space-x-1"
               >
                 <ChevronLeft className="w-4 h-4" />
                 <span>Sebelumnya</span>
@@ -515,7 +515,7 @@ export default function AdminManageUsersPage() {
               <button
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer flex items-center space-x-1"
+                className="p-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer flex items-center space-x-1"
               >
                 <span>Berikutnya</span>
                 <ChevronRight className="w-4 h-4" />
@@ -528,7 +528,7 @@ export default function AdminManageUsersPage() {
       {/* MODAL 1: LIHAT DETAIL PENGGUNA */}
       {showDetailModal && activeUser && (
         <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <h3 className="text-lg font-bold flex items-center space-x-2">
                 <UserCircle className="w-5 h-5 text-indigo-500" />
@@ -570,7 +570,7 @@ export default function AdminManageUsersPage() {
                 <span className="font-medium">{activeUser.phone || 'Belum diatur'}</span>
               </div>
             </div>
-            <button onClick={() => setShowDetailModal(false)} className="w-full bg-slate-800 text-white hover:bg-slate-700 py-3 rounded-xl font-bold transition-all cursor-pointer">
+            <button onClick={() => setShowDetailModal(false)} className="w-full bg-slate-800 text-white hover:bg-slate-700 py-3 rounded-xl font-bold transition-colors cursor-pointer">
               Tutup Jendela
             </button>
           </div>
@@ -580,7 +580,7 @@ export default function AdminManageUsersPage() {
       {/* MODAL 2: EDIT DATA PENGGUNA */}
       {showEditModal && (
         <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[90vh] overflow-y-auto ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <h3 className="text-lg font-bold flex items-center space-x-2">
                 <Edit3 className="w-5 h-5 text-indigo-500" />
@@ -646,7 +646,7 @@ export default function AdminManageUsersPage() {
                 <input type="password" placeholder="Kosongkan jika tidak ingin ganti" value={formData.password} onChange={(e) => setFormData({...formData, password: e.target.value})} className={`w-full p-3 rounded-xl border text-sm outline-none ${theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} />
               </div>
               <div className="pt-2">
-                <button type="submit" disabled={submitting} className="w-full bg-indigo-600 text-white hover:bg-indigo-500 py-3 rounded-xl font-bold transition-all disabled:opacity-50 cursor-pointer shadow-md shadow-indigo-600/30">
+                <button type="submit" disabled={submitting} className="w-full bg-indigo-600 text-white hover:bg-indigo-500 py-3 rounded-xl font-bold transition-colors disabled:opacity-50 cursor-pointer shadow-md">
                   {submitting ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
               </div>
@@ -658,7 +658,7 @@ export default function AdminManageUsersPage() {
       {/* MODAL 3: TAMBAH PENGGUNA BARU */}
       {showAddModal && (
         <div className="fixed inset-0 z-[999999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 max-h-[90vh] overflow-y-auto ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <h3 className="text-lg font-bold flex items-center space-x-2">
                 <Plus className="w-5 h-5 text-indigo-500" />
@@ -767,7 +767,7 @@ export default function AdminManageUsersPage() {
                 <input required type="password" placeholder="Masukkan password kuat" value={formData.password} onChange={(e) => setFormData({...formData, password: e.target.value})} className={`w-full p-3 rounded-xl border text-sm outline-none ${theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'}`} />
               </div>
               <div className="pt-2">
-                <button type="submit" disabled={submitting} className="w-full bg-indigo-600 text-white hover:bg-indigo-500 py-3 rounded-xl font-bold transition-all disabled:opacity-50 cursor-pointer shadow-md shadow-indigo-600/30">
+                <button type="submit" disabled={submitting} className="w-full bg-indigo-600 text-white hover:bg-indigo-500 py-3 rounded-xl font-bold transition-colors disabled:opacity-50 cursor-pointer shadow-md">
                   {submitting ? 'Menyimpan...' : 'Simpan Pengguna Baru'}
                 </button>
               </div>

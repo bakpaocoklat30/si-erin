@@ -68,8 +68,8 @@ export default function DashboardLayout({
     return (
       <div className={`min-h-screen flex items-center justify-center ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
         <div className="flex flex-col items-center space-y-3">
-          <div className="w-8 h-8 border-3 border-indigo-500 border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-xs font-semibold tracking-wider uppercase text-slate-400">Memverifikasi Sesi Keamanan...</p>
+          <div className="w-6 h-6 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">Memverifikasi sesi</p>
         </div>
       </div>
     );
@@ -84,11 +84,11 @@ export default function DashboardLayout({
   const isPrintPage = pathname?.includes('/print');
   
   if (isPrintPage) {
-    return <div className={`min-h-screen transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>{children}</div>;
+    return <div className={`min-h-screen transition-colors duration-200 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>{children}</div>;
   }
 
   return (
-    <div className={`min-h-screen flex transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+    <div className={`min-h-screen flex transition-colors duration-200 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* Sidebar Component */}
       <Sidebar 
@@ -99,32 +99,33 @@ export default function DashboardLayout({
       />
 
       {/* Main Content Wrapper dengan margin responsif */}
-      <div className={`flex-1 flex flex-col transition-all duration-300 ${
-        isCollapsed ? 'lg:pl-20' : 'lg:pl-72'
+      <div className={`flex-1 flex flex-col min-w-0 transition-[padding] duration-200 ${
+        isCollapsed ? 'lg:pl-20' : 'lg:pl-64'
       }`}>
         
         {/* Top Header Navbar */}
-        <header className={`h-14 border-b px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 backdrop-blur-md transition-colors ${
-          theme === 'dark' ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-slate-200 shadow-sm'
+        <header className={`h-14 border-b px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20 transition-colors ${
+          theme === 'dark' ? 'bg-slate-950/95 border-white/10' : 'bg-white/95 border-slate-200'
         }`}>
           <div className="flex items-center space-x-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className={`lg:hidden p-1.5 rounded-lg border cursor-pointer ${
-                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-200' : 'bg-slate-100 border-slate-200 text-slate-800'
+              className={`lg:hidden p-1.5 rounded-lg border cursor-pointer transition-colors ${
+                theme === 'dark' ? 'bg-slate-900 border-white/10 text-slate-200 hover:bg-slate-800' : 'bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200'
               }`}
             >
-              <Menu className="w-4 h-4" />
+              <Menu className="w-4 h-4 stroke-[1.5]" />
             </button>
-            <div className="text-xs font-medium">
-              <span className="text-slate-400 hidden sm:inline">Portal Aktif: </span>
-              <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${
-                userRole === 'ADMIN' || userRole === 'POKJA' 
-                  ? 'bg-indigo-500/10 text-indigo-500 border border-indigo-500/20' 
-                  : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20'
+            <div className="text-xs font-medium flex items-center space-x-2">
+              <span className="text-slate-500 dark:text-slate-400 hidden sm:inline">Portal aktif</span>
+              <span className={`inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-medium border ${
+                theme === 'dark'
+                  ? 'bg-slate-900 border-white/10 text-slate-200'
+                  : 'bg-slate-100 border-slate-200 text-slate-700'
               }`}>
-                {userRole}
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                <span>{userRole}</span>
               </span>
             </div>
           </div>
@@ -132,22 +133,26 @@ export default function DashboardLayout({
           {/* User Profile Badge */}
           <div className="flex items-center space-x-3">
             <div className="text-right hidden sm:block">
-              <p className={`text-sm font-bold leading-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+              <p className={`text-xs font-semibold leading-tight ${theme === 'dark' ? 'text-slate-100' : 'text-slate-900'}`}>
                 {liveName}
               </p>
-              <p className="text-[9px] text-emerald-500 font-semibold uppercase tracking-wider mt-0.5 flex items-center justify-end space-x-1">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></span>
-                <span>ONLINE</span>
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center justify-end space-x-1.5">
+                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+                <span>Aktif</span>
               </p>
             </div>
-            <div className="w-8 h-8 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center shadow-md shadow-indigo-600/30 text-xs">
+            <div className={`w-8 h-8 rounded-lg font-semibold flex items-center justify-center text-xs border ${
+              theme === 'dark'
+                ? 'bg-slate-900 border-white/10 text-slate-100'
+                : 'bg-slate-100 border-slate-200 text-slate-800'
+            }`}>
               {initial}
             </div>
           </div>
         </header>
 
         {/* Page Content Viewport */}
-        <main className="flex-1 p-4 md:p-6">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full max-w-[1440px] mx-auto">
           {children}
         </main>
       </div>

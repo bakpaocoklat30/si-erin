@@ -1816,7 +1816,7 @@ export default function PokjaKelompokPrakerinPage() {
     }`}>
 
       {/* HEADER BANNER - BADGE JURUSAN & TOMBOL ACTION */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="space-y-3">
@@ -1827,13 +1827,13 @@ export default function PokjaKelompokPrakerinPage() {
             </span>
 
             {/* BADGE JURUSAN TERIKAT */}
-            <span className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full text-xs font-black bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30">
+            <span className="inline-flex items-center space-x-1.5 px-3.5 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30">
               <GraduationCap className="w-3.5 h-3.5" />
               <span>Jurusan: {pokjaDepartment}</span>
             </span>
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 dark:text-white">
             Kelompok Prakerin & Pembimbing Industri 👥
           </h1>
           <p className="text-xs text-slate-700 dark:text-slate-400 max-w-2xl font-medium">
@@ -1847,9 +1847,9 @@ export default function PokjaKelompokPrakerinPage() {
           <button
             type="button"
             onClick={() => setUseTteMode(!useTteMode)}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center space-x-2 border shadow-md cursor-pointer ${
+            className={`px-4 py-2.5 rounded-2xl text-xs font-semibold transition-colors flex items-center space-x-2 border shadow-md cursor-pointer ${
               useTteMode
-                ? 'bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500/40 shadow-indigo-600/20'
+                ? 'bg-indigo-600 hover:bg-indigo-500 text-white border-indigo-500/40'
                 : 'bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700'
             }`}
             title="Aktifkan / Nonaktifkan QR Code TTE Resmi BSSN pada Surat Permohonan PKL"
@@ -1863,7 +1863,7 @@ export default function PokjaKelompokPrakerinPage() {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="px-4 py-2.5 rounded-2xl text-xs font-black bg-emerald-600 hover:bg-emerald-500 text-white transition-all flex items-center space-x-2 shadow-lg shadow-emerald-600/30 cursor-pointer border border-emerald-500/30"
+            className="px-4 py-2.5 rounded-2xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center space-x-2 shadow-sm cursor-pointer border border-emerald-500/30"
             title="Ekspor Data Kelompok ke Format CSV Excel"
           >
             <Download className="w-4 h-4" />
@@ -1873,7 +1873,7 @@ export default function PokjaKelompokPrakerinPage() {
           <button
             type="button"
             onClick={() => fetchGroupsData()}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 cursor-pointer border shadow-md ${
+            className={`px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 cursor-pointer border shadow-md ${
               theme === 'dark'
                 ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                 : 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900'
@@ -1908,9 +1908,9 @@ export default function PokjaKelompokPrakerinPage() {
             setActiveTabMode('ALL');
             setSelectedGroups([]);
           }}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer border ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
             activeTabMode === 'ALL'
-              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/30'
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
               : theme === 'dark'
               ? 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
               : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 shadow-sm'
@@ -1918,7 +1918,7 @@ export default function PokjaKelompokPrakerinPage() {
         >
           <Users className="w-4 h-4" />
           <span>Semua Kelompok</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${activeTabMode === 'ALL' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${activeTabMode === 'ALL' ? 'bg-white/20 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
             {groups.length}
           </span>
         </button>
@@ -1929,9 +1929,9 @@ export default function PokjaKelompokPrakerinPage() {
             setActiveTabMode('PENERJUNAN');
             setSelectedGroups([]);
           }}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer border ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
             activeTabMode === 'PENERJUNAN'
-              ? 'bg-teal-600 text-white border-teal-600 shadow-md shadow-teal-600/30'
+              ? 'bg-teal-600 text-white border-teal-600 shadow-md'
               : theme === 'dark'
               ? 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
               : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 shadow-sm'
@@ -1939,7 +1939,7 @@ export default function PokjaKelompokPrakerinPage() {
         >
           <Truck className="w-4 h-4" />
           <span>Menu Penerjunan PKL</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${activeTabMode === 'PENERJUNAN' ? 'bg-white/20 text-white' : 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400'}`}>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${activeTabMode === 'PENERJUNAN' ? 'bg-white/20 text-white' : 'bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400'}`}>
             {penerjunanEligibleCount}
           </span>
         </button>
@@ -1950,9 +1950,9 @@ export default function PokjaKelompokPrakerinPage() {
             setActiveTabMode('PENARIKAN');
             setSelectedGroups([]);
           }}
-          className={`px-4 py-2.5 rounded-2xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer border ${
+          className={`px-4 py-2.5 rounded-2xl text-xs font-semibold transition-colors flex items-center gap-2 cursor-pointer border ${
             activeTabMode === 'PENARIKAN'
-              ? 'bg-purple-600 text-white border-purple-600 shadow-md shadow-purple-600/30'
+              ? 'bg-purple-600 text-white border-purple-600 shadow-md'
               : theme === 'dark'
               ? 'bg-slate-900 text-slate-400 border-slate-800 hover:text-white'
               : 'bg-white text-slate-600 border-slate-200 hover:text-slate-900 shadow-sm'
@@ -1960,7 +1960,7 @@ export default function PokjaKelompokPrakerinPage() {
         >
           <Award className="w-4 h-4" />
           <span>Menu Penarikan PKL</span>
-          <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${activeTabMode === 'PENARIKAN' ? 'bg-white/20 text-white' : 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400'}`}>
+          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold ${activeTabMode === 'PENARIKAN' ? 'bg-white/20 text-white' : 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400'}`}>
             {penarikanEligibleCount}
           </span>
         </button>
@@ -1980,21 +1980,21 @@ export default function PokjaKelompokPrakerinPage() {
       )}
 
       {/* SEARCH BAR & FILTER PERIODE/STATUS SECTION */}
-      <div className={`p-6 rounded-3xl border shadow-xl flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 transition-all ${
-        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90 shadow-slate-200/50'
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col lg:flex-row justify-between items-stretch lg:items-center gap-4 transition-colors ${
+        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/90'
       }`}>
         {/* 🌟 DROPDOWN FILTER PERIODE PKL & STATUS */}
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
           {/* FILTER PERIODE */}
           <div className="flex items-center space-x-2">
             <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" />
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-400">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-400">
               Periode:
             </span>
             <select
               value={selectedPeriodId}
               onChange={(e) => handlePeriodChange(e.target.value)}
-              className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold border outline-none cursor-pointer transition-all ${
+              className={`px-3.5 py-2 rounded-2xl text-xs font-semibold border outline-none cursor-pointer transition-colors ${
                 theme === 'dark'
                   ? 'bg-slate-950 border-slate-800 text-indigo-300 focus:border-indigo-500'
                   : 'bg-slate-50 border-slate-300 text-indigo-900 focus:border-indigo-600 shadow-sm'
@@ -2012,13 +2012,13 @@ export default function PokjaKelompokPrakerinPage() {
           {/* FILTER STATUS TERVERIFIKASI */}
           <div className="flex items-center space-x-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-400">
+            <span className="text-xs font-semibold text-slate-700 dark:text-slate-400">
               Status:
             </span>
             <select
               value={selectedStatus}
               onChange={(e) => handleStatusChange(e.target.value)}
-              className={`px-3.5 py-2 rounded-2xl text-xs font-extrabold border outline-none cursor-pointer transition-all ${
+              className={`px-3.5 py-2 rounded-2xl text-xs font-semibold border outline-none cursor-pointer transition-colors ${
                 theme === 'dark'
                   ? 'bg-slate-950 border-slate-800 text-emerald-300 focus:border-emerald-500'
                   : 'bg-slate-50 border-slate-300 text-emerald-900 focus:border-emerald-600 shadow-sm'
@@ -2045,7 +2045,7 @@ export default function PokjaKelompokPrakerinPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari Industri, Periode, No Surat, Siswa..."
-            className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+            className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
               theme === 'dark' 
                 ? 'bg-slate-950 border-slate-800 text-slate-100 focus:border-indigo-500' 
                 : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -2055,7 +2055,7 @@ export default function PokjaKelompokPrakerinPage() {
       </div>
 
       {/* STATISTIK KELOMPOK & PILIH SEMUA */}
-      <div className="flex flex-wrap justify-between items-center gap-3 text-xs font-extrabold text-slate-700 dark:text-slate-300 px-2">
+      <div className="flex flex-wrap justify-between items-center gap-3 text-xs font-semibold text-slate-700 dark:text-slate-300 px-2">
         <div className="flex items-center gap-3">
           {filteredGroups.length > 0 && (
             <label className="inline-flex items-center gap-2 cursor-pointer select-none bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-800 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 transition-colors">
@@ -2086,7 +2086,7 @@ export default function PokjaKelompokPrakerinPage() {
 
       {/* MASS ACTION BAR */}
       {selectedGroups.length > 0 && (
-        <div className="sticky top-4 z-40 mb-6 p-4 rounded-2xl shadow-2xl bg-indigo-600 border border-indigo-500 text-white flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div className="sticky top-4 z-40 mb-6 p-4 rounded-2xl shadow-sm bg-indigo-600 border border-indigo-500 text-white flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="flex items-center space-x-3">
             <span className="flex items-center justify-center w-8 h-8 rounded-full bg-white/20 font-bold">{selectedGroups.length}</span>
             <span className="font-bold">Kelompok Terpilih</span>
@@ -2097,7 +2097,7 @@ export default function PokjaKelompokPrakerinPage() {
               type="button"
               disabled={isSubmittingBulkPenerjunan}
               onClick={handleBulkRequestPenerjunan}
-              className="px-4 py-2 bg-teal-500 hover:bg-teal-400 active:bg-teal-600 disabled:opacity-60 text-white font-bold rounded-xl text-sm flex items-center gap-2 shadow-lg cursor-pointer transition-all"
+              className="px-4 py-2 bg-teal-500 hover:bg-teal-400 active:bg-teal-600 disabled:opacity-60 text-white font-bold rounded-xl text-sm flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
               title="Kirim Request Penerjunan ke Tata Usaha untuk kelompok terpilih"
             >
               {isSubmittingBulkPenerjunan ? (
@@ -2113,7 +2113,7 @@ export default function PokjaKelompokPrakerinPage() {
               type="button"
               disabled={isSubmittingBulkPenarikan}
               onClick={handleBulkRequestPenarikan}
-              className="px-4 py-2 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 disabled:opacity-60 text-white font-bold rounded-xl text-sm flex items-center gap-2 shadow-lg cursor-pointer transition-all"
+              className="px-4 py-2 bg-purple-600 hover:bg-purple-500 active:bg-purple-700 disabled:opacity-60 text-white font-bold rounded-xl text-sm flex items-center gap-2 shadow-sm cursor-pointer transition-colors"
               title="Kirim Request Penarikan ke Tata Usaha untuk kelompok terpilih"
             >
               {isSubmittingBulkPenarikan ? (
@@ -2156,7 +2156,7 @@ export default function PokjaKelompokPrakerinPage() {
             </button>
             <button
               onClick={() => setShowMassUploadModal(true)}
-              className="px-4 py-2 bg-emerald-500 text-white hover:bg-emerald-400 font-bold rounded-xl text-sm flex items-center gap-2 shadow-lg cursor-pointer"
+              className="px-4 py-2 bg-emerald-500 text-white hover:bg-emerald-400 font-bold rounded-xl text-sm flex items-center gap-2 shadow-sm cursor-pointer"
             >
               <Upload className="w-4 h-4" />
               <span>Unggah Massal Laporan</span>
@@ -2164,7 +2164,7 @@ export default function PokjaKelompokPrakerinPage() {
             <button
               type="button"
               onClick={() => setSelectedGroups([])}
-              className="px-3 py-2 bg-indigo-700/60 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition-all cursor-pointer"
+              className="px-3 py-2 bg-indigo-700/60 hover:bg-indigo-700 text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer"
               title="Batalkan seleksi kelompok"
             >
               Batal
@@ -2187,10 +2187,10 @@ export default function PokjaKelompokPrakerinPage() {
             return (
               <div
                 key={groupKey}
-                className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 transition-all ${
+                className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 transition-colors ${
                   theme === 'dark'
                     ? 'bg-slate-900 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200/90 shadow-slate-200/50 hover:border-indigo-300'
+                    : 'bg-white border-slate-200/90 hover:border-indigo-300'
                 }`}
               >
                 {/* HEADER KELOMPOK INDUSTRI */}
@@ -2200,18 +2200,18 @@ export default function PokjaKelompokPrakerinPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <input type="checkbox" checked={selectedGroups.includes(groupKey)} onChange={() => toggleGroupSelection(groupKey)} className="w-5 h-5 rounded cursor-pointer accent-indigo-600 shrink-0" />
                         <Building2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
-                        <h3 className="text-xl font-black text-slate-900 dark:text-white">
+                        <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
                           {group.industryName}
                         </h3>
 
                       {/* BADGE JURUSAN */}
-                      <span className="px-3 py-1 rounded-xl text-xs font-black bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30 flex items-center space-x-1.5">
+                      <span className="px-3 py-1 rounded-xl text-xs font-semibold bg-blue-500/10 text-blue-700 dark:text-blue-400 border border-blue-500/30 flex items-center space-x-1.5">
                         <GraduationCap className="w-3.5 h-3.5" />
                         <span>{groupDeptName}</span>
                       </span>
 
                       {group.periodName && (
-                        <span className="px-2.5 py-1 rounded-xl text-[10px] font-extrabold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center space-x-1">
+                        <span className="px-2.5 py-1 rounded-xl text-[10px] font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 flex items-center space-x-1">
                           <Calendar className="w-3 h-3" />
                           <span>{group.periodName}</span>
                         </span>
@@ -2230,10 +2230,10 @@ export default function PokjaKelompokPrakerinPage() {
                       </div>
                       {group.startDate && group.endDate ? (
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-extrabold text-slate-900 dark:text-white bg-white dark:bg-slate-900 px-3 py-1 rounded-xl border border-indigo-100 dark:border-indigo-900 shadow-xs">
+                          <span className="font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-900 px-3 py-1 rounded-xl border border-indigo-100 dark:border-indigo-900 shadow-xs">
                             {formatDateIndonesia(group.startDate)} s/d {formatDateIndonesia(group.endDate)}
                           </span>
-                          <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30">
+                          <span className="px-2.5 py-0.5 rounded-lg text-[10px] font-semibold bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30">
                             ✓ Tersimpan Saat Ini
                           </span>
                         </div>
@@ -2263,7 +2263,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* STATUS & TOMBOL AKSI UTAMA POKJA */}
                   <div className="flex flex-wrap items-center gap-3 shrink-0">
-                    <span className={`px-3.5 py-1.5 rounded-2xl text-xs font-extrabold border flex items-center space-x-1.5 ${
+                    <span className={`px-3.5 py-1.5 rounded-2xl text-xs font-semibold border flex items-center space-x-1.5 ${
                       isTelahDitarik
                         ? 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30'
                         : hasSurat
@@ -2294,7 +2294,7 @@ export default function PokjaKelompokPrakerinPage() {
                         onClick={() => {
                           handleOpenPdf(group.suratTugasUrl || null, `Surat Permohonan PKL (No: ${group.letterNumber || '-'}) - ${group.industryName}`);
                         }}
-                        className={`p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                        className={`p-2.5 rounded-2xl border transition-colors cursor-pointer ${
                           theme === 'dark'
                             ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                             : 'bg-white hover:bg-slate-100 text-slate-900 border-slate-300 shadow-sm'
@@ -2313,7 +2313,7 @@ export default function PokjaKelompokPrakerinPage() {
                           onClick={() => {
                             handleOpenPdf(balasanUrl || null, `Surat Balasan Industri - ${group.industryName}`);
                           }}
-                          className={`p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                          className={`p-2.5 rounded-2xl border transition-colors cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-sky-900/30 hover:bg-sky-800/40 text-sky-400 border-sky-800'
                               : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border-sky-200 shadow-sm'
@@ -2331,7 +2331,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* ANGGOTA KELOMPOK SISWA & GURU PEMBIMBING */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-extrabold uppercase tracking-wider flex items-center space-x-1.5 text-slate-800 dark:text-slate-400">
+                  <h4 className="text-xs font-semibold flex items-center space-x-1.5 text-slate-800 dark:text-slate-400">
                     <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     <span>Daftar Anggota Siswa Kelompok ({studentList.length} Orang):</span>
                   </h4>
@@ -2344,63 +2344,63 @@ export default function PokjaKelompokPrakerinPage() {
                       return (
                         <div
                           key={item.id || item.placementId || idx}
-                          className={`p-4 rounded-2xl border transition-all space-y-3 flex flex-col justify-between relative group ${
+                          className={`p-4 rounded-2xl border transition-colors space-y-3 flex flex-col justify-between relative group ${
                             theme === 'dark'
                               ? 'bg-slate-950/60 border-slate-800'
                               : 'bg-slate-50 border-slate-200'
                           }`}
                         >
                           <div className="space-y-1.5 overflow-hidden pr-6">
-                            <span className="font-extrabold text-xs text-slate-900 dark:text-slate-100 block truncate">
+                            <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 block truncate">
                               {student.name || student.studentName || 'Nama Siswa'}
                             </span>
                             <p className="text-[11px] text-slate-700 dark:text-slate-400 font-bold">
                               NIS: {student.nis || '-'} • {student.className || '-'}
                             </p>
                             <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                              <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-black truncate max-w-[120px]">
+                              <span className="text-[10px] text-indigo-700 dark:text-indigo-400 font-semibold truncate max-w-[120px]">
                                 {student.department || student.departmentName || groupDeptName}
                               </span>
                               {(() => {
                                 const st = (student as any).status || (item as any).status;
                                 if (st === 'TELAH_DITARIK' || st === 'MENUNGGU_PENARIKAN' || st === 'PENARIKAN_DITERBITKAN' || (item as any)?.suratPenarikanUrl || (student as any)?.suratPenarikanUrl) {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-purple-500/15 text-purple-700 dark:text-purple-300 border border-purple-500/30 whitespace-nowrap">
                                       TELAH DITARIK
                                     </span>
                                   );
                                 }
                                 if (st === 'REQUEST_PENARIKAN') {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20 whitespace-nowrap">
                                       MENUNGGU DI TU
                                     </span>
                                   );
                                 }
                                 if (st === 'PEMBUATAN_SURAT') {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/30 whitespace-nowrap">
                                       SIAP SURAT
                                     </span>
                                   );
                                 }
                                 if (st === 'SURAT_DITERBITKAN' || st === 'LETTER_ISSUED') {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
                                       SURAT TERBIT
                                     </span>
                                   );
                                 }
                                 if (st === 'DISETUJUI_INDUSTRI' || st === 'DITERIMA' || st === 'DITERIMA_INDUSTRI') {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/30 whitespace-nowrap">
                                       DISETUJUI DUDI
                                     </span>
                                   );
                                 }
                                 if (st) {
                                   return (
-                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/30 whitespace-nowrap">
+                                    <span className="px-2 py-0.5 rounded-full text-[9px] font-semibold bg-slate-500/10 text-slate-700 dark:text-slate-300 border border-slate-500/30 whitespace-nowrap">
                                       {st.replace(/_/g, ' ')}
                                     </span>
                                   );
@@ -2414,7 +2414,7 @@ export default function PokjaKelompokPrakerinPage() {
                           <button
                             type="button"
                             onClick={() => setDeleteTargetStudent(item)}
-                            className="absolute top-3 right-3 p-1 rounded-xl text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-all cursor-pointer"
+                            className="absolute top-3 right-3 p-1 rounded-xl text-slate-500 dark:text-slate-400 hover:text-rose-600 hover:bg-rose-500/10 transition-colors cursor-pointer"
                             title="Keluarkan Siswa dari Kelompok ini"
                           >
                             <X className="w-4 h-4" />
@@ -2426,7 +2426,7 @@ export default function PokjaKelompokPrakerinPage() {
                               href={`https://wa.me/${student.phone.replace(/\D/g, '').replace(/^0/, '62')}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="absolute top-3 right-10 p-1 rounded-xl text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:bg-emerald-500/10 transition-all cursor-pointer"
+                              className="absolute top-3 right-10 p-1 rounded-xl text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:bg-emerald-500/10 transition-colors cursor-pointer"
                               title={`Hubungi ${student.name || 'Siswa'} via WhatsApp`}
                             >
                               <MessageCircle className="w-4 h-4" />
@@ -2455,7 +2455,7 @@ export default function PokjaKelompokPrakerinPage() {
                     
                     {/* SECTION 1: AKSI KELOMPOK */}
                     <div className="w-full flex flex-col gap-2">
-                      <div className="text-[10px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <div className="text-[10px] font-bold text-slate-500 flex items-center gap-1.5">
                         <Layers className="w-3.5 h-3.5" />
                         <span>Aksi Kelompok & Kelola</span>
                       </div>
@@ -2464,7 +2464,7 @@ export default function PokjaKelompokPrakerinPage() {
                         <button
                           type="button"
                           onClick={() => setDetailModalGroup(group)}
-                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer ${
+                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                               : 'bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-300'
@@ -2478,7 +2478,7 @@ export default function PokjaKelompokPrakerinPage() {
                         <button
                           type="button"
                           onClick={() => handleExportGroupToNewTab(group)}
-                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer ${
+                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-emerald-900/30 hover:bg-emerald-800/40 text-emerald-400 border-emerald-800'
                               : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200'
@@ -2497,7 +2497,7 @@ export default function PokjaKelompokPrakerinPage() {
                             setEditStartDate(group.startDate ? toSafeIsoString(group.startDate).split('T')[0] : '');
                             setEditEndDate(group.endDate ? toSafeIsoString(group.endDate).split('T')[0] : '');
                           }}
-                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-all flex items-center space-x-1.5 cursor-pointer ${
+                          className={`px-4 py-2.5 rounded-2xl border text-xs font-bold transition-colors flex items-center space-x-1.5 cursor-pointer ${
                             theme === 'dark'
                               ? 'bg-orange-900/30 hover:bg-orange-800/40 text-orange-400 border-orange-800'
                               : 'bg-orange-50 hover:bg-orange-100 text-orange-700 border-orange-200'
@@ -2513,9 +2513,9 @@ export default function PokjaKelompokPrakerinPage() {
                           type="button"
                           onClick={() => handleOpenSplitModal(group)}
                           disabled={(group.students || group.placements || []).length <= 1}
-                          className={`px-4 py-2.5 rounded-2xl border text-xs font-black transition-all flex items-center space-x-1.5 ${
+                          className={`px-4 py-2.5 rounded-2xl border text-xs font-semibold transition-colors flex items-center space-x-1.5 ${
                             (group.students || group.placements || []).length > 1
-                              ? 'cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-600/30 border-purple-500 active:scale-95'
+                              ? 'cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-sm border-purple-500 active:scale-95'
                               : 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border-slate-300 dark:border-slate-700'
                           }`}
                           title={
@@ -2532,7 +2532,7 @@ export default function PokjaKelompokPrakerinPage() {
                         <button
                           type="button"
                           onClick={() => setMergeSourceGroup(group)}
-                          className="px-4 py-2.5 rounded-2xl border text-xs font-black transition-all flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-600/30 border-blue-500"
+                          className="px-4 py-2.5 rounded-2xl border text-xs font-semibold transition-colors flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
                           title="Gabungkan kelompok ini ke kelompok lain"
                         >
                           <Layers className="w-4 h-4" />
@@ -2543,7 +2543,7 @@ export default function PokjaKelompokPrakerinPage() {
                         <button
                           type="button"
                           onClick={() => setDeleteTargetGroup(group)}
-                          className="px-4 py-2.5 rounded-2xl text-xs font-black bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm"
+                          className="px-4 py-2.5 rounded-2xl text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors cursor-pointer flex items-center space-x-1.5 shadow-sm"
                           title="Hapus Kelompok & Reset Status Penempatan Siswa"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -2554,7 +2554,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                     {/* SECTION 2: DOKUMEN & PERSURATAN LIST */}
                     <div className="w-full flex flex-col gap-3 pt-3 border-t border-slate-200 dark:border-slate-800/60">
-                      <div className="text-[10px] font-bold text-indigo-500 uppercase tracking-wider flex items-center gap-1.5">
+                      <div className="text-[10px] font-bold text-indigo-500 flex items-center gap-1.5">
                         <FileText className="w-3.5 h-3.5" />
                         <span>Daftar Dokumen & Persuratan</span>
                       </div>
@@ -2568,7 +2568,7 @@ export default function PokjaKelompokPrakerinPage() {
                             <button
                               type="button"
                               onClick={() => handleDownloadSingleDocx(group)}
-                              className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
+                              className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
                               title="Generate & Unduh DOCX"
                             >
                               <FileText className="w-3.5 h-3.5" />
@@ -2579,7 +2579,7 @@ export default function PokjaKelompokPrakerinPage() {
                             <button
                               type="button"
                               onClick={() => handleOpenDocxPreview(group)}
-                              className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm border-indigo-500"
+                              className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm border-indigo-500"
                               title="Preview Surat Permohonan"
                             >
                               <Eye className="w-3.5 h-3.5" />
@@ -2591,7 +2591,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenPdf(group.suratTugasUrl || null, `Surat Permohonan PKL (No: ${group.letterNumber || '-'}) - ${group.industryName}`)}
-                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
+                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
                                 >
                                   <FileCheck2 className="w-3.5 h-3.5" />
                                   <span>Hasil TTE / PDF</span>
@@ -2609,7 +2609,7 @@ export default function PokjaKelompokPrakerinPage() {
                                   setSuratBase64('');
                                   setSelectedFileName('');
                                 }}
-                                className={`px-3 py-2 rounded-xl text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer border ${
+                                className={`px-3 py-2 rounded-xl text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer border ${
                                   theme === 'dark' ? 'bg-slate-800 text-slate-200 border-slate-700' : 'bg-slate-100 text-slate-700 border-slate-300'
                                 }`}
                               >
@@ -2628,7 +2628,7 @@ export default function PokjaKelompokPrakerinPage() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenConfirmationModal(group)}
-                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-sm border-purple-500"
+                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-sm border-purple-500"
                               >
                                 <FileSignature className="w-3.5 h-3.5" />
                                 <span>Format Balasan</span>
@@ -2642,7 +2642,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleOpenPdf(balasanUrl || null, `Surat Balasan Industri - ${group.industryName}`)}
-                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm border-indigo-500"
+                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm border-indigo-500"
                                 >
                                   <Eye className="w-3.5 h-3.5" />
                                   <span>Preview</span>
@@ -2658,7 +2658,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 setBalasanBase64('');
                                 setBalasanFileName('');
                               }}
-                              className={`px-3 py-2 rounded-xl text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer border ${
+                              className={`px-3 py-2 rounded-xl text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer border ${
                                 theme === 'dark' ? 'bg-slate-800 text-slate-200 border-slate-700' : 'bg-slate-100 text-slate-700 border-slate-300'
                               }`}
                             >
@@ -2677,7 +2677,7 @@ export default function PokjaKelompokPrakerinPage() {
                               <button
                                 type="button"
                                 onClick={() => handleRequestPenerjunan(group)}
-                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-teal-600 hover:bg-teal-500 text-white shadow-sm border-teal-500"
+                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-teal-600 hover:bg-teal-500 text-white shadow-sm border-teal-500"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Request</span>
@@ -2692,7 +2692,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDownloadPenerjunanDocx(group)}
-                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
+                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
                                   title="Unduh Cadangan Berkas DOCX Surat Penerjunan"
                                 >
                                   <Download className="w-3.5 h-3.5" />
@@ -2709,7 +2709,7 @@ export default function PokjaKelompokPrakerinPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleOpenPdf(pengantaranUrl || null, `Surat Penerjunan/Pengantaran - ${group.industryName}`)}
-                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
+                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
                                   >
                                     <FileCheck2 className="w-3.5 h-3.5" />
                                     <span>Preview / Unduh</span>
@@ -2717,7 +2717,7 @@ export default function PokjaKelompokPrakerinPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleDownloadPenerjunanDocx(group)}
-                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 shadow-sm"
+                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 shadow-sm"
                                     title="Unduh Berkas DOCX Surat Penerjunan"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
@@ -2738,7 +2738,7 @@ export default function PokjaKelompokPrakerinPage() {
                               <button
                                 type="button"
                                 onClick={() => handleRequestPenarikan(group)}
-                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-sm border-purple-500"
+                                className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-purple-600 hover:bg-purple-500 text-white shadow-sm border-purple-500"
                               >
                                 <Send className="w-3.5 h-3.5" />
                                 <span>Request Penarikan</span>
@@ -2753,7 +2753,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleCancelRequestPenarikan(group)}
-                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 dark:text-rose-400 border-rose-200 dark:border-rose-800 shadow-sm"
+                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-rose-50 hover:bg-rose-100 text-rose-600 dark:bg-rose-950/40 dark:hover:bg-rose-900/60 dark:text-rose-400 border-rose-200 dark:border-rose-800 shadow-sm"
                                   title="Batalkan Request Penarikan (Kembalikan Status Sebelumnya)"
                                 >
                                   <Undo2 className="w-3.5 h-3.5" />
@@ -2762,7 +2762,7 @@ export default function PokjaKelompokPrakerinPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleDownloadPenarikanDocx(group)}
-                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
+                                  className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-blue-600 hover:bg-blue-500 text-white shadow-sm border-blue-500"
                                   title="Unduh Cadangan Berkas DOCX Surat Penarikan"
                                 >
                                   <Download className="w-3.5 h-3.5" />
@@ -2784,7 +2784,7 @@ export default function PokjaKelompokPrakerinPage() {
                                     <button
                                       type="button"
                                       onClick={() => handleOpenPdf(penarikanUrl || null, `Surat Penarikan - ${group.industryName}`)}
-                                      className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
+                                      className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm border-emerald-500"
                                     >
                                       <FileCheck2 className="w-3.5 h-3.5" />
                                       <span>Preview / Unduh</span>
@@ -2793,7 +2793,7 @@ export default function PokjaKelompokPrakerinPage() {
                                   <button
                                     type="button"
                                     onClick={() => handleDownloadPenarikanDocx(group)}
-                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-all flex items-center space-x-1.5 cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 shadow-sm"
+                                    className="px-3 py-2 rounded-xl border text-[11px] font-bold transition-colors flex items-center space-x-1.5 cursor-pointer bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 shadow-sm"
                                     title="Unduh Berkas DOCX Surat Penarikan"
                                   >
                                     <FileText className="w-3.5 h-3.5" />
@@ -2812,14 +2812,14 @@ export default function PokjaKelompokPrakerinPage() {
               );
             })
           ) : (
-          <div className={`p-12 text-center rounded-3xl border space-y-4 ${
+          <div className={`p-12 text-center rounded-2xl border space-y-4 ${
             theme === 'dark' ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-700'
           }`}>
             <div className="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 mx-auto flex items-center justify-center border border-indigo-500/20">
               <Users className="w-7 h-7" />
             </div>
             <div className="space-y-1.5 max-w-md mx-auto">
-              <p className="font-black text-base text-slate-900 dark:text-slate-200">
+              <p className="font-semibold text-base text-slate-900 dark:text-slate-200">
                 Tidak Ada Kelompok Terverifikasi untuk {pokjaDepartment}
               </p>
               <p className="text-xs text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
@@ -2829,7 +2829,7 @@ export default function PokjaKelompokPrakerinPage() {
             <div className="pt-2">
               <a
                 href="/dashboard/pokja/verifikasi"
-                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl text-xs font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors cursor-pointer"
               >
                 <UserCheck className="w-4 h-4" />
                 <span>Buka Menu Verifikasi Pengajuan</span>
@@ -2842,11 +2842,11 @@ export default function PokjaKelompokPrakerinPage() {
       {/* 🌟 MODAL GABUNG KELOMPOK */}
       {mergeSourceGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-blue-500/10">
-              <h3 className="font-extrabold text-base text-blue-700 dark:text-blue-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-blue-700 dark:text-blue-400 flex items-center space-x-2">
                 <Layers className="w-5 h-5" />
                 <span>Gabung Kelompok</span>
               </h3>
@@ -2867,7 +2867,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <select
                   value={mergeTargetGroupId}
                   onChange={(e) => setMergeTargetGroupId(e.target.value)}
-                  className={`w-full p-3 rounded-xl border transition-all text-sm ${
+                  className={`w-full p-3 rounded-xl border transition-colors text-sm ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-300 text-slate-900'
                   } focus:ring-2 focus:ring-blue-500/50 outline-none`}
                 >
@@ -2887,14 +2887,14 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   onClick={() => setMergeSourceGroup(null)}
                   disabled={submitting}
-                  className="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-all disabled:opacity-50 text-sm"
+                  className="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors disabled:opacity-50 text-sm"
                 >
                   Batal
                 </button>
                 <button
                   onClick={handleMergeGroup}
                   disabled={submitting || !mergeTargetGroupId}
-                  className="flex-1 px-4 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 text-sm"
+                  className="flex-1 px-4 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm text-sm"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Layers className="w-4 h-4" />}
                   <span>Gabungkan</span>
@@ -2908,17 +2908,17 @@ export default function PokjaKelompokPrakerinPage() {
       {/* 🌟 MODAL PISAH KELOMPOK */}
       {splitSourceGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200 overflow-y-auto">
-          <div className={`w-full max-w-2xl my-8 rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-2xl my-8 rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             {/* Header */}
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-purple-500/10">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 bg-purple-500 text-white rounded-xl shadow-md shadow-purple-500/20">
+                <div className="p-2 bg-purple-500 text-white rounded-xl shadow-md">
                   <Split className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-base text-purple-700 dark:text-purple-400">
+                  <h3 className="font-semibold text-base text-purple-700 dark:text-purple-400">
                     Pisah Kelompok Prakerin
                   </h3>
                   <p className="text-xs text-slate-500">
@@ -2946,7 +2946,7 @@ export default function PokjaKelompokPrakerinPage() {
               {/* Step 1: Pilih Siswa */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <label className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-purple-600" />
                     <span>Pilih Siswa yang Akan Dipisahkan:</span>
                   </label>
@@ -2965,14 +2965,14 @@ export default function PokjaKelompokPrakerinPage() {
                       <div
                         key={pId}
                         onClick={() => handleToggleSplitStudent(pId)}
-                        className={`p-3 rounded-2xl border transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                        className={`p-3 rounded-2xl border transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                           isSelected
                             ? 'bg-purple-50 dark:bg-purple-950/40 border-purple-400 dark:border-purple-600 shadow-sm'
                             : 'bg-slate-50 dark:bg-slate-800/40 border-slate-200 dark:border-slate-700 hover:border-slate-300'
                         }`}
                       >
                         <div className="flex items-center gap-3">
-                          <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${
+                          <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-colors ${
                             isSelected 
                               ? 'bg-purple-600 border-purple-600 text-white' 
                               : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
@@ -2990,7 +2990,7 @@ export default function PokjaKelompokPrakerinPage() {
                         </div>
 
                         {isSelected ? (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 text-purple-700 dark:bg-purple-900/60 dark:text-purple-300">
                             Pindah Kelompok Baru
                           </span>
                         ) : (
@@ -3012,7 +3012,7 @@ export default function PokjaKelompokPrakerinPage() {
 
               {/* Step 2: Atur Tanggal Kelompok Baru */}
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-3">
-                <label className="text-xs font-black uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                   <CalendarDays className="w-4 h-4 text-purple-600" />
                   <span>Jadwal / Periode Kelompok Baru:</span>
                 </label>
@@ -3059,9 +3059,9 @@ export default function PokjaKelompokPrakerinPage() {
               {/* Step 3: Opsi Reset Persuratan */}
               <div 
                 onClick={() => setSplitResetLetters(!splitResetLetters)}
-                className="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-all cursor-pointer"
+                className="flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors cursor-pointer"
               >
-                <div className={`mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${
+                <div className={`mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center transition-colors ${
                   splitResetLetters 
                     ? 'bg-purple-600 border-purple-600 text-white' 
                     : 'border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900'
@@ -3090,7 +3090,7 @@ export default function PokjaKelompokPrakerinPage() {
                   type="button"
                   onClick={() => setSplitSourceGroup(null)}
                   disabled={submitting}
-                  className="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-all disabled:opacity-50 text-sm"
+                  className="flex-1 px-4 py-3 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors disabled:opacity-50 text-sm"
                 >
                   Batal
                 </button>
@@ -3101,7 +3101,7 @@ export default function PokjaKelompokPrakerinPage() {
                     selectedSplitStudentIds.length === 0 || 
                     selectedSplitStudentIds.length >= (splitSourceGroup.students || splitSourceGroup.placements || []).length
                   }
-                  className="flex-1 px-4 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl font-bold transition-all disabled:opacity-50 flex items-center justify-center gap-2 shadow-lg shadow-purple-500/30 text-sm cursor-pointer"
+                  className="flex-1 px-4 py-3 bg-purple-600 hover:bg-purple-500 text-white rounded-xl font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-2 shadow-sm text-sm cursor-pointer"
                 >
                   {submitting ? (
                     <>
@@ -3124,18 +3124,18 @@ export default function PokjaKelompokPrakerinPage() {
       {/* 🌟 MODAL KONFIRMASI HAPUS SELURUH KELOMPOK */}
       {deleteTargetGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-rose-500/10">
-              <h3 className="font-extrabold text-base text-rose-700 dark:text-rose-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-rose-700 dark:text-rose-400 flex items-center space-x-2">
                 <ShieldAlert className="w-5 h-5" />
                 <span>Konfirmasi Hapus Kelompok</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setDeleteTargetGroup(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3145,10 +3145,10 @@ export default function PokjaKelompokPrakerinPage() {
 
             <div className="p-6 space-y-5 text-xs">
               <div className="space-y-2 text-center">
-                <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white mx-auto flex items-center justify-center shadow-lg shadow-rose-600/30">
+                <div className="w-12 h-12 rounded-2xl bg-rose-600 text-white mx-auto flex items-center justify-center shadow-sm">
                   <Trash2 className="w-6 h-6" />
                 </div>
-                <h4 className="text-base font-black text-slate-900 dark:text-slate-100">
+                <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Hapus Kelompok "{deleteTargetGroup.industryName}"?
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs font-medium leading-relaxed">
@@ -3165,7 +3165,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteTargetGroup(null)}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -3175,7 +3175,7 @@ export default function PokjaKelompokPrakerinPage() {
                   type="button"
                   onClick={confirmDeleteGroup}
                   disabled={deleting}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-all shadow-lg shadow-rose-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                   <span>Ya, Hapus Kelompok</span>
@@ -3189,18 +3189,18 @@ export default function PokjaKelompokPrakerinPage() {
       {/* 🌟 MODAL KONFIRMASI KELUARKAN SISWA INDIVIDUAL */}
       {deleteTargetStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-rose-500/10">
-              <h3 className="font-extrabold text-base text-rose-700 dark:text-rose-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-rose-700 dark:text-rose-400 flex items-center space-x-2">
                 <ShieldAlert className="w-5 h-5" />
                 <span>Keluarkan Siswa dari Kelompok</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setDeleteTargetStudent(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3210,7 +3210,7 @@ export default function PokjaKelompokPrakerinPage() {
 
             <div className="p-6 space-y-5 text-xs">
               <div className="space-y-2 text-center">
-                <h4 className="text-base font-black text-slate-900 dark:text-slate-100">
+                <h4 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   Keluarkan {deleteTargetStudent.student?.name || deleteTargetStudent.name || deleteTargetStudent.studentName}?
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs font-medium">
@@ -3226,7 +3226,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setDeleteTargetStudent(null)}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -3236,7 +3236,7 @@ export default function PokjaKelompokPrakerinPage() {
                   type="button"
                   onClick={confirmDeleteStudent}
                   disabled={deleting}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-all shadow-lg shadow-rose-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                   <span>Keluarkan Siswa</span>
@@ -3250,18 +3250,18 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL DETAIL KELOMPOK */}
       {detailModalGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-3xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-3xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
               <div className="space-y-1">
-                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">Detail Informasi Kelompok & Tanggal Prakerin</span>
-                <h3 className="text-xl font-black text-slate-900 dark:text-white">{detailModalGroup.industryName}</h3>
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400">Detail Informasi Kelompok & Tanggal Prakerin</span>
+                <h3 className="text-xl font-semibold text-slate-900 dark:text-white">{detailModalGroup.industryName}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setDetailModalGroup(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3273,7 +3273,7 @@ export default function PokjaKelompokPrakerinPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800">
                 <div className="space-y-1">
                   <span className="text-slate-700 dark:text-slate-400 font-bold block">Jurusan Kelompok:</span>
-                  <p className="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm">{detailModalGroup.departmentName || pokjaDepartment}</p>
+                  <p className="font-semibold text-indigo-700 dark:text-indigo-400 text-sm">{detailModalGroup.departmentName || pokjaDepartment}</p>
                 </div>
 
                 <div className="space-y-1">
@@ -3293,7 +3293,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* 🌟 RINCIAN ALAMAT LENGKAP INDUSTRI */}
                 <div className="space-y-1.5 sm:col-span-2 pt-2 border-t border-slate-300 dark:border-slate-800/60">
-                  <span className="text-slate-800 dark:text-slate-300 font-extrabold block">Alamat Lengkap Industri:</span>
+                  <span className="text-slate-800 dark:text-slate-300 font-semibold block">Alamat Lengkap Industri:</span>
                   <p className="font-bold text-slate-900 dark:text-slate-100 leading-relaxed bg-slate-100 dark:bg-slate-900/60 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                     {detailModalGroup.fullAddress || detailModalGroup.industryAddress || '-'}
                   </p>
@@ -3323,7 +3323,7 @@ export default function PokjaKelompokPrakerinPage() {
               </div>
 
               <div className="space-y-3">
-                <h4 className="font-extrabold text-slate-900 dark:text-slate-200 text-sm flex items-center space-x-2">
+                <h4 className="font-semibold text-slate-900 dark:text-slate-200 text-sm flex items-center space-x-2">
                   <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Daftar Siswa Anggota Kelompok ({(detailModalGroup.students || detailModalGroup.placements || []).length} Siswa):</span>
                 </h4>
@@ -3336,7 +3336,7 @@ export default function PokjaKelompokPrakerinPage() {
                     return (
                       <div key={idx} className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                         <div className="space-y-1">
-                          <span className="font-black text-slate-900 dark:text-slate-100 text-sm block">
+                          <span className="font-semibold text-slate-900 dark:text-slate-100 text-sm block">
                             {idx + 1}. {student.name || student.studentName}
                           </span>
                           <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-700 dark:text-slate-400 font-bold">
@@ -3362,7 +3362,7 @@ export default function PokjaKelompokPrakerinPage() {
               <button
                 type="button"
                 onClick={() => setDetailModalGroup(null)}
-                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold transition-colors cursor-pointer"
               >
                 Tutup Detail
               </button>
@@ -3374,18 +3374,18 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL UPLOAD BALASAN INDUSTRI */}
       {targetGroupBalasan && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-emerald-500/10">
-              <h3 className="font-extrabold text-base text-emerald-800 dark:text-emerald-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-emerald-800 dark:text-emerald-400 flex items-center space-x-2">
                 <FileCheck2 className="w-5 h-5" />
                 <span>Upload Balasan Industri</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setTargetGroupBalasan(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3400,7 +3400,7 @@ export default function PokjaKelompokPrakerinPage() {
                   <Building className="w-3.5 h-3.5" />
                   <span>Target Industri:</span>
                 </p>
-                <p className="font-extrabold text-sm text-slate-800 dark:text-white">{targetGroupBalasan.industryName}</p>
+                <p className="font-semibold text-sm text-slate-800 dark:text-white">{targetGroupBalasan.industryName}</p>
               </div>
 
               <div>
@@ -3408,7 +3408,7 @@ export default function PokjaKelompokPrakerinPage() {
                   Berkas Balasan Industri
                 </label>
                 <div 
-                  className={`w-full p-4 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-all ${
+                  className={`w-full p-4 rounded-2xl border-2 border-dashed flex flex-col items-center justify-center cursor-pointer transition-colors ${
                     balasanFileName 
                     ? 'border-emerald-500/50 bg-emerald-500/5 hover:bg-emerald-500/10' 
                     : theme === 'dark' ? 'border-slate-700 hover:border-slate-500' : 'border-slate-300 hover:border-slate-400'
@@ -3471,7 +3471,7 @@ export default function PokjaKelompokPrakerinPage() {
                   type="button"
                   onClick={() => setTargetGroupBalasan(null)}
                   disabled={submitting}
-                  className={`flex-1 px-4 py-3 rounded-2xl text-xs font-bold transition-all ${
+                  className={`flex-1 px-4 py-3 rounded-2xl text-xs font-bold transition-colors ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -3480,7 +3480,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="submit"
                   disabled={submitting || !balasanBase64}
-                  className="flex-1 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-xs font-black transition-all flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-emerald-600/30"
+                  className="flex-1 px-4 py-3 bg-emerald-600 hover:bg-emerald-500 text-white rounded-2xl text-xs font-semibold transition-colors flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
                 >
                   {submitting ? (
                     <>
@@ -3503,11 +3503,11 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL UPLOAD SURAT DENGAN INPUT NOMOR SURAT POKJA */}
       {targetGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
-              <h3 className="font-extrabold text-base text-indigo-800 dark:text-indigo-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-indigo-800 dark:text-indigo-400 flex items-center space-x-2">
                 <FileCheck2 className="w-5 h-5" />
                 <span>Upload Surat & Input Nomor Surat</span>
               </h3>
@@ -3519,7 +3519,7 @@ export default function PokjaKelompokPrakerinPage() {
                   setInputLetterNumber('');
                   setSelectedFileName('');
                 }}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3529,7 +3529,7 @@ export default function PokjaKelompokPrakerinPage() {
 
             <form onSubmit={handleUploadSuratGroup} className="p-6 space-y-5 text-xs">
               <div className="space-y-1">
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-indigo-200">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-indigo-200">
                   Terbitkan / Perbarui Surat Permohonan Ke Industri
                 </h4>
                 <p className="text-slate-700 dark:text-slate-400 text-xs font-medium leading-relaxed">
@@ -3539,7 +3539,7 @@ export default function PokjaKelompokPrakerinPage() {
 
               {/* FIELD INPUT NOMOR SURAT RESMI POKJA */}
               <div className="space-y-2">
-                <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
+                <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
                   <Hash className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Nomor Surat Resmi Permohonan PKL: *</span>
                 </label>
@@ -3549,7 +3549,7 @@ export default function PokjaKelompokPrakerinPage() {
                   value={inputLetterNumber}
                   onChange={(e) => setInputLetterNumber(e.target.value)}
                   placeholder="Contoh: 421.5/450/SMK-2026"
-                  className={`w-full px-4 py-3 rounded-2xl text-xs font-mono font-bold border outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl text-xs font-mono font-bold border outline-none transition-colors ${
                     theme === 'dark' 
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-indigo-500' 
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -3560,7 +3560,7 @@ export default function PokjaKelompokPrakerinPage() {
               {/* FIELD INPUT TANGGAL SURAT RESMI */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
+                  <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
                     <Calendar className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                     <span>Tanggal Surat Permohonan:</span>
                   </label>
@@ -3576,7 +3576,7 @@ export default function PokjaKelompokPrakerinPage() {
                   value={inputLetterDate}
                   onChange={(e) => setInputLetterDate(e.target.value)}
                   placeholder="Contoh: 29 April 2026 atau tanggal hari ini"
-                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-colors ${
                     theme === 'dark' 
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-indigo-500' 
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -3592,7 +3592,7 @@ export default function PokjaKelompokPrakerinPage() {
               }`}>
                 <div className="flex justify-between">
                   <span className="text-slate-600 dark:text-slate-400 font-bold">Industri Tujuan:</span>
-                  <strong className="text-indigo-950 dark:text-indigo-300 font-black">{targetGroup.industryName}</strong>
+                  <strong className="text-indigo-950 dark:text-indigo-300 font-semibold">{targetGroup.industryName}</strong>
                 </div>
                 {selectedFileName && (
                   <div className="flex justify-between">
@@ -3602,7 +3602,7 @@ export default function PokjaKelompokPrakerinPage() {
                 )}
                 <div className="flex justify-between">
                   <span className="text-slate-600 dark:text-slate-400 font-bold">Jumlah Siswa Penerima:</span>
-                  <strong className="text-slate-950 dark:text-slate-200 font-black">
+                  <strong className="text-slate-950 dark:text-slate-200 font-semibold">
                     {(targetGroup.students || targetGroup.placements || []).length} Siswa
                   </strong>
                 </div>
@@ -3613,7 +3613,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full p-5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-950/40 text-center space-y-2 cursor-pointer transition-all"
+                  className="w-full p-5 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 bg-slate-50 dark:bg-slate-950/40 text-center space-y-2 cursor-pointer transition-colors"
                 >
                   <FileText className="w-7 h-7 mx-auto text-indigo-600 dark:text-indigo-400" />
                   <p className="font-bold text-slate-800 dark:text-slate-200">
@@ -3632,7 +3632,7 @@ export default function PokjaKelompokPrakerinPage() {
                     setInputLetterNumber('');
                     setSelectedFileName('');
                   }}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -3641,7 +3641,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="submit"
                   disabled={submitting || !suratBase64 || !inputLetterNumber.trim()}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <SendHorizontal className="w-4 h-4" />}
                   <span>Simpan & Terbitkan Surat</span>
@@ -3655,11 +3655,11 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL EDIT PERIODE PRAKERIN */}
       {editPeriodGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-orange-500/10">
-              <h3 className="font-extrabold text-base text-orange-800 dark:text-orange-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-orange-800 dark:text-orange-400 flex items-center space-x-2">
                 <Edit3 className="w-5 h-5" />
                 <span>Edit Periode Prakerin</span>
               </h3>
@@ -3670,7 +3670,7 @@ export default function PokjaKelompokPrakerinPage() {
                   setEditStartDate('');
                   setEditEndDate('');
                 }}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
@@ -3680,7 +3680,7 @@ export default function PokjaKelompokPrakerinPage() {
 
             <form onSubmit={handleSavePeriod} className="p-6 space-y-5 text-xs">
               <div className="space-y-1">
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-orange-200">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-orange-200">
                   Ubah Tanggal Pelaksanaan
                 </h4>
                 <p className="text-slate-700 dark:text-slate-400 text-xs font-medium leading-relaxed">
@@ -3689,7 +3689,7 @@ export default function PokjaKelompokPrakerinPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
+                <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
                   <Calendar className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                   <span>Tanggal Mulai: *</span>
                 </label>
@@ -3698,7 +3698,7 @@ export default function PokjaKelompokPrakerinPage() {
                   required
                   value={editStartDate}
                   onChange={(e) => setEditStartDate(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-colors ${
                     theme === 'dark' 
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-orange-500' 
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-orange-600 shadow-sm'
@@ -3707,7 +3707,7 @@ export default function PokjaKelompokPrakerinPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="font-extrabold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
+                <label className="font-semibold text-slate-800 dark:text-slate-300 uppercase flex items-center space-x-1.5">
                   <Calendar className="w-4 h-4 text-orange-600 dark:text-orange-400" />
                   <span>Tanggal Selesai: *</span>
                 </label>
@@ -3716,7 +3716,7 @@ export default function PokjaKelompokPrakerinPage() {
                   required
                   value={editEndDate}
                   onChange={(e) => setEditEndDate(e.target.value)}
-                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl text-xs font-bold border outline-none transition-colors ${
                     theme === 'dark' 
                       ? 'bg-slate-950 border-slate-700 text-slate-100 focus:border-orange-500' 
                       : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-orange-600 shadow-sm'
@@ -3732,7 +3732,7 @@ export default function PokjaKelompokPrakerinPage() {
                     setEditStartDate('');
                     setEditEndDate('');
                   }}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -3741,7 +3741,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="submit"
                   disabled={submitting || !editStartDate || !editEndDate}
-                  className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold transition-all shadow-lg shadow-orange-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <SendHorizontal className="w-4 h-4" />}
                   <span>Simpan Perubahan</span>
@@ -3755,7 +3755,7 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL PRATINJAU DOKUMEN */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-5 border-b border-inherit flex justify-between items-center">
@@ -3766,7 +3766,7 @@ export default function PokjaKelompokPrakerinPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className={`p-1.5 rounded-xl transition-all cursor-pointer ${
+                className={`p-1.5 rounded-xl transition-colors cursor-pointer ${
                   theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
               >
@@ -3780,7 +3780,7 @@ export default function PokjaKelompokPrakerinPage() {
                activePreviewUrl.toLowerCase().endsWith('.jpg') || 
                activePreviewUrl.toLowerCase().endsWith('.jpeg') || 
                activePreviewUrl.toLowerCase().endsWith('.webp') ? (
-                <img src={activePreviewUrl} alt="Preview Document" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg" />
+                <img src={activePreviewUrl} alt="Preview Document" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm" />
               ) : (
                 <iframe src={activePreviewUrl} className="w-full h-[550px] rounded-2xl border border-slate-800 bg-white" title="Document Preview" />
               )}
@@ -3792,7 +3792,7 @@ export default function PokjaKelompokPrakerinPage() {
                 download="surat_permohonan_pkl_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -3800,7 +3800,7 @@ export default function PokjaKelompokPrakerinPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   theme === 'dark'
                     ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
                     : 'bg-slate-200 hover:bg-slate-300 text-slate-900'
@@ -3816,25 +3816,25 @@ export default function PokjaKelompokPrakerinPage() {
       {/* MODAL GENERATOR LEMBAR KONFIRMASI PENGAJUAN PKL (BALASAN DUDI) */}
       {confirmationGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md p-2 sm:p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-6xl max-h-[96vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden transition-all ${
+          <div className={`w-full max-w-6xl max-h-[96vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             {/* HEADER MODAL */}
             <div className="p-4 sm:p-6 border-b border-inherit flex flex-wrap justify-between items-center gap-4 bg-purple-500/10">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-purple-600 text-white flex items-center space-x-1">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-purple-600 text-white flex items-center space-x-1">
                     <FileSignature className="w-3 h-3" />
                     <span>Generator Surat Balasan DUDI</span>
                   </span>
                   {confirmationForm.isDateAutoDetected && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center space-x-1">
                       <Sparkles className="w-3 h-3 text-emerald-500" />
                       <span>Tanggal Terdeteksi Otomatis dari PDF</span>
                     </span>
                   )}
                 </div>
-                <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white flex items-center space-x-2">
+                <h3 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-white flex items-center space-x-2">
                   <span>Lembar Konfirmasi: {confirmationGroup.industryName}</span>
                 </h3>
               </div>
@@ -3844,7 +3844,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={handleOpenConfirmationInNewTab}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-all flex items-center space-x-1.5 cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition-colors flex items-center space-x-1.5 cursor-pointer ${
                     theme === 'dark' 
                       ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700' 
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
@@ -3858,7 +3858,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={handlePrintConfirmationLetter}
-                  className="px-4 py-2 rounded-xl text-xs font-black bg-purple-600 hover:bg-purple-500 text-white shadow-lg shadow-purple-600/30 transition-all flex items-center space-x-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white shadow-sm transition-colors flex items-center space-x-1.5 cursor-pointer"
                   title="Cetak Langsung Lembar A4 (Print / Save PDF)"
                 >
                   <Printer className="w-4 h-4" />
@@ -3868,7 +3868,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmationGroup(null)}
-                  className={`p-2 rounded-xl transition-all cursor-pointer ml-1 ${
+                  className={`p-2 rounded-xl transition-colors cursor-pointer ml-1 ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   }`}
                 >
@@ -3884,7 +3884,7 @@ export default function PokjaKelompokPrakerinPage() {
                 theme === 'dark' ? 'bg-slate-900/60' : 'bg-slate-50'
               }`}>
                 <div className="flex items-center justify-between pb-2 border-b border-inherit">
-                  <span className="font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 flex items-center space-x-1.5">
+                  <span className="font-semibold text-slate-700 dark:text-slate-300 flex items-center space-x-1.5">
                     <Edit3 className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                     <span>Pengaturan Dokumen</span>
                   </span>
@@ -3893,7 +3893,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* NOMOR SURAT */}
                 <div className="space-y-1.5">
-                  <label className="font-extrabold text-slate-700 dark:text-slate-300 flex items-center space-x-1">
+                  <label className="font-semibold text-slate-700 dark:text-slate-300 flex items-center space-x-1">
                     <Hash className="w-3.5 h-3.5 text-indigo-500" />
                     <span>Nomor Surat Permohonan:</span>
                   </label>
@@ -3910,7 +3910,7 @@ export default function PokjaKelompokPrakerinPage() {
                 {/* TANGGAL SURAT DENGAN STATUS DETEKSI OTOMATIS */}
                 <div className="space-y-1.5">
                   <div className="flex justify-between items-center">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300 flex items-center space-x-1">
+                    <label className="font-semibold text-slate-700 dark:text-slate-300 flex items-center space-x-1">
                       <Calendar className="w-3.5 h-3.5 text-purple-500" />
                       <span>Tanggal Surat Permohonan:</span>
                     </label>
@@ -3945,7 +3945,7 @@ export default function PokjaKelompokPrakerinPage() {
                 {/* DURASI BULAN & JADWAL MULAI / SELESAI */}
                 <div className="grid grid-cols-2 gap-2.5">
                   <div className="space-y-1.5">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Durasi (Bulan):</label>
+                    <label className="font-semibold text-slate-700 dark:text-slate-300">Durasi (Bulan):</label>
                     <input
                       type="text"
                       value={confirmationForm.durationMonths}
@@ -3958,7 +3958,7 @@ export default function PokjaKelompokPrakerinPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="font-extrabold text-slate-700 dark:text-slate-300">Nama Sekolah:</label>
+                    <label className="font-semibold text-slate-700 dark:text-slate-300">Nama Sekolah:</label>
                     <input
                       type="text"
                       value={confirmationForm.schoolName}
@@ -3971,7 +3971,7 @@ export default function PokjaKelompokPrakerinPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-extrabold text-slate-700 dark:text-slate-300">Tanggal Mulai PKL:</label>
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Tanggal Mulai PKL:</label>
                   <input
                     type="text"
                     value={confirmationForm.startDate}
@@ -3984,7 +3984,7 @@ export default function PokjaKelompokPrakerinPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="font-extrabold text-slate-700 dark:text-slate-300">Tanggal Selesai PKL:</label>
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Tanggal Selesai PKL:</label>
                   <input
                     type="text"
                     value={confirmationForm.endDate}
@@ -3998,7 +3998,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* BIDANG KEILMUAN / MATERI */}
                 <div className="space-y-1.5">
-                  <label className="font-extrabold text-slate-700 dark:text-slate-300">Bidang Keilmuan / Materi:</label>
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Bidang Keilmuan / Materi:</label>
                   <textarea
                     rows={3}
                     value={confirmationForm.competencies}
@@ -4011,7 +4011,7 @@ export default function PokjaKelompokPrakerinPage() {
 
                 {/* KOTA PENANDATANGAN */}
                 <div className="space-y-1.5">
-                  <label className="font-extrabold text-slate-700 dark:text-slate-300">Kota Penandatangan DUDI:</label>
+                  <label className="font-semibold text-slate-700 dark:text-slate-300">Kota Penandatangan DUDI:</label>
                   <input
                     type="text"
                     value={confirmationForm.city}
@@ -4027,7 +4027,7 @@ export default function PokjaKelompokPrakerinPage() {
                   <button
                     type="button"
                     onClick={handlePrintConfirmationLetter}
-                    className="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs shadow-lg shadow-purple-600/30 flex items-center justify-center space-x-2 transition-all cursor-pointer"
+                    className="w-full py-3 rounded-2xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs shadow-sm flex items-center justify-center space-x-2 transition-colors cursor-pointer"
                   >
                     <Printer className="w-4 h-4" />
                     <span>Cetak Lembar Konfirmasi</span>
@@ -4037,11 +4037,11 @@ export default function PokjaKelompokPrakerinPage() {
 
               {/* LIVE PREVIEW SIMULASI KERTAS A4 */}
               <div className="flex-1 bg-slate-300 dark:bg-slate-950 p-4 sm:p-8 overflow-y-auto flex justify-center">
-                <div className="bg-white text-slate-950 shadow-2xl p-8 sm:p-12 w-full max-w-[210mm] min-h-[297mm] font-serif text-[12pt] leading-relaxed border border-slate-400 select-text flex flex-col justify-between">
+                <div className="bg-white text-slate-950 shadow-sm p-8 sm:p-12 w-full max-w-[210mm] min-h-[297mm] font-serif text-[12pt] leading-relaxed border border-slate-400 select-text flex flex-col justify-between">
                   <div>
                     {/* JUDUL */}
                     <div className="text-center mb-6">
-                      <h1 className="text-[14pt] font-black uppercase tracking-wider text-black m-0">KONFIRMASI</h1>
+                      <h1 className="text-[14pt] font-semibold text-black m-0">KONFIRMASI</h1>
                       <h2 className="text-[12.5pt] font-bold uppercase tracking-tight text-black mt-1 mb-0">PENGAJUAN KEGIATAN PRAKTEK KERJA LAPANGAN(PKL)</h2>
                     </div>
 
@@ -4130,7 +4130,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setConfirmationGroup(null)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -4139,7 +4139,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={handlePrintConfirmationLetter}
-                  className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-black text-xs shadow-lg shadow-purple-600/30 flex items-center space-x-1.5 transition-all cursor-pointer"
+                  className="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-1.5 transition-colors cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Cetak Lembar Konfirmasi</span>
@@ -4157,7 +4157,7 @@ export default function PokjaKelompokPrakerinPage() {
           onClick={() => setDocxPreviewGroup(null)}
         >
           <div
-            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -4185,7 +4185,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setDocxPreviewUseTte(!docxPreviewUseTte)}
-                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     docxPreviewUseTte
                       ? 'bg-indigo-600/20 text-indigo-400 border-indigo-500/30 shadow-inner'
                       : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -4200,7 +4200,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => handlePrintDocxPreview(docxPreviewGroup, docxPreviewUseTte)}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Cetak A4</span>
@@ -4210,7 +4210,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => handleDownloadSingleDocx(docxPreviewGroup, docxPreviewUseTte)}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                   title="Unduh berkas resmi Microsoft Word (.docx)"
                 >
                   <Download className="w-4 h-4" />
@@ -4221,7 +4221,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => handleOpenDocxPreviewInNewTab(docxPreviewGroup, docxPreviewUseTte)}
-                  className="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-white transition-all cursor-pointer"
+                  className="p-2 rounded-xl bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-white transition-colors cursor-pointer"
                   title="Buka di Tab Baru"
                 >
                   <ExternalLink className="w-4 h-4" />
@@ -4231,7 +4231,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => setDocxPreviewGroup(null)}
-                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-600 dark:text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-all cursor-pointer shadow-sm ml-1"
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-600 dark:text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-colors cursor-pointer shadow-sm ml-1"
                   title="Tutup Pratinjau (Esc)"
                 >
                   <X className="w-4 h-4" />
@@ -4245,7 +4245,7 @@ export default function PokjaKelompokPrakerinPage() {
               <iframe
                 title="Document Preview"
                 srcDoc={generateSuratPermohonanHtml(docxPreviewGroup, docxPreviewUseTte)}
-                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-2xl border border-slate-300 dark:border-slate-800"
+                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-sm border border-slate-300 dark:border-slate-800"
               />
             </div>
 
@@ -4259,7 +4259,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => handlePrintDocxPreview(docxPreviewGroup, docxPreviewUseTte)}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
                 >
                   <Printer className="w-3.5 h-3.5" />
                   <span>Cetak A4</span>
@@ -4267,7 +4267,7 @@ export default function PokjaKelompokPrakerinPage() {
                 <button
                   type="button"
                   onClick={() => handleDownloadSingleDocx(docxPreviewGroup, docxPreviewUseTte)}
-                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Unduh DOCX</span>

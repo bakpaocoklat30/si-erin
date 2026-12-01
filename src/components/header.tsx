@@ -28,11 +28,11 @@ export default function Header({ onMenuClick }: HeaderProps) {
   const getRoleBadgeStyle = () => {
     switch (userRole) {
       case 'ADMIN':
-        return 'bg-purple-600 text-white shadow-purple-600/20';
+        return 'bg-purple-600 text-white';
       case 'POKJA':
-        return 'bg-amber-600 text-white shadow-amber-600/20';
+        return 'bg-amber-600 text-white';
       default:
-        return 'bg-indigo-600 text-white shadow-indigo-600/20';
+        return 'bg-indigo-600 text-white';
     }
   };
 
@@ -40,7 +40,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
     <header className={`h-20 px-4 sm:px-8 border-b flex items-center justify-between sticky top-0 z-40 transition-colors duration-300 ${
       theme === 'dark'
         ? 'bg-slate-950/85 border-slate-800 text-slate-100 backdrop-blur-md'
-        : 'bg-white/90 border-slate-200/90 text-slate-900 backdrop-blur-md shadow-sm shadow-slate-200/50'
+        : 'bg-white/90 border-slate-200/90 text-slate-900 backdrop-blur-md shadow-sm'
     }`}>
       
       {/* LEFT SECTION: HAMBURGER BUTTON (MOBILE) & PORTAL ACTIVE BADGE */}
@@ -49,7 +49,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
           <button
             type="button"
             onClick={onMenuClick}
-            className={`p-2.5 rounded-2xl border transition-all lg:hidden cursor-pointer ${
+            className={`p-2.5 rounded-2xl border transition-colors lg:hidden cursor-pointer ${
               theme === 'dark'
                 ? 'bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800'
                 : 'bg-slate-100 border-slate-200 text-slate-800 hover:bg-slate-200'
@@ -66,7 +66,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
           }`}>
             Portal Aktif:
           </span>
-          <span className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider shadow-md ${getRoleBadgeStyle()}`}>
+          <span className={`px-3 py-1 rounded-full text-xs font-semibold shadow-md ${getRoleBadgeStyle()}`}>
             {userRole}
           </span>
         </div>
@@ -84,7 +84,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
         {/* NOTIFICATION BELL */}
         <button
           type="button"
-          className={`p-2.5 rounded-2xl border transition-all relative cursor-pointer ${
+          className={`p-2.5 rounded-2xl border transition-colors relative cursor-pointer ${
             theme === 'dark'
               ? 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800'
               : 'bg-slate-100 border-slate-200 text-slate-700 hover:text-slate-900 hover:bg-slate-200'
@@ -92,14 +92,14 @@ export default function Header({ onMenuClick }: HeaderProps) {
           title="Notifikasi"
         >
           <Bell className="w-4 h-4" />
-          <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-600 animate-ping"></span>
+          <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-600"></span>
           <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-indigo-600"></span>
         </button>
 
         {/* USER PROFILE INFO & AVATAR */}
         <div className="flex items-center space-x-3 pl-3 border-l border-inherit">
           <div className="text-right hidden sm:block">
-            <h4 className={`text-xs font-extrabold leading-tight ${
+            <h4 className={`text-xs font-semibold leading-tight ${
               theme === 'dark' ? 'text-slate-100' : 'text-slate-900'
             }`}>
               {userName}
@@ -111,7 +111,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
             </span>
           </div>
 
-          <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white font-black flex items-center justify-center text-sm shadow-md shadow-indigo-600/30 shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white font-semibold flex items-center justify-center text-sm shadow-md shrink-0">
             {userName[0]?.toUpperCase() || 'S'}
           </div>
         </div>

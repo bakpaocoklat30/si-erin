@@ -50,7 +50,7 @@ export default function GuruMonitoringPage() {
   return (
     <div className="space-y-8 max-w-7xl mx-auto">
       {/* Header Halaman */}
-      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-white tracking-wide">Monitoring Siswa Bimbingan</h1>
           <p className="text-sm text-slate-400 mt-1">
@@ -64,9 +64,9 @@ export default function GuruMonitoringPage() {
 
       {/* Statistik Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl flex items-center justify-between">
+        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Bimbingan</p>
+            <p className="text-xs font-semibold text-slate-400">Total Bimbingan</p>
             <h3 className="text-2xl font-bold text-white mt-1">{totalSiswa} Siswa</h3>
           </div>
           <div className="p-3 bg-indigo-600/10 text-indigo-400 rounded-xl border border-indigo-500/20">
@@ -74,9 +74,9 @@ export default function GuruMonitoringPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl flex items-center justify-between">
+        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Sudah Diterima</p>
+            <p className="text-xs font-semibold text-slate-400">Sudah Diterima</p>
             <h3 className="text-2xl font-bold text-emerald-400 mt-1">{diterima} Siswa</h3>
           </div>
           <div className="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20">
@@ -84,9 +84,9 @@ export default function GuruMonitoringPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl flex items-center justify-between">
+        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Menunggu Proses</p>
+            <p className="text-xs font-semibold text-slate-400">Menunggu Proses</p>
             <h3 className="text-2xl font-bold text-amber-400 mt-1">{proses} Siswa</h3>
           </div>
           <div className="p-3 bg-amber-500/10 text-amber-400 rounded-xl border border-amber-500/20">
@@ -94,9 +94,9 @@ export default function GuruMonitoringPage() {
           </div>
         </div>
 
-        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-xl flex items-center justify-between">
+        <div className="bg-slate-900 border border-slate-800 p-5 rounded-2xl shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Belum Mengajukan</p>
+            <p className="text-xs font-semibold text-slate-400">Belum Mengajukan</p>
             <h3 className="text-2xl font-bold text-red-400 mt-1">{belum} Siswa</h3>
           </div>
           <div className="p-3 bg-red-500/10 text-red-400 rounded-xl border border-red-500/20">
@@ -106,28 +106,28 @@ export default function GuruMonitoringPage() {
       </div>
 
       {/* Progress Bar Keseluruhan */}
-      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-xl space-y-3">
+      <div className="bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-sm space-y-3">
         <div className="flex justify-between text-sm">
           <span className="font-semibold text-white">Persentase Penempatan Siswa</span>
           <span className="font-bold text-indigo-400">{persentaseDiterima}% Selesai</span>
         </div>
         <div className="w-full bg-slate-950 rounded-full h-3 border border-slate-800 overflow-hidden">
           <div
-            className="bg-indigo-600 h-full rounded-full transition-all duration-500"
+            className="bg-indigo-600 h-full rounded-full transition-colors duration-500"
             style={{ width: `${persentaseDiterima}%` }}
           />
         </div>
       </div>
 
       {/* Tabel Monitoring Siswa */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+      <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-sm overflow-hidden">
         <div className="p-6 border-b border-slate-800">
           <h3 className="text-lg font-bold text-white">Daftar Siswa Bimbingan</h3>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-950/50 border-b border-slate-800 text-slate-400 text-xs uppercase tracking-wider">
+              <tr className="bg-slate-950/50 border-b border-slate-800 text-slate-400 text-xs">
                 <th className="p-4 font-semibold">Nama & NISN</th>
                 <th className="p-4 font-semibold">Kelas</th>
                 <th className="p-4 font-semibold">Industri Tujuan</th>

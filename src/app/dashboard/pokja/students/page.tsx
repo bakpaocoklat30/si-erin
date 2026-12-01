@@ -417,7 +417,7 @@ export default function PokjaStudentsPage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -425,7 +425,7 @@ export default function PokjaStudentsPage() {
             <Users className="w-3.5 h-3.5" />
             <span>Portal Pokja Prakerin</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Manajemen Siswa 🎓</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Manajemen Siswa 🎓</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Kelola kelayakan siswa, pantau verifikasi berkas CV/BPJS, penempatan DUDI, serta **Bulk Operations (Checklist Massal)** untuk Izin PKL & Reset Password.
           </p>
@@ -434,7 +434,7 @@ export default function PokjaStudentsPage() {
         <button
           type="button"
           onClick={fetchStudents}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Refresh Data</span>
@@ -458,9 +458,9 @@ export default function PokjaStudentsPage() {
 
       {/* HASIL RESET PASSWORD BANNER (COPYABLE) */}
       {resetSuccessData && (
-        <div className="p-6 rounded-3xl bg-indigo-600/10 border border-indigo-500/40 text-indigo-300 space-y-3 animate-in slide-in-from-top-4 duration-300">
+        <div className="p-6 rounded-2xl bg-indigo-600/10 border border-indigo-500/40 text-indigo-300 space-y-3 animate-in slide-in-from-top-4 duration-300">
           <div className="flex justify-between items-center">
-            <span className="font-extrabold text-sm flex items-center space-x-2">
+            <span className="font-semibold text-sm flex items-center space-x-2">
               <KeyRound className="w-4 h-4 text-amber-400" />
               <span>Password Siswa Berhasil Diperbarui!</span>
             </span>
@@ -480,7 +480,7 @@ export default function PokjaStudentsPage() {
             <button
               type="button"
               onClick={() => handleCopyPassword(resetSuccessData.pass)}
-              className="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all flex items-center space-x-1 cursor-pointer"
+              className="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors flex items-center space-x-1 cursor-pointer"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Tersalin' : 'Salin Password'}</span>
@@ -490,7 +490,7 @@ export default function PokjaStudentsPage() {
       )}
 
       {/* FILTER & LIMIT CONTROL BAR */}
-      <div className={`p-6 rounded-3xl border shadow-lg flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
+      <div className={`p-6 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 ${
         theme === 'dark' ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         
@@ -502,7 +502,7 @@ export default function PokjaStudentsPage() {
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Cari berdasarkan NIS, Nama, Kelas, atau Jurusan..."
-            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-all ${
+            className={`w-full pl-11 pr-4 py-3 rounded-2xl text-xs font-semibold border outline-none transition-colors ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 focus:border-indigo-500'
             }`}
           />
@@ -515,7 +515,7 @@ export default function PokjaStudentsPage() {
             <button
               type="button"
               onClick={() => setIsStatusDropdownOpen(!isStatusDropdownOpen)}
-              className={`px-4 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-all flex items-center space-x-2 ${
+              className={`px-4 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-colors flex items-center space-x-2 ${
                 theme === 'dark' ? 'bg-slate-950 border-slate-800 text-sky-300 focus:border-sky-500' : 'bg-slate-50 border-slate-200 text-sky-600 focus:border-sky-500'
               }`}
             >
@@ -526,7 +526,7 @@ export default function PokjaStudentsPage() {
             {isStatusDropdownOpen && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setIsStatusDropdownOpen(false)}></div>
-                <div className={`absolute right-0 md:left-0 md:right-auto mt-2 w-64 rounded-2xl shadow-xl border z-50 overflow-hidden flex flex-col max-h-[22rem] ${
+                <div className={`absolute right-0 md:left-0 md:right-auto mt-2 w-64 rounded-2xl shadow-sm border z-50 overflow-hidden flex flex-col max-h-[22rem] ${
                   theme === 'dark' ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'
                 }`}>
                   <div className="overflow-y-auto p-2 space-y-1">
@@ -562,7 +562,7 @@ export default function PokjaStudentsPage() {
                       <button
                         type="button"
                         onClick={() => setSelectedStatusFilters([])}
-                        className="w-full py-1.5 text-[10px] font-extrabold text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
+                        className="w-full py-1.5 text-[10px] font-semibold text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
                       >
                         Reset Status
                       </button>
@@ -577,7 +577,7 @@ export default function PokjaStudentsPage() {
           <select
             value={selectedClassFilter}
             onChange={(e) => setSelectedClassFilter(e.target.value)}
-            className={`px-4 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-all ${
+            className={`px-4 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-colors ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800 text-indigo-300 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-indigo-600 focus:border-indigo-500'
             }`}
           >
@@ -593,7 +593,7 @@ export default function PokjaStudentsPage() {
             <select
               value={itemsPerPage}
               onChange={(e) => setItemsPerPage(Number(e.target.value))}
-              className={`px-3 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-all ${
+              className={`px-3 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-colors ${
                 theme === 'dark' ? 'bg-slate-950 border-slate-800 text-indigo-400 focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-indigo-600 focus:border-indigo-500'
               }`}
             >
@@ -609,12 +609,12 @@ export default function PokjaStudentsPage() {
       </div>
 
       {/* TABEL DATA SISWA DENGAN CHECKBOX SELECTION */}
-      <div className={`rounded-3xl border shadow-xl overflow-hidden ${
+      <div className={`rounded-2xl border shadow-sm overflow-hidden ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className={`border-b text-[11px] uppercase font-bold tracking-wider ${
+            <thead className={`border-b text-[11px] uppercase font-bold ${
               theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
             }`}>
               <tr>
@@ -684,7 +684,7 @@ export default function PokjaStudentsPage() {
                         <button
                           type="button"
                           onClick={() => handleTogglePklPermission(s.id, s.isAllowedPkl)}
-                          className={`px-3 py-1 rounded-full text-[11px] font-extrabold border transition-all cursor-pointer flex items-center space-x-1.5 w-fit ${
+                          className={`px-3 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer flex items-center space-x-1.5 w-fit ${
                             s.isAllowedPkl 
                               ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20 hover:bg-emerald-500/20' 
                               : 'bg-amber-500/10 text-amber-400 border-amber-500/20 hover:bg-amber-500/20'
@@ -769,7 +769,7 @@ export default function PokjaStudentsPage() {
                           <button
                             type="button"
                             onClick={() => setSelectedStudent(s)}
-                            className="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 transition-all flex items-center space-x-1 cursor-pointer"
+                            className="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md transition-colors flex items-center space-x-1 cursor-pointer"
                             title="Lihat Detail Profil Siswa"
                           >
                             <Eye className="w-3.5 h-3.5" />
@@ -783,7 +783,7 @@ export default function PokjaStudentsPage() {
                               setUseDefaultNis(true);
                               setCustomPasswordInput('');
                             }}
-                            className="bg-amber-600/80 hover:bg-amber-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md shadow-amber-600/20 transition-all flex items-center space-x-1 cursor-pointer"
+                            className="bg-amber-600/80 hover:bg-amber-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md transition-colors flex items-center space-x-1 cursor-pointer"
                             title="Reset Password Akun Siswa"
                           >
                             <KeyRound className="w-3.5 h-3.5" />
@@ -819,7 +819,7 @@ export default function PokjaStudentsPage() {
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -832,7 +832,7 @@ export default function PokjaStudentsPage() {
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -842,12 +842,12 @@ export default function PokjaStudentsPage() {
 
       {/* 🌟 FLOATING BULK ACTION BAR (MUNCUL SAAT ADA SISWA TERPILIH) */}
       {selectedStudentIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-slate-900/95 border border-indigo-500/40 backdrop-blur-md px-6 py-4 rounded-3xl shadow-2xl flex flex-wrap items-center gap-4 text-xs animate-in slide-in-from-bottom-6 duration-300">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 dark:bg-slate-900/95 border border-indigo-500/40 backdrop-blur-md px-6 py-4 rounded-2xl shadow-sm flex flex-wrap items-center gap-4 text-xs animate-in slide-in-from-bottom-6 duration-300">
           <div className="flex items-center space-x-2 pr-4 border-r border-slate-700">
-            <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-black">
+            <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-semibold">
               {selectedStudentIds.length}
             </span>
-            <span className="font-extrabold text-slate-200">Siswa Terpilih</span>
+            <span className="font-semibold text-slate-200">Siswa Terpilih</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -856,7 +856,7 @@ export default function PokjaStudentsPage() {
               type="button"
               disabled={submitting}
               onClick={() => handleBulkPklPermission(true)}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-2 rounded-xl font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
               title="Izinkan PKL Massal"
             >
               <UserCheck className="w-4 h-4" />
@@ -868,7 +868,7 @@ export default function PokjaStudentsPage() {
               type="button"
               disabled={submitting}
               onClick={() => handleBulkPklPermission(false)}
-              className="bg-amber-600/90 hover:bg-amber-600 text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+              className="bg-amber-600/90 hover:bg-amber-600 text-white px-3.5 py-2 rounded-xl font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
               title="Cabut Izin PKL Massal"
             >
               <UserX className="w-4 h-4" />
@@ -883,7 +883,7 @@ export default function PokjaStudentsPage() {
                 setBulkUseDefaultNis(true);
                 setBulkCustomPassword('');
               }}
-              className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer"
               title="Reset Password Massal"
             >
               <KeyRound className="w-4 h-4" />
@@ -895,7 +895,7 @@ export default function PokjaStudentsPage() {
               type="button"
               disabled={submitting}
               onClick={() => handleBulkForceStatus()}
-              className="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+              className="bg-blue-600 hover:bg-blue-500 text-white px-3.5 py-2 rounded-xl font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
               title="Paksa Status Disetujui Industri"
             >
               <ShieldCheck className="w-4 h-4" />
@@ -906,7 +906,7 @@ export default function PokjaStudentsPage() {
             <button
               type="button"
               onClick={() => setSelectedStudentIds([])}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer"
+              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Batalkan Pilihan"
             >
               <X className="w-4 h-4" />
@@ -918,7 +918,7 @@ export default function PokjaStudentsPage() {
       {/* MODAL 1: LIHAT DETAIL PROFIL LENGKAP SISWA */}
       {selectedStudent && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-3xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-3xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             
@@ -929,14 +929,14 @@ export default function PokjaStudentsPage() {
                   <User className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="font-extrabold text-lg text-indigo-400">{selectedStudent.name}</h3>
+                  <h3 className="font-semibold text-lg text-indigo-400">{selectedStudent.name}</h3>
                   <p className="text-xs text-slate-400 font-mono">NIS: {selectedStudent.nis} | NISN: {selectedStudent.nisn || '-'}</p>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -950,13 +950,13 @@ export default function PokjaStudentsPage() {
                 <div className="p-4 rounded-2xl bg-slate-950/50 border border-slate-800 space-y-1">
                   <span className="text-[10px] uppercase font-bold text-slate-400">Kelayakan Prakerin</span>
                   <div className="flex items-center justify-between pt-1">
-                    <span className={`font-black ${selectedStudent.isAllowedPkl ? 'text-emerald-400' : 'text-amber-400'}`}>
+                    <span className={`font-semibold ${selectedStudent.isAllowedPkl ? 'text-emerald-400' : 'text-amber-400'}`}>
                       {selectedStudent.isAllowedPkl ? 'DIIZINKAN PKL' : 'BELUM DIIZINKAN'}
                     </span>
                     <button
                       type="button"
                       onClick={() => handleTogglePklPermission(selectedStudent.id, selectedStudent.isAllowedPkl)}
-                      className="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] transition-all cursor-pointer"
+                      className="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-[10px] transition-colors cursor-pointer"
                     >
                       Ubah Status
                     </button>
@@ -973,7 +973,7 @@ export default function PokjaStudentsPage() {
 
               {/* DETAIL AKADEMIK & KONTAK */}
               <div className="space-y-3">
-                <h4 className="font-bold uppercase tracking-wider text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
+                <h4 className="font-bold text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
                   <GraduationCap className="w-4 h-4 text-indigo-400" />
                   <span>Informasi Kontak & Akademik</span>
                 </h4>
@@ -995,7 +995,7 @@ export default function PokjaStudentsPage() {
 
               {/* DATA ORANG TUA / WALI */}
               <div className="space-y-3">
-                <h4 className="font-bold uppercase tracking-wider text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
+                <h4 className="font-bold text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
                   <Phone className="w-4 h-4 text-emerald-400" />
                   <span>Data Orang Tua / Wali</span>
                 </h4>
@@ -1017,7 +1017,7 @@ export default function PokjaStudentsPage() {
 
               {/* BERKAS DOKUMEN CV & BPJS */}
               <div className="space-y-3">
-                <h4 className="font-bold uppercase tracking-wider text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
+                <h4 className="font-bold text-slate-400 border-b border-inherit pb-2 flex items-center space-x-1.5">
                   <FileText className="w-4 h-4 text-blue-400" />
                   <span>Dokumen Persyaratan Siswa</span>
                 </h4>
@@ -1042,7 +1042,7 @@ export default function PokjaStudentsPage() {
                           setActivePreviewUrl(selectedStudent.cvUrl);
                           setActivePreviewTitle(`Pratinjau CV - ${selectedStudent.name}`);
                         }}
-                        className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-md"
+                        className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer shadow-md"
                       >
                         <Eye className="w-4 h-4" />
                         <span>Pratinjau Live CV</span>
@@ -1070,7 +1070,7 @@ export default function PokjaStudentsPage() {
                           setActivePreviewUrl(selectedStudent.bpjsUrl);
                           setActivePreviewTitle(`Pratinjau Kartu BPJS - ${selectedStudent.name}`);
                         }}
-                        className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer shadow-md"
+                        className="w-full bg-indigo-600 hover:bg-indigo-500 text-white py-2 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer shadow-md"
                       >
                         <Eye className="w-4 h-4" />
                         <span>Pratinjau Live BPJS</span>
@@ -1090,7 +1090,7 @@ export default function PokjaStudentsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedStudent(null)}
-                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all cursor-pointer"
+                className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-colors cursor-pointer"
               >
                 Tutup Detail
               </button>
@@ -1103,7 +1103,7 @@ export default function PokjaStudentsPage() {
       {/* MODAL 2: PRATINJAU DOKUMEN LIVE (CV / BPJS) */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             
@@ -1115,7 +1115,7 @@ export default function PokjaStudentsPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1132,7 +1132,7 @@ export default function PokjaStudentsPage() {
                 <img
                   src={activePreviewUrl}
                   alt="Document Live Preview"
-                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg"
+                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm"
                 />
               )}
             </div>
@@ -1143,7 +1143,7 @@ export default function PokjaStudentsPage() {
                 download="dokumen_siswa_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -1151,7 +1151,7 @@ export default function PokjaStudentsPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 Tutup Pratinjau
               </button>
@@ -1164,7 +1164,7 @@ export default function PokjaStudentsPage() {
       {/* MODAL 3: RESET PASSWORD TUNGGAL */}
       {targetStudentForReset && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center">
@@ -1175,7 +1175,7 @@ export default function PokjaStudentsPage() {
               <button
                 type="button"
                 onClick={() => setTargetStudentForReset(null)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1184,14 +1184,14 @@ export default function PokjaStudentsPage() {
             <form onSubmit={handleResetPasswordSubmit} className="p-6 space-y-6 text-xs">
               <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 space-y-1">
                 <span className="text-[10px] uppercase font-bold text-slate-400">Target Siswa:</span>
-                <h4 className="font-extrabold text-sm text-amber-200">{targetStudentForReset.name}</h4>
+                <h4 className="font-semibold text-sm text-amber-200">{targetStudentForReset.name}</h4>
                 <p className="text-[11px] text-slate-400 font-mono">NIS: {targetStudentForReset.nis} | Kelas: {targetStudentForReset.className}</p>
               </div>
 
               <div className="space-y-3">
                 <label className="font-bold text-slate-400 uppercase">Opsi Password Baru:</label>
 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-amber-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-amber-500 transition-colors">
                   <input
                     type="radio"
                     name="passOption"
@@ -1205,7 +1205,7 @@ export default function PokjaStudentsPage() {
                   </div>
                 </label>
 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-amber-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-amber-500 transition-colors">
                   <input
                     type="radio"
                     name="passOption"
@@ -1238,14 +1238,14 @@ export default function PokjaStudentsPage() {
                 <button
                   type="button"
                   onClick={() => setTargetStudentForReset(null)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold transition-all shadow-lg flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Reset Password Sekarang</span>
@@ -1259,7 +1259,7 @@ export default function PokjaStudentsPage() {
       {/* 🌟 MODAL 4: RESET PASSWORD MASSAL (BULK RESET) */}
       {showBulkResetModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
@@ -1270,7 +1270,7 @@ export default function PokjaStudentsPage() {
               <button
                 type="button"
                 onClick={() => setShowBulkResetModal(false)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1279,14 +1279,14 @@ export default function PokjaStudentsPage() {
             <form onSubmit={handleBulkResetPasswordSubmit} className="p-6 space-y-6 text-xs">
               <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 space-y-1">
                 <span className="text-[10px] uppercase font-bold text-slate-400">Total Terpilih:</span>
-                <h4 className="font-extrabold text-sm text-indigo-200">{selectedStudentIds.length} Akun Siswa</h4>
+                <h4 className="font-semibold text-sm text-indigo-200">{selectedStudentIds.length} Akun Siswa</h4>
                 <p className="text-[11px] text-slate-400">Pilih skema reset password massal di bawah ini.</p>
               </div>
 
               <div className="space-y-3">
                 <label className="font-bold text-slate-400 uppercase">Opsi Reset Massal:</label>
 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-indigo-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-indigo-500 transition-colors">
                   <input
                     type="radio"
                     name="bulkPassOption"
@@ -1300,7 +1300,7 @@ export default function PokjaStudentsPage() {
                   </div>
                 </label>
 
-                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-indigo-500 transition-all">
+                <label className="p-3.5 rounded-2xl border border-slate-800 bg-slate-950/40 flex items-center space-x-3 cursor-pointer hover:border-indigo-500 transition-colors">
                   <input
                     type="radio"
                     name="bulkPassOption"
@@ -1333,14 +1333,14 @@ export default function PokjaStudentsPage() {
                 <button
                   type="button"
                   onClick={() => setShowBulkResetModal(false)}
-                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Reset {selectedStudentIds.length} Password</span>

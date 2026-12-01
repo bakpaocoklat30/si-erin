@@ -135,12 +135,11 @@ export default function AdminDashboardPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* WELCOME BANNER */}
-      <div className={`border rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-indigo-950/60 via-slate-900 to-slate-900 border-indigo-500/30 text-white' 
-          : 'bg-gradient-to-r from-indigo-50 via-white to-white border-indigo-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' : 'bg-indigo-100 border-indigo-200 text-indigo-700'
@@ -148,7 +147,7 @@ export default function AdminDashboardPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Admin Control Center • Sesi Aktif</span>
           </div>
-          <h1 className={`text-2xl sm:text-4xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+          <h1 className={`text-2xl sm:text-4xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             Selamat Datang, <span className="text-indigo-600 dark:text-indigo-400">{session?.user?.name || 'Administrator SI-Erin'}</span>! 🚀
           </h1>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -161,7 +160,7 @@ export default function AdminDashboardPage() {
         }`}>
           <Activity className="w-5 h-5 text-emerald-500 animate-pulse" />
           <div>
-            <p className="text-[10px] text-slate-400 uppercase tracking-wider">Waktu Real-Time</p>
+            <p className="text-[10px] text-slate-400">Waktu Real-Time</p>
             <p>{new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
           </div>
         </div>
@@ -178,7 +177,7 @@ export default function AdminDashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
         {/* Total Peserta Didik */}
-        <div className={`border rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+        <div className={`border rounded-2xl p-6 shadow-sm space-y-4 relative overflow-hidden transition-colors duration-300 hover:-translate-y-1 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'
         }`}>
           <div className="flex justify-between items-center">
@@ -190,14 +189,14 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Peserta Didik</p>
-            <h3 className="text-3xl font-extrabold mt-1 font-mono">{stats.totalStudents}</h3>
+            <p className="text-xs font-semibold text-slate-400">Total Peserta Didik</p>
+            <h3 className="text-3xl font-semibold mt-1 font-mono">{stats.totalStudents}</h3>
           </div>
           <p className="text-[11px] text-slate-400 pt-2 border-t border-inherit">Akun siswa aktif dalam sistem</p>
         </div>
 
         {/* Mitra Industri */}
-        <div className={`border rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+        <div className={`border rounded-2xl p-6 shadow-sm space-y-4 relative overflow-hidden transition-colors duration-300 hover:-translate-y-1 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'
         }`}>
           <div className="flex justify-between items-center">
@@ -209,14 +208,14 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Mitra Industri</p>
-            <h3 className="text-3xl font-extrabold mt-1 font-mono">{stats.totalIndustries}</h3>
+            <p className="text-xs font-semibold text-slate-400">Mitra Industri</p>
+            <h3 className="text-3xl font-semibold mt-1 font-mono">{stats.totalIndustries}</h3>
           </div>
           <p className="text-[11px] text-slate-400 pt-2 border-t border-inherit">Perusahaan dan instansi mitra</p>
         </div>
 
         {/* Pengajuan Pending */}
-        <div className={`border rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+        <div className={`border rounded-2xl p-6 shadow-sm space-y-4 relative overflow-hidden transition-colors duration-300 hover:-translate-y-1 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'
         }`}>
           <div className="flex justify-between items-center">
@@ -228,14 +227,14 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Pengajuan Pending</p>
-            <h3 className="text-3xl font-extrabold mt-1 font-mono">{stats.totalPending}</h3>
+            <p className="text-xs font-semibold text-slate-400">Pengajuan Pending</p>
+            <h3 className="text-3xl font-semibold mt-1 font-mono">{stats.totalPending}</h3>
           </div>
           <p className="text-[11px] text-slate-400 pt-2 border-t border-inherit">Menunggu verifikasi penempatan</p>
         </div>
 
         {/* Penempatan Diterima */}
-        <div className={`border rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 ${
+        <div className={`border rounded-2xl p-6 shadow-sm space-y-4 relative overflow-hidden transition-colors duration-300 hover:-translate-y-1 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-md'
         }`}>
           <div className="flex justify-between items-center">
@@ -247,8 +246,8 @@ export default function AdminDashboardPage() {
             </span>
           </div>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Penempatan Diterima</p>
-            <h3 className="text-3xl font-extrabold mt-1 font-mono">{stats.totalAccepted}</h3>
+            <p className="text-xs font-semibold text-slate-400">Penempatan Diterima</p>
+            <h3 className="text-3xl font-semibold mt-1 font-mono">{stats.totalAccepted}</h3>
           </div>
           <p className="text-[11px] text-slate-400 pt-2 border-t border-inherit">Siswa aktif melaksanakan PKL</p>
         </div>
@@ -256,7 +255,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* REKAPITULASI SECTION */}
-      <div className={`border rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 ${
+      <div className={`border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -266,7 +265,7 @@ export default function AdminDashboardPage() {
           </div>
           <a
             href="/dashboard/admin/departments"
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/30 flex items-center space-x-1 cursor-pointer"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-colors shadow-md flex items-center space-x-1 cursor-pointer"
           >
             <span>Kelola Semua Data</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -280,7 +279,7 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* STATISTIK JURUSAN SECTION */}
-      <div className={`border rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 ${
+      <div className={`border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="border-b pb-4 border-inherit">

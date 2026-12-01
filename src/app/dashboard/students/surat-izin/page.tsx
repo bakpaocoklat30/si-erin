@@ -100,7 +100,7 @@ export default function SuratIzinSiswaPage() {
     <div className="p-4 sm:p-8 space-y-8">
       <div className="flex justify-between items-end">
         <div>
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl font-bold bg-blue-600 hover:bg-blue-700 bg-clip-text text-transparent">
             Dokumen Persuratan
           </h1>
           <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
@@ -118,7 +118,7 @@ export default function SuratIzinSiswaPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             {pklDocuments.map((doc, idx) => (
-              <div key={idx} className="flex flex-col p-5 rounded-2xl border transition hover:shadow-lg bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/50">
+              <div key={idx} className="flex flex-col p-5 rounded-2xl border transition hover:shadow-sm bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-indigo-300 dark:hover:border-indigo-500/50">
                 <div className="flex items-start justify-between mb-4">
                   <div className="p-3 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400">
                     <FileText className="w-6 h-6" />
@@ -192,7 +192,7 @@ export default function SuratIzinSiswaPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {otherLetters.map((letter, idx) => (
-              <div key={idx} className="flex flex-col p-5 rounded-2xl border transition hover:shadow-lg bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50">
+              <div key={idx} className="flex flex-col p-5 rounded-2xl border transition hover:shadow-sm bg-white dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-purple-300 dark:hover:border-purple-500/50">
                 <div className="flex items-start justify-between mb-4">
                   <div className="p-3 rounded-xl bg-purple-50 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400">
                     <FileText className="w-6 h-6" />

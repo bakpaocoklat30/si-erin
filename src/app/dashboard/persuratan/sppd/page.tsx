@@ -884,13 +884,13 @@ export default function PersuratanSppdPage() {
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4">
       {/* HEADER SECTION */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="flex items-center space-x-4">
           <div className="p-3 bg-blue-500/10 text-blue-500 rounded-2xl">
             <FileText className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white">Surat Tugas & SPPD (TTE)</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">Surat Tugas & SPPD (TTE)</h1>
             <p className="text-sm font-medium text-slate-500">
               Lengkapi nomor surat, atur mode TTE, pratinjau naskah, lalu unduh Word secara mandiri atau kolektif.
             </p>
@@ -915,7 +915,7 @@ export default function PersuratanSppdPage() {
                 showPdfPreview: true,
               })
             }
-            className="px-4 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-500/20 flex items-center justify-center gap-2 cursor-pointer transition-all shrink-0"
+            className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-semibold shadow-md flex items-center justify-center gap-2 cursor-pointer transition-colors shrink-0"
             title="Unggah satu file PDF gabungan hasil TTE untuk dipisahkan dan dicocokkan otomatis ke masing-masing guru & tujuan"
           >
             <UploadCloud className="w-4 h-4" />
@@ -978,13 +978,13 @@ export default function PersuratanSppdPage() {
           <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl shrink-0">
             <button
               onClick={() => setStatusFilter('PROSES_TTE')}
-              className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${statusFilter === 'PROSES_TTE' ? 'bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 hover:text-slate-700'}`}
+              className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${statusFilter === 'PROSES_TTE' ? 'bg-white dark:bg-slate-700 shadow-sm text-blue-600 dark:text-blue-400' : 'text-slate-500 hover:text-slate-700'}`}
             >
               Belum Terbit
             </button>
             <button
               onClick={() => setStatusFilter('TERBIT_TTE')}
-              className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${statusFilter === 'TERBIT_TTE' ? 'bg-white dark:bg-slate-700 shadow-sm text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-700'}`}
+              className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${statusFilter === 'TERBIT_TTE' ? 'bg-white dark:bg-slate-700 shadow-sm text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-700'}`}
             >
               Sudah Terbit
             </button>
@@ -1007,7 +1007,7 @@ export default function PersuratanSppdPage() {
 
       {/* FLOATING BULK DOWNLOAD BAR (Saat ada item yang dicentang) */}
       {selectedTaskIds.length > 0 && (
-        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center space-x-3 text-sm font-bold">
             <CheckSquare className="w-5 h-5 text-indigo-200" />
             <span>{selectedTaskIds.length} penugasan dipilih untuk unduh kolektif</span>
@@ -1033,7 +1033,7 @@ export default function PersuratanSppdPage() {
                   return next;
                 });
               }}
-              className={`flex-1 sm:flex-initial px-3.5 py-2 text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer ${
+              className={`flex-1 sm:flex-initial px-3.5 py-2 text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer ${
                 bulkUseTte
                   ? 'bg-indigo-800/90 hover:bg-indigo-900 text-indigo-100 border border-indigo-400/40'
                   : 'bg-amber-400 hover:bg-amber-300 text-slate-950 border border-amber-500'
@@ -1047,7 +1047,7 @@ export default function PersuratanSppdPage() {
             {/* Beri Nomor Surat Sekaligus */}
             <button
               onClick={() => setBulkNumberModal({ isOpen: true, letterNumber: '', sppdNumber: '' })}
-              className="flex-1 sm:flex-initial px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
               title="Beri nomor Surat Tugas & SPPD yang sama ke seluruh penugasan terpilih"
             >
               <FileSignature className="w-3.5 h-3.5" />
@@ -1057,7 +1057,7 @@ export default function PersuratanSppdPage() {
             {/* Unduh Kolektif Surat Tugas */}
             <button
               onClick={() => handleBulkDownload('tugas')}
-              className="flex-1 sm:flex-initial px-4 py-2 bg-blue-500 hover:bg-blue-400 text-white text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-blue-500 hover:bg-blue-400 text-white text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
               title="Unduh 1 file DOCX gabungan yang berisi seluruh Surat Tugas terpilih"
             >
               <Download className="w-3.5 h-3.5" />
@@ -1067,7 +1067,7 @@ export default function PersuratanSppdPage() {
             {/* Unduh Kolektif SPPD */}
             <button
               onClick={() => handleBulkDownload('sppd')}
-              className="flex-1 sm:flex-initial px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-emerald-500 hover:bg-emerald-400 text-white text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
               title="Unduh 1 file DOCX gabungan yang berisi seluruh SPPD terpilih"
             >
               <Download className="w-3.5 h-3.5" />
@@ -1077,7 +1077,7 @@ export default function PersuratanSppdPage() {
             {/* Unduh Kolektif Lap. Kegiatan */}
             <button
               onClick={() => handleBulkDownload('laporan')}
-              className="flex-1 sm:flex-initial px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
               title="Unduh 1 file DOCX gabungan yang berisi seluruh Laporan Hasil Kegiatan terpilih"
             >
               <Download className="w-3.5 h-3.5" />
@@ -1100,7 +1100,7 @@ export default function PersuratanSppdPage() {
                   showPdfPreview: true,
                 })
               }
-              className="flex-1 sm:flex-initial px-4 py-2 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white text-xs font-black rounded-xl shadow-md transition-all flex items-center justify-center space-x-1.5 cursor-pointer"
+              className="flex-1 sm:flex-initial px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center space-x-1.5 cursor-pointer"
               title="Unggah berkas PDF TTE gabungan khusus untuk penugasan yang dicentang ini"
             >
               <UploadCloud className="w-3.5 h-3.5" />
@@ -1110,7 +1110,7 @@ export default function PersuratanSppdPage() {
             {/* Batal Pilihan */}
             <button
               onClick={() => setSelectedTaskIds([])}
-              className="p-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-indigo-200 hover:text-white transition-all cursor-pointer"
+              className="p-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-indigo-200 hover:text-white transition-colors cursor-pointer"
               title="Batalkan Pilihan"
             >
               <X className="w-4 h-4" />
@@ -1127,7 +1127,7 @@ export default function PersuratanSppdPage() {
             <p className="text-sm font-semibold text-slate-400 mt-4">{loadingStage}</p>
           </div>
         ) : filteredTasks.length === 0 ? (
-          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 border-dashed">
+          <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed">
             <CheckCircle2 className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto mb-3" />
             <p className="text-sm font-bold text-slate-500">Tidak ada penugasan yang sesuai dengan filter.</p>
           </div>
@@ -1147,7 +1147,7 @@ export default function PersuratanSppdPage() {
               return (
                 <div
                   key={task.id}
-                  className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border shadow-sm relative transition-all ${
+                  className={`bg-white dark:bg-slate-900 p-5 rounded-2xl border shadow-sm relative transition-colors ${
                     isSelected
                       ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/10'
                       : 'border-slate-200 dark:border-slate-800'
@@ -1189,7 +1189,7 @@ export default function PersuratanSppdPage() {
                     </div>
 
                     <span
-                      className={`text-xs font-black px-2.5 py-1 rounded-full whitespace-nowrap ${
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${
                         task.status === 'SELESAI_TTE'
                           ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-400'
                           : 'bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-400'
@@ -1224,7 +1224,7 @@ export default function PersuratanSppdPage() {
                   <div className="p-3 rounded-xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800/80 mb-3 space-y-2">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                       <div>
-                        <label className="text-[10px] font-black uppercase text-slate-400 flex items-center justify-between mb-1">
+                        <label className="text-[10px] font-semibold uppercase text-slate-400 flex items-center justify-between mb-1">
                           <span>No. Surat Tugas</span>
                           <span className="text-rose-500">*wajib</span>
                         </label>
@@ -1237,7 +1237,7 @@ export default function PersuratanSppdPage() {
                         />
                       </div>
                       <div>
-                        <label className="text-[10px] font-black uppercase text-slate-400 flex items-center justify-between mb-1">
+                        <label className="text-[10px] font-semibold uppercase text-slate-400 flex items-center justify-between mb-1">
                           <span>No. SPPD</span>
                           <span className="text-rose-500">*wajib</span>
                         </label>
@@ -1257,7 +1257,7 @@ export default function PersuratanSppdPage() {
                           type="button"
                           onClick={() => handleSaveNumbers(task.id)}
                           disabled={savingNumberId === task.id}
-                          className="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-all disabled:opacity-50"
+                          className="px-3 py-1 bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] font-bold rounded-lg shadow-sm flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                         >
                           {savingNumberId === task.id ? (
                             <Loader2 className="w-3 h-3 animate-spin" />
@@ -1275,7 +1275,7 @@ export default function PersuratanSppdPage() {
                     {/* Kolom 1: Surat Tugas */}
                     <div className="space-y-1.5 md:border-r border-slate-200 dark:border-slate-800 md:pr-2">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-[10px] uppercase font-black text-slate-400 tracking-wider">
+                        <p className="text-[10px] uppercase font-semibold text-slate-400">
                           Surat Tugas
                         </p>
 
@@ -1283,7 +1283,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleTte(task.id, 'tugas')}
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer flex items-center gap-1 ${
                             isTugasTteOn
                               ? 'bg-blue-600/20 text-blue-500 dark:text-blue-400 border-blue-500/40 shadow-sm'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700'
@@ -1299,7 +1299,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenPreview(task, 'SURAT_TUGAS')}
-                        className="w-full py-1.5 bg-blue-500/10 hover:bg-blue-500 text-blue-600 hover:text-white dark:text-blue-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-blue-500/10 hover:bg-blue-500 text-blue-600 hover:text-white dark:text-blue-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Pratinjau tampilan Surat Tugas sebelum diunduh"
                       >
                         <Eye className="w-3.5 h-3.5" /> Pratinjau
@@ -1309,7 +1309,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadClick(task, 'tugas')}
-                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Unduh Berkas Word (.docx)"
                       >
                         <Download className="w-3.5 h-3.5" /> Unduh DOCX
@@ -1329,7 +1329,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => setUploadModal({ isOpen: true, task, type: 'TUGAS' })}
-                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5" /> Unggah PDF TTE
                         </button>
@@ -1339,7 +1339,7 @@ export default function PersuratanSppdPage() {
                     {/* Kolom 2: SPPD */}
                     <div className="space-y-1.5 border-t md:border-t-0 md:border-r border-slate-200 dark:border-slate-800 pt-2 md:pt-0 md:px-2">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-[10px] uppercase font-black text-slate-400 tracking-wider">
+                        <p className="text-[10px] uppercase font-semibold text-slate-400">
                           SPPD
                         </p>
 
@@ -1347,7 +1347,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleTte(task.id, 'sppd')}
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer flex items-center gap-1 ${
                             isSppdTteOn
                               ? 'bg-indigo-600/20 text-indigo-500 dark:text-indigo-400 border-indigo-500/40 shadow-sm'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700'
@@ -1363,7 +1363,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenPreview(task, 'SPPD')}
-                        className="w-full py-1.5 bg-indigo-500/10 hover:bg-indigo-600 text-indigo-600 hover:text-white dark:text-indigo-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-indigo-500/10 hover:bg-indigo-600 text-indigo-600 hover:text-white dark:text-indigo-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Pratinjau tampilan SPPD sebelum diunduh"
                       >
                         <Eye className="w-3.5 h-3.5" /> Pratinjau
@@ -1373,7 +1373,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadClick(task, 'sppd')}
-                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Unduh Berkas Word (.docx)"
                       >
                         <Download className="w-3.5 h-3.5" /> Unduh DOCX
@@ -1393,7 +1393,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => setUploadModal({ isOpen: true, task, type: 'SPPD' })}
-                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5" /> Unggah PDF TTE
                         </button>
@@ -1403,7 +1403,7 @@ export default function PersuratanSppdPage() {
                     {/* Kolom 3: Lap. Kegiatan */}
                     <div className="space-y-1.5 border-t md:border-t-0 border-slate-200 dark:border-slate-800 pt-2 md:pt-0 md:pl-2">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="text-[10px] uppercase font-black text-amber-500 dark:text-amber-400 tracking-wider">
+                        <p className="text-[10px] uppercase font-semibold text-amber-500 dark:text-amber-400">
                           Lap. Kegiatan
                         </p>
 
@@ -1411,7 +1411,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => handleToggleTte(task.id, 'laporan')}
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-all cursor-pointer flex items-center gap-1 ${
+                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer flex items-center gap-1 ${
                             isLaporanTteOn
                               ? 'bg-amber-600/20 text-amber-500 dark:text-amber-400 border-amber-500/40 shadow-sm'
                               : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-300 dark:border-slate-700'
@@ -1427,7 +1427,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenPreview(task, 'LAPORAN')}
-                        className="w-full py-1.5 bg-amber-500/10 hover:bg-amber-600 text-amber-600 hover:text-white dark:text-amber-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-amber-500/10 hover:bg-amber-600 text-amber-600 hover:text-white dark:text-amber-400 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Pratinjau tampilan Laporan Hasil Kegiatan sebelum diunduh"
                       >
                         <Eye className="w-3.5 h-3.5" /> Pratinjau
@@ -1437,7 +1437,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => handleDownloadClick(task, 'laporan')}
-                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                        className="w-full py-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         title="Unduh Berkas Word Laporan Hasil Kegiatan (.docx)"
                       >
                         <Download className="w-3.5 h-3.5" /> Unduh DOCX
@@ -1457,7 +1457,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={() => setUploadModal({ isOpen: true, task, type: 'LAPORAN' })}
-                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-all cursor-pointer"
+                          className="w-full py-1.5 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 font-bold rounded-xl text-xs flex justify-center items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Upload className="w-3.5 h-3.5" /> Unggah PDF TTE
                         </button>
@@ -1478,7 +1478,7 @@ export default function PersuratanSppdPage() {
           onClick={() => setPreviewModal((prev) => ({ ...prev, isOpen: false }))}
         >
           <div
-            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-3xl border shadow-2xl overflow-hidden ${
+            className={`w-full max-w-5xl h-[95vh] flex flex-col rounded-2xl border shadow-sm overflow-hidden ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
             onClick={(e) => e.stopPropagation()}
@@ -1529,7 +1529,7 @@ export default function PersuratanSppdPage() {
                       useTteTags: !prev.useTteTags,
                     }))
                   }
-                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     previewModal.useTteTags
                       ? 'bg-blue-600/20 text-blue-400 border-blue-500/30 shadow-inner'
                       : 'bg-slate-800 text-slate-400 border-slate-700'
@@ -1555,7 +1555,7 @@ export default function PersuratanSppdPage() {
                         : 'laporan'
                     )
                   }
-                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md shadow-blue-600/20 transition-all cursor-pointer"
+                  className="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   <span>Unduh DOCX</span>
@@ -1565,7 +1565,7 @@ export default function PersuratanSppdPage() {
                 <button
                   type="button"
                   onClick={() => setPreviewModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-all cursor-pointer shadow-sm ml-1"
+                  className="inline-flex items-center space-x-1 px-3 py-1.5 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold border border-rose-500/30 transition-colors cursor-pointer shadow-sm ml-1"
                 >
                   <X className="w-4 h-4" />
                   <span>Tutup</span>
@@ -1578,7 +1578,7 @@ export default function PersuratanSppdPage() {
               <iframe
                 title="Document Preview"
                 srcDoc={previewHtml}
-                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-2xl border border-slate-300 dark:border-slate-800"
+                className="w-full max-w-4xl h-full rounded-2xl bg-white shadow-sm border border-slate-300 dark:border-slate-800"
               />
             </div>
           </div>
@@ -1588,7 +1588,7 @@ export default function PersuratanSppdPage() {
       {/* 🌟 MODAL UNGGAH PDF TTE */}
       {uploadModal.isOpen && uploadModal.task && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-md p-6 shadow-2xl border border-slate-200 dark:border-slate-800">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-md p-6 shadow-sm border border-slate-200 dark:border-slate-800">
             <h2 className="text-xl font-bold mb-1">
               Unggah PDF {uploadModal.type === 'TUGAS' ? 'Surat Tugas' : uploadModal.type === 'SPPD' ? 'SPPD' : 'Laporan Hasil Kegiatan'}
             </h2>
@@ -1644,14 +1644,14 @@ export default function PersuratanSppdPage() {
       {/* 🌟 MODAL BERI NOMOR NASKAH SEKALIGUS */}
       {bulkNumberModal.isOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-lg p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
             <div className="flex items-center justify-between border-b pb-4 border-slate-200 dark:border-slate-800">
               <div className="flex items-center space-x-3">
                 <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-500">
                   <FileSignature className="w-6 h-6" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-black text-slate-900 dark:text-white">Beri Nomor Naskah Sekaligus</h2>
+                  <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Beri Nomor Naskah Sekaligus</h2>
                   <p className="text-xs text-slate-500">
                     Menerapkan nomor yang sama pada <strong className="text-amber-500">{selectedTaskIds.length} penugasan</strong> terpilih.
                   </p>
@@ -1667,7 +1667,7 @@ export default function PersuratanSppdPage() {
 
             <form onSubmit={handleApplyBulkNumbers} className="space-y-4">
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                <label className="text-xs font-bold text-slate-400 block mb-1.5">
                   Nomor Surat Tugas Bersama
                 </label>
                 <input
@@ -1683,7 +1683,7 @@ export default function PersuratanSppdPage() {
               </div>
 
               <div>
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1.5">
+                <label className="text-xs font-bold text-slate-400 block mb-1.5">
                   Nomor SPPD Bersama
                 </label>
                 <input
@@ -1702,14 +1702,14 @@ export default function PersuratanSppdPage() {
                 <button
                   type="button"
                   onClick={() => setBulkNumberModal({ isOpen: false, letterNumber: '', sppdNumber: '' })}
-                  className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                  className="px-4 py-2.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
                   disabled={submittingBulkNumber}
-                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black rounded-xl shadow-lg shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold rounded-xl shadow-sm transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-50"
                 >
                   {submittingBulkNumber ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -1728,7 +1728,7 @@ export default function PersuratanSppdPage() {
       {bulkUploadModal.isOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200">
           <div
-            className={`bg-white dark:bg-slate-900 rounded-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-5 max-h-[92vh] overflow-y-auto transition-all ${
+            className={`bg-white dark:bg-slate-900 rounded-2xl w-full p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5 max-h-[92vh] overflow-y-auto transition-colors ${
               bulkPdfPreviewUrl && bulkUploadModal.showPdfPreview ? 'max-w-6xl' : 'max-w-3xl'
             }`}
           >
@@ -1739,7 +1739,7 @@ export default function PersuratanSppdPage() {
                   <UploadCloud className="w-7 h-7" />
                 </div>
                 <div>
-                  <h2 className="text-xl font-black text-slate-900 dark:text-white">Unggah Massal Hasil TTE</h2>
+                  <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Unggah Massal Hasil TTE</h2>
                   <p className="text-xs text-slate-500">
                     Pemisahan otomatis berkas PDF gabungan hasil TTE (Surat Tugas / SPPD 2 lembar) dan pencocokan ke penugasan.
                   </p>
@@ -1844,14 +1844,14 @@ export default function PersuratanSppdPage() {
                 >
                   {/* 1. Pemilihan Mode Pemilahan */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                    <label className="text-xs font-bold text-slate-400 block mb-2">
                       Mode Pemilahan Halaman
                     </label>
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
                       <button
                         type="button"
                         onClick={() => setBulkUploadModal((prev) => ({ ...prev, mode: 'AUTO', analysisResult: null }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           bulkUploadModal.mode === 'AUTO'
                             ? 'border-emerald-500 bg-emerald-50/20 dark:bg-emerald-500/10 ring-2 ring-emerald-500/20'
                             : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -1869,7 +1869,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => setBulkUploadModal((prev) => ({ ...prev, mode: 'TUGAS', analysisResult: null }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           bulkUploadModal.mode === 'TUGAS'
                             ? 'border-blue-500 bg-blue-50/20 dark:bg-blue-500/10 ring-2 ring-blue-500/20'
                             : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -1887,7 +1887,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => setBulkUploadModal((prev) => ({ ...prev, mode: 'SPPD', analysisResult: null }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           bulkUploadModal.mode === 'SPPD'
                             ? 'border-indigo-500 bg-indigo-50/20 dark:bg-indigo-500/10 ring-2 ring-indigo-500/20'
                             : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -1905,7 +1905,7 @@ export default function PersuratanSppdPage() {
                       <button
                         type="button"
                         onClick={() => setBulkUploadModal((prev) => ({ ...prev, mode: 'LAPORAN', analysisResult: null }))}
-                        className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                        className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
                           bulkUploadModal.mode === 'LAPORAN'
                             ? 'border-amber-500 bg-amber-50/20 dark:bg-amber-500/10 ring-2 ring-amber-500/20'
                             : 'border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50'
@@ -1924,7 +1924,7 @@ export default function PersuratanSppdPage() {
 
                   {/* 2. File Picker */}
                   <div>
-                    <label className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-2">
+                    <label className="text-xs font-bold text-slate-400 block mb-2">
                       Berkas PDF Gabungan Hasil TTE
                     </label>
                     <div className="border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center hover:border-emerald-500/50 transition-colors bg-slate-50/50 dark:bg-slate-800/20">
@@ -1987,7 +1987,7 @@ export default function PersuratanSppdPage() {
                         type="button"
                         onClick={handleBulkUploadAnalyze}
                         disabled={!bulkUploadModal.file || bulkUploadModal.analyzing || bulkUploadModal.committing}
-                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         {bulkUploadModal.analyzing ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin text-emerald-500" />
@@ -2000,7 +2000,7 @@ export default function PersuratanSppdPage() {
                         type="button"
                         onClick={handleAddMappingRow}
                         disabled={bulkUploadModal.analyzing || bulkUploadModal.committing}
-                        className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20 text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                        className="px-3.5 py-2 bg-blue-50 hover:bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400 dark:hover:bg-blue-500/20 text-xs font-bold rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
                       >
                         <Plus className="w-3.5 h-3.5" />
                         <span>Tambah Dokumen</span>
@@ -2013,7 +2013,7 @@ export default function PersuratanSppdPage() {
                     <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 space-y-4 animate-in fade-in">
                       <div className="flex items-center justify-between flex-wrap gap-2 pb-2 border-b border-slate-200 dark:border-slate-700">
                         <div>
-                          <h4 className="text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
+                          <h4 className="text-xs font-semibold text-slate-900 dark:text-white">
                             Daftar Pemilahan Halaman Dokumen
                           </h4>
                           <p className="text-[11px] text-slate-500 mt-0.5">
@@ -2030,12 +2030,12 @@ export default function PersuratanSppdPage() {
                         {bulkUploadModal.mappings.map((item, idx) => (
                           <div
                             key={item.id}
-                            className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5 transition-all hover:border-slate-300 dark:hover:border-slate-700"
+                            className="p-3.5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5 transition-colors hover:border-slate-300 dark:hover:border-slate-700"
                           >
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
                               {/* Indeks & Jenis Dokumen */}
                               <div className="flex items-center gap-2 shrink-0">
-                                <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-black text-xs flex items-center justify-center shrink-0">
+                                <span className="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold text-xs flex items-center justify-center shrink-0">
                                   {idx + 1}
                                 </span>
                                 <select
@@ -2116,7 +2116,7 @@ export default function PersuratanSppdPage() {
                         <button
                           type="button"
                           onClick={handleAddMappingRow}
-                          className="w-full sm:w-auto px-4 py-2 border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-600 dark:text-slate-400 hover:text-blue-500 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+                          className="w-full sm:w-auto px-4 py-2 border border-dashed border-slate-300 dark:border-slate-700 hover:border-blue-500 text-slate-600 dark:text-slate-400 hover:text-blue-500 text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                         >
                           <Plus className="w-3.5 h-3.5" />
                           <span>Tambah Dokumen Lain</span>
@@ -2126,7 +2126,7 @@ export default function PersuratanSppdPage() {
                           type="button"
                           onClick={handleBulkUploadCommit}
                           disabled={bulkUploadModal.committing}
-                          className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black rounded-xl shadow-lg shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                          className="w-full sm:w-auto px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                         >
                           {bulkUploadModal.committing ? (
                             <Loader2 className="w-4 h-4 animate-spin" />
@@ -2190,7 +2190,7 @@ export default function PersuratanSppdPage() {
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-semibold text-slate-900 dark:text-white">
                     Berhasil Memisahkan & Mengunggah Dokumen TTE!
                   </h3>
                   <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
@@ -2247,7 +2247,7 @@ export default function PersuratanSppdPage() {
                         mappings: [],
                       })
                     }
-                    className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-900 text-xs font-black rounded-xl transition-all cursor-pointer"
+                    className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-900 text-xs font-semibold rounded-xl transition-colors cursor-pointer"
                   >
                     Selesai & Tutup
                   </button>

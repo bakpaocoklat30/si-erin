@@ -275,12 +275,11 @@ export default function WhatsAppSettingsPage() {
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-100/70 text-slate-900'
     }`}>
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark'
-          ? 'bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border-emerald-500/30 text-white'
-          : 'bg-gradient-to-r from-emerald-50 via-white to-white border-emerald-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white'
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3.5 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-100 border-emerald-200 text-emerald-700'
@@ -288,7 +287,7 @@ export default function WhatsAppSettingsPage() {
             <MessageSquare className="w-3.5 h-3.5" />
             <span>Integrasi Self-Hosted WAHA</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             WhatsApp <span className="text-emerald-500">Gateway Notifikasi</span> 📲
           </h1>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -299,8 +298,8 @@ export default function WhatsAppSettingsPage() {
         <div className="flex items-center space-x-4 relative z-10 bg-emerald-500/10 border border-emerald-500/30 p-4 rounded-2xl shrink-0">
           <div className={`w-3.5 h-3.5 rounded-full ${isConnected ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Status Sesi WhatsApp</p>
-            <p className={`text-sm font-black ${isConnected ? 'text-emerald-500' : 'text-amber-500'}`}>
+            <p className="text-[10px] font-bold text-slate-400">Status Sesi WhatsApp</p>
+            <p className={`text-sm font-semibold ${isConnected ? 'text-emerald-500' : 'text-amber-500'}`}>
               {isConnected ? 'TERHUBUNG (ONLINE)' : isScanQr ? 'PERLU SCAN QR' : 'OFFLINE'}
             </p>
           </div>
@@ -320,8 +319,8 @@ export default function WhatsAppSettingsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* KOLOM KIRI: STATUS KONEKSI & SCAN QR */}
-        <div className={`p-6 rounded-3xl border space-y-6 ${
-          theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-lg'
+        <div className={`p-6 rounded-2xl border space-y-6 ${
+          theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
         }`}>
           <div className="flex items-center justify-between">
             <h2 className="text-base font-bold flex items-center space-x-2">
@@ -331,7 +330,7 @@ export default function WhatsAppSettingsPage() {
             <button
               onClick={refreshStatus}
               disabled={refreshing}
-              className={`p-2 rounded-xl border transition-all cursor-pointer ${
+              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
                 theme === 'dark' ? 'bg-slate-800 hover:bg-slate-700 text-slate-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
               title="Perbarui Status Sesi"
@@ -358,7 +357,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={handleStopSession}
                     disabled={startingSession}
-                    className="px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 font-medium text-xs cursor-pointer transition-all"
+                    className="px-3 py-1.5 rounded-xl border border-rose-500/30 text-rose-400 hover:bg-rose-500/10 font-medium text-xs cursor-pointer transition-colors"
                   >
                     {startingSession ? 'Memproses...' : 'Putuskan Sesi'}
                   </button>
@@ -366,7 +365,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={handleStartSession}
                     disabled={startingSession}
-                    className="px-3 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 font-medium text-xs cursor-pointer transition-all"
+                    className="px-3 py-1.5 rounded-xl border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/10 font-medium text-xs cursor-pointer transition-colors"
                   >
                     {startingSession ? 'Memproses...' : 'Mulai Ulang'}
                   </button>
@@ -374,7 +373,7 @@ export default function WhatsAppSettingsPage() {
               </div>
             ) : isScanQr ? (
               <div className="space-y-4">
-                <div className="p-4 bg-white rounded-2xl inline-block border-2 border-emerald-500 shadow-xl">
+                <div className="p-4 bg-white rounded-2xl inline-block border-2 border-emerald-500 shadow-sm">
                   {sessionStatus.qrCode ? (
                     <img 
                       src={sessionStatus.qrCode.startsWith('data:') ? sessionStatus.qrCode : `data:image/png;base64,${sessionStatus.qrCode}`} 
@@ -399,7 +398,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={refreshStatus}
                     disabled={refreshing}
-                    className="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs hover:bg-slate-700 cursor-pointer transition-all"
+                    className="px-3.5 py-2 rounded-xl bg-slate-800 text-slate-300 font-semibold text-xs hover:bg-slate-700 cursor-pointer transition-colors"
                   >
                     {refreshing ? 'Memperbarui...' : 'Segarkan QR'}
                   </button>
@@ -407,7 +406,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={handleStartSession}
                     disabled={startingSession}
-                    className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500 cursor-pointer transition-all"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-semibold text-xs hover:bg-emerald-500 cursor-pointer transition-colors"
                   >
                     {startingSession ? 'Memulai...' : 'Buat Ulang Sesi'}
                   </button>
@@ -425,7 +424,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={handleStartSession}
                     disabled={startingSession}
-                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 cursor-pointer transition-all flex items-center justify-center space-x-1.5"
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs hover:bg-emerald-500 cursor-pointer transition-colors flex items-center justify-center space-x-1.5"
                   >
                     {startingSession ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
                     <span>{startingSession ? 'Memulai Sesi...' : 'Mulai Sesi (Start)'}</span>
@@ -434,7 +433,7 @@ export default function WhatsAppSettingsPage() {
                     type="button"
                     onClick={refreshStatus}
                     disabled={refreshing}
-                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 cursor-pointer transition-all"
+                    className="w-full sm:w-auto px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:bg-amber-400 cursor-pointer transition-colors"
                   >
                     Cek Ulang Sesi
                   </button>
@@ -445,7 +444,7 @@ export default function WhatsAppSettingsPage() {
 
           {/* UJI COBA KIRIM PESAN */}
           <div className="pt-4 border-t border-inherit space-y-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+            <h3 className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
               <Send className="w-3.5 h-3.5 text-emerald-500" />
               <span>Uji Coba Kirim Pesan</span>
             </h3>
@@ -455,16 +454,16 @@ export default function WhatsAppSettingsPage() {
                 placeholder="Nomor WA (contoh: 08123456789)"
                 value={testPhone}
                 onChange={(e) => setTestPhone(e.target.value)}
-                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none transition-all ${
+                className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none transition-colors ${
                   theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                 }`}
               />
               <button
                 type="submit"
                 disabled={testing || !isConnected}
-                className={`w-full py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer ${
+                className={`w-full py-2.5 rounded-xl text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer ${
                   isConnected
-                    ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/30'
+                    ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm'
                     : 'bg-slate-800 text-slate-500 cursor-not-allowed'
                 }`}
               >
@@ -476,8 +475,8 @@ export default function WhatsAppSettingsPage() {
         </div>
 
         {/* KOLOM KANAN: FORM KONFIGURASI WAHA */}
-        <div className={`lg:col-span-2 p-6 sm:p-8 rounded-3xl border space-y-6 ${
-          theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-lg'
+        <div className={`lg:col-span-2 p-6 sm:p-8 rounded-2xl border space-y-6 ${
+          theme === 'dark' ? 'bg-slate-900/60 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
         }`}>
           <div className="space-y-1">
             <h2 className="text-lg font-bold flex items-center space-x-2">
@@ -505,13 +504,13 @@ export default function WhatsAppSettingsPage() {
                   onChange={(e) => setEnabled(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
               </label>
             </div>
 
             {/* WAHA API URL */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+              <label className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
                 <Globe className="w-3.5 h-3.5 text-emerald-500" />
                 <span>WAHA API URL Endpoint</span>
               </label>
@@ -520,7 +519,7 @@ export default function WhatsAppSettingsPage() {
                 value={apiUrl}
                 onChange={(e) => setApiUrl(e.target.value)}
                 placeholder="http://localhost:7005 atau http://waha:3000"
-                className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-all ${
+                className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${
                   theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                 }`}
                 required
@@ -533,7 +532,7 @@ export default function WhatsAppSettingsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {/* SESSION NAME */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+                <label className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Nama Sesi (Session Name)</span>
                 </label>
@@ -542,7 +541,7 @@ export default function WhatsAppSettingsPage() {
                   value={sessionName}
                   onChange={(e) => setSessionName(e.target.value)}
                   placeholder="default"
-                  className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                   }`}
                   required
@@ -551,7 +550,7 @@ export default function WhatsAppSettingsPage() {
 
               {/* API KEY */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+                <label className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
                   <Key className="w-3.5 h-3.5 text-emerald-500" />
                   <span>WAHA API Key (Opsional)</span>
                 </label>
@@ -560,7 +559,7 @@ export default function WhatsAppSettingsPage() {
                   value={apiKey}
                   onChange={(e) => setApiKey(e.target.value)}
                   placeholder="Kosongkan jika tanpa API Key"
-                  className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-all ${
+                  className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${
                     theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                   }`}
                 />
@@ -670,7 +669,7 @@ export default function WhatsAppSettingsPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
                 {/* NOMOR WA TIM POKJA CADANGAN */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+                  <label className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
                     <Phone className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Nomor Cadangan WhatsApp Pokja (Opsional)</span>
                   </label>
@@ -679,7 +678,7 @@ export default function WhatsAppSettingsPage() {
                     value={pokjaPhone}
                     onChange={(e) => setPokjaPhone(e.target.value)}
                     placeholder="Contoh: 08123456789 atau 628123456789"
-                    className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-all ${
+                    className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${
                       theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                     }`}
                   />
@@ -690,7 +689,7 @@ export default function WhatsAppSettingsPage() {
 
                 {/* NOMOR WA TATA USAHA CADANGAN */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center space-x-1.5">
+                  <label className="text-xs font-bold text-slate-400 flex items-center space-x-1.5">
                     <Building2 className="w-3.5 h-3.5 text-emerald-500" />
                     <span>Nomor Cadangan WhatsApp TU (Opsional)</span>
                   </label>
@@ -699,7 +698,7 @@ export default function WhatsAppSettingsPage() {
                     value={tuPhone}
                     onChange={(e) => setTuPhone(e.target.value)}
                     placeholder="Contoh: 08123456789 atau 628123456789"
-                    className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-all ${
+                    className={`w-full px-4 py-3 rounded-2xl border text-sm outline-none transition-colors ${
                       theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-emerald-600'
                     }`}
                   />
@@ -724,7 +723,7 @@ export default function WhatsAppSettingsPage() {
 
               <div className="space-y-4">
                 {/* 1. PENGAJUAN BARU KE POKJA */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -743,7 +742,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'pokja' ? null : 'pokja')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'pokja'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -760,7 +759,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyPokjaNewApp(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -778,7 +777,7 @@ export default function WhatsAppSettingsPage() {
                         value={templatePokjaNewApp}
                         onChange={(e) => setTemplatePokjaNewApp(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -787,7 +786,7 @@ export default function WhatsAppSettingsPage() {
                 </div>
 
                 {/* 2. PENGAJUAN BARU KE TATA USAHA */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -806,7 +805,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'tu' ? null : 'tu')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'tu'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -823,7 +822,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyTuNewPermohonan(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -841,7 +840,7 @@ export default function WhatsAppSettingsPage() {
                         value={templateTuNewPermohonan}
                         onChange={(e) => setTemplateTuNewPermohonan(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -850,7 +849,7 @@ export default function WhatsAppSettingsPage() {
                 </div>
 
                 {/* 3. SURAT PERMOHONAN KE SISWA */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -869,7 +868,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'permohonan' ? null : 'permohonan')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'permohonan'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -886,7 +885,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyStudentPermohonan(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -904,7 +903,7 @@ export default function WhatsAppSettingsPage() {
                         value={templateStudentPermohonan}
                         onChange={(e) => setTemplateStudentPermohonan(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -913,7 +912,7 @@ export default function WhatsAppSettingsPage() {
                 </div>
 
                 {/* 4. SURAT PENERJUNAN / TUGAS KE SISWA */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -932,7 +931,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'penerjunan' ? null : 'penerjunan')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'penerjunan'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -949,7 +948,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyStudentPenerjunan(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -967,7 +966,7 @@ export default function WhatsAppSettingsPage() {
                         value={templateStudentPenerjunan}
                         onChange={(e) => setTemplateStudentPenerjunan(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -976,7 +975,7 @@ export default function WhatsAppSettingsPage() {
                 </div>
 
                 {/* 5. SURAT PENARIKAN KE SISWA */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -995,7 +994,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'penarikan' ? null : 'penarikan')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'penarikan'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -1012,7 +1011,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyStudentPenarikan(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -1030,7 +1029,7 @@ export default function WhatsAppSettingsPage() {
                         value={templateStudentPenarikan}
                         onChange={(e) => setTemplateStudentPenarikan(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -1039,7 +1038,7 @@ export default function WhatsAppSettingsPage() {
                 </div>
 
                 {/* 6. SURAT TUGAS & SPPD TTE KE GURU PEMBIMBING */}
-                <div className={`rounded-2xl border transition-all overflow-hidden ${
+                <div className={`rounded-2xl border transition-colors overflow-hidden ${
                   theme === 'dark' ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="p-4 flex items-center justify-between">
@@ -1058,7 +1057,7 @@ export default function WhatsAppSettingsPage() {
                       <button
                         type="button"
                         onClick={() => setExpandedTemplate(expandedTemplate === 'guru' ? null : 'guru')}
-                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-all ${
+                        className={`px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center space-x-1.5 transition-colors ${
                           expandedTemplate === 'guru'
                             ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
                             : theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-400 hover:text-white' : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900'
@@ -1075,7 +1074,7 @@ export default function WhatsAppSettingsPage() {
                           onChange={(e) => setNotifyTeacherMonitoring(e.target.checked)}
                           className="sr-only peer"
                         />
-                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                        <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-colors peer-checked:bg-emerald-600"></div>
                       </label>
                     </div>
                   </div>
@@ -1093,7 +1092,7 @@ export default function WhatsAppSettingsPage() {
                         value={templateTeacherMonitoring}
                         onChange={(e) => setTemplateTeacherMonitoring(e.target.value)}
                         placeholder="Masukkan format pesan WhatsApp..."
-                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-all ${
+                        className={`w-full p-3 rounded-xl border text-xs font-mono outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-600'
                         }`}
                       />
@@ -1107,7 +1106,7 @@ export default function WhatsAppSettingsPage() {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-lg shadow-emerald-600/30 transition-all flex items-center space-x-2 cursor-pointer"
+                className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold shadow-sm transition-colors flex items-center space-x-2 cursor-pointer"
               >
                 {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
                 <span>{saving ? 'Menyimpan...' : 'Simpan Semua Pengaturan WhatsApp'}</span>

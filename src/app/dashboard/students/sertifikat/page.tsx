@@ -271,7 +271,7 @@ export default function StudentSertifikatPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Dashboard</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
             <Award className="w-7 h-7 text-amber-500" />
             <span>Upload Sertifikat &amp; Nilai Akhir PKL</span>
           </h1>
@@ -282,7 +282,7 @@ export default function StudentSertifikatPage() {
 
         {hasSuratPenarikan && (
           <div
-            className={`px-4 py-2 rounded-2xl text-xs font-black border flex items-center space-x-2 shrink-0 ${
+            className={`px-4 py-2 rounded-2xl text-xs font-semibold border flex items-center space-x-2 shrink-0 ${
               isUploaded
                 ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                 : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30'
@@ -296,21 +296,21 @@ export default function StudentSertifikatPage() {
 
       {!hasSuratPenarikan ? (
         <div
-          className={`p-8 rounded-3xl border shadow-xl text-center space-y-4 ${
+          className={`p-8 rounded-2xl border shadow-sm text-center space-y-4 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
         >
           <div className="w-16 h-16 mx-auto rounded-2xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-500">
             <Lock className="w-8 h-8" />
           </div>
-          <h2 className="text-lg font-extrabold">Menu Belum Tersedia</h2>
+          <h2 className="text-lg font-semibold">Menu Belum Tersedia</h2>
           <p className={`text-sm max-w-md mx-auto ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
             Fitur unggah sertifikat dan nilai akhir industri hanya terbuka secara otomatis setelah{' '}
             <strong>Surat Penarikan PKL</strong> Anda diterbitkan oleh Tata Usaha.
           </p>
           <Link
             href="/dashboard/students"
-            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-all"
+            className="inline-flex items-center space-x-2 px-5 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Kembali ke Dashboard</span>
@@ -321,19 +321,19 @@ export default function StudentSertifikatPage() {
           {/* Info Industri */}
           {placement?.industry && (
             <div
-              className={`p-5 rounded-3xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+              className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-indigo-50/60 border-indigo-200/70'
               }`}
             >
               <div className="flex items-center space-x-3.5">
-                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
+                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-md">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500">
+                  <div className="text-[11px] font-bold text-indigo-500">
                     Industri Mitra PKL
                   </div>
-                  <div className="text-base font-extrabold">{placement.industry.name}</div>
+                  <div className="text-base font-semibold">{placement.industry.name}</div>
                   <div className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
                     {student?.name} ({student?.nis}) — {student?.className}
                   </div>
@@ -370,20 +370,20 @@ export default function StudentSertifikatPage() {
 
           <form
             onSubmit={handleSubmit}
-            className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+            className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
             {/* Pilih Format Sertifikat */}
             <div className="space-y-3">
-              <label className="block text-sm font-extrabold">
+              <label className="block text-sm font-semibold">
                 1. Pilih Format Upload Sertifikat
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setSertifikatType('IMAGE')}
-                  className={`p-4 rounded-2xl border text-left transition-all flex items-start space-x-3 cursor-pointer ${
+                  className={`p-4 rounded-2xl border text-left transition-colors flex items-start space-x-3 cursor-pointer ${
                     sertifikatType === 'IMAGE'
                       ? 'bg-indigo-600/10 border-indigo-500 ring-2 ring-indigo-500/20'
                       : theme === 'dark'
@@ -393,7 +393,7 @@ export default function StudentSertifikatPage() {
                 >
                   <ImageIcon className={`w-5 h-5 mt-0.5 shrink-0 ${sertifikatType === 'IMAGE' ? 'text-indigo-500' : 'text-slate-400'}`} />
                   <div>
-                    <div className="text-xs font-extrabold">Foto Depan &amp; Belakang</div>
+                    <div className="text-xs font-semibold">Foto Depan &amp; Belakang</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                       Unggah 2 foto (JPG/PNG/WEBP), halaman depan dan halaman belakang sertifikat.
                     </div>
@@ -403,7 +403,7 @@ export default function StudentSertifikatPage() {
                 <button
                   type="button"
                   onClick={() => setSertifikatType('PDF')}
-                  className={`p-4 rounded-2xl border text-left transition-all flex items-start space-x-3 cursor-pointer ${
+                  className={`p-4 rounded-2xl border text-left transition-colors flex items-start space-x-3 cursor-pointer ${
                     sertifikatType === 'PDF'
                       ? 'bg-indigo-600/10 border-indigo-500 ring-2 ring-indigo-500/20'
                       : theme === 'dark'
@@ -413,7 +413,7 @@ export default function StudentSertifikatPage() {
                 >
                   <FileText className={`w-5 h-5 mt-0.5 shrink-0 ${sertifikatType === 'PDF' ? 'text-indigo-500' : 'text-slate-400'}`} />
                   <div>
-                    <div className="text-xs font-extrabold">File PDF Sertifikat</div>
+                    <div className="text-xs font-semibold">File PDF Sertifikat</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                       Unggah 1 dokumen PDF yang sudah menggabungkan halaman depan &amp; belakang.
                     </div>
@@ -432,7 +432,7 @@ export default function StudentSertifikatPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold">Foto Sertifikat Depan *</span>
+                    <span className="text-xs font-semibold">Foto Sertifikat Depan *</span>
                     {depanDisplayUrl && (
                       <button
                         type="button"
@@ -472,7 +472,7 @@ export default function StudentSertifikatPage() {
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-extrabold">Foto Sertifikat Belakang *</span>
+                    <span className="text-xs font-semibold">Foto Sertifikat Belakang *</span>
                     {belakangDisplayUrl && (
                       <button
                         type="button"
@@ -512,7 +512,7 @@ export default function StudentSertifikatPage() {
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold">File PDF Sertifikat PKL *</span>
+                  <span className="text-xs font-semibold">File PDF Sertifikat PKL *</span>
                   {pdfDisplayUrl && (
                     <button
                       type="button"
@@ -551,11 +551,11 @@ export default function StudentSertifikatPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                 <div className="flex items-center space-x-2">
                   <Sparkles className="w-4 h-4 text-amber-500" />
-                  <label className="text-sm font-extrabold">2. Penilaian Kompetensi dari Industri</label>
+                  <label className="text-sm font-semibold">2. Penilaian Kompetensi dari Industri</label>
                 </div>
                 <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold">
                   <span>Rata-rata Nilai Akhir:</span>
-                  <span className="text-sm font-black">
+                  <span className="text-sm font-semibold">
                     {computedAverageScore !== null ? computedAverageScore : '-'}
                   </span>
                 </div>
@@ -573,7 +573,7 @@ export default function StudentSertifikatPage() {
                 <table className="w-full text-left border-collapse">
                   <thead>
                     <tr
-                      className={`text-[11px] font-black uppercase tracking-wider border-b ${
+                      className={`text-[11px] font-semibold border-b ${
                         theme === 'dark'
                           ? 'bg-slate-950/70 border-slate-800 text-slate-400'
                           : 'bg-slate-50 border-slate-200 text-slate-600'
@@ -673,7 +673,7 @@ export default function StudentSertifikatPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer transition-all"
+                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center space-x-2 cursor-pointer transition-colors"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                 <span>{submitting ? 'Menyimpan...' : 'Simpan Sertifikat & Nilai Akhir'}</span>
@@ -743,22 +743,22 @@ export default function StudentSertifikatPage() {
           </div>
 
           <div
-            className={`relative z-10 w-full max-w-md rounded-3xl p-8 text-center border shadow-2xl space-y-5 animate-in zoom-in-95 duration-300 ${
+            className={`relative z-10 w-full max-w-md rounded-2xl p-8 text-center border shadow-sm space-y-5 animate-in zoom-in-95 duration-300 ${
               theme === 'dark'
                 ? 'bg-slate-900 border-amber-500/40 text-white'
                 : 'bg-white border-amber-300 text-slate-900'
             }`}
           >
-            <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-xl shadow-amber-500/30 animate-bounce">
+            <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-sm animate-bounce">
               <PartyPopper className="w-10 h-10" />
             </div>
 
             <div className="space-y-2">
-              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
+              <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Prakerin Selesai!</span>
               </div>
-              <h2 className="text-2xl font-black">Selamat! 🎉</h2>
+              <h2 className="text-2xl font-semibold">Selamat! 🎉</h2>
               <p className={`text-sm leading-relaxed ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>
                 Sertifikat PKL dan nilai akhir Anda di{' '}
                 <strong className="text-indigo-500">{placement?.industry?.name || 'Industri Mitra'}</strong>{' '}
@@ -770,7 +770,7 @@ export default function StudentSertifikatPage() {
               <button
                 type="button"
                 onClick={() => router.push('/dashboard/students')}
-                className="w-full py-3 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-black shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+                className="w-full py-3 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold shadow-sm transition-colors cursor-pointer"
               >
                 Kembali ke Beranda ({redirectCountdown}s)
               </button>
@@ -783,12 +783,12 @@ export default function StudentSertifikatPage() {
       {previewModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
           <div
-            className={`w-full max-w-4xl rounded-3xl overflow-hidden border shadow-2xl ${
+            className={`w-full max-w-4xl rounded-2xl overflow-hidden border shadow-sm ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
             <div className="flex items-center justify-between p-4 border-b border-inherit">
-              <h3 className="text-sm font-extrabold">{previewModal.title}</h3>
+              <h3 className="text-sm font-semibold">{previewModal.title}</h3>
               <div className="flex items-center space-x-2">
                 <a
                   href={previewModal.url}

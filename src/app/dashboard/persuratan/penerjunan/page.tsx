@@ -586,13 +586,13 @@ export default function SuratPenerjunanPage() {
 
   return (
     <div className="p-6 max-w-7xl mx-auto space-y-6 animate-in fade-in slide-in-from-bottom-4">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
         <div className="flex items-center space-x-4">
           <div className="p-3 bg-emerald-500/10 text-emerald-500 rounded-2xl">
             <Truck className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-2xl font-black text-slate-900 dark:text-white">Surat Penerjunan</h1>
+            <h1 className="text-2xl font-semibold text-slate-900 dark:text-white">Surat Penerjunan</h1>
             <p className="text-sm font-medium text-slate-500">Cetak & Upload surat tugas penerjunan (pengantaran) siswa ke industri.</p>
           </div>
         </div>
@@ -601,13 +601,13 @@ export default function SuratPenerjunanPage() {
           <div className="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
             <button
                 onClick={() => setStatusFilter('PENDING')}
-                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${statusFilter === 'PENDING' ? 'bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${statusFilter === 'PENDING' ? 'bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400' : 'text-slate-500 hover:text-slate-700'}`}
               >
                 Belum Terbit
               </button>
               <button
                 onClick={() => setStatusFilter('PUBLISHED')}
-                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-all ${statusFilter === 'PUBLISHED' ? 'bg-white dark:bg-slate-700 shadow-sm text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-700'}`}
+                className={`px-4 py-1.5 text-xs font-bold rounded-lg transition-colors ${statusFilter === 'PUBLISHED' ? 'bg-white dark:bg-slate-700 shadow-sm text-emerald-600 dark:text-emerald-400' : 'text-slate-500 hover:text-slate-700'}`}
               >
                 Sudah Terbit
               </button>
@@ -638,10 +638,10 @@ export default function SuratPenerjunanPage() {
       </div>
 
       {/* FILTER JURUSAN PENGIRIM (POKJA JURUSAN) */}
-      <div className={`p-4 rounded-3xl border shadow-sm space-y-3 ${
+      <div className={`p-4 rounded-2xl border shadow-sm space-y-3 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
-        <div className="flex items-center space-x-2 text-xs font-extrabold text-indigo-500">
+        <div className="flex items-center space-x-2 text-xs font-semibold text-indigo-500">
           <Layers className="w-4 h-4" />
           <span>Filter Jurusan Pengirim (Pokja Jurusan):</span>
         </div>
@@ -651,9 +651,9 @@ export default function SuratPenerjunanPage() {
               key={dept}
               type="button"
               onClick={() => setSelectedDepartmentFilter(dept)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer border ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-colors cursor-pointer border ${
                 selectedDepartmentFilter === dept
-                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-600/30'
+                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-md'
                   : theme === 'dark'
                   ? 'bg-slate-800/60 text-slate-300 border-slate-700 hover:bg-slate-800'
                   : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
@@ -673,7 +673,7 @@ export default function SuratPenerjunanPage() {
           <p className="text-sm font-semibold text-slate-400 mt-4">{loadingStage}</p>
         </div>
       ) : filteredGroups.length === 0 ? (
-        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 border-dashed">
+        <div className="p-12 text-center bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed">
           <FileText className="w-12 h-12 text-slate-300 dark:text-slate-700 mx-auto mb-3" />
           <p className="text-sm font-bold text-slate-500">Tidak ada kelompok yang sesuai filter.</p>
         </div>
@@ -682,7 +682,7 @@ export default function SuratPenerjunanPage() {
           {filteredGroups.map((group, idx) => {
             const isPublished = group.students.some((s: any) => ['MENUNGGU_PEMBERANGKATAN', 'PENGANTARAN_DITERBITKAN'].includes(s.status));
             return (
-              <div key={idx} className="bg-white dark:bg-slate-900 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden flex flex-col justify-between">
+              <div key={idx} className="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow group relative overflow-hidden flex flex-col justify-between">
                 <div>
                   <div className="flex justify-between items-start mb-4">
                     <div>
@@ -691,9 +691,9 @@ export default function SuratPenerjunanPage() {
                           type="checkbox"
                           checked={selectedGroupIds.includes(group.groupId || (group.industryId + group.departmentName))}
                           onChange={() => toggleGroupSelection(group.groupId || (group.industryId + group.departmentName))}
-                          className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer transition-transform hover:scale-110"
+                          className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer transition-transform"
                         />
-                        <h3 className="font-extrabold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                        <h3 className="font-semibold text-lg text-slate-900 dark:text-white flex items-center gap-2">
                           <Building2 className="w-4 h-4 text-emerald-500" />
                           {group.industryName}
                         </h3>
@@ -703,7 +703,7 @@ export default function SuratPenerjunanPage() {
                       </p>
                     </div>
                     
-                    <span className={`text-[10px] font-black px-3 py-1.5 rounded-full border ${isPublished ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}`}>
+                    <span className={`text-[10px] font-semibold px-3 py-1.5 rounded-full border ${isPublished ? 'bg-emerald-500/10 text-emerald-600 border-emerald-500/20' : 'bg-amber-500/10 text-amber-600 border-amber-500/20'}`}>
                       {isPublished ? 'Menunggu Pemberangkatan' : 'Menunggu Pengantaran'}
                     </span>
                   </div>
@@ -725,8 +725,8 @@ export default function SuratPenerjunanPage() {
                   
                   <div className="mb-3">
                     <div className="flex justify-between items-center mb-1">
-                      <label className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Nomor Surat Khusus Kelompok Ini</label>
-                      <div className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                      <label className="text-[10px] font-bold text-slate-500">Nomor Surat Khusus Kelompok Ini</label>
+                      <div className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400">
                         Tersimpan: {group.students[0]?.nomorPengantaran ? <span className="bg-indigo-100 dark:bg-indigo-900/50 px-1.5 py-0.5 rounded text-indigo-700 dark:text-indigo-300">{group.students[0].nomorPengantaran}</span> : <span className="text-rose-500">Belum Ada</span>}
                       </div>
                     </div>
@@ -750,7 +750,7 @@ export default function SuratPenerjunanPage() {
                           const input = e.currentTarget.previousElementSibling as HTMLInputElement;
                           saveNumber(group, input.value);
                         }}
-                        className="px-3 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold text-xs rounded-xl transition-all"
+                        className="px-3 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-400 font-bold text-xs rounded-xl transition-colors"
                       >
                         Simpan
                       </button>
@@ -761,7 +761,7 @@ export default function SuratPenerjunanPage() {
                   <div className="flex flex-col sm:flex-row gap-2 mt-auto">
                   <button
                       onClick={() => setDocxPreviewGroup({...group, inputNomor: group.students[0]?.nomorPengantaran || ''})}
-                      className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs flex justify-center items-center gap-2 transition-all cursor-pointer"
+                      className="flex-1 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 font-bold rounded-xl text-xs flex justify-center items-center gap-2 transition-colors cursor-pointer"
                     >
                       <FileText className="w-4 h-4" />
                       Preview
@@ -773,7 +773,7 @@ export default function SuratPenerjunanPage() {
                     const printUrl = `/api/letters/penerjunan?industryId=${group.industryId}&department=${encodeURIComponent(group.departmentName)}&periodId=${group.periodId}&nomorSurat=${encodeURIComponent(group.students[0]?.nomorPengantaran || '')}&groupId=${encodeURIComponent(group.groupId || '')}&placementIds=${encodeURIComponent(pIds)}`;
                         window.open(printUrl, '_blank');
                       }}
-                      className="flex-1 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 dark:text-emerald-400 font-bold rounded-xl text-xs flex justify-center items-center gap-2 transition-all cursor-pointer"
+                      className="flex-1 py-2.5 bg-emerald-100 hover:bg-emerald-200 text-emerald-700 dark:bg-emerald-900/30 dark:hover:bg-emerald-900/50 dark:text-emerald-400 font-bold rounded-xl text-xs flex justify-center items-center gap-2 transition-colors cursor-pointer"
                     >
                       <Printer className="w-4 h-4" />Unduh DOCX</button>
                   <button
@@ -781,7 +781,7 @@ export default function SuratPenerjunanPage() {
                       setTargetGroup(group);
                       fileInputRef.current?.click();
                     }}
-                    className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs flex justify-center items-center gap-2 shadow-sm shadow-indigo-600/20 transition-all cursor-pointer"
+                    className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-xs flex justify-center items-center gap-2 shadow-sm transition-colors cursor-pointer"
                   >
                     <Upload className="w-4 h-4" />
                     {isPublished ? 'Ganti Surat' : 'Upload Pengantaran'}
@@ -806,9 +806,9 @@ export default function SuratPenerjunanPage() {
       {/* Upload Modal */}
       {targetGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800">
+          <div className="w-full max-w-md bg-white dark:bg-slate-900 rounded-2xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-800">
             <div className="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-indigo-50 dark:bg-indigo-900/20">
-              <h3 className="font-extrabold text-base text-indigo-800 dark:text-indigo-400 flex items-center gap-2">
+              <h3 className="font-semibold text-base text-indigo-800 dark:text-indigo-400 flex items-center gap-2">
                 <Upload className="w-5 h-5" />
                 Upload Surat Pengantaran
               </h3>
@@ -832,7 +832,7 @@ export default function SuratPenerjunanPage() {
               <button
                 type="submit"
                 disabled={submitting || !suratBase64}
-                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 flex justify-center items-center gap-2 transition-all disabled:opacity-50"
+                className="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-sm flex justify-center items-center gap-2 transition-colors disabled:opacity-50"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <SendHorizontal className="w-4 h-4" />}
                 <span>Simpan & Update Status</span>
@@ -845,7 +845,7 @@ export default function SuratPenerjunanPage() {
       
       {docxPreviewGroup && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
+          <div className="w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800">
             <div className="p-5 border-b border-inherit flex justify-between items-center">
               <h3 className="font-bold text-sm text-indigo-600 dark:text-indigo-400 flex items-center space-x-2">
                 <FileText className="w-4 h-4" />
@@ -857,7 +857,7 @@ export default function SuratPenerjunanPage() {
             </div>
             <div className="flex-1 overflow-y-auto p-4 sm:p-8 bg-slate-100 dark:bg-slate-950 flex justify-center">
               <div 
-                className="bg-white text-black shadow-xl w-full max-w-[21.59cm] min-h-[33.02cm] p-[2.54cm] docx-preview-content"
+                className="bg-white text-black shadow-sm w-full max-w-[21.59cm] min-h-[33.02cm] p-[2.54cm] docx-preview-content"
                 dangerouslySetInnerHTML={{
                   __html: generatePenerjunanHtml(docxPreviewGroup)
                 }}
@@ -886,10 +886,10 @@ export default function SuratPenerjunanPage() {
       {/* MODAL BULK UPLOAD */}
       {showBulkUploadModal && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className={`bg-white dark:bg-slate-900 w-full rounded-3xl shadow-2xl overflow-hidden border border-slate-200 dark:border-slate-800 transition-all ${bulkPdfPreviewUrl && showPdfPreview ? 'max-w-6xl' : 'max-w-lg'}`}>
+          <div className={`bg-white dark:bg-slate-900 w-full rounded-2xl shadow-sm overflow-hidden border border-slate-200 dark:border-slate-800 transition-colors ${bulkPdfPreviewUrl && showPdfPreview ? 'max-w-6xl' : 'max-w-lg'}`}>
             <div className="flex items-center justify-between p-6 border-b border-inherit bg-slate-50 dark:bg-slate-900/50">
               <div className="flex items-center space-x-4">
-                <h3 className="text-lg font-black text-slate-800 dark:text-white flex items-center space-x-2">
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-white flex items-center space-x-2">
                   <UploadCloud className="w-6 h-6 text-indigo-500" />
                   <span>Upload Massal - {selectedGroupIds.length} Kelompok</span>
                 </h3>
@@ -901,7 +901,7 @@ export default function SuratPenerjunanPage() {
                   if (bulkPdfPreviewUrl) URL.revokeObjectURL(bulkPdfPreviewUrl);
                   setBulkPdfPreviewUrl('');
                 }}
-                className="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-500 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-500 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -925,7 +925,7 @@ export default function SuratPenerjunanPage() {
                         className="hidden"
                         onChange={handleBulkFileChange}
                       />
-                      <FileCheck2 className="w-12 h-12 text-indigo-400 mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                      <FileCheck2 className="w-12 h-12 text-indigo-400 mx-auto mb-3 group- transition-transform" />
                       <p className="text-sm font-bold text-slate-700 dark:text-slate-300">
                         {selectedFileName || 'Klik untuk memilih dokumen (PDF)'}
                       </p>
@@ -981,14 +981,14 @@ export default function SuratPenerjunanPage() {
                               <div
                                 key={pageNum}
                                 onClick={() => setActivePreviewPage(pageNum)}
-                                className={`p-3 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 cursor-pointer ${
+                                className={`p-3 rounded-2xl border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 cursor-pointer ${
                                   isActive
                                     ? 'bg-indigo-50/90 dark:bg-indigo-950/50 border-indigo-400 dark:border-indigo-600 ring-2 ring-indigo-500/20 shadow-sm'
                                     : 'bg-slate-50/80 dark:bg-slate-900/60 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
                                 }`}
                               >
                                 <div className="flex items-center space-x-2.5 shrink-0">
-                                  <span className={`inline-flex items-center justify-center px-2.5 py-1 rounded-xl font-black text-xs border ${
+                                  <span className={`inline-flex items-center justify-center px-2.5 py-1 rounded-xl font-semibold text-xs border ${
                                     isActive
                                       ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
                                       : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
@@ -1034,7 +1034,7 @@ export default function SuratPenerjunanPage() {
                                     e.stopPropagation();
                                     setActivePreviewPage(pageNum);
                                   }}
-                                  className={`shrink-0 p-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 border transition-all ${
+                                  className={`shrink-0 p-1.5 rounded-lg text-xs font-bold flex items-center space-x-1 border transition-colors ${
                                     isActive
                                       ? 'bg-indigo-600 text-white border-indigo-600'
                                       : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:text-indigo-600'
@@ -1063,14 +1063,14 @@ export default function SuratPenerjunanPage() {
                         if (bulkPdfPreviewUrl) URL.revokeObjectURL(bulkPdfPreviewUrl);
                         setBulkPdfPreviewUrl('');
                       }}
-                      className="flex-1 py-3 rounded-xl font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all cursor-pointer"
+                      className="flex-1 py-3 rounded-xl font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                     >
                       Batal
                     </button>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="flex-[2] py-3 rounded-xl font-black bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 flex justify-center items-center space-x-2 transition-all cursor-pointer disabled:opacity-50"
+                      className="flex-[2] py-3 rounded-xl font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm flex justify-center items-center space-x-2 transition-colors cursor-pointer disabled:opacity-50"
                     >
                       {submitting ? <Loader2 className="w-5 h-5 animate-spin" /> : <UploadCloud className="w-5 h-5" />}
                       <span>Unggah & Eksekusi {selectedGroupIds.length} Kelompok</span>
@@ -1131,7 +1131,7 @@ export default function SuratPenerjunanPage() {
       {/* MODAL INPUT NOMOR SURAT */}
       {promptAction && (
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <form onSubmit={handlePromptSubmit} className="bg-white dark:bg-slate-900 p-6 rounded-3xl w-full max-w-sm shadow-2xl border border-slate-200 dark:border-slate-800">
+          <form onSubmit={handlePromptSubmit} className="bg-white dark:bg-slate-900 p-6 rounded-2xl w-full max-w-sm shadow-sm border border-slate-200 dark:border-slate-800">
             <h3 className="font-bold text-lg mb-2 dark:text-white">Input Nomor Surat</h3>
             <p className="text-xs text-slate-500 mb-4">Silakan masukkan nomor surat resmi untuk {promptAction === 'nomor_bulk' ? 'semua kelompok yang dipilih' : 'kelompok ini'}.</p>
             
@@ -1154,7 +1154,7 @@ export default function SuratPenerjunanPage() {
               </button>
               <button 
                 type="submit" 
-                className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30"
+                className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-sm"
               >
                 Lanjutkan
               </button>
@@ -1165,13 +1165,13 @@ export default function SuratPenerjunanPage() {
     
       {selectedGroupIds.length > 0 && (
         <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 animate-in slide-in-from-bottom-10 fade-in duration-300">
-          <div className="bg-white dark:bg-slate-900 px-6 py-4 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-slate-200 dark:border-slate-800 flex items-center space-x-6">
+          <div className="bg-white dark:bg-slate-900 px-6 py-4 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] border border-slate-200 dark:border-slate-800 flex items-center space-x-6">
             <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-black text-sm">
+              <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 font-semibold text-sm">
                 {selectedGroupIds.length}
               </div>
               <div className="hidden sm:block">
-                <p className="text-xs font-black text-slate-800 dark:text-white">Kelompok Terpilih</p>
+                <p className="text-xs font-semibold text-slate-800 dark:text-white">Kelompok Terpilih</p>
                 <p className="text-[10px] text-slate-500">Siap diproses massal</p>
               </div>
             </div>
@@ -1179,14 +1179,14 @@ export default function SuratPenerjunanPage() {
             <div className="flex items-center gap-2">
               <button
                   onClick={() => executeBulkDownload('')}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-emerald-600/20 cursor-pointer"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Printer className="w-4 h-4" />
                   <span>Unduh Gabung (DOCX)</span>
                 </button>
                 <button
                   onClick={() => { setPromptAction('nomor_bulk'); setPromptNomor(''); }}
-                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-amber-500/20 cursor-pointer"
+                  className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Hash className="w-4 h-4" />
                   <span>Beri Nomor</span>
@@ -1204,14 +1204,14 @@ export default function SuratPenerjunanPage() {
                   setActivePreviewPage(1);
                   setShowBulkUploadModal(true);
                 }}
-                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-indigo-600/20 cursor-pointer"
+                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
               >
                 <UploadCloud className="w-4 h-4" />
                 <span>Upload Massal</span>
               </button>
               <button
                 onClick={() => setSelectedGroupIds([])}
-                className="p-2 text-slate-400 hover:text-rose-500 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition-all cursor-pointer"
+                className="p-2 text-slate-400 hover:text-rose-500 bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-xl transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

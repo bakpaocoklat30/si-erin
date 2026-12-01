@@ -472,11 +472,11 @@ export default function ManualPlacementPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 text-white shadow-lg shadow-indigo-600/25">
+            <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-purple-600 text-white shadow-sm">
               <Users className="w-6 h-6" />
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight font-display text-slate-900 dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight font-display text-slate-900 dark:text-white">
                 Penempatan Manual PKL
               </h1>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
@@ -491,7 +491,7 @@ export default function ManualPlacementPage() {
           <button
             onClick={handleRefreshAll}
             disabled={isRefreshing}
-            className={`p-2.5 rounded-2xl border transition-all ${
+            className={`p-2.5 rounded-2xl border transition-colors ${
               isDark 
                 ? 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white hover:border-slate-700' 
                 : 'bg-white border-slate-200 text-slate-600 hover:text-slate-900 hover:border-slate-300 shadow-sm'
@@ -503,7 +503,7 @@ export default function ManualPlacementPage() {
 
           <button
             onClick={() => setShowGroupForm(true)}
-            className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-lg shadow-indigo-600/25 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-sm transition-colors duration-200 hover:-translate-y-0.5 active:translate-y-0"
           >
             <Plus className="w-4 h-4" />
             <span>Buat Kelompok Baru</span>
@@ -543,19 +543,19 @@ export default function ManualPlacementPage() {
       {/* ============================================================== */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Card 1: Total Kelompok */}
-        <div className={`p-4 sm:p-5 rounded-3xl border transition-all ${
+        <div className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
           isDark 
             ? 'bg-gradient-to-b from-slate-900/90 to-slate-900/50 border-slate-800/80' 
             : 'bg-white border-slate-200/90 shadow-sm'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Kelompok</span>
+            <span className="text-[11px] font-bold text-slate-400">Total Kelompok</span>
             <div className="p-2 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400">
               <Building2 className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2.5 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black font-display tracking-tight">{stats.totalGroups}</span>
+            <span className="text-2xl sm:text-3xl font-semibold font-display tracking-tight">{stats.totalGroups}</span>
             <span className="text-xs text-slate-400">kelompok</span>
           </div>
           <p className="text-[11px] text-slate-400 mt-1 truncate">
@@ -564,45 +564,45 @@ export default function ManualPlacementPage() {
         </div>
 
         {/* Card 2: Siswa Ditempatkan */}
-        <div className={`p-4 sm:p-5 rounded-3xl border transition-all ${
+        <div className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
           isDark 
             ? 'bg-gradient-to-b from-slate-900/90 to-slate-900/50 border-slate-800/80' 
             : 'bg-white border-slate-200/90 shadow-sm'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Siswa Ditempatkan</span>
+            <span className="text-[11px] font-bold text-slate-400">Siswa Ditempatkan</span>
             <div className="p-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
               <UserCheck className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2.5 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black font-display tracking-tight text-emerald-600 dark:text-emerald-400">
+            <span className="text-2xl sm:text-3xl font-semibold font-display tracking-tight text-emerald-600 dark:text-emerald-400">
               {stats.totalPlaced}
             </span>
             <span className="text-xs text-slate-400">/ {stats.totalStudents} siswa</span>
           </div>
           <div className="mt-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
             <div 
-              className="bg-emerald-500 h-1.5 rounded-full transition-all duration-500" 
+              className="bg-emerald-500 h-1.5 rounded-full transition-colors duration-500" 
               style={{ width: `${stats.placementRate}%` }}
             />
           </div>
         </div>
 
         {/* Card 3: Belum Ditempatkan */}
-        <div className={`p-4 sm:p-5 rounded-3xl border transition-all ${
+        <div className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
           isDark 
             ? 'bg-gradient-to-b from-slate-900/90 to-slate-900/50 border-slate-800/80' 
             : 'bg-white border-slate-200/90 shadow-sm'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Menunggu Alokasi</span>
+            <span className="text-[11px] font-bold text-slate-400">Menunggu Alokasi</span>
             <div className="p-2 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
               <UserPlus className="w-4 h-4" />
             </div>
           </div>
           <div className="mt-2.5 flex items-baseline gap-2">
-            <span className="text-2xl sm:text-3xl font-black font-display tracking-tight text-amber-600 dark:text-amber-400">
+            <span className="text-2xl sm:text-3xl font-semibold font-display tracking-tight text-amber-600 dark:text-amber-400">
               {stats.unplacedStudents}
             </span>
             <span className="text-xs text-slate-400">siswa</span>
@@ -613,13 +613,13 @@ export default function ManualPlacementPage() {
         </div>
 
         {/* Card 4: Jurusan / Periode Aktif */}
-        <div className={`p-4 sm:p-5 rounded-3xl border transition-all ${
+        <div className={`p-4 sm:p-5 rounded-2xl border transition-colors ${
           isDark 
             ? 'bg-gradient-to-b from-slate-900/90 to-slate-900/50 border-slate-800/80' 
             : 'bg-white border-slate-200/90 shadow-sm'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Lingkup Jurusan</span>
+            <span className="text-[11px] font-bold text-slate-400">Lingkup Jurusan</span>
             <div className="p-2 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400">
               <GraduationCap className="w-4 h-4" />
             </div>
@@ -643,7 +643,7 @@ export default function ManualPlacementPage() {
         {/* ============================================================== */}
         {/* PANEL KIRI: DAFTAR KELOMPOK INDUSTRI (4 Kolom)                 */}
         {/* ============================================================== */}
-        <div className={`lg:col-span-4 rounded-3xl border flex flex-col ${
+        <div className={`lg:col-span-4 rounded-2xl border flex flex-col ${
           isDark ? 'bg-slate-900/70 border-slate-800/90' : 'bg-white border-slate-200/90'
         } shadow-sm overflow-hidden`}>
           
@@ -652,7 +652,7 @@ export default function ManualPlacementPage() {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Building2 className="w-4 h-4 text-indigo-500" />
-                <h2 className="font-extrabold text-sm sm:text-base tracking-tight font-display">
+                <h2 className="font-semibold text-sm sm:text-base tracking-tight font-display">
                   Kelompok Industri
                 </h2>
               </div>
@@ -669,7 +669,7 @@ export default function ManualPlacementPage() {
                 placeholder="Cari industri / periode..." 
                 value={searchGroupTerm} 
                 onChange={e => setSearchGroupTerm(e.target.value)} 
-                className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs border transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                className={`w-full pl-9 pr-8 py-2 rounded-xl text-xs border transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                   isDark 
                     ? 'bg-slate-800/80 border-slate-700/80 text-white placeholder-slate-500' 
                     : 'bg-slate-50 border-slate-200 text-slate-800 placeholder-slate-400'
@@ -689,7 +689,7 @@ export default function ManualPlacementPage() {
             <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-800/60 rounded-xl text-xs font-semibold">
               <button
                 onClick={() => setGroupFilterTab('all')}
-                className={`flex-1 py-1 rounded-lg transition-all text-center ${
+                className={`flex-1 py-1 rounded-lg transition-colors text-center ${
                   groupFilterTab === 'all'
                     ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white font-bold shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
@@ -699,7 +699,7 @@ export default function ManualPlacementPage() {
               </button>
               <button
                 onClick={() => setGroupFilterTab('filled')}
-                className={`flex-1 py-1 rounded-lg transition-all text-center ${
+                className={`flex-1 py-1 rounded-lg transition-colors text-center ${
                   groupFilterTab === 'filled'
                     ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white font-bold shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
@@ -709,7 +709,7 @@ export default function ManualPlacementPage() {
               </button>
               <button
                 onClick={() => setGroupFilterTab('empty')}
-                className={`flex-1 py-1 rounded-lg transition-all text-center ${
+                className={`flex-1 py-1 rounded-lg transition-colors text-center ${
                   groupFilterTab === 'empty'
                     ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white font-bold shadow-sm'
                     : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-300'
@@ -748,7 +748,7 @@ export default function ManualPlacementPage() {
                   <div 
                     key={g.id} 
                     onClick={() => handleSelectGroup(g)} 
-                    className={`p-4 rounded-2xl border cursor-pointer transition-all duration-200 relative group ${
+                    className={`p-4 rounded-2xl border cursor-pointer transition-colors duration-200 relative group ${
                       isSelected 
                         ? (isDark 
                             ? 'border-indigo-500 bg-gradient-to-r from-indigo-950/70 via-purple-950/40 to-slate-900 shadow-md ring-1 ring-indigo-500/50' 
@@ -760,7 +760,7 @@ export default function ManualPlacementPage() {
                   >
                     {/* Active Indicator Bar */}
                     {isSelected && (
-                      <div className="absolute left-0 top-3 bottom-3 w-1 bg-gradient-to-b from-indigo-600 to-purple-600 rounded-r-full" />
+                      <div className="absolute left-0 top-3 bottom-3 w-1 bg-blue-600 hover:bg-blue-700 rounded-r-full" />
                     )}
 
                     <div className="flex items-start justify-between gap-2">
@@ -836,14 +836,14 @@ export default function ManualPlacementPage() {
         {/* ============================================================== */}
         {/* PANEL KANAN: WORKSPACE KELOMPOK TERPILIH (8 Kolom)             */}
         {/* ============================================================== */}
-        <div className={`lg:col-span-8 rounded-3xl border flex flex-col ${
+        <div className={`lg:col-span-8 rounded-2xl border flex flex-col ${
           isDark ? 'bg-slate-900/70 border-slate-800/90' : 'bg-white border-slate-200/90'
         } shadow-sm overflow-hidden min-h-[640px]`}>
 
           {!selectedGroup ? (
             /* Empty State: Belum ada kelompok yang dipilih */
             <div className="flex-1 p-12 sm:p-20 flex flex-col items-center justify-center text-center space-y-4">
-              <div className="w-20 h-20 rounded-3xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center border border-indigo-100 dark:border-indigo-900/50 shadow-inner">
+              <div className="w-20 h-20 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 flex items-center justify-center border border-indigo-100 dark:border-indigo-900/50 shadow-inner">
                 <Building2 className="w-10 h-10 text-indigo-500 opacity-60" />
               </div>
               <div className="space-y-1.5 max-w-sm">
@@ -854,7 +854,7 @@ export default function ManualPlacementPage() {
               </div>
               <button
                 onClick={() => setShowGroupForm(true)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-2xl text-xs font-bold shadow-md shadow-indigo-600/25 transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-xs font-bold shadow-md transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Buat Kelompok Baru</span>
@@ -881,7 +881,7 @@ export default function ManualPlacementPage() {
                       )}
                     </div>
 
-                    <h2 className="text-xl sm:text-2xl font-black font-display tracking-tight text-slate-900 dark:text-white">
+                    <h2 className="text-xl sm:text-2xl font-semibold font-display tracking-tight text-slate-900 dark:text-white">
                       {selectedGroup.industry?.name}
                     </h2>
 
@@ -916,7 +916,7 @@ export default function ManualPlacementPage() {
                   <div className="flex items-center p-1 bg-slate-100 dark:bg-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-700/80 shrink-0">
                     <button
                       onClick={() => setActiveTab('enrolled')}
-                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                         activeTab === 'enrolled'
                           ? 'bg-white dark:bg-slate-700 text-indigo-600 dark:text-white shadow-sm'
                           : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
@@ -935,9 +935,9 @@ export default function ManualPlacementPage() {
 
                     <button
                       onClick={() => setActiveTab('allocate')}
-                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
+                      className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
                         activeTab === 'allocate'
-                          ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-sm'
+                          ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
                           : 'text-slate-500 hover:text-slate-900 dark:hover:text-slate-200'
                       }`}
                     >
@@ -974,7 +974,7 @@ export default function ManualPlacementPage() {
                           placeholder="Cari siswa di kelompok ini..."
                           value={searchEnrolledTerm}
                           onChange={e => setSearchEnrolledTerm(e.target.value)}
-                          className={`w-full pl-9 pr-8 py-1.5 rounded-xl text-xs border transition-all focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                          className={`w-full pl-9 pr-8 py-1.5 rounded-xl text-xs border transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
                             isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-800'
                           }`}
                         />
@@ -995,7 +995,7 @@ export default function ManualPlacementPage() {
                     </div>
                   ) : groupStudents.length === 0 ? (
                     /* Empty Enrolled State */
-                    <div className="flex-1 text-center py-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-3xl p-8 flex flex-col items-center justify-center space-y-3">
+                    <div className="flex-1 text-center py-16 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-8 flex flex-col items-center justify-center space-y-3">
                       <div className="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-500">
                         <UserPlus className="w-7 h-7" />
                       </div>
@@ -1009,7 +1009,7 @@ export default function ManualPlacementPage() {
                       </div>
                       <button
                         onClick={() => setActiveTab('allocate')}
-                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md shadow-indigo-600/20 transition"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-md transition"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Mulai Alokasikan Siswa Sekarang</span>
@@ -1023,7 +1023,7 @@ export default function ManualPlacementPage() {
                     <div className="border border-slate-200/90 dark:border-slate-800 rounded-2xl overflow-hidden shadow-sm">
                       <div className="overflow-x-auto">
                         <table className="w-full text-left text-xs">
-                          <thead className={`text-[11px] uppercase tracking-wider font-bold ${
+                          <thead className={`text-[11px] font-bold ${
                             isDark ? 'bg-slate-800/80 text-slate-400' : 'bg-slate-100/90 text-slate-600'
                           }`}>
                             <tr>
@@ -1144,7 +1144,7 @@ export default function ManualPlacementPage() {
                       <button
                         type="button"
                         onClick={() => setAllocateStatusFilter('unplaced')}
-                        className={`px-3 py-1.5 rounded-xl transition-all ${
+                        className={`px-3 py-1.5 rounded-xl transition-colors ${
                           allocateStatusFilter === 'unplaced'
                             ? 'bg-indigo-600 text-white font-bold shadow-sm'
                             : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1155,7 +1155,7 @@ export default function ManualPlacementPage() {
                       <button
                         type="button"
                         onClick={() => setAllocateStatusFilter('all')}
-                        className={`px-3 py-1.5 rounded-xl transition-all ${
+                        className={`px-3 py-1.5 rounded-xl transition-colors ${
                           allocateStatusFilter === 'all'
                             ? 'bg-indigo-600 text-white font-bold shadow-sm'
                             : 'text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -1213,7 +1213,7 @@ export default function ManualPlacementPage() {
                       </div>
                     ) : (
                       <table className="w-full text-left text-xs">
-                        <thead className={`text-[10px] uppercase font-bold tracking-wider sticky top-0 z-10 ${
+                        <thead className={`text-[10px] uppercase font-bold sticky top-0 z-10 ${
                           isDark ? 'bg-slate-800/95 text-slate-400 backdrop-blur-sm' : 'bg-slate-100/95 text-slate-600 backdrop-blur-sm'
                         }`}>
                           <tr>
@@ -1287,9 +1287,9 @@ export default function ManualPlacementPage() {
                   </div>
 
                   {/* STICKY BOTTOM ACTION BAR (When Students Selected) */}
-                  <div className={`p-4 rounded-2xl border transition-all flex flex-col sm:flex-row items-center justify-between gap-3 ${
+                  <div className={`p-4 rounded-2xl border transition-colors flex flex-col sm:flex-row items-center justify-between gap-3 ${
                     selectedStudentIds.length > 0 
-                      ? 'bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 text-white shadow-xl shadow-indigo-600/30' 
+                      ? 'bg-gradient-to-r from-indigo-600 via-indigo-700 to-purple-600 text-white shadow-sm' 
                       : (isDark ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-100 border-slate-200 text-slate-600')
                   }`}>
                     <div className="flex items-center gap-2.5 text-xs">
@@ -1356,7 +1356,7 @@ export default function ManualPlacementPage() {
       {/* ============================================================== */}
       {showGroupForm && (
         <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className={`relative max-w-lg w-full rounded-3xl border shadow-2xl overflow-hidden transition-all animate-in fade-in zoom-in-95 ${
+          <div className={`relative max-w-lg w-full rounded-2xl border shadow-sm overflow-hidden transition-colors animate-in fade-in zoom-in-95 ${
             isDark ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-100 text-slate-900'
           }`}>
             
@@ -1384,7 +1384,7 @@ export default function ManualPlacementPage() {
               
               {/* Searchable Industry Combobox */}
               <div className="relative">
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   Pilih Industri Mitra *
                 </label>
                 
@@ -1416,7 +1416,7 @@ export default function ManualPlacementPage() {
                 {showIndDropdown && (
                   <>
                     <div className="fixed inset-0 z-10" onClick={() => setShowIndDropdown(false)} />
-                    <div className={`absolute z-20 mt-1.5 w-full max-h-52 overflow-y-auto border rounded-2xl shadow-2xl text-xs ${
+                    <div className={`absolute z-20 mt-1.5 w-full max-h-52 overflow-y-auto border rounded-2xl shadow-sm text-xs ${
                       isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-800'
                     }`}>
                       {industries
@@ -1452,7 +1452,7 @@ export default function ManualPlacementPage() {
 
               {/* Pilihan Periode */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">
                   Pilih Periode PKL *
                 </label>
                 <select 
@@ -1481,7 +1481,7 @@ export default function ManualPlacementPage() {
               {/* Rentang Tanggal */}
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
                     Tanggal Mulai
                   </label>
                   <input 
@@ -1494,7 +1494,7 @@ export default function ManualPlacementPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">
                     Tanggal Selesai
                   </label>
                   <input 
@@ -1520,7 +1520,7 @@ export default function ManualPlacementPage() {
                 <button 
                   type="submit" 
                   disabled={creatingGroup || !formInd || !formPeriod} 
-                  className="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/30 transition disabled:opacity-50 flex items-center gap-2"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition disabled:opacity-50 flex items-center gap-2"
                 >
                   {creatingGroup ? (
                     <>

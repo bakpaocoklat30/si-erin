@@ -120,7 +120,7 @@ export default function PrintPermitsPage() {
         )}
 
         {letters.map((letter: any, idx: number) => (
-          <div key={idx} className="bg-white p-10 sm:p-12 shadow-lg print:shadow-none print:w-full print:h-screen print:page-break-after-always rounded-xl text-black font-serif text-[12pt]">
+          <div key={idx} className="bg-white p-10 sm:p-12 shadow-sm print:shadow-none print:w-full print:h-screen print:page-break-after-always rounded-xl text-black font-serif text-[12pt]">
             <div className="text-center mb-4">
               <img src="/images/kop-surat-tugas.png" alt="Kop Surat" className="w-full max-w-[720px] h-auto block mx-auto" onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = '/images/kop-jateng-smkn1adw.png'; }} />
             </div>

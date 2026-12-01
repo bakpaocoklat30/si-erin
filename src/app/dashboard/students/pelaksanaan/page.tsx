@@ -156,7 +156,7 @@ export default function PelaksanaanPklPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Kembali ke Dashboard</span>
         </Link>
-        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
           <Briefcase className="w-7 h-7 text-indigo-500" />
           <span>Pelaksanaan PKL</span>
         </h1>
@@ -167,12 +167,12 @@ export default function PelaksanaanPklPage() {
 
       {!placement ? (
         <div
-          className={`p-8 rounded-3xl border text-center space-y-3 ${
+          className={`p-8 rounded-2xl border text-center space-y-3 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}
         >
           <Building2 className="w-10 h-10 text-slate-400 mx-auto" />
-          <h2 className="text-lg font-extrabold">Belum Ada Penempatan PKL</h2>
+          <h2 className="text-lg font-semibold">Belum Ada Penempatan PKL</h2>
           <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
             Menu Pelaksanaan PKL aktif setelah Anda memiliki penempatan industri PKL.
           </p>
@@ -182,25 +182,25 @@ export default function PelaksanaanPklPage() {
           {/* Info Industri */}
           {placement.industry && (
             <div
-              className={`p-5 rounded-3xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+              className={`p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                 theme === 'dark' ? 'bg-slate-900/70 border-slate-800' : 'bg-indigo-50/60 border-indigo-200/70'
               }`}
             >
               <div className="flex items-center space-x-3.5">
-                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-md shadow-indigo-600/20">
+                <div className="p-3 rounded-2xl bg-indigo-600 text-white shadow-md">
                   <Building2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-500">
+                  <div className="text-[11px] font-bold text-indigo-500">
                     Industri Mitra PKL
                   </div>
-                  <div className="text-base font-extrabold">{placement.industry.name}</div>
+                  <div className="text-base font-semibold">{placement.industry.name}</div>
                   <div className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
                     {student?.name} ({student?.nis}) — {student?.className}
                   </div>
                 </div>
               </div>
-              <span className="px-3.5 py-1.5 rounded-xl text-xs font-black bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 self-start sm:self-center">
+              <span className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/10 text-indigo-500 border border-indigo-500/20 self-start sm:self-center">
                 {pklType} • {jadwalHariAktif.length} Hari/Minggu
               </span>
             </div>
@@ -222,7 +222,7 @@ export default function PelaksanaanPklPage() {
 
           <form
             onSubmit={handleSubmit}
-            className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+            className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
               theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
             }`}
           >
@@ -230,7 +230,7 @@ export default function PelaksanaanPklPage() {
             <div className="space-y-4">
               <div className="flex items-center space-x-2 border-b border-inherit pb-2.5">
                 <UserCheck className="w-4 h-4 text-indigo-500" />
-                <h2 className="text-sm font-extrabold">1. Informasi Pembimbing Industri</h2>
+                <h2 className="text-sm font-semibold">1. Informasi Pembimbing Industri</h2>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -294,12 +294,12 @@ export default function PelaksanaanPklPage() {
 
             {/* 2. Tipe PKL */}
             <div className="space-y-3 pt-2 border-t border-inherit">
-              <label className="block text-sm font-extrabold">2. Tipe Pelaksanaan PKL *</label>
+              <label className="block text-sm font-semibold">2. Tipe Pelaksanaan PKL *</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
                   onClick={() => setPklType('On Site')}
-                  className={`p-4 rounded-2xl border text-left transition-all flex items-start space-x-3 cursor-pointer ${
+                  className={`p-4 rounded-2xl border text-left transition-colors flex items-start space-x-3 cursor-pointer ${
                     pklType === 'On Site'
                       ? 'bg-indigo-600/10 border-indigo-500 ring-2 ring-indigo-500/20'
                       : theme === 'dark'
@@ -309,7 +309,7 @@ export default function PelaksanaanPklPage() {
                 >
                   <MapPin className={`w-5 h-5 mt-0.5 shrink-0 ${pklType === 'On Site' ? 'text-indigo-500' : 'text-slate-400'}`} />
                   <div>
-                    <div className="text-xs font-extrabold">On Site</div>
+                    <div className="text-xs font-semibold">On Site</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                       Siswa hadir langsung di kantor/lokasi industri mitra.
                     </div>
@@ -319,7 +319,7 @@ export default function PelaksanaanPklPage() {
                 <button
                   type="button"
                   onClick={() => setPklType('Remote')}
-                  className={`p-4 rounded-2xl border text-left transition-all flex items-start space-x-3 cursor-pointer ${
+                  className={`p-4 rounded-2xl border text-left transition-colors flex items-start space-x-3 cursor-pointer ${
                     pklType === 'Remote'
                       ? 'bg-indigo-600/10 border-indigo-500 ring-2 ring-indigo-500/20'
                       : theme === 'dark'
@@ -329,7 +329,7 @@ export default function PelaksanaanPklPage() {
                 >
                   <Laptop className={`w-5 h-5 mt-0.5 shrink-0 ${pklType === 'Remote' ? 'text-indigo-500' : 'text-slate-400'}`} />
                   <div>
-                    <div className="text-xs font-extrabold">Remote</div>
+                    <div className="text-xs font-semibold">Remote</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
                       Siswa melaksanakan PKL secara daring / jarak jauh.
                     </div>
@@ -343,7 +343,7 @@ export default function PelaksanaanPklPage() {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center space-x-2">
                   <Calendar className="w-4 h-4 text-indigo-500" />
-                  <h2 className="text-sm font-extrabold">3. Jadwal Kerja (Senin – Minggu) &amp; Jam PKL</h2>
+                  <h2 className="text-sm font-semibold">3. Jadwal Kerja (Senin – Minggu) &amp; Jam PKL</h2>
                 </div>
                 <div className="flex items-center space-x-2">
                   <button
@@ -373,9 +373,9 @@ export default function PelaksanaanPklPage() {
                         key={day}
                         type="button"
                         onClick={() => toggleDay(day)}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-extrabold transition-all cursor-pointer ${
+                        className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
                           active
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md shadow-indigo-600/20'
+                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
                             : theme === 'dark'
                             ? 'bg-slate-800/50 border-slate-700 text-slate-400 hover:border-slate-500'
                             : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'
@@ -431,7 +431,7 @@ export default function PelaksanaanPklPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-black shadow-lg shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer transition-all"
+                className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center space-x-2 cursor-pointer transition-colors"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                 <span>{submitting ? 'Menyimpan...' : 'Simpan Data Pelaksanaan PKL'}</span>

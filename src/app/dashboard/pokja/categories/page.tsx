@@ -356,7 +356,7 @@ export default function PokjaCategoriesPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-32 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -365,7 +365,7 @@ export default function PokjaCategoriesPage() {
               Master Data Kemitraan Pokja
             </span>
           </div>
-          <h1 className="text-3xl font-extrabold tracking-tight">Kelola Kategori Industri</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Kelola Kategori Industri</h1>
           <p className="text-sm text-slate-400">Atur, tambah, atau <strong>Import CSV Massal</strong> daftar bidang usaha / sektor industri mitra yang tersimpan di database.</p>
         </div>
 
@@ -379,7 +379,7 @@ export default function PokjaCategoriesPage() {
               setCsvPreviewData([]);
               setCsvErrorMsg('');
             }}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-lg shadow-emerald-600/30 flex items-center space-x-2 transition-all cursor-pointer border border-emerald-500/30"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer border border-emerald-500/30"
             title="Import Kategori Massal Menggunakan CSV"
           >
             <FileUp className="w-4 h-4" />
@@ -389,7 +389,7 @@ export default function PokjaCategoriesPage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition-all cursor-pointer"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-3 rounded-2xl text-xs font-bold shadow-sm flex items-center space-x-2 transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Kategori Baru</span>
@@ -412,7 +412,7 @@ export default function PokjaCategoriesPage() {
       )}
 
       {/* TABLE SECTION WITH LIMIT CONTROLLER & CHECKBOX */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h3 className="text-lg font-bold flex items-center space-x-2">
@@ -467,7 +467,7 @@ export default function PokjaCategoriesPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className={`text-xs uppercase tracking-wider ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
+              <thead className={`text-xs ${theme === 'dark' ? 'bg-slate-950/50 text-slate-400 border-b border-slate-800' : 'bg-slate-50 text-slate-500 border-b border-slate-200'}`}>
                 <tr>
                   <th className="p-4 w-12 text-center">
                     <button
@@ -515,7 +515,7 @@ export default function PokjaCategoriesPage() {
                         <button
                           type="button"
                           onClick={() => handleDeleteCategory(cat.id, cat.name)}
-                          className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 font-bold transition-all inline-flex items-center space-x-1 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500 hover:text-white text-red-500 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                           <span>Hapus</span>
@@ -542,7 +542,7 @@ export default function PokjaCategoriesPage() {
               type="button"
               disabled={currentPage === 1}
               onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -555,7 +555,7 @@ export default function PokjaCategoriesPage() {
               type="button"
               disabled={currentPage === totalPages}
               onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="p-2 rounded-xl border bg-slate-800 border-slate-700 text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -566,12 +566,12 @@ export default function PokjaCategoriesPage() {
 
       {/* FLOATING BULK ACTION BAR */}
       {selectedCategoryIds.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 border border-indigo-500/40 backdrop-blur-md px-6 py-4 rounded-3xl shadow-2xl flex items-center space-x-4 text-xs animate-in slide-in-from-bottom-6 duration-300">
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 bg-slate-900/95 border border-indigo-500/40 backdrop-blur-md px-6 py-4 rounded-2xl shadow-sm flex items-center space-x-4 text-xs animate-in slide-in-from-bottom-6 duration-300">
           <div className="flex items-center space-x-2 pr-4 border-r border-slate-700">
-            <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-black">
+            <span className="px-2.5 py-1 rounded-xl bg-indigo-600 text-white font-semibold">
               {selectedCategoryIds.length}
             </span>
-            <span className="font-extrabold text-slate-200">Kategori Terpilih</span>
+            <span className="font-semibold text-slate-200">Kategori Terpilih</span>
           </div>
 
           <div className="flex items-center space-x-2">
@@ -579,7 +579,7 @@ export default function PokjaCategoriesPage() {
               type="button"
               disabled={isBulkDeleting}
               onClick={handleBulkDelete}
-              className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-xl font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+              className="bg-red-600 hover:bg-red-500 text-white px-4 py-2 rounded-xl font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
             >
               {isBulkDeleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
               <span>Hapus {selectedCategoryIds.length} Kategori</span>
@@ -588,7 +588,7 @@ export default function PokjaCategoriesPage() {
             <button
               type="button"
               onClick={() => setSelectedCategoryIds([])}
-              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-all cursor-pointer"
+              className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors cursor-pointer"
               title="Batalkan Pilihan"
             >
               <X className="w-4 h-4" />
@@ -600,7 +600,7 @@ export default function PokjaCategoriesPage() {
       {/* MODAL TAMBAH KATEGORI MANUAL */}
       {showAddModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -615,7 +615,7 @@ export default function PokjaCategoriesPage() {
 
             <form onSubmit={handleAddCategory} className="space-y-4 text-xs">
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Nama Bidang Usaha / Kategori</label>
+                <label className="block font-semibold text-slate-400 mb-1">Nama Bidang Usaha / Kategori</label>
                 <input
                   type="text"
                   required
@@ -629,7 +629,7 @@ export default function PokjaCategoriesPage() {
               </div>
 
               <div>
-                <label className="block font-semibold uppercase tracking-wider text-slate-400 mb-1">Deskripsi Kategori (Opsional)</label>
+                <label className="block font-semibold text-slate-400 mb-1">Deskripsi Kategori (Opsional)</label>
                 <textarea
                   rows={3}
                   placeholder="Cth: Perusahaan yang bergerak di bidang pembuatan aplikasi dan kecerdasan buatan"
@@ -654,7 +654,7 @@ export default function PokjaCategoriesPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-all shadow-md cursor-pointer disabled:opacity-50"
+                  className="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3 rounded-xl font-bold transition-colors shadow-md cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? 'Menyimpan...' : 'Simpan Kategori'}
                 </button>
@@ -667,7 +667,7 @@ export default function PokjaCategoriesPage() {
       {/* MODAL IMPORT CSV PERSISTENT KATEGORI INDUSTRI */}
       {showImportModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${
+          <div className={`w-full max-w-xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
@@ -690,7 +690,7 @@ export default function PokjaCategoriesPage() {
                 <button
                   type="button"
                   onClick={handleDownloadTemplate}
-                  className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center space-x-1.5 transition-all cursor-pointer shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold flex items-center space-x-1.5 transition-colors cursor-pointer shrink-0"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Unduh Template</span>
@@ -699,8 +699,8 @@ export default function PokjaCategoriesPage() {
 
               {/* UPLOAD FILE ZONE */}
               <div className="space-y-1.5">
-                <label className="block font-semibold uppercase tracking-wider text-slate-400">Pilih File CSV Data Kategori</label>
-                <div className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all ${
+                <label className="block font-semibold text-slate-400">Pilih File CSV Data Kategori</label>
+                <div className={`border-2 border-dashed rounded-2xl p-6 text-center transition-colors ${
                   csvFile ? 'border-emerald-500 bg-emerald-500/5' : 'border-slate-700 hover:border-emerald-500/50'
                 }`}>
                   <input
@@ -731,7 +731,7 @@ export default function PokjaCategoriesPage() {
               {csvPreviewData.length > 0 && (
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="font-extrabold uppercase text-emerald-400 text-[11px]">Pratinjau CSV Data ({csvPreviewData.length} Kategori Ditemukan)</span>
+                    <span className="font-semibold uppercase text-emerald-400 text-[11px]">Pratinjau CSV Data ({csvPreviewData.length} Kategori Ditemukan)</span>
                   </div>
 
                   <div className="max-h-44 overflow-y-auto rounded-xl border border-slate-800 bg-slate-950 p-3 space-y-2">
@@ -766,7 +766,7 @@ export default function PokjaCategoriesPage() {
                   type="button"
                   disabled={isImporting || csvPreviewData.length === 0}
                   onClick={handleProcessImport}
-                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold transition-all shadow-md cursor-pointer disabled:opacity-50 flex items-center justify-center space-x-2"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white py-3 rounded-xl font-bold transition-colors shadow-md cursor-pointer disabled:opacity-50 flex items-center justify-center space-x-2"
                 >
                   {isImporting ? (
                     <>

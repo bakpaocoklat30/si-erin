@@ -85,7 +85,7 @@ export default function StudentKelompokPage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -93,7 +93,7 @@ export default function StudentKelompokPage() {
             <Users className="w-3.5 h-3.5" />
             <span>Portal Anggota Kelompok Prakerin</span>
           </span>
-          <h1 className="text-3xl font-extrabold tracking-tight">Teman Satu Kelompok 👥</h1>
+          <h1 className="text-3xl font-semibold tracking-tight">Teman Satu Kelompok 👥</h1>
           <p className="text-sm text-slate-400 max-w-2xl">
             Lihat daftar teman sekelompok di tempat PKL yang sama serta unduh Surat Tugas Resmi yang diterbitkan oleh Tim Pokja.
           </p>
@@ -101,7 +101,7 @@ export default function StudentKelompokPage() {
 
         <Link
           href="/dashboard/students"
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer"
+          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-5 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Kembali ke Dashboard</span>
@@ -112,13 +112,13 @@ export default function StudentKelompokPage() {
         <div className="space-y-8">
           
           {/* INFORMASI DUDI & SURAT TUGAS KELOMPOK */}
-          <div className={`p-8 rounded-3xl border shadow-xl space-y-6 ${
+          <div className={`p-8 rounded-2xl border shadow-sm space-y-6 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-inherit pb-6">
               <div className="space-y-1">
-                <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Perusahaan Penempatan</span>
-                <h3 className="text-2xl font-black text-indigo-400 flex items-center space-x-2">
+                <span className="text-[10px] uppercase font-bold text-slate-400">Perusahaan Penempatan</span>
+                <h3 className="text-2xl font-semibold text-indigo-400 flex items-center space-x-2">
                   <Building2 className="w-6 h-6" />
                   <span>{groupInfo.industry?.name}</span>
                 </h3>
@@ -130,7 +130,7 @@ export default function StudentKelompokPage() {
                 <button
                   type="button"
                   onClick={() => setActivePreviewUrl(groupInfo.suratTugasUrl)}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-emerald-600/30 cursor-pointer shrink-0"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
                 >
                   <Download className="w-4 h-4" />
                   <span>Unduh Surat Tugas Resmi</span>
@@ -160,7 +160,7 @@ export default function StudentKelompokPage() {
 
           {/* KARTU ANGGOTA TEMAN SEKELOMPOK */}
           <div className="space-y-4">
-            <h3 className="font-extrabold text-lg flex items-center space-x-2">
+            <h3 className="font-semibold text-lg flex items-center space-x-2">
               <Users className="w-5 h-5 text-indigo-400" />
               <span>Daftar Anggota Kelompok</span>
             </h3>
@@ -169,7 +169,7 @@ export default function StudentKelompokPage() {
               {groupInfo.peers?.map((peer: any) => (
                 <div
                   key={peer.id}
-                  className={`p-6 rounded-3xl border shadow-lg space-y-4 relative overflow-hidden transition-all ${
+                  className={`p-6 rounded-2xl border shadow-sm space-y-4 relative overflow-hidden transition-colors ${
                     peer.isSelf
                       ? 'border-indigo-500 bg-indigo-500/10 ring-2 ring-indigo-500/30'
                       : theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
@@ -181,14 +181,14 @@ export default function StudentKelompokPage() {
                     </div>
 
                     {peer.isSelf && (
-                      <span className="px-3 py-1 rounded-full text-[10px] font-extrabold bg-indigo-600 text-white shadow-md">
+                      <span className="px-3 py-1 rounded-full text-[10px] font-semibold bg-indigo-600 text-white shadow-md">
                         Saya
                       </span>
                     )}
                   </div>
 
                   <div className="space-y-1">
-                    <h4 className="font-black text-base text-slate-100">{peer.name}</h4>
+                    <h4 className="font-semibold text-base text-slate-100">{peer.name}</h4>
                     <p className="text-xs text-slate-400 font-mono">NIS: {peer.nis}</p>
                     <p className="text-xs font-semibold text-indigo-400">{peer.className} • {peer.department}</p>
                   </div>
@@ -206,7 +206,7 @@ export default function StudentKelompokPage() {
 
         </div>
       ) : (
-        <div className="p-12 text-center text-slate-400 rounded-3xl border border-slate-800 bg-slate-900/40 space-y-3">
+        <div className="p-12 text-center text-slate-400 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-3">
           <Users className="w-12 h-12 mx-auto text-slate-600" />
           <p className="text-sm font-bold text-slate-300">Anda belum terdaftar dalam kelompok prakerin terverifikasi.</p>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
@@ -218,7 +218,7 @@ export default function StudentKelompokPage() {
       {/* MODAL LIVE PREVIEW DOKUMEN SURAT TUGAS */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-5 border-b border-inherit flex justify-between items-center">
@@ -229,7 +229,7 @@ export default function StudentKelompokPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -241,7 +241,7 @@ export default function StudentKelompokPage() {
                activePreviewUrl.toLowerCase().endsWith('.jpg') || 
                activePreviewUrl.toLowerCase().endsWith('.jpeg') || 
                activePreviewUrl.toLowerCase().endsWith('.webp') ? (
-                <img src={activePreviewUrl} alt="Preview" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg" />
+                <img src={activePreviewUrl} alt="Preview" className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm" />
               ) : (
                 <iframe src={activePreviewUrl} className="w-full h-[550px] rounded-2xl border border-slate-800 bg-white" title="PDF Preview" />
               )}
@@ -253,7 +253,7 @@ export default function StudentKelompokPage() {
                 download="surat_tugas_resmi_prakerin_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -261,7 +261,7 @@ export default function StudentKelompokPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-colors cursor-pointer"
               >
                 Tutup Pratinjau
               </button>

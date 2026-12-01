@@ -373,7 +373,7 @@ export default function StudentPengajuanPage() {
           <img
             src={candidateUrl!}
             alt={ind.name || 'Logo DUDI'}
-            className="w-full h-full object-contain rounded-xl transition-all duration-300"
+            className="w-full h-full object-contain rounded-xl transition-colors duration-300"
             loading="lazy"
             onError={() => {
               console.warn(`[SI-ERIN Logo Renderer] Failed loading logo for ${ind.name} at URL: "${candidateUrl}"`);
@@ -383,7 +383,7 @@ export default function StudentPengajuanPage() {
             }}
           />
         ) : (
-          <div className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name || 'DUDI')} flex items-center justify-center text-white font-black ${textSizeClass} shadow-inner`}>
+          <div className={`w-full h-full rounded-xl bg-gradient-to-br ${getAvatarGradient(ind.name || 'DUDI')} flex items-center justify-center text-white font-semibold ${textSizeClass} shadow-inner`}>
             {(ind.name?.[0] || 'D').toUpperCase()}
           </div>
         )}
@@ -397,10 +397,10 @@ export default function StudentPengajuanPage() {
     }`}>
       
       {/* BANNER HEADER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-all ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 transition-colors ${
         theme === 'dark' 
           ? 'bg-slate-900 border-slate-800 text-slate-100' 
-          : 'bg-white border-slate-200/80 text-slate-900 shadow-slate-200/50'
+          : 'bg-white border-slate-200/80 text-slate-900'
       }`}>
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -414,7 +414,7 @@ export default function StudentPengajuanPage() {
             </span>
 
             {studentInfo?.department && (
-              <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 flex items-center space-x-1">
                 <GraduationCap className="w-3.5 h-3.5" />
                 <span>Jurusan: {studentInfo.department}</span>
               </span>
@@ -427,7 +427,7 @@ export default function StudentPengajuanPage() {
             )}
           </div>
 
-          <h1 className={`text-3xl font-extrabold tracking-tight ${
+          <h1 className={`text-3xl font-semibold tracking-tight ${
             theme === 'dark' ? 'text-white' : 'text-slate-900'
           }`}>
             Pengajuan Prakerin 🏢
@@ -441,7 +441,7 @@ export default function StudentPengajuanPage() {
 
         <Link
           href="/dashboard/students"
-          className={`px-5 py-3 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shrink-0 cursor-pointer border shadow-sm ${
+          className={`px-5 py-3 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer border shadow-sm ${
             theme === 'dark'
               ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
               : 'bg-slate-900 hover:bg-slate-800 text-white border-slate-900'
@@ -469,13 +469,13 @@ export default function StudentPengajuanPage() {
 
       {/* PEMBERITAHUAN PENOLAKAN SISWA */}
       {!isAlreadyApplied && lastRejectedPlacement && (
-        <div className="p-6 rounded-3xl bg-rose-500/10 border border-rose-500/30 text-rose-900 dark:text-rose-300 space-y-3 animate-in fade-in duration-300 shadow-md">
+        <div className="p-6 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-900 dark:text-rose-300 space-y-3 animate-in fade-in duration-300 shadow-md">
           <div className="flex items-center gap-3 flex-wrap">
             <div className="p-3 rounded-2xl bg-rose-600 text-white shrink-0">
               <XCircle className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="font-extrabold text-sm text-rose-950 dark:text-rose-200">
+              <h4 className="font-semibold text-sm text-rose-950 dark:text-rose-200">
                 Pengajuan Tempat PKL Sebelumnya Ditolak ({lastRejectedPlacement.status === 'DITOLAK_POKJA' ? 'Pokja Prakerin' : 'Pihak Industri'})
               </h4>
               <p className="text-xs font-medium mt-0.5 text-rose-800 dark:text-rose-300">
@@ -488,7 +488,7 @@ export default function StudentPengajuanPage() {
               <strong>Catatan Penolakan:</strong> {lastRejectedPlacement.notes}
             </div>
           )}
-          <div className="flex items-center space-x-1.5 text-[11px] font-extrabold text-rose-700 dark:text-rose-400">
+          <div className="flex items-center space-x-1.5 text-[11px] font-semibold text-rose-700 dark:text-rose-400">
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Silakan pilih perusahaan mitra baru pada katalog di bawah ini.</span>
           </div>
@@ -497,7 +497,7 @@ export default function StudentPengajuanPage() {
 
       {/* BANNER NOTIFIKASI JIKA STATUS PENGAJUAN SUDAH TERKUNCI */}
       {isAlreadyApplied && (
-        <div className={`p-6 rounded-3xl border flex items-center justify-between gap-4 animate-in fade-in duration-300 shadow-md ${
+        <div className={`p-6 rounded-2xl border flex items-center justify-between gap-4 animate-in fade-in duration-300 shadow-md ${
           theme === 'dark'
             ? 'bg-indigo-950/40 border-indigo-500/40 text-indigo-300'
             : 'bg-indigo-50 border-indigo-200 text-indigo-950'
@@ -509,7 +509,7 @@ export default function StudentPengajuanPage() {
               <Lock className="w-6 h-6" />
             </div>
             <div>
-              <h4 className={`font-extrabold text-sm ${
+              <h4 className={`font-semibold text-sm ${
                 theme === 'dark' ? 'text-indigo-200' : 'text-indigo-900'
               }`}>
                 Pengajuan PKL Anda Sedang Diproses & Terkunci 🔒
@@ -521,25 +521,25 @@ export default function StudentPengajuanPage() {
               </p>
             </div>
           </div>
-          <span className="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-extrabold text-xs shrink-0 shadow-md">
+          <span className="px-4 py-2 rounded-2xl bg-indigo-600 text-white font-semibold text-xs shrink-0 shadow-md">
             Katalog Terkunci
           </span>
         </div>
       )}
 
       {/* STATUS PRASYARAT KELAYAKAN CHECKER */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-5 transition-all ${
-        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-5 transition-colors ${
+        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
       }`}>
         <div className="flex items-center justify-between border-b border-inherit pb-4">
-          <h3 className={`font-extrabold text-sm flex items-center space-x-2 ${
+          <h3 className={`font-semibold text-sm flex items-center space-x-2 ${
             theme === 'dark' ? 'text-indigo-400' : 'text-indigo-700'
           }`}>
             <FileCheck2 className="w-5 h-5" />
             <span>Status Syarat Kelayakan Pengajuan PKL</span>
           </h3>
 
-          <span className={`px-3.5 py-1 rounded-full text-[10px] font-black border tracking-wider uppercase ${
+          <span className={`px-3.5 py-1 rounded-full text-[10px] font-semibold border uppercase ${
             isEligible 
               ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30' 
               : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30'
@@ -549,7 +549,7 @@ export default function StudentPengajuanPage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-          <div className={`p-4 rounded-2xl border flex items-center space-x-3 transition-all ${
+          <div className={`p-4 rounded-2xl border flex items-center space-x-3 transition-colors ${
             isAllowedPkl 
               ? theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
               : theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
@@ -560,7 +560,7 @@ export default function StudentPengajuanPage() {
               <Lock className="w-5 h-5 shrink-0 text-amber-600 dark:text-amber-400" />
             )}
             <div>
-              <span className="font-extrabold block text-xs">1. Izin PKL dari Pokja</span>
+              <span className="font-semibold block text-xs">1. Izin PKL dari Pokja</span>
               <span className={`text-[11px] font-medium ${
                 isAllowedPkl ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-600 dark:text-slate-400'
               }`}>
@@ -569,7 +569,7 @@ export default function StudentPengajuanPage() {
             </div>
           </div>
 
-          <div className={`p-4 rounded-2xl border flex items-center justify-between space-x-2 transition-all ${
+          <div className={`p-4 rounded-2xl border flex items-center justify-between space-x-2 transition-colors ${
             hasCv 
               ? theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-50/90 border-emerald-200 text-emerald-900'
               : theme === 'dark' ? 'bg-rose-500/10 border-rose-500/30 text-rose-400' : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -581,7 +581,7 @@ export default function StudentPengajuanPage() {
                 <XCircle className="w-5 h-5 shrink-0 text-rose-600 dark:text-rose-400" />
               )}
               <div>
-                <span className="font-extrabold block text-xs">2. File CV (Wajib)</span>
+                <span className="font-semibold block text-xs">2. File CV (Wajib)</span>
                 <span className={`text-[11px] font-medium ${
                   hasCv ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'
                 }`}>
@@ -593,14 +593,14 @@ export default function StudentPengajuanPage() {
             {!hasCv && (
               <Link
                 href="/dashboard/students/profile"
-                className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] transition-all cursor-pointer shrink-0 shadow-sm"
+                className="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-[10px] transition-colors cursor-pointer shrink-0 shadow-sm"
               >
                 Upload CV
               </Link>
             )}
           </div>
 
-          <div className={`p-4 rounded-2xl border flex items-center justify-between space-x-2 transition-all ${
+          <div className={`p-4 rounded-2xl border flex items-center justify-between space-x-2 transition-colors ${
             hasBpjs 
               ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-300' : 'bg-indigo-50 border-indigo-200 text-indigo-900'
               : theme === 'dark' ? 'bg-slate-900/90 border-slate-800 text-slate-300' : 'bg-slate-100/90 border-slate-200 text-slate-700'
@@ -613,8 +613,8 @@ export default function StudentPengajuanPage() {
               )}
               <div>
                 <div className="flex items-center space-x-1.5">
-                  <span className="font-extrabold block text-xs">3. Kartu BPJS</span>
-                  <span className="px-1.5 py-0.5 rounded text-[8px] font-black bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
+                  <span className="font-semibold block text-xs">3. Kartu BPJS</span>
+                  <span className="px-1.5 py-0.5 rounded text-[8px] font-semibold bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-500/30">
                     SUNNAH
                   </span>
                 </div>
@@ -627,7 +627,7 @@ export default function StudentPengajuanPage() {
             {!hasBpjs && (
               <Link
                 href="/dashboard/students/profile"
-                className={`px-3 py-1.5 rounded-xl font-bold text-[10px] transition-all cursor-pointer shrink-0 ${
+                className={`px-3 py-1.5 rounded-xl font-bold text-[10px] transition-colors cursor-pointer shrink-0 ${
                   theme === 'dark'
                     ? 'bg-slate-800 hover:bg-slate-700 text-slate-200'
                     : 'bg-slate-800 hover:bg-slate-900 text-white'
@@ -653,19 +653,19 @@ export default function StudentPengajuanPage() {
 
       {/* 🧭 VISUAL 6-STEP TIMELINE TRACKER PROGRESS */}
       {activePlacement && (
-        <div className={`p-8 rounded-3xl border shadow-xl space-y-8 transition-all ${
-          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+        <div className={`p-8 rounded-2xl border shadow-sm space-y-8 transition-colors ${
+          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
         }`}>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-inherit pb-6">
             <div className="flex items-center space-x-4">
               {renderIndustryLogo(activePlacement.industry, "w-14 h-14", "text-xl")}
               <div className="space-y-1">
-                <span className={`text-[10px] uppercase font-bold tracking-wider ${
+                <span className={`text-[10px] uppercase font-bold ${
                   theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
                 }`}>
                   Industri Tujuan PKL
                 </span>
-                <h3 className={`text-2xl font-black ${
+                <h3 className={`text-2xl font-semibold ${
                   theme === 'dark' ? 'text-indigo-400' : 'text-indigo-900'
                 }`}>
                   {activePlacement.industry?.name}
@@ -686,7 +686,7 @@ export default function StudentPengajuanPage() {
                     setActivePreviewUrl(activePlacement.suratTugasUrl);
                     setActivePreviewTitle(`Surat Tugas / Permohonan PKL - ${activePlacement.industry?.name}`);
                   }}
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-emerald-600/20 cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">Surat Tugas</span>
@@ -699,7 +699,7 @@ export default function StudentPengajuanPage() {
                     setActivePreviewUrl(activePlacement.suratPengantaranUrl);
                     setActivePreviewTitle(`Surat Penerjunan PKL - ${activePlacement.industry?.name}`);
                   }}
-                  className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-purple-600/20 cursor-pointer"
+                  className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">Surat Penerjunan</span>
@@ -712,14 +712,14 @@ export default function StudentPengajuanPage() {
                     setActivePreviewUrl(activePlacement.suratPenarikanUrl);
                     setActivePreviewTitle(`Surat Penarikan PKL - ${activePlacement.industry?.name}`);
                   }}
-                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-indigo-600/20 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
                 >
                   <Download className="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">Surat Penarikan</span>
                 </button>
               )}
 
-              <span className={`px-4 py-2 rounded-full text-xs font-extrabold border ${
+              <span className={`px-4 py-2 rounded-full text-xs font-semibold border ${
                 activePlacement.status === 'DISETUJUI_INDUSTRI'
                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
                   : 'bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30'
@@ -731,14 +731,14 @@ export default function StudentPengajuanPage() {
 
           {/* STEPPER PROGRESS BAR */}
           <div className="space-y-4">
-            <h4 className={`font-bold text-xs uppercase tracking-wider ${
+            <h4 className={`font-bold text-xs ${
               theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
             }`}>
               Progres Tahapan Alur Pengajuan (1 - 8):
             </h4>
             
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 1 
                   ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -751,7 +751,7 @@ export default function StudentPengajuanPage() {
                 <p className="text-[10px] opacity-80">Siswa memilih DUDI</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 2 
                   ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -764,7 +764,7 @@ export default function StudentPengajuanPage() {
                 <p className="text-[10px] opacity-80">Verifikasi berkas Pokja</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 3 
                   ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -777,7 +777,7 @@ export default function StudentPengajuanPage() {
                 <p className="text-[10px] opacity-80">Proses cetak surat</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 4 
                   ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -790,7 +790,7 @@ export default function StudentPengajuanPage() {
                 <p className="text-[10px] opacity-80">Siap diunduh siswa</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 5 
                   ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -803,7 +803,7 @@ export default function StudentPengajuanPage() {
                 <p className="text-[10px] opacity-80">Penyerahan ke industri</p>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+              <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                 currentStep >= 6 
                   ? theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
                   : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -816,7 +816,7 @@ export default function StudentPengajuanPage() {
                   <p className="text-[10px] opacity-80">Unggah bukti balasan</p>
                 </div>
 
-                <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+                <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                   currentStep >= 7 
                     ? theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300' : 'bg-indigo-50 border-indigo-300 text-indigo-950 font-bold'
                     : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -829,7 +829,7 @@ export default function StudentPengajuanPage() {
                   <p className="text-[10px] opacity-80">Menunggu surat pengantaran</p>
                 </div>
 
-                <div className={`p-4 rounded-2xl border space-y-2 transition-all ${
+                <div className={`p-4 rounded-2xl border space-y-2 transition-colors ${
                   currentStep >= 8 
                     ? theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-300' : 'bg-emerald-50 border-emerald-300 text-emerald-950 font-bold'
                     : theme === 'dark' ? 'bg-slate-950/40 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-700 font-semibold'
@@ -846,7 +846,7 @@ export default function StudentPengajuanPage() {
 
           {/* AREA UNGGAH SURAT BALASAN */}
           {currentStep >= 4 && (
-            <div className={`p-6 rounded-3xl border space-y-4 transition-all ${
+            <div className={`p-6 rounded-2xl border space-y-4 transition-colors ${
               theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
             }`}>
               <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
@@ -875,7 +875,7 @@ export default function StudentPengajuanPage() {
                     type="button"
                     onClick={() => balasanInputRef.current?.click()}
                     disabled={uploadingBalasan}
-                    className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition-all flex items-center space-x-2 shadow-lg shadow-indigo-600/30 cursor-pointer disabled:opacity-50"
+                    className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shadow-sm cursor-pointer disabled:opacity-50"
                   >
                     {uploadingBalasan ? (
                       <>
@@ -897,7 +897,7 @@ export default function StudentPengajuanPage() {
                         setActivePreviewUrl(activePlacement.suratBalasanUrl);
                         setActivePreviewTitle(`Surat Balasan Industri - ${activePlacement.industry?.name}`);
                       }}
-                      className={`p-2.5 rounded-2xl border transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-2xl border transition-colors cursor-pointer ${
                         theme === 'dark'
                           ? 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                           : 'bg-white hover:bg-slate-100 text-slate-800 border-slate-300 shadow-sm'
@@ -916,12 +916,12 @@ export default function StudentPengajuanPage() {
 
       {/* FORM PENGAJUAN PENEMPATAN */}
       <div className="space-y-6">
-        <form onSubmit={handleOpenConfirmModal} className={`p-8 rounded-3xl border shadow-xl space-y-6 transition-all ${
-          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+        <form onSubmit={handleOpenConfirmModal} className={`p-8 rounded-2xl border shadow-sm space-y-6 transition-colors ${
+          theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
         }`}>
           <div className="border-b border-inherit pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div className="space-y-1">
-              <h3 className={`font-extrabold text-lg flex items-center space-x-2 ${
+              <h3 className={`font-semibold text-lg flex items-center space-x-2 ${
                 theme === 'dark' ? 'text-indigo-400' : 'text-indigo-900'
               }`}>
                 <Send className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -946,7 +946,7 @@ export default function StudentPengajuanPage() {
 
           {isAlreadyApplied ? (
             <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-900 dark:text-amber-300 space-y-2">
-              <div className="flex items-center space-x-2 font-extrabold text-xs">
+              <div className="flex items-center space-x-2 font-semibold text-xs">
                 <Lock className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" />
                 <span>Pengajuan Sudah Terisi & Terkunci</span>
               </div>
@@ -959,10 +959,10 @@ export default function StudentPengajuanPage() {
               <div className="flex items-center space-x-4">
                 {renderIndustryLogo(selectedIndustry, "w-12 h-12", "text-lg")}
                 <div>
-                  <span className="text-[10px] uppercase font-extrabold text-indigo-600 dark:text-indigo-400 tracking-wider">
+                  <span className="text-[10px] uppercase font-semibold text-indigo-600 dark:text-indigo-400">
                     Industri Pilihan Anda:
                   </span>
-                  <h4 className="font-black text-base text-indigo-950 dark:text-indigo-200 leading-tight">
+                  <h4 className="font-semibold text-base text-indigo-950 dark:text-indigo-200 leading-tight">
                     {selectedIndustry.name}
                   </h4>
                   <p className="text-xs text-slate-600 dark:text-slate-400 font-medium">
@@ -975,7 +975,7 @@ export default function StudentPengajuanPage() {
                 <button
                   type="button"
                   onClick={(e) => handleOpenGoogleMaps(e, selectedIndustry)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center space-x-1.5 hover:bg-emerald-500/20 transition-all cursor-pointer shadow-sm"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 flex items-center space-x-1.5 hover:bg-emerald-500/20 transition-colors cursor-pointer shadow-sm"
                   title="Lihat Titik Koordinat Lokasi Google Maps"
                 >
                   <MapIcon className="w-4 h-4 text-emerald-500" />
@@ -1008,7 +1008,7 @@ export default function StudentPengajuanPage() {
                 disabled={isAlreadyApplied}
                 onChange={(e) => setStartDate(e.target.value)}
                 required
-                className={`w-full px-4 py-3 rounded-2xl border outline-none font-bold transition-all ${
+                className={`w-full px-4 py-3 rounded-2xl border outline-none font-bold transition-colors ${
                   theme === 'dark' 
                     ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' 
                     : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600'
@@ -1029,7 +1029,7 @@ export default function StudentPengajuanPage() {
                 disabled={isAlreadyApplied}
                 onChange={(e) => setEndDate(e.target.value)}
                 required
-                className={`w-full px-4 py-3 rounded-2xl border outline-none font-bold transition-all ${
+                className={`w-full px-4 py-3 rounded-2xl border outline-none font-bold transition-colors ${
                   theme === 'dark' 
                     ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' 
                     : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600'
@@ -1049,7 +1049,7 @@ export default function StudentPengajuanPage() {
                 disabled={isAlreadyApplied}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Permohonan khusus ke Tim Pokja..."
-                className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-all ${
+                className={`w-full px-4 py-3 rounded-2xl border outline-none font-semibold transition-colors ${
                   theme === 'dark' 
                     ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' 
                     : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-600'
@@ -1061,7 +1061,7 @@ export default function StudentPengajuanPage() {
           <button
             type="submit"
             disabled={submitting || !selectedIndustry || !isEligible || isAlreadyApplied}
-            className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-black py-4 rounded-2xl text-xs shadow-xl shadow-indigo-600/30 flex items-center justify-center space-x-2 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-4 rounded-2xl text-xs shadow-sm flex items-center justify-center space-x-2 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {submitting ? (
               <>
@@ -1087,7 +1087,7 @@ export default function StudentPengajuanPage() {
       <div className="space-y-6">
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
           <div className="space-y-1">
-            <h3 className={`font-extrabold text-xl flex items-center space-x-2 ${
+            <h3 className={`font-semibold text-xl flex items-center space-x-2 ${
               theme === 'dark' ? 'text-indigo-400' : 'text-indigo-900'
             }`}>
               <Building2 className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />
@@ -1107,9 +1107,9 @@ export default function StudentPengajuanPage() {
               <button
                 type="button"
                 onClick={() => setViewMode('grid')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center space-x-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer ${
                   viewMode === 'grid'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                    ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -1119,9 +1119,9 @@ export default function StudentPengajuanPage() {
               <button
                 type="button"
                 onClick={() => setViewMode('table')}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold flex items-center space-x-1.5 transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition-colors cursor-pointer ${
                   viewMode === 'table'
-                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                    ? 'bg-indigo-600 text-white shadow-md'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -1133,9 +1133,9 @@ export default function StudentPengajuanPage() {
             <button
               type="button"
               onClick={() => setHideFullQuota(!hideFullQuota)}
-              className={`px-3.5 py-2.5 rounded-2xl text-xs font-extrabold border transition-all flex items-center justify-center space-x-2 cursor-pointer shrink-0 shadow-sm ${
+              className={`px-3.5 py-2.5 rounded-2xl text-xs font-semibold border transition-colors flex items-center justify-center space-x-2 cursor-pointer shrink-0 shadow-sm ${
                 hideFullQuota
-                  ? 'bg-indigo-600 text-white border-indigo-600 shadow-indigo-600/20'
+                  ? 'bg-indigo-600 text-white border-indigo-600'
                   : theme === 'dark'
                     ? 'bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800'
                     : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
@@ -1152,7 +1152,7 @@ export default function StudentPengajuanPage() {
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari nama/sektor/alamat..."
-                className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-all placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
+                className={`w-full pl-10 pr-4 py-2.5 rounded-2xl text-xs font-semibold border outline-none transition-colors placeholder:text-slate-400 dark:placeholder:text-slate-500 ${
                   theme === 'dark' 
                     ? 'bg-slate-900 border-slate-800 text-slate-100 focus:border-indigo-500' 
                     : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-600 shadow-sm'
@@ -1179,14 +1179,14 @@ export default function StudentPengajuanPage() {
                         setSelectedIndustry(ind);
                       }
                     }}
-                    className={`p-6 rounded-3xl border shadow-lg space-y-4 transition-all relative overflow-hidden flex flex-col justify-between ${
+                    className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors relative overflow-hidden flex flex-col justify-between ${
                       isLockedForStudent
                         ? theme === 'dark' ? 'opacity-50 bg-slate-950/60 border-slate-800 cursor-not-allowed filter grayscale' : 'opacity-60 bg-slate-200/80 border-slate-300 cursor-not-allowed filter grayscale'
                         : isFull 
                           ? theme === 'dark' ? 'opacity-60 bg-slate-950/40 border-slate-800 cursor-not-allowed' : 'opacity-60 bg-slate-100 border-slate-300 cursor-not-allowed'
                           : isSelected 
                             ? 'border-indigo-600 bg-indigo-500/10 ring-2 ring-indigo-500/40 cursor-pointer scale-[1.01]' 
-                            : theme === 'dark' ? 'bg-slate-900 border-slate-800 hover:border-slate-700 cursor-pointer hover:scale-[1.01]' : 'bg-white border-slate-200/90 hover:border-indigo-300 cursor-pointer shadow-slate-200/50 hover:scale-[1.01]'
+                            : theme === 'dark' ? 'bg-slate-900 border-slate-800 hover:border-slate-700 cursor-pointer' : 'bg-white border-slate-200/90 hover:border-indigo-300 cursor-pointer'
                     }`}
                   >
                     <div className="space-y-3">
@@ -1194,10 +1194,10 @@ export default function StudentPengajuanPage() {
                         <div className="flex items-center space-x-3.5 overflow-hidden">
                           {renderIndustryLogo(ind, "w-12 h-12", "text-lg")}
                           <div className="space-y-0.5 overflow-hidden">
-                            <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 block truncate">
+                            <span className="text-[10px] font-semibold text-indigo-600 dark:text-indigo-400 block truncate">
                               {ind.sector || 'Umum'}
                             </span>
-                            <h4 className={`font-black text-base leading-snug truncate ${
+                            <h4 className={`font-semibold text-base leading-snug truncate ${
                               theme === 'dark' ? 'text-white' : 'text-slate-900'
                             }`}>
                               {ind.name}
@@ -1205,7 +1205,7 @@ export default function StudentPengajuanPage() {
                           </div>
                         </div>
 
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-black border shrink-0 ${
+                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-semibold border shrink-0 ${
                           isFull 
                             ? 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20' 
                             : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
@@ -1228,7 +1228,7 @@ export default function StudentPengajuanPage() {
                           <button
                             type="button"
                             onClick={(e) => handleOpenGoogleMaps(e, ind)}
-                            className="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/20 shrink-0 flex items-center space-x-1 transition-all cursor-pointer shadow-sm"
+                            className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-500 bg-emerald-500/10 hover:bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-500/20 shrink-0 flex items-center space-x-1 transition-colors cursor-pointer shadow-sm"
                             title="Buka Titik Koordinat Presisi di Google Maps"
                           >
                             <MapIcon className="w-3 h-3 text-emerald-500" />
@@ -1239,7 +1239,7 @@ export default function StudentPengajuanPage() {
 
                         {/* WORK TYPE & JOB DESCRIPTION */}
                         <div className="flex items-center space-x-1.5 mt-1.5">
-                          <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${
+                          <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold ${
                             ind.workType === 'Remote' 
                               ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                               : ind.workType === 'Hybrid'
@@ -1280,7 +1280,7 @@ export default function StudentPengajuanPage() {
                           <span>Terpilih</span>
                         </span>
                       ) : (
-                        <span className="text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 font-extrabold">
+                        <span className="text-slate-700 hover:text-indigo-600 dark:text-slate-300 dark:hover:text-indigo-400 font-semibold">
                           {isFull ? 'Kuota Penuh' : 'Pilih Industri'}
                         </span>
                       )}
@@ -1289,7 +1289,7 @@ export default function StudentPengajuanPage() {
                 );
               })
             ) : (
-              <div className={`col-span-full p-10 text-center text-xs font-semibold rounded-3xl border space-y-2 ${
+              <div className={`col-span-full p-10 text-center text-xs font-semibold rounded-2xl border space-y-2 ${
                 theme === 'dark' ? 'bg-slate-900/40 border-slate-800 text-slate-400' : 'bg-white border-slate-200 text-slate-700'
               }`}>
                 <Building2 className="w-8 h-8 mx-auto text-slate-400" />
@@ -1299,12 +1299,12 @@ export default function StudentPengajuanPage() {
           </div>
         ) : (
           /* MODE TABEL */
-          <div className={`rounded-3xl border shadow-xl overflow-hidden transition-all ${
-            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80 shadow-slate-200/50'
+          <div className={`rounded-2xl border shadow-sm overflow-hidden transition-colors ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200/80'
           }`}>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className={`uppercase text-[10px] font-black border-b tracking-wider ${
+                <thead className={`uppercase text-[10px] font-semibold border-b ${
                   theme === 'dark' ? 'bg-slate-950/80 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-700'
                 }`}>
                   <tr>
@@ -1332,7 +1332,7 @@ export default function StudentPengajuanPage() {
                               setSelectedIndustry(ind);
                             }
                           }}
-                          className={`transition-all ${
+                          className={`transition-colors ${
                             isLockedForStudent
                               ? 'opacity-50 cursor-not-allowed'
                               : isFull
@@ -1348,11 +1348,11 @@ export default function StudentPengajuanPage() {
                             <div className="flex items-center space-x-3.5">
                               {renderIndustryLogo(ind, "w-10 h-10", "text-base")}
                               <div>
-                                <span className="font-black text-sm text-slate-900 dark:text-slate-100 block whitespace-normal">
+                                <span className="font-semibold text-sm text-slate-900 dark:text-slate-100 block whitespace-normal">
                                   {ind.name}
                                 </span>
                                 {isSelected && (
-                                  <span className="text-[9px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-wider">
+                                  <span className="text-[9px] font-semibold text-indigo-600 dark:text-indigo-400">
                                     ✓ Sedang Terpilih di Form
                                   </span>
                                 )}
@@ -1371,7 +1371,7 @@ export default function StudentPengajuanPage() {
                             </div>
                             
                             <div className="mt-2 flex items-center">
-                              <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${
+                              <span className={`px-2 py-0.5 rounded-md text-[9px] font-bold ${
                                 ind.workType === 'Remote' 
                                   ? 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20'
                                   : ind.workType === 'Hybrid'
@@ -1404,7 +1404,7 @@ export default function StudentPengajuanPage() {
                           </td>
 
                           <td className="py-4 px-6 text-center whitespace-nowrap">
-                            <span className={`px-3 py-1 rounded-full text-[11px] font-black border inline-block ${
+                            <span className={`px-3 py-1 rounded-full text-[11px] font-semibold border inline-block ${
                               isFull 
                                 ? 'bg-red-500/10 text-red-700 dark:text-red-400 border-red-500/20' 
                                 : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20'
@@ -1417,7 +1417,7 @@ export default function StudentPengajuanPage() {
                             <button
                               type="button"
                               onClick={(e) => handleOpenGoogleMaps(e, ind)}
-                              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-xl border border-emerald-500/20 inline-flex items-center space-x-1.5 transition-all cursor-pointer shadow-sm"
+                              className="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 hover:bg-emerald-500/20 px-3 py-1.5 rounded-xl border border-emerald-500/20 inline-flex items-center space-x-1.5 transition-colors cursor-pointer shadow-sm"
                               title="Buka Titik Koordinat Presisi di Google Maps"
                             >
                               <MapIcon className="w-3.5 h-3.5 text-emerald-500" />
@@ -1435,7 +1435,7 @@ export default function StudentPengajuanPage() {
                             ) : isSelected ? (
                               <button
                                 type="button"
-                                className="bg-indigo-600 text-white font-black px-4 py-2 rounded-xl text-xs shadow-md shadow-indigo-600/30 inline-flex items-center space-x-1"
+                                className="bg-indigo-600 text-white font-semibold px-4 py-2 rounded-xl text-xs shadow-md inline-flex items-center space-x-1"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Terpilih</span>
@@ -1444,7 +1444,7 @@ export default function StudentPengajuanPage() {
                               <button
                                 type="button"
                                 disabled={isFull}
-                                className={`px-4 py-2 rounded-xl text-xs font-black transition-all ${
+                                className={`px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
                                   isFull
                                     ? 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 cursor-not-allowed'
                                     : 'bg-slate-900 hover:bg-indigo-600 text-white dark:bg-slate-800 dark:hover:bg-indigo-600 shadow-sm cursor-pointer'
@@ -1475,11 +1475,11 @@ export default function StudentPengajuanPage() {
       {/* POP-UP MODAL BALASAN */}
       {showBalasanModal && activePlacement && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-lg rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
-              <h3 className="font-extrabold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
                 <MailCheck className="w-5 h-5" />
                 <span>Konfirmasi Hasil Surat Balasan DUDI</span>
               </h3>
@@ -1489,7 +1489,7 @@ export default function StudentPengajuanPage() {
                   setShowBalasanModal(false);
                   setPendingBalasanBase64(null);
                 }}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1497,7 +1497,7 @@ export default function StudentPengajuanPage() {
 
             <div className="p-6 space-y-6 text-xs">
               <div className="space-y-2">
-                <h4 className="text-sm font-extrabold text-slate-900 dark:text-indigo-200 flex items-center space-x-2">
+                <h4 className="text-sm font-semibold text-slate-900 dark:text-indigo-200 flex items-center space-x-2">
                   <Users className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                   <span>Tentukan Status Penerimaan Setiap Siswa:</span>
                 </h4>
@@ -1540,7 +1540,7 @@ export default function StudentPengajuanPage() {
                     return (
                       <div
                         key={memberKey}
-                        className={`p-4 rounded-2xl border flex items-center justify-between gap-3 transition-all ${
+                        className={`p-4 rounded-2xl border flex items-center justify-between gap-3 transition-colors ${
                           isAccepted
                             ? theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-emerald-50/90 border-emerald-200'
                             : theme === 'dark' ? 'bg-rose-500/10 border-rose-500/30' : 'bg-rose-50/90 border-rose-200'
@@ -1550,7 +1550,7 @@ export default function StudentPengajuanPage() {
                           <div className="flex items-center space-x-1.5">
                             <strong className="text-slate-900 dark:text-slate-100">{member.name}</strong>
                             {member.isCurrentStudent && (
-                              <span className="px-1.5 py-0.5 rounded text-[9px] font-black bg-indigo-600 text-white">
+                              <span className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-indigo-600 text-white">
                                 Anda
                               </span>
                             )}
@@ -1564,9 +1564,9 @@ export default function StudentPengajuanPage() {
                           <button
                             type="button"
                             onClick={() => setMemberAcceptanceMap(prev => ({ ...prev, [memberKey]: true }))}
-                            className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center space-x-1 transition-all cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-xl text-[10px] font-semibold flex items-center space-x-1 transition-colors cursor-pointer ${
                               isAccepted
-                                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+                                ? 'bg-emerald-600 text-white shadow-md'
                                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-300'
                             }`}
                           >
@@ -1577,9 +1577,9 @@ export default function StudentPengajuanPage() {
                           <button
                             type="button"
                             onClick={() => setMemberAcceptanceMap(prev => ({ ...prev, [memberKey]: false }))}
-                            className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center space-x-1 transition-all cursor-pointer ${
+                            className={`px-3 py-1.5 rounded-xl text-[10px] font-semibold flex items-center space-x-1 transition-colors cursor-pointer ${
                               !isAccepted
-                                ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
+                                ? 'bg-rose-600 text-white shadow-md'
                                 : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-300'
                             }`}
                           >
@@ -1601,9 +1601,9 @@ export default function StudentPengajuanPage() {
                       <button
                         type="button"
                         onClick={() => setMemberAcceptanceMap({ [activePlacement.id]: true })}
-                        className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center space-x-1 transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-[10px] font-semibold flex items-center space-x-1 transition-colors cursor-pointer ${
                           memberAcceptanceMap[activePlacement.id] !== false
-                            ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/30'
+                            ? 'bg-emerald-600 text-white shadow-md'
                             : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
@@ -1614,9 +1614,9 @@ export default function StudentPengajuanPage() {
                       <button
                         type="button"
                         onClick={() => setMemberAcceptanceMap({ [activePlacement.id]: false })}
-                        className={`px-3 py-1.5 rounded-xl text-[10px] font-extrabold flex items-center space-x-1 transition-all cursor-pointer ${
+                        className={`px-3 py-1.5 rounded-xl text-[10px] font-semibold flex items-center space-x-1 transition-colors cursor-pointer ${
                           memberAcceptanceMap[activePlacement.id] === false
-                            ? 'bg-rose-600 text-white shadow-md shadow-rose-600/30'
+                            ? 'bg-rose-600 text-white shadow-md'
                             : 'bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
                         }`}
                       >
@@ -1640,7 +1640,7 @@ export default function StudentPengajuanPage() {
                     setShowBalasanModal(false);
                     setPendingBalasanBase64(null);
                   }}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark' ? 'bg-slate-800 text-slate-300' : 'bg-slate-200 text-slate-800'
                   }`}
                 >
@@ -1650,7 +1650,7 @@ export default function StudentPengajuanPage() {
                   type="button"
                   onClick={handleBalasanSubmit}
                   disabled={uploadingBalasan}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {uploadingBalasan ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
                   <span>Simpan & Upload Berkas</span>
@@ -1664,18 +1664,18 @@ export default function StudentPengajuanPage() {
       {/* POP-UP MODAL KONFIRMASI PENGAJUAN AWAL */}
       {showConfirmModal && selectedIndustry && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-md rounded-3xl border shadow-2xl overflow-hidden transition-all ${
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden transition-colors ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-6 border-b border-inherit flex justify-between items-center bg-indigo-500/10">
-              <h3 className="font-extrabold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
+              <h3 className="font-semibold text-base text-indigo-700 dark:text-indigo-400 flex items-center space-x-2">
                 <HelpCircle className="w-5 h-5" />
                 <span>Konfirmasi Ajuan Tempat PKL</span>
               </h3>
               <button
                 type="button"
                 onClick={() => setShowConfirmModal(false)}
-                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1686,7 +1686,7 @@ export default function StudentPengajuanPage() {
                 <div className="mx-auto flex justify-center">
                   {renderIndustryLogo(selectedIndustry, "w-16 h-16", "text-2xl")}
                 </div>
-                <h4 className="text-lg font-black text-slate-900 dark:text-indigo-300">
+                <h4 className="text-lg font-semibold text-slate-900 dark:text-indigo-300">
                   Apakah Anda yakin mengajukan di industri ini?
                 </h4>
                 <p className="text-slate-600 dark:text-slate-400 text-xs font-medium leading-relaxed">
@@ -1699,7 +1699,7 @@ export default function StudentPengajuanPage() {
               }`}>
                 <div className="flex justify-between">
                   <span className="text-slate-700 dark:text-slate-400 font-bold">Industri Mitra:</span>
-                  <strong className="text-indigo-950 dark:text-indigo-300 font-extrabold">{selectedIndustry.name}</strong>
+                  <strong className="text-indigo-950 dark:text-indigo-300 font-semibold">{selectedIndustry.name}</strong>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-slate-700 dark:text-slate-400 font-bold">Alamat:</span>
@@ -1724,7 +1724,7 @@ export default function StudentPengajuanPage() {
                 <button
                   type="button"
                   onClick={() => setShowConfirmModal(false)}
-                  className={`px-4 py-2.5 rounded-xl font-bold transition-all cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-xl font-bold transition-colors cursor-pointer ${
                     theme === 'dark'
                       ? 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                       : 'bg-slate-200 text-slate-800 hover:bg-slate-300'
@@ -1736,7 +1736,7 @@ export default function StudentPengajuanPage() {
                   type="button"
                   onClick={handleApplySubmit}
                   disabled={submitting}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   <span>Ya, Ajukan Sekarang</span>
@@ -1750,7 +1750,7 @@ export default function StudentPengajuanPage() {
       {/* MODAL PREVIEW DOKUMEN */}
       {activePreviewUrl && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className={`w-full max-w-4xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+          <div className={`w-full max-w-4xl max-h-[90vh] rounded-2xl border shadow-sm flex flex-col overflow-hidden ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="p-5 border-b border-inherit flex justify-between items-center">
@@ -1761,7 +1761,7 @@ export default function StudentPengajuanPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all cursor-pointer"
+                className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1778,7 +1778,7 @@ export default function StudentPengajuanPage() {
                 <img
                   src={activePreviewUrl}
                   alt="Document Preview"
-                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-lg"
+                  className="max-w-full max-h-[550px] object-contain rounded-2xl border border-slate-800 shadow-sm"
                 />
               )}
             </div>
@@ -1789,7 +1789,7 @@ export default function StudentPengajuanPage() {
                 download="dokumen_prakerin_sierin"
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center space-x-1.5 transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Unduh Berkas</span>
@@ -1797,7 +1797,7 @@ export default function StudentPengajuanPage() {
               <button
                 type="button"
                 onClick={() => setActivePreviewUrl(null)}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
                   theme === 'dark'
                     ? 'bg-slate-800 hover:bg-slate-700 text-slate-300'
                     : 'bg-slate-200 hover:bg-slate-300 text-slate-800'

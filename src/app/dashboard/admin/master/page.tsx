@@ -427,12 +427,11 @@ export default function AdminMasterPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`border rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-indigo-950/60 via-slate-900 to-slate-900 border-indigo-500/30 text-white' 
-          : 'bg-gradient-to-r from-indigo-50 via-white to-white border-indigo-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' : 'bg-indigo-100 border-indigo-200 text-indigo-700'
@@ -440,7 +439,7 @@ export default function AdminMasterPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Master Data Management ({userRole})</span>
           </div>
-          <h2 className={`text-2xl sm:text-4xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+          <h2 className={`text-2xl sm:text-4xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             Kelola <span className="text-indigo-600 dark:text-indigo-400">Master Data</span> 📚
           </h2>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -450,7 +449,7 @@ export default function AdminMasterPage() {
 
         <Link
           href="/dashboard"
-          className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-all shrink-0 ${
+          className={`px-4 py-2.5 rounded-xl border text-xs font-semibold flex items-center space-x-2 transition-colors shrink-0 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800' : 'bg-white border-slate-200 text-slate-800 shadow-sm hover:bg-slate-50'
           }`}
         >
@@ -480,7 +479,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('academic_year')}
-            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               activeTab === 'academic_year' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -490,7 +489,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('department')}
-            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               activeTab === 'department' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -500,7 +499,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('class')}
-            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               activeTab === 'class' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -510,7 +509,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('coefficient')}
-            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               activeTab === 'coefficient' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -520,7 +519,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => setActiveTab('period')}
-            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+            className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               activeTab === 'period' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -533,7 +532,7 @@ export default function AdminMasterPage() {
           <button
             type="button"
             onClick={() => handleOpenAddModal()}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-lg shadow-indigo-600/30 transition-all cursor-pointer"
+            className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>
@@ -562,11 +561,11 @@ export default function AdminMasterPage() {
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 animate-pulse">
               {[1, 2, 3].map(i => (
-                <div key={i} className={`h-56 rounded-3xl ${theme === 'dark' ? 'bg-slate-900' : 'bg-slate-200'}`}></div>
+                <div key={i} className={`h-56 rounded-2xl ${theme === 'dark' ? 'bg-slate-900' : 'bg-slate-200'}`}></div>
               ))}
             </div>
           ) : dataList.length === 0 ? (
-            <div className={`text-center py-16 border rounded-3xl space-y-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
+            <div className={`text-center py-16 border rounded-2xl space-y-3 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'}`}>
               <Database className="w-12 h-12 text-slate-600 mx-auto opacity-50" />
               <p className="text-sm font-semibold text-slate-400">Belum ada Periode PKL yang tersedia. Silakan buat periode terlebih dahulu pada tab "Periode PKL".</p>
             </div>
@@ -575,15 +574,14 @@ export default function AdminMasterPage() {
               {dataList.map((item) => (
                 <div 
                   key={item.id || item.periodId} 
-                  className={`border rounded-3xl p-6 shadow-xl relative overflow-hidden flex flex-col justify-between space-y-6 transition-all hover:scale-[1.01] ${
+                  className={`border rounded-2xl p-6 shadow-sm relative overflow-hidden flex flex-col justify-between space-y-6 transition-colors ${
                     theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-md'
                   }`}
                 >
-                  <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 w-32 h-32 bg-indigo-600/10 rounded-full blur-2xl pointer-events-none"></div>
                   
                   <div className="space-y-3 relative z-10">
                     <div className="flex justify-between items-start">
-                      <span className={`px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${
+                      <span className={`px-3 py-1 rounded-full text-[10px] font-semibold border ${
                         item.isActive 
                           ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' 
                           : 'bg-slate-800 border-slate-700 text-slate-400'
@@ -594,7 +592,7 @@ export default function AdminMasterPage() {
                     </div>
 
                     <div>
-                      <h4 className="text-lg font-extrabold tracking-tight">{safeStr(item.periodName || item.name)}</h4>
+                      <h4 className="text-lg font-semibold tracking-tight">{safeStr(item.periodName || item.name)}</h4>
                       <p className="text-[11px] text-slate-400 mt-0.5">
                         {item.startDate ? new Date(item.startDate).toLocaleDateString('id-ID') : '-'} s.d. {item.endDate ? new Date(item.endDate).toLocaleDateString('id-ID') : '-'}
                       </p>
@@ -621,7 +619,7 @@ export default function AdminMasterPage() {
 
                     <div className="pt-2 flex items-center justify-between border-t border-slate-800/50">
                       <span className="text-xs font-semibold text-slate-400">Nilai Koefisien:</span>
-                      <span className="px-3 py-1 rounded-xl text-sm font-black bg-indigo-600 text-white shadow-lg shadow-indigo-600/30">
+                      <span className="px-3 py-1 rounded-xl text-sm font-semibold bg-indigo-600 text-white shadow-sm">
                         {item.coefficient || 0}
                       </span>
                     </div>
@@ -630,7 +628,7 @@ export default function AdminMasterPage() {
                   <button
                     type="button"
                     onClick={() => handleOpenAddModal(item)}
-                    className="w-full py-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-600 hover:text-white text-indigo-400 border border-indigo-500/20 text-xs font-bold transition-all flex items-center justify-center space-x-2 cursor-pointer relative z-10"
+                    className="w-full py-3 rounded-xl bg-indigo-500/10 hover:bg-indigo-600 hover:text-white text-indigo-400 border border-indigo-500/20 text-xs font-bold transition-colors flex items-center justify-center space-x-2 cursor-pointer relative z-10"
                   >
                     <Edit3 className="w-4 h-4" />
                     <span>Atur / Perbarui Koefisien Periode Ini</span>
@@ -641,7 +639,7 @@ export default function AdminMasterPage() {
           )}
         </div>
       ) : (
-        <div className={`border rounded-2xl p-6 sm:p-8 shadow-xl ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-md'}`}>
+        <div className={`border rounded-2xl p-6 sm:p-8 shadow-sm ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-md'}`}>
           {loading ? (
             <div className="space-y-4 animate-pulse">
                <div className={`h-8 w-1/4 rounded ${theme === 'dark' ? 'bg-slate-800' : 'bg-slate-200'}`}></div>
@@ -657,7 +655,7 @@ export default function AdminMasterPage() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-                <thead className={`border-b text-xs uppercase tracking-wider ${theme === 'dark' ? 'border-slate-800 text-slate-400 bg-slate-950/50' : 'border-slate-200 text-slate-500 bg-slate-50'}`}>
+                <thead className={`border-b text-xs ${theme === 'dark' ? 'border-slate-800 text-slate-400 bg-slate-950/50' : 'border-slate-200 text-slate-500 bg-slate-50'}`}>
                   <tr>
                     <th className="p-4 w-16">No</th>
                     {activeTab === 'period' ? (
@@ -698,7 +696,7 @@ export default function AdminMasterPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleTogglePeriodActive(item)}
-                                  className={`px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-sm ${
+                                  className={`px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer shadow-sm ${
                                     item.isActive 
                                       ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 hover:bg-emerald-500/30' 
                                       : 'bg-slate-800 text-slate-400 border border-slate-700 hover:bg-slate-700'
@@ -708,7 +706,7 @@ export default function AdminMasterPage() {
                                   {item.isActive ? 'AKTIF ✓' : 'NONAKTIF'}
                                 </button>
                               ) : (
-                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
                                   item.isActive ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-slate-800 text-slate-400'
                                 }`}>
                                   {item.isActive ? 'Aktif' : 'Nonaktif'}
@@ -723,7 +721,7 @@ export default function AdminMasterPage() {
                             {activeTab === 'class' && <td className="p-4 text-slate-400">{safeStr(item.department?.name || item.department)}</td>}
                             {activeTab === 'academic_year' && (
                               <td className="p-4">
-                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
                                   item.isActive ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-slate-800 text-slate-400'
                                 }`}>
                                   {item.isActive ? 'Sedang Aktif' : 'Nonaktif'}
@@ -739,7 +737,7 @@ export default function AdminMasterPage() {
                               <button
                                 type="button"
                                 onClick={() => handleOpenEditModal(item)}
-                                className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+                                className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 hover:bg-indigo-500 hover:text-white transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
                                 title="Ubah Data"
                               >
                                 <Edit3 className="w-4 h-4" />
@@ -747,7 +745,7 @@ export default function AdminMasterPage() {
                               <button
                                 type="button"
                                 onClick={() => handleDelete(item.id, displayStr)}
-                                className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
+                                className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100 cursor-pointer"
                                 title="Hapus Data"
                               >
                                 <Trash2 className="w-4 h-4" />
@@ -768,7 +766,7 @@ export default function AdminMasterPage() {
       {/* MODAL FORM */}
       {showModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-lg border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <h3 className="text-lg font-bold flex items-center space-x-2">
@@ -857,12 +855,12 @@ export default function AdminMasterPage() {
                   </div>
 
                   <div className={`p-4 rounded-2xl border ${theme === 'dark' ? 'bg-indigo-950/20 border-indigo-900/50' : 'bg-indigo-50 border-indigo-100'}`}>
-                    <p className="text-[10px] font-black uppercase tracking-wider text-indigo-500 mb-1">Preview Perhitungan Rumus Koefisien</p>
+                    <p className="text-[10px] font-semibold text-indigo-500 mb-1">Preview Perhitungan Rumus Koefisien</p>
                     <div className="flex items-center justify-between">
                       <span className="text-xs text-slate-400">
                         ({formData.totalClasses || 0} Kelas × {formData.hoursPerClass || 0} Jam) ÷ {formData.totalStudents || 0} Siswa
                       </span>
-                      <span className="text-sm font-black text-indigo-400">
+                      <span className="text-sm font-semibold text-indigo-400">
                         Koefisien = {previewCoefficient()}
                       </span>
                     </div>
@@ -871,26 +869,26 @@ export default function AdminMasterPage() {
               ) : activeTab === 'period' ? (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Nama Gelombang / Periode PKL</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">Nama Gelombang / Periode PKL</label>
                     <input
                       type="text"
                       required
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder="Contoh: Periode PKL Semester Genap"
-                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                         theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                       }`}
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Hubungkan ke Tahun Pelajaran</label>
+                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">Hubungkan ke Tahun Pelajaran</label>
                     <select
                       required
                       value={formData.academicYearId}
                       onChange={(e) => setFormData({ ...formData, academicYearId: e.target.value })}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all cursor-pointer ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors cursor-pointer ${
                         theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                       }`}
                     >
@@ -908,25 +906,25 @@ export default function AdminMasterPage() {
 
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tanggal Mulai</label>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Tanggal Mulai</label>
                       <input
                         type="date"
                         required
                         value={formData.startDate}
                         onChange={(e) => setFormData({ ...formData, startDate: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                         }`}
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Tanggal Selesai</label>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Tanggal Selesai</label>
                       <input
                         type="date"
                         required
                         value={formData.endDate}
                         onChange={(e) => setFormData({ ...formData, endDate: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                         }`}
                       />
@@ -951,7 +949,7 @@ export default function AdminMasterPage() {
               ) : (
                 <>
                   <div>
-                    <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                    <label className="block text-xs font-semibold text-slate-400 mb-1.5">
                       {activeTab === 'academic_year' ? 'Format Tahun (Contoh: 2026/2027)' : activeTab === 'department' ? 'Nama Jurusan Lengkap' : 'Nama Kelas (Contoh: XII TKJ 1)'}
                     </label>
                     <input
@@ -960,7 +958,7 @@ export default function AdminMasterPage() {
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       placeholder={activeTab === 'academic_year' ? '2026/2027' : activeTab === 'department' ? 'Teknik Komputer dan Jaringan' : 'XII TKJ 1'}
-                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                      className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                         theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                       }`}
                     />
@@ -968,13 +966,13 @@ export default function AdminMasterPage() {
 
                   {activeTab === 'department' && (
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Kode Singkat (Opsional)</label>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Kode Singkat (Opsional)</label>
                       <input
                         type="text"
                         value={formData.code}
                         onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                         placeholder="Contoh: TKJ, RPL, DKV"
-                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                         }`}
                       />
@@ -983,12 +981,12 @@ export default function AdminMasterPage() {
 
                   {activeTab === 'class' && (
                     <div>
-                      <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Hubungkan ke Jurusan</label>
+                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Hubungkan ke Jurusan</label>
                       <select
                         required
                         value={formData.departmentId}
                         onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-all ${
+                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
                           theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
                         }`}
                       >
@@ -1025,7 +1023,7 @@ export default function AdminMasterPage() {
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className={`px-5 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                     theme === 'dark' ? 'border-slate-700 text-slate-300 hover:bg-slate-800' : 'border-slate-300 text-slate-700 hover:bg-slate-100'
                   }`}
                 >
@@ -1034,7 +1032,7 @@ export default function AdminMasterPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/30 flex items-center space-x-2 cursor-pointer"
+                  className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md flex items-center space-x-2 cursor-pointer"
                 >
                   {submitting ? (
                     <>

@@ -347,7 +347,7 @@ export default function PokjaClassHoursDetailPage() {
             {loadingStep || 'Sinkronisasi alokasi jam, guru pembimbing, dan daftar siswa...'}
           </p>
           <div className="pt-2 flex items-center justify-center space-x-2 text-[11px] text-slate-400">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
             <span>Menyiapkan seluruh data sebelum menampilkan halaman...</span>
           </div>
         </div>
@@ -370,8 +370,8 @@ export default function PokjaClassHoursDetailPage() {
 
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
           <div>
-            <span className="text-xs font-black uppercase tracking-wider text-emerald-500">Manajemen Alokasi Guru & Pembimbing Siswa</span>
-            <h1 className="text-3xl font-extrabold flex items-center gap-3">
+            <span className="text-xs font-semibold text-emerald-500">Manajemen Alokasi Guru & Pembimbing Siswa</span>
+            <h1 className="text-3xl font-semibold flex items-center gap-3">
               <Users className="w-8 h-8 text-emerald-500" />
               <span>Kelas {rawClassName}</span>
             </h1>
@@ -383,7 +383,7 @@ export default function PokjaClassHoursDetailPage() {
               setShowAddTeacherSection(!showAddTeacherSection);
               setTeacherSearchQuery('');
             }}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 shadow-sm transition-colors cursor-pointer"
           >
             <UserPlus className="w-4 h-4" />
             <span>{showAddTeacherSection ? 'Tutup Form Plot Guru' : 'Plot Guru Pembimbing ke Kelas'}</span>
@@ -407,13 +407,13 @@ export default function PokjaClassHoursDetailPage() {
 
       {/* KARTU INFORMASI PERIODE, KOEFISIEN, & TOTAL JAM KELAS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className={`p-6 rounded-3xl border shadow-md space-y-2 relative overflow-hidden flex flex-col justify-between ${theme === 'dark' ? 'bg-emerald-950/20 border-emerald-900/50 text-emerald-200' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}`}>
+        <div className={`p-6 rounded-2xl border shadow-md space-y-2 relative overflow-hidden flex flex-col justify-between ${theme === 'dark' ? 'bg-emerald-950/20 border-emerald-900/50 text-emerald-200' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}`}>
           <div className="space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+            <div className="flex items-center space-x-2 text-xs font-bold">
               <Calendar className="w-4 h-4 text-emerald-500 shrink-0" />
               <span>Periode Prakerin Siswa</span>
             </div>
-            <p className="text-xl font-black">{classDetailData?.periodInfo?.name || 'Belum Terikat Periode'}</p>
+            <p className="text-xl font-semibold">{classDetailData?.periodInfo?.name || 'Belum Terikat Periode'}</p>
             <p className="text-xs opacity-80">
               {classDetailData?.periodInfo?.startDate 
                 ? `${new Date(classDetailData.periodInfo.startDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} s.d. ${new Date(classDetailData.periodInfo.endDate).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}`
@@ -426,14 +426,14 @@ export default function PokjaClassHoursDetailPage() {
           </div>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-md space-y-2 relative overflow-hidden flex flex-col justify-between ${theme === 'dark' ? 'bg-indigo-950/20 border-indigo-900/50 text-indigo-200' : 'bg-indigo-50 border-indigo-200 text-indigo-900'}`}>
+        <div className={`p-6 rounded-2xl border shadow-md space-y-2 relative overflow-hidden flex flex-col justify-between ${theme === 'dark' ? 'bg-indigo-950/20 border-indigo-900/50 text-indigo-200' : 'bg-indigo-50 border-indigo-200 text-indigo-900'}`}>
           <div className="space-y-2">
-            <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+            <div className="flex items-center space-x-2 text-xs font-bold">
               <Calculator className="w-4 h-4 text-indigo-500 shrink-0" />
               <span>Nilai Koefisien PKL</span>
             </div>
             <div className="flex items-baseline justify-between">
-              <p className="text-3xl font-black">{classDetailData?.coefficientInfo?.coefficient || '1.00'}</p>
+              <p className="text-3xl font-semibold">{classDetailData?.coefficientInfo?.coefficient || '1.00'}</p>
               <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
                 {classDetailData?.coefficientInfo ? `Target: ${classDetailData.coefficientInfo.hoursPerClass || 46} Jam` : 'Standard'}
               </span>
@@ -447,7 +447,7 @@ export default function PokjaClassHoursDetailPage() {
         </div>
 
         {/* KARTU TOTAL JAM TERINPUT DI KELAS INI */}
-        <div className={`p-6 rounded-3xl border shadow-md space-y-3 relative overflow-hidden flex flex-col justify-between ${
+        <div className={`p-6 rounded-2xl border shadow-md space-y-3 relative overflow-hidden flex flex-col justify-between ${
           hoursDiff !== null && hoursDiff > 0
             ? theme === 'dark' ? 'bg-amber-950/25 border-amber-500/40 text-amber-200' : 'bg-amber-50 border-amber-300 text-amber-900'
             : hoursDiff === 0
@@ -456,12 +456,12 @@ export default function PokjaClassHoursDetailPage() {
         }`}>
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+              <div className="flex items-center space-x-2 text-xs font-bold">
                 <Clock className={`w-4 h-4 shrink-0 ${hoursDiff !== null && hoursDiff > 0 ? 'text-amber-500' : 'text-emerald-500'}`} />
                 <span>Total Jam Terinput Kelas</span>
               </div>
               {hoursDiff !== null && (
-                <span className={`text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border ${
+                <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${
                   hoursDiff === 0 
                     ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
                     : hoursDiff > 0
@@ -474,7 +474,7 @@ export default function PokjaClassHoursDetailPage() {
             </div>
 
             <div className="flex items-baseline space-x-2">
-              <p className="text-3xl font-black tracking-tight">{totalAllocatedHours}</p>
+              <p className="text-3xl font-semibold tracking-tight">{totalAllocatedHours}</p>
               <span className="text-sm font-bold opacity-70">/ {targetHours ? `${targetHours} Jam Target` : 'Jam'}</span>
             </div>
 
@@ -482,7 +482,7 @@ export default function PokjaClassHoursDetailPage() {
             {targetHours && (
               <div className="w-full bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden mt-1">
                 <div 
-                  className={`h-full transition-all duration-500 ${
+                  className={`h-full transition-colors duration-500 ${
                     hoursDiff === 0 ? 'bg-emerald-500' : hoursDiff > 0 ? 'bg-amber-500' : 'bg-purple-500'
                   }`}
                   style={{ width: `${Math.min(100, Math.round((totalAllocatedHours / targetHours) * 100))}%` }}
@@ -497,7 +497,7 @@ export default function PokjaClassHoursDetailPage() {
 
           <div className="pt-3 border-t border-inherit flex justify-between items-center text-xs opacity-90">
             <span>Total Jam PKL Aktual:</span>
-            <span className="font-black text-emerald-500">{totalActualPKLHours} Jam</span>
+            <span className="font-semibold text-emerald-500">{totalActualPKLHours} Jam</span>
           </div>
         </div>
       </div>
@@ -506,13 +506,13 @@ export default function PokjaClassHoursDetailPage() {
       {targetHours !== null && (
         <>
           {hoursDiff > 0 && (
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-600 dark:text-amber-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-amber-500/5 animate-in fade-in">
+            <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border-2 border-amber-500/40 text-amber-600 dark:text-amber-400 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm animate-in fade-in">
               <div className="flex items-start sm:items-center space-x-3.5">
                 <div className="p-2.5 rounded-xl bg-amber-500/20 shrink-0">
                   <AlertTriangle className="w-6 h-6 text-amber-500" />
                 </div>
                 <div className="space-y-0.5">
-                  <h4 className="text-sm font-black">
+                  <h4 className="text-sm font-semibold">
                     Perhatian: Masih Ada Guru yang Belum Terplot / Jam Alokasi Kurang!
                   </h4>
                   <p className="text-xs opacity-90 leading-relaxed">
@@ -526,7 +526,7 @@ export default function PokjaClassHoursDetailPage() {
                   setShowAddTeacherSection(true);
                   window.scrollTo({ top: 380, behavior: 'smooth' });
                 }}
-                className="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shrink-0 cursor-pointer shadow-md flex items-center space-x-1.5"
+                className="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-colors shrink-0 cursor-pointer shadow-md flex items-center space-x-1.5"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>+ Plot Guru Terlewat</span>
@@ -540,7 +540,7 @@ export default function PokjaClassHoursDetailPage() {
                 <CheckCircle2 className="w-6 h-6 text-emerald-500" />
               </div>
               <div className="space-y-0.5">
-                <h4 className="text-sm font-black">
+                <h4 className="text-sm font-semibold">
                   Alokasi Jam Kelas Sempurna & Sesuai Target ({totalAllocatedHours} / {targetHours} Jam)
                 </h4>
                 <p className="text-xs opacity-90">
@@ -556,7 +556,7 @@ export default function PokjaClassHoursDetailPage() {
                 <AlertCircle className="w-6 h-6 text-purple-500" />
               </div>
               <div className="space-y-0.5">
-                <h4 className="text-sm font-black">
+                <h4 className="text-sm font-semibold">
                   Total Alokasi Melebihi Target Kelas ({totalAllocatedHours} / {targetHours} Jam)
                 </h4>
                 <p className="text-xs opacity-90">
@@ -570,7 +570,7 @@ export default function PokjaClassHoursDetailPage() {
 
       {/* SECTION PLOT GURU PEMBIMBING KE KELAS INI */}
       {showAddTeacherSection && (
-        <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-emerald-500/40' : 'bg-white border-emerald-300'}`}>
+        <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-emerald-500/40' : 'bg-white border-emerald-300'}`}>
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-4 border-inherit">
             <div>
               <h3 className="text-lg font-bold text-emerald-500 uppercase tracking-wide">Pilih Guru Pembimbing dari Database</h3>
@@ -589,7 +589,7 @@ export default function PokjaClassHoursDetailPage() {
               value={teacherSearchQuery}
               onChange={(e) => setTeacherSearchQuery(e.target.value)}
               placeholder="Cari nama guru, NIP, atau role..."
-              className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-all ${
+              className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-colors ${
                 theme === 'dark' 
                   ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-emerald-500' 
                   : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-emerald-600'
@@ -604,7 +604,7 @@ export default function PokjaClassHoursDetailPage() {
                 const isAlreadyInClass = currentClassAllocatedTeacherIds.includes(t.id);
 
                 return (
-                  <div key={t.id} className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all ${
+                  <div key={t.id} className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
                     isChecked 
                       ? 'bg-emerald-600/10 border-emerald-500/50' 
                       : theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
@@ -682,7 +682,7 @@ export default function PokjaClassHoursDetailPage() {
               <button
                 type="submit"
                 disabled={submitting || selectedTeacherIds.length === 0}
-                className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-600/30 cursor-pointer flex items-center space-x-2"
+                className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer flex items-center space-x-2"
               >
                 <Check className="w-4 h-4" />
                 <span>{submitting ? 'Menyimpan...' : `Simpan ${selectedTeacherIds.length} Guru Dipilih ke Kelas ${rawClassName}`}</span>
@@ -693,7 +693,7 @@ export default function PokjaClassHoursDetailPage() {
       )}
 
       {/* SECTION DAFTAR GURU YANG SUDAH DI-PLOT KE KELAS INI */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'}`}>
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b pb-4 border-inherit">
           <div>
             <h3 className="text-lg font-bold">Daftar Guru Pembimbing & Siswa Bimbingan</h3>
@@ -734,14 +734,14 @@ export default function PokjaClassHoursDetailPage() {
               const isManagingThisTeacher = activeTeacherForAssign?.id === alloc.id;
 
               return (
-                <div key={alloc.id} className={`p-6 rounded-2xl border space-y-5 transition-all ${
+                <div key={alloc.id} className={`p-6 rounded-2xl border space-y-5 transition-colors ${
                   isManagingThisTeacher 
                     ? 'ring-2 ring-indigo-500 border-indigo-500/50 bg-indigo-500/5' 
                     : theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
                 }`}>
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                      <h4 className="text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                      <h4 className="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
                         <span>{alloc.teacher?.name || 'Guru Pembimbing'}</span>
                         <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                           {assignedStudentsCount} Siswa di Kelas Ini
@@ -762,7 +762,7 @@ export default function PokjaClassHoursDetailPage() {
                       <button
                         type="button"
                         onClick={() => handleOpenEditModal(alloc)}
-                        className="px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-all cursor-pointer flex items-center space-x-1.5 text-xs font-bold border border-blue-500/20"
+                        className="px-3 py-1.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white transition-colors cursor-pointer flex items-center space-x-1.5 text-xs font-bold border border-blue-500/20"
                         title="Edit Alokasi Jam Guru Ini"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
@@ -771,7 +771,7 @@ export default function PokjaClassHoursDetailPage() {
                       <button
                         type="button"
                         onClick={() => handleDelete(alloc.id)}
-                        className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all cursor-pointer"
+                        className="p-2 rounded-xl bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
                         title="Hapus Guru dari Kelas Ini"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -785,13 +785,13 @@ export default function PokjaClassHoursDetailPage() {
                   }`}>
                     <div>
                       <span className="text-[10px] uppercase font-bold text-slate-400">Jam PKL Aktual (Siswa x Koefisien):</span>
-                      <p className="font-black text-base text-emerald-500 mt-0.5">
+                      <p className="font-semibold text-base text-emerald-500 mt-0.5">
                         {actualPKLHours} Jam <span className="text-xs font-normal text-slate-400">({assignedStudentsCount} Siswa × {coefficientVal})</span>
                       </p>
                     </div>
                     <div>
                       <span className="text-[10px] uppercase font-bold text-slate-400">Rekomendasi Jumlah Siswa Ideal:</span>
-                      <p className="font-black text-base text-indigo-500 mt-0.5">
+                      <p className="font-semibold text-base text-indigo-500 mt-0.5">
                         ~{recommendedStudentsCount} Siswa <span className="text-xs font-normal text-slate-400">(Jam Asli ÷ Koefisien)</span>
                       </p>
                     </div>
@@ -818,10 +818,10 @@ export default function PokjaClassHoursDetailPage() {
                     <button
                       type="button"
                       onClick={() => handleSelectTeacherForAssign(isManagingThisTeacher ? null : alloc)}
-                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-all shadow-md flex items-center space-x-1.5 cursor-pointer ${
+                      className={`px-4 py-2 rounded-xl text-xs font-bold transition-colors shadow-md flex items-center space-x-1.5 cursor-pointer ${
                         isManagingThisTeacher 
                           ? 'bg-slate-700 hover:bg-slate-600 text-white' 
-                          : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-indigo-600/30'
+                          : 'bg-indigo-600 hover:bg-indigo-500 text-white'
                       }`}
                     >
                       <UserCheck className="w-4 h-4" />
@@ -869,7 +869,7 @@ export default function PokjaClassHoursDetailPage() {
                           value={studentSearchQuery}
                           onChange={(e) => setStudentSearchQuery(e.target.value)}
                           placeholder="Cari nama siswa, NIS, atau nama industri tempat PKL..."
-                          className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-all ${
+                          className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-colors ${
                             theme === 'dark' 
                               ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500' 
                               : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:border-indigo-600'
@@ -905,7 +905,7 @@ export default function PokjaClassHoursDetailPage() {
                               const isAssignedToOther = assignedTeacherName && s.teacherId !== alloc.teacherId;
 
                               return (
-                                <label key={s.id} className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition-all ${
+                                <label key={s.id} className={`p-3.5 rounded-xl border flex items-center justify-between cursor-pointer transition-colors ${
                                   isChecked 
                                     ? 'bg-indigo-600/15 border-indigo-500 shadow-sm' 
                                     : theme === 'dark' ? 'bg-slate-950 border-slate-800 hover:border-slate-700' : 'bg-white border-slate-200 hover:border-slate-300'
@@ -964,7 +964,7 @@ export default function PokjaClassHoursDetailPage() {
                           <button
                             type="submit"
                             disabled={submitting}
-                            className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-indigo-600/30 cursor-pointer flex items-center space-x-2"
+                            className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer flex items-center space-x-2"
                           >
                             <Check className="w-4 h-4" />
                             <span>{submitting ? 'Menyimpan...' : `Simpan ${selectedStudentIds.length} Siswa untuk ${alloc.teacher?.name}`}</span>
@@ -984,13 +984,13 @@ export default function PokjaClassHoursDetailPage() {
       {/* MODAL EDIT ALOKASI JAM GURU TERPILIH */}
       {isEditModalOpen && editingAlloc && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-lg border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-in zoom-in-95 duration-200 ${
+          <div className={`w-full max-w-lg border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 animate-in zoom-in-95 duration-200 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
           }`}>
             <div className="flex justify-between items-start border-b pb-4 border-inherit">
               <div className="space-y-1">
-                <span className="text-[10px] font-black uppercase tracking-wider text-blue-500">Edit Alokasi Guru Terpilih</span>
-                <h3 className="text-xl font-extrabold flex items-center gap-2">
+                <span className="text-[10px] font-semibold text-blue-500">Edit Alokasi Guru Terpilih</span>
+                <h3 className="text-xl font-semibold flex items-center gap-2">
                   <Edit3 className="w-5 h-5 text-blue-500" />
                   <span>Ubah Jam / Guru Pembimbing</span>
                 </h3>
@@ -1008,7 +1008,7 @@ export default function PokjaClassHoursDetailPage() {
             <form onSubmit={handleSaveEditAllocation} className="space-y-5">
               {/* Pilihan Guru */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                <label className="text-xs font-bold text-slate-400">
                   Guru Pembimbing Terpilih
                 </label>
                 <select
@@ -1034,7 +1034,7 @@ export default function PokjaClassHoursDetailPage() {
 
               {/* Input Jam Alokasi */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex justify-between">
+                <label className="text-xs font-bold text-slate-400 flex justify-between">
                   <span>Jumlah Jam Alokasi Asli (Jam)</span>
                   {targetHours && (
                     <span className="text-blue-500 font-semibold">Target Kelas: {targetHours} Jam</span>
@@ -1048,7 +1048,7 @@ export default function PokjaClassHoursDetailPage() {
                     required
                     value={editHoursInput}
                     onChange={(e) => setEditHoursInput(e.target.value)}
-                    className={`w-full p-3 pr-14 rounded-xl border text-lg font-black outline-none transition ${
+                    className={`w-full p-3 pr-14 rounded-xl border text-lg font-semibold outline-none transition ${
                       theme === 'dark' 
                         ? 'bg-slate-950 border-slate-800 text-white focus:border-blue-500' 
                         : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-blue-600'
@@ -1109,7 +1109,7 @@ export default function PokjaClassHoursDetailPage() {
                 <button
                   type="submit"
                   disabled={isSubmittingEdit}
-                  className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-blue-600/30 cursor-pointer flex items-center space-x-2"
+                  className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer flex items-center space-x-2"
                 >
                   <Check className="w-4 h-4" />
                   <span>{isSubmittingEdit ? 'Menyimpan...' : 'Simpan Perubahan Jam'}</span>

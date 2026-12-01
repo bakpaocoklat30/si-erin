@@ -152,12 +152,11 @@ export default function PokjaTeacherHoursPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       
       {/* Header Banner */}
-      <div className={`border rounded-3xl p-8 shadow-2xl relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' 
-          ? 'bg-gradient-to-r from-emerald-950/60 via-slate-900 to-slate-900 border-emerald-500/30 text-white' 
-          : 'bg-gradient-to-r from-emerald-50 via-white to-white border-emerald-200 text-slate-900 shadow-xl'
+          ? 'bg-slate-900 border-white/10 text-white' 
+          : 'bg-white border-slate-200 text-slate-900 shadow-sm'
       }`}>
-        <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 w-64 h-64 bg-emerald-600/10 rounded-full blur-3xl pointer-events-none"></div>
         <div className="space-y-2 relative z-10">
           <div className={`inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold border ${
             theme === 'dark' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-emerald-100 border-emerald-200 text-emerald-700'
@@ -165,7 +164,7 @@ export default function PokjaTeacherHoursPage() {
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Portal Pokja Prakerin ({userRole})</span>
           </div>
-          <h2 className={`text-2xl sm:text-4xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
+          <h2 className={`text-2xl sm:text-4xl font-semibold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
             Manajemen <span className="text-emerald-600 dark:text-emerald-400">Jam & Bimbingan PKL</span> ⏱️
           </h2>
           <p className={`text-sm max-w-2xl ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
@@ -177,7 +176,7 @@ export default function PokjaTeacherHoursPage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-lg shadow-emerald-600/30 transition-all cursor-pointer"
+            className="bg-emerald-600 hover:bg-emerald-500 text-white px-5 py-2.5 rounded-xl text-xs font-bold flex items-center space-x-2 shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Tambah Alokasi Jam</span>
@@ -200,7 +199,7 @@ export default function PokjaTeacherHoursPage() {
       )}
 
       {/* DAFTAR KELAS CARD GRID */}
-      <div className={`border rounded-3xl p-6 sm:p-8 shadow-xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-md'}`}>
+      <div className={`border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900 shadow-md'}`}>
         <div className="flex justify-between items-center">
           <h3 className="text-lg font-bold flex items-center space-x-2">
             <Users className="w-5 h-5 text-emerald-500" />
@@ -230,15 +229,14 @@ export default function PokjaTeacherHoursPage() {
                 <div
                   key={clsName}
                   onClick={() => handleOpenClassModal(clsName)}
-                  className={`border rounded-2xl p-6 shadow-md transition-all hover:scale-[1.02] cursor-pointer relative overflow-hidden flex flex-col justify-between space-y-4 ${
+                  className={`border rounded-2xl p-6 shadow-md transition-colors cursor-pointer relative overflow-hidden flex flex-col justify-between space-y-4 ${
                     theme === 'dark' ? 'bg-slate-950/60 border-slate-800 hover:border-emerald-500/50' : 'bg-slate-50 border-slate-200 hover:border-emerald-500/50'
                   }`}
                 >
-                  <div className="absolute right-0 top-0 translate-x-6 -translate-y-6 w-24 h-24 bg-emerald-600/10 rounded-full blur-xl pointer-events-none"></div>
                   
                   <div className="space-y-1 relative z-10">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Rombongan Belajar</span>
-                    <h4 className="text-xl font-extrabold">{clsName}</h4>
+                    <span className="text-[10px] font-semibold text-emerald-400">Rombongan Belajar</span>
+                    <h4 className="text-xl font-semibold">{clsName}</h4>
                   </div>
 
                   <div className="space-y-2 relative z-10 text-xs">
@@ -260,12 +258,12 @@ export default function PokjaTeacherHoursPage() {
       {/* MODAL DETAIL KELAS, PERIODE & KOEFISIEN */}
       {selectedClass && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-2xl border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-2xl border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400">Mapping Guru & Periode PKL</span>
-                <h3 className="text-xl font-extrabold">Kelas {selectedClass}</h3>
+                <span className="text-[10px] font-semibold text-emerald-400">Mapping Guru & Periode PKL</span>
+                <h3 className="text-xl font-semibold">Kelas {selectedClass}</h3>
               </div>
               <button onClick={() => setSelectedClass(null)} className="text-slate-400 hover:text-white cursor-pointer">
                 <X className="w-5 h-5" />
@@ -283,11 +281,11 @@ export default function PokjaTeacherHoursPage() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {/* Periode Card */}
                   <div className={`p-4 rounded-2xl border space-y-1.5 ${theme === 'dark' ? 'bg-emerald-950/20 border-emerald-900/50 text-emerald-200' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}`}>
-                    <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+                    <div className="flex items-center space-x-2 text-xs font-bold">
                       <Calendar className="w-4 h-4 text-emerald-500" />
                       <span>Periode Prakerin Siswa</span>
                     </div>
-                    <p className="text-base font-black">{classDetailData?.periodInfo?.name || 'Belum Terikat Periode'}</p>
+                    <p className="text-base font-semibold">{classDetailData?.periodInfo?.name || 'Belum Terikat Periode'}</p>
                     <p className="text-[11px] opacity-80">
                       {classDetailData?.periodInfo?.startDate 
                         ? `${new Date(classDetailData.periodInfo.startDate).toLocaleDateString('id-ID')} s.d. ${new Date(classDetailData.periodInfo.endDate).toLocaleDateString('id-ID')}`
@@ -297,12 +295,12 @@ export default function PokjaTeacherHoursPage() {
 
                   {/* Koefisien Card */}
                   <div className={`p-4 rounded-2xl border space-y-1.5 ${theme === 'dark' ? 'bg-indigo-950/20 border-indigo-900/50 text-indigo-200' : 'bg-indigo-50 border-indigo-200 text-indigo-900'}`}>
-                    <div className="flex items-center space-x-2 text-xs font-bold uppercase tracking-wider">
+                    <div className="flex items-center space-x-2 text-xs font-bold">
                       <Calculator className="w-4 h-4 text-indigo-500" />
                       <span>Nilai Koefisien PKL</span>
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <p className="text-2xl font-black">{classDetailData?.coefficientInfo?.coefficient || '0.0000'}</p>
+                      <p className="text-2xl font-semibold">{classDetailData?.coefficientInfo?.coefficient || '0.0000'}</p>
                       <span className="text-[10px] font-semibold opacity-80">
                         {classDetailData?.coefficientInfo ? `Kelas: ${classDetailData.coefficientInfo.totalClasses} | Jam: ${classDetailData.coefficientInfo.hoursPerClass}` : 'Belum diatur'}
                       </span>
@@ -313,7 +311,7 @@ export default function PokjaTeacherHoursPage() {
 
                 {/* DAFTAR GURU PEMBIMBING DI KELAS INI */}
                 <div className="space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">Daftar Guru Pembimbing & Alokasi Jam</h4>
+                  <h4 className="text-xs font-bold text-slate-400">Daftar Guru Pembimbing & Alokasi Jam</h4>
                   <div className="space-y-2 max-h-60 overflow-y-auto">
                     {allocations.filter(a => a.className === selectedClass).map((alloc) => (
                       <div key={alloc.id} className={`p-4 rounded-xl border flex justify-between items-center ${theme === 'dark' ? 'bg-slate-950/50 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
@@ -328,7 +326,7 @@ export default function PokjaTeacherHoursPage() {
                           <button
                             type="button"
                             onClick={() => handleDelete(alloc.id)}
-                            className="p-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-all cursor-pointer"
+                            className="p-2 rounded-lg bg-red-500/10 text-red-500 hover:bg-red-500 hover:text-white transition-colors cursor-pointer"
                             title="Hapus Alokasi"
                           >
                             <Trash2 className="w-4 h-4" />
@@ -345,7 +343,7 @@ export default function PokjaTeacherHoursPage() {
               <button
                 type="button"
                 onClick={() => setSelectedClass(null)}
-                className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer shadow-md shadow-emerald-600/30"
+                className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors cursor-pointer shadow-md"
               >
                 Tutup Jendela
               </button>
@@ -357,7 +355,7 @@ export default function PokjaTeacherHoursPage() {
       {/* MODAL TAMBAH ALOKASI JAM */}
       {showAddModal && (
         <div className="fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className={`w-full max-w-md border rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
+          <div className={`w-full max-w-md border rounded-2xl p-6 sm:p-8 shadow-sm space-y-6 ${theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'}`}>
             <div className="flex justify-between items-center border-b pb-4 border-inherit">
               <h3 className="text-lg font-bold">Tambah Alokasi Jam Guru</h3>
               <button onClick={() => setShowAddModal(false)} className="text-slate-400 hover:text-white cursor-pointer">
@@ -421,13 +419,13 @@ export default function PokjaTeacherHoursPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className={`px-5 py-2.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${theme === 'dark' ? 'border-slate-700 text-slate-300' : 'border-slate-300 text-slate-700'}`}
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${theme === 'dark' ? 'border-slate-700 text-slate-300' : 'border-slate-300 text-slate-700'}`}
                 >
                   Batal
                 </button>
                 <button
                   type="submit"
-                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-600/30 cursor-pointer"
+                  className="bg-emerald-600 hover:bg-emerald-500 text-white px-6 py-2.5 rounded-xl text-xs font-bold transition-colors shadow-md cursor-pointer"
                 >
                   Simpan Alokasi
                 </button>

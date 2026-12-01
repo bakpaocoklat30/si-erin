@@ -121,7 +121,7 @@ export default function PokjaAnalyticsPage() {
     }`}>
       
       {/* HEADER BANNER */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="space-y-2">
@@ -132,7 +132,7 @@ export default function PokjaAnalyticsPage() {
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Kembali ke Dashboard Pokja</span>
           </Link>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-3">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-3">
             <BarChart3 className="w-8 h-8 text-indigo-500" />
             <span>Real-Time Analytics & Export Center</span>
           </h1>
@@ -145,7 +145,7 @@ export default function PokjaAnalyticsPage() {
           <button
             type="button"
             onClick={fetchAnalytics}
-            className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all"
+            className="px-4 py-2.5 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors"
           >
             <RefreshCw className="w-4 h-4" />
             <span>Refresh Analytics</span>
@@ -155,7 +155,7 @@ export default function PokjaAnalyticsPage() {
             type="button"
             onClick={handleExportCSV}
             disabled={exporting}
-            className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold flex items-center space-x-2 cursor-pointer shadow-lg shadow-emerald-600/30 transition-all"
+            className="px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center space-x-2 cursor-pointer shadow-sm transition-colors"
           >
             <FileSpreadsheet className="w-4 h-4" />
             <span>{exporting ? 'Mengekspor...' : 'Ekspor Rekap Excel (CSV)'}</span>
@@ -166,55 +166,55 @@ export default function PokjaAnalyticsPage() {
       {/* SUMMARY STATS GRID */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Total Siswa Terdaftar</span>
+            <span className="text-[10px] font-semibold text-slate-400">Total Siswa Terdaftar</span>
             <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-500">
               <Users className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black">{metrics.totalStudents || 0}</p>
+          <p className="text-3xl font-semibold">{metrics.totalStudents || 0}</p>
           <p className="text-[11px] text-slate-500 font-medium">Siswa terdaftar dalam database</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Pengajuan Diterima</span>
+            <span className="text-[10px] font-semibold text-slate-400">Pengajuan Diterima</span>
             <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-500">
               <CheckCircle2 className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-emerald-400">{metrics.statusDiterima || 0}</p>
+          <p className="text-3xl font-semibold text-emerald-400">{metrics.statusDiterima || 0}</p>
           <p className="text-[11px] text-slate-500 font-medium">Siswa resmi diterima di DUDI</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Menunggu Verifikasi</span>
+            <span className="text-[10px] font-semibold text-slate-400">Menunggu Verifikasi</span>
             <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-500">
               <Clock className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-amber-400">{(metrics.statusPengajuan || 0) + (metrics.statusProses || 0)}</p>
+          <p className="text-3xl font-semibold text-amber-400">{(metrics.statusPengajuan || 0) + (metrics.statusProses || 0)}</p>
           <p className="text-[11px] text-slate-500 font-medium">Pengajuan dalam antrean Pokja/DUDI</p>
         </div>
 
-        <div className={`p-6 rounded-3xl border shadow-lg space-y-2 ${
+        <div className={`p-6 rounded-2xl border shadow-sm space-y-2 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-black uppercase tracking-wider text-slate-400">Keterisian Kuota DUDI</span>
+            <span className="text-[10px] font-semibold text-slate-400">Keterisian Kuota DUDI</span>
             <div className="p-2.5 rounded-2xl bg-purple-500/10 text-purple-500">
               <Building2 className="w-5 h-5" />
             </div>
           </div>
-          <p className="text-3xl font-black text-purple-400">{metrics.quotaPercentage}%</p>
+          <p className="text-3xl font-semibold text-purple-400">{metrics.quotaPercentage}%</p>
           <p className="text-[11px] text-slate-500 font-medium">{metrics.totalQuotaUsed} dari {metrics.totalQuotaAvailable} total kuota</p>
         </div>
 
@@ -224,11 +224,11 @@ export default function PokjaAnalyticsPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* KIRI: GRAFIK STATUS PENGAJUAN (BAR CHART) */}
-        <div className={`lg:col-span-7 p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+        <div className={`lg:col-span-7 p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="border-b border-inherit pb-4">
-            <h3 className="text-base font-extrabold flex items-center space-x-2">
+            <h3 className="text-base font-semibold flex items-center space-x-2">
               <TrendingUp className="w-5 h-5 text-indigo-500" />
               <span>Grafik Status Penempatan PKL</span>
             </h3>
@@ -269,11 +269,11 @@ export default function PokjaAnalyticsPage() {
         </div>
 
         {/* KANAN: PIE CHART DISTRIBUSI JURUSAN */}
-        <div className={`lg:col-span-5 p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+        <div className={`lg:col-span-5 p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="border-b border-inherit pb-4">
-            <h3 className="text-base font-extrabold flex items-center space-x-2">
+            <h3 className="text-base font-semibold flex items-center space-x-2">
               <PieChart className="w-5 h-5 text-emerald-500" />
               <span>Sebaran Siswa Per Jurusan</span>
             </h3>
@@ -316,12 +316,12 @@ export default function PokjaAnalyticsPage() {
       </div>
 
       {/* BAWAH: TOP DUDI BAR */}
-      <div className={`p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 mt-8 ${
+      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 mt-8 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         <div className="border-b border-inherit pb-4 flex justify-between items-center">
           <div>
-            <h3 className="text-base font-extrabold flex items-center space-x-2">
+            <h3 className="text-base font-semibold flex items-center space-x-2">
               <Building2 className="w-5 h-5 text-purple-500" />
               <span>Top Industri Mitra (Keterisian Kuota)</span>
             </h3>

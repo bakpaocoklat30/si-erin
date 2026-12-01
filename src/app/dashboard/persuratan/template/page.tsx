@@ -507,7 +507,7 @@ export default function TemplatePersuratanPage() {
 
       {/* TOAST NOTIFICATION */}
       {toast && (
-        <div className={`fixed top-6 right-6 z-50 p-4 rounded-2xl border shadow-2xl flex items-center space-x-3 transition-all animate-bounce ${
+        <div className={`fixed top-6 right-6 z-50 p-4 rounded-2xl border shadow-sm flex items-center space-x-3 transition-colors animate-bounce ${
           toast.type === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-red-500/10 border-red-500/30 text-red-400'
         }`}>
           {toast.type === 'success' ? <CheckCircle2 className="w-5 h-5 shrink-0" /> : <AlertCircle className="w-5 h-5 shrink-0" />}
@@ -516,7 +516,7 @@ export default function TemplatePersuratanPage() {
       )}
 
       {/* HEADER BANNER WORD STUDIO STYLE */}
-      <div className={`p-8 rounded-3xl border shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
+      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="space-y-2">
@@ -524,7 +524,7 @@ export default function TemplatePersuratanPage() {
             <Layers className="w-3.5 h-3.5" />
             <span>Enterprise Word-Grade Studio Suite ({userRole})</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-3">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-3">
             <span>Studio Template Dokumen Persuratan</span>
           </h1>
           <p className="text-xs text-slate-400 max-w-2xl">
@@ -537,8 +537,8 @@ export default function TemplatePersuratanPage() {
           <button
             type="button"
             onClick={() => setActiveTab('kop_setting')}
-            className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all ${
-              activeTab === 'kop_setting' ? 'bg-blue-600 text-white shadow-lg border-transparent' : 'bg-blue-500/10 text-blue-500 border-blue-500/30'
+            className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors ${
+              activeTab === 'kop_setting' ? 'bg-blue-600 text-white shadow-sm border-transparent' : 'bg-blue-500/10 text-blue-500 border-blue-500/30'
             }`}
           >
             <ImageIcon className="w-4 h-4" />
@@ -548,8 +548,8 @@ export default function TemplatePersuratanPage() {
           <button
             type="button"
             onClick={() => setActiveTab('footer_setting')}
-            className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all ${
-              activeTab === 'footer_setting' ? 'bg-rose-600 text-white shadow-lg border-transparent' : 'bg-rose-500/10 text-rose-500 border-rose-500/30'
+            className={`px-4 py-2.5 rounded-2xl border text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors ${
+              activeTab === 'footer_setting' ? 'bg-rose-600 text-white shadow-sm border-transparent' : 'bg-rose-500/10 text-rose-500 border-rose-500/30'
             }`}
           >
             <PenTool className="w-4 h-4" />
@@ -559,7 +559,7 @@ export default function TemplatePersuratanPage() {
           <button
             type="button"
             onClick={() => setShowPreviewModal(true)}
-            className="px-4 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-all"
+            className="px-4 py-2.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-bold flex items-center space-x-2 cursor-pointer transition-colors"
           >
             <Eye className="w-4 h-4" />
             <span>Preview Cetak A4</span>
@@ -570,7 +570,7 @@ export default function TemplatePersuratanPage() {
               type="button"
               onClick={handleSaveTemplate}
               disabled={saving}
-              className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-black shadow-lg hover:opacity-95 transition-all flex items-center space-x-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm hover:opacity-95 transition-colors flex items-center space-x-2 cursor-pointer"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Menyimpan...' : 'Simpan Setelan'}</span>
@@ -580,7 +580,7 @@ export default function TemplatePersuratanPage() {
       </div>
 
       {/* 6 SUB MENU NAVBAR (SURAT PERMOHONAN S/D PENARIKAN) */}
-      <div className={`p-2 rounded-3xl border shadow-lg flex items-center space-x-2 overflow-x-auto custom-scrollbar ${
+      <div className={`p-2 rounded-2xl border shadow-sm flex items-center space-x-2 overflow-x-auto custom-scrollbar ${
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         {subMenuItems.map((item) => {
@@ -591,8 +591,8 @@ export default function TemplatePersuratanPage() {
               key={item.key}
               type="button"
               onClick={() => setActiveTab(item.key)}
-              className={`flex items-center space-x-2 px-4 py-3 rounded-2xl text-xs font-extrabold whitespace-nowrap transition-all cursor-pointer ${
-                isActive ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/30' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
+              className={`flex items-center space-x-2 px-4 py-3 rounded-2xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
+                isActive ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-400 hover:bg-slate-800 hover:text-white'
               }`}
             >
               <IconComp className="w-4 h-4 shrink-0" />
@@ -607,12 +607,12 @@ export default function TemplatePersuratanPage() {
         <div className="space-y-4">
 
           {/* QUOTATION VARIABLE INJECTOR DOCK */}
-          <div className={`p-4 rounded-3xl border shadow-lg space-y-2.5 ${
+          <div className={`p-4 rounded-2xl border shadow-sm space-y-2.5 ${
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="flex items-center space-x-2">
               <Quote className="w-4 h-4 text-amber-500" />
-              <span className="text-xs font-extrabold text-slate-300">
+              <span className="text-xs font-semibold text-slate-300">
                 Panggil Quotation Variabel Dinamis (Klik untuk Injeksi Otomatis ke Dokumen):
               </span>
             </div>
@@ -622,7 +622,7 @@ export default function TemplatePersuratanPage() {
                   key={v.key}
                   type="button"
                   onClick={() => injectQuotationVariable(v.key)}
-                  className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-bold transition-all cursor-pointer flex items-center space-x-1.5 shadow-sm"
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-bold transition-colors cursor-pointer flex items-center space-x-1.5 shadow-sm"
                 >
                   <Plus className="w-3 h-3" />
                   <span>{v.label}</span>
@@ -633,13 +633,13 @@ export default function TemplatePersuratanPage() {
           </div>
 
           {/* WORD STUDIO SUITE CONTAINER WITH RIBBON TABS */}
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 shadow-2xl overflow-hidden">
+          <div className="rounded-2xl border border-slate-800 bg-slate-900 shadow-sm overflow-hidden">
             
             {/* WORD STUDIO HEADER BAR */}
             <div className="bg-slate-950 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between text-xs">
               <div className="flex items-center space-x-3">
                 <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse" />
-                <span className="font-extrabold text-slate-200">Enterprise Word Studio - {templates[activeTab].nama}.docx</span>
+                <span className="font-semibold text-slate-200">Enterprise Word Studio - {templates[activeTab].nama}.docx</span>
               </div>
               <div className="flex items-center space-x-2 text-[10px] text-slate-400 font-mono">
                 <span>[ Status: Auto-Save Active ]</span>
@@ -651,7 +651,7 @@ export default function TemplatePersuratanPage() {
               <button
                 type="button"
                 onClick={() => setRibbonTab('home')}
-                className={`px-4 py-2 rounded-t-xl text-xs font-extrabold transition-all ${
+                className={`px-4 py-2 rounded-t-xl text-xs font-semibold transition-colors ${
                   ribbonTab === 'home' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -660,7 +660,7 @@ export default function TemplatePersuratanPage() {
               <button
                 type="button"
                 onClick={() => setRibbonTab('insert')}
-                className={`px-4 py-2 rounded-t-xl text-xs font-extrabold transition-all ${
+                className={`px-4 py-2 rounded-t-xl text-xs font-semibold transition-colors ${
                   ribbonTab === 'insert' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -669,7 +669,7 @@ export default function TemplatePersuratanPage() {
               <button
                 type="button"
                 onClick={() => setRibbonTab('layout')}
-                className={`px-4 py-2 rounded-t-xl text-xs font-extrabold transition-all ${
+                className={`px-4 py-2 rounded-t-xl text-xs font-semibold transition-colors ${
                   ribbonTab === 'layout' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -678,7 +678,7 @@ export default function TemplatePersuratanPage() {
               <button
                 type="button"
                 onClick={() => setRibbonTab('references')}
-                className={`px-4 py-2 rounded-t-xl text-xs font-extrabold transition-all ${
+                className={`px-4 py-2 rounded-t-xl text-xs font-semibold transition-colors ${
                   ribbonTab === 'references' ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-white'
                 }`}
               >
@@ -745,14 +745,14 @@ export default function TemplatePersuratanPage() {
                     <button
                       type="button"
                       onClick={() => setShowTableDropdown(!showTableDropdown)}
-                      className="px-3 py-1.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 font-bold flex items-center space-x-1 transition-all text-xs"
+                      className="px-3 py-1.5 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-400 border border-blue-500/30 font-bold flex items-center space-x-1 transition-colors text-xs"
                     >
                       <TableIcon className="w-4 h-4" />
                       <span>+ Table Grid</span>
                     </button>
 
                     {showTableDropdown && (
-                      <div className="absolute top-full left-0 mt-2 w-48 p-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl z-50 text-white space-y-1">
+                      <div className="absolute top-full left-0 mt-2 w-48 p-2 bg-slate-900 border border-slate-800 rounded-2xl shadow-sm z-50 text-white space-y-1">
                         <button type="button" onClick={() => insertTableHtml(2, 2, false)} className="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-slate-800">Tabel Standard 2x2</button>
                         <button type="button" onClick={() => insertTableHtml(3, 4, false)} className="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-slate-800">Tabel Siswa 3x4</button>
                         <button type="button" onClick={() => insertTableHtml(1, 2, true)} className="w-full text-left px-3 py-1.5 rounded-xl text-xs hover:bg-slate-800 text-emerald-400 font-bold">Borderless Layout Grid</button>
@@ -780,7 +780,7 @@ export default function TemplatePersuratanPage() {
 
             {/* KERTAS A4 CANVAS CONTAINER DENGAN KOP & FOOTER GAMBAR 2 */}
             <div className="flex justify-center bg-slate-950/60 p-6 sm:p-10 min-h-[750px] overflow-x-auto">
-              <div className="bg-white text-slate-900 shadow-2xl p-10 sm:p-14 w-[210mm] min-h-[297mm] font-serif text-xs leading-relaxed border border-slate-300 relative flex flex-col justify-between">
+              <div className="bg-white text-slate-900 shadow-sm p-10 sm:p-14 w-[210mm] min-h-[297mm] font-serif text-xs leading-relaxed border border-slate-300 relative flex flex-col justify-between">
                 
                 <div>
                   {/* 1. KOP SURAT GAMBAR PERSISTENT */}
@@ -959,19 +959,19 @@ export default function TemplatePersuratanPage() {
 
       {/* TAB KOP SURAT GAMBAR GLOBAL */}
       {activeTab === 'kop_setting' && (
-        <div className={`max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+        <div className={`max-w-3xl mx-auto p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center space-x-3 pb-4 border-b border-inherit">
             <ImageIcon className="w-6 h-6 text-blue-500" />
             <div>
-              <h3 className="text-base font-extrabold">Upload Kop Surat Resmi (Persistent Global)</h3>
+              <h3 className="text-base font-semibold">Upload Kop Surat Resmi (Persistent Global)</h3>
               <p className="text-xs text-slate-500">
                 Satu gambar Kop Surat berlaku PERMANEN (persisten saat refresh) untuk seluruh 6 jenis surat.
               </p>
             </div>
           </div>
-          <div className="p-6 rounded-3xl bg-slate-950 border border-slate-800 text-center space-y-4">
+          <div className="p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-4">
             {loadingKop ? (
               <div className="py-8 flex flex-col items-center justify-center space-y-2">
                 <Loader2 className="w-6 h-6 text-blue-500 animate-spin" />
@@ -989,7 +989,7 @@ export default function TemplatePersuratanPage() {
               <p className="text-xs text-slate-500 italic">Belum ada gambar Kop Surat yang diunggah.</p>
             )}
             <div className="pt-2">
-              <label className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold cursor-pointer hover:opacity-95 transition-all shadow-lg shadow-blue-600/30">
+              <label className="inline-flex items-center space-x-2 px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold cursor-pointer hover:opacity-95 transition-colors shadow-sm">
                 <Upload className="w-4 h-4" />
                 <span>Pilih & Unggah Kop Surat Baru</span>
                 <input type="file" accept="image/*" onChange={handleKopImageUpload} className="hidden" />
@@ -1001,13 +1001,13 @@ export default function TemplatePersuratanPage() {
 
       {/* TAB PENGATURAN FOOTER FULL UNLOCKED FORM */}
       {activeTab === 'footer_setting' && (
-        <form onSubmit={handleSaveFooterSettings} className={`max-w-3xl mx-auto p-6 sm:p-8 rounded-3xl border shadow-xl space-y-6 ${
+        <form onSubmit={handleSaveFooterSettings} className={`max-w-3xl mx-auto p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${
           theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
         }`}>
           <div className="flex items-center space-x-3 pb-4 border-b border-inherit">
             <PenTool className="w-6 h-6 text-rose-500" />
             <div>
-              <h3 className="text-base font-extrabold">Pengaturan Footer & Penandatangan</h3>
+              <h3 className="text-base font-semibold">Pengaturan Footer & Penandatangan</h3>
               <p className="text-xs text-slate-500">
                 Sesuaikan teks penandatangan, NIP, Jabatan, dan teks penerimaan pihak kedua.
               </p>
@@ -1083,7 +1083,7 @@ export default function TemplatePersuratanPage() {
             </div>
 
             <div className="pt-4 border-t border-inherit space-y-3">
-              <h4 className="text-xs font-black uppercase text-slate-400">Pengaturan Blok Penerima Kiri</h4>
+              <h4 className="text-xs font-semibold uppercase text-slate-400">Pengaturan Blok Penerima Kiri</h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-slate-400 mb-1">Teks Judul Penerima</label>
@@ -1114,7 +1114,7 @@ export default function TemplatePersuratanPage() {
                 theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
               }`}>
                 <div>
-                  <p className="text-xs font-extrabold">Tampilkan Blok Tanda Tangan Penerima (Sisi Kiri)</p>
+                  <p className="text-xs font-semibold">Tampilkan Blok Tanda Tangan Penerima (Sisi Kiri)</p>
                   <p className="text-[11px] text-slate-400">Tampilkan judul "Diterima, ..." di pojok kiri bawah footer</p>
                 </div>
                 <button
@@ -1134,7 +1134,7 @@ export default function TemplatePersuratanPage() {
             <button
               type="submit"
               disabled={saving}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-600 to-blue-600 text-white font-black text-xs shadow-xl hover:opacity-95 transition-all flex items-center justify-center space-x-2"
+              className="w-full py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs shadow-sm hover:opacity-95 transition-colors flex items-center justify-center space-x-2"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Menyimpan Footer...' : 'Simpan Pengaturan Footer Permanen'}</span>
@@ -1146,13 +1146,13 @@ export default function TemplatePersuratanPage() {
       {/* FULLSCREEN PREVIEW PRINT MODAL */}
       {showPreviewModal && activeTab !== 'kop_setting' && activeTab !== 'footer_setting' && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden text-slate-900">
+          <div className="bg-white rounded-2xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-sm border border-slate-200 overflow-hidden text-slate-900">
             <div className="p-5 bg-slate-900 text-white flex items-center justify-between">
-              <span className="font-extrabold text-xs">Simulasi Cetak Kertas A4 ({templates[activeTab].nama})</span>
+              <span className="font-semibold text-xs">Simulasi Cetak Kertas A4 ({templates[activeTab].nama})</span>
               <button type="button" onClick={() => setShowPreviewModal(false)}><X className="w-5 h-5" /></button>
             </div>
             <div className="p-8 overflow-y-auto flex-1 bg-slate-200 flex justify-center">
-              <div className="bg-white shadow-2xl p-10 w-[210mm] min-h-[297mm] font-serif text-xs leading-relaxed border border-slate-300 flex flex-col justify-between">
+              <div className="bg-white shadow-sm p-10 w-[210mm] min-h-[297mm] font-serif text-xs leading-relaxed border border-slate-300 flex flex-col justify-between">
                 <div>
                   <div className="border-b-2 border-slate-900 pb-3 text-center mb-6">
                     {kopImageUrl && <img src={kopImageUrl} alt="Kop Surat" className="w-full max-h-36 object-contain mx-auto" />}
