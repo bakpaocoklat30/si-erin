@@ -85,6 +85,8 @@ export default function PokjaNilaiSiswaPage() {
       if (statusFilter === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
       if (statusFilter === 'SUDAH_TP' && !s.hasCustomTp) return false;
       if (statusFilter === 'BELUM_TP' && s.hasCustomTp) return false;
+      if (statusFilter === 'SUDAH_LAPORAN' && !s.hasLaporan) return false;
+      if (statusFilter === 'BELUM_LAPORAN' && s.hasLaporan) return false;
 
       if (q) {
         const match =
@@ -148,7 +150,7 @@ export default function PokjaNilaiSiswaPage() {
     if (pl.sertifikatBelakangUrl) {
       buttons.push({ label: 'Belakang', url: pl.sertifikatBelakangUrl });
     }
-    if (buttons.length === 0) return null;
+    if (buttons.length === 0 && !pl.laporanFileUrl) return null;
 
     return (
       <div className="flex flex-wrap gap-1 mt-1.5">
@@ -169,6 +171,33 @@ export default function PokjaNilaiSiswaPage() {
             <span>{b.label}</span>
           </button>
         ))}
+        {pl.laporanFileUrl && (
+          pl.laporanFileUrl.toLowerCase().endsWith('.pdf') ? (
+            <button
+              type="button"
+              onClick={() =>
+                setPreviewModal({
+                  url: pl.laporanFileUrl,
+                  title: `Laporan / Presentasi - ${studentName}`,
+                })
+              }
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 hover:bg-blue-500/20 transition-colors cursor-pointer"
+            >
+              <Eye className="w-3 h-3" />
+              <span>Laporan/PPT</span>
+            </button>
+          ) : (
+            <a
+              href={pl.laporanFileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 hover:bg-blue-500/20 transition-colors"
+            >
+              <Download className="w-3 h-3" />
+              <span>Laporan/PPT</span>
+            </a>
+          )
+        )}
       </div>
     );
   };
@@ -365,6 +394,8 @@ export default function PokjaNilaiSiswaPage() {
             <option value="BELUM_SERTIFIKAT">Belum Upload Sertifikat</option>
             <option value="SUDAH_TP">TP Sudah Diisi</option>
             <option value="BELUM_TP">TP Belum Diisi</option>
+            <option value="SUDAH_LAPORAN">Sudah Upload Laporan/PPT</option>
+            <option value="BELUM_LAPORAN">Belum Upload Laporan/PPT</option>
           </select>
         </div>
       </div>

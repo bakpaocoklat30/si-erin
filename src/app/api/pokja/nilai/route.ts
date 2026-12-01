@@ -99,6 +99,7 @@ export async function GET(request: Request) {
               sertifikatPdfUrl: true,
               nilaiAkhirIndustri: true,
               nilaiIndustriDetail: true,
+              laporanFileUrl: true,
               nilaiUjian: true,
               kehadiranPersen: true,
               hadirHari: true,
@@ -135,6 +136,7 @@ export async function GET(request: Request) {
       );
       const isGraded = Boolean(pl && pl.nilaiUjian !== null && pl.nilaiUjian !== undefined);
       const hasCustomTp = Boolean(pl && pl.tpUpdatedAt);
+      const hasLaporan = Boolean(pl && pl.laporanFileUrl);
       const tpList = pl ? normalizeTpList(pl.tujuanPembelajaran) : [];
 
       return {
@@ -144,6 +146,7 @@ export async function GET(request: Request) {
         hasUploadedCert,
         isGraded,
         hasCustomTp,
+        hasLaporan,
         placement: pl ? { ...pl, tpList } : null,
       };
     });
@@ -158,6 +161,8 @@ export async function GET(request: Request) {
         if (filterStatus === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
         if (filterStatus === 'SUDAH_TP' && !s.hasCustomTp) return false;
         if (filterStatus === 'BELUM_TP' && s.hasCustomTp) return false;
+        if (filterStatus === 'SUDAH_LAPORAN' && !s.hasLaporan) return false;
+        if (filterStatus === 'BELUM_LAPORAN' && s.hasLaporan) return false;
         if (searchQuery) {
           const match =
             s.name?.toLowerCase().includes(searchQuery) ||
@@ -179,6 +184,7 @@ export async function GET(request: Request) {
         'Industri',
         'Guru Pembimbing',
         'Status Sertifikat',
+        'File Laporan/Presentasi',
         'Nilai Sertifikat Industri',
         'Nilai Ujian',
         'Kehadiran (%)',
@@ -213,6 +219,7 @@ export async function GET(request: Request) {
           pl?.industry?.name || 'Belum Ditempatkan',
           s.teacher?.name || 'Belum Diplot',
           s.hasUploadedCert ? 'Sudah Upload' : 'Belum Upload',
+          s.hasLaporan ? 'Sudah Upload' : 'Belum Upload',
           pl?.nilaiAkhirIndustri !== null && pl?.nilaiAkhirIndustri !== undefined ? pl.nilaiAkhirIndustri : '-',
           pl?.nilaiUjian !== null && pl?.nilaiUjian !== undefined ? pl.nilaiUjian : '-',
           pl?.kehadiranPersen !== null && pl?.kehadiranPersen !== undefined ? pl.kehadiranPersen : '-',
