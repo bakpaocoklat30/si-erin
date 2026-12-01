@@ -13,7 +13,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { 
   Users, Building2, BookOpen, ShieldCheck, AlertCircle, Loader2, 
   Clock, Phone, MessageSquare, Search, ChevronDown, ChevronUp, 
-  MapPin, CheckCircle2, Calculator, ExternalLink 
+  MapPin, CheckCircle2, Calculator, ExternalLink, Award 
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -26,6 +26,7 @@ export default function TeacherDashboardPage() {
 
   const [loading, setLoading] = useState(true);
   const [assignedClasses, setAssignedClasses] = useState<any[]>([]);
+  const [periods, setPeriods] = useState<{ id: string; name: string; isActive: boolean }[]>([]);
   const [totalStudents, setTotalStudents] = useState(0);
   const [totalRealHours, setTotalRealHours] = useState(0);
   const [totalAllocatedHours, setTotalAllocatedHours] = useState(0);
@@ -34,6 +35,8 @@ export default function TeacherDashboardPage() {
   
   // State interaktif
   const [searchQuery, setSearchQuery] = useState('');
+  const [periodFilter, setPeriodFilter] = useState('ALL');
+  const [classFilter, setClassFilter] = useState('ALL');
   const [expandedClasses, setExpandedClasses] = useState<{ [key: string]: boolean }>({});
 
   useEffect(() => {
@@ -45,6 +48,7 @@ export default function TeacherDashboardPage() {
           if (res && res.success) {
             const classes = res.classes || [];
             setAssignedClasses(classes);
+            setPeriods(res.periods || []);
             setTotalStudents(res.totalStudents || 0);
             setTotalRealHours(res.totalRealHours || 0);
             setTotalAllocatedHours(res.totalAllocatedHours || 0);
@@ -93,23 +97,45 @@ export default function TeacherDashboardPage() {
 
   // Filter siswa berdasarkan pencarian nama, NIS, nomor WA, atau industri
   const filteredClasses = useMemo(() => {
-    if (!searchQuery.trim()) return assignedClasses;
     const q = searchQuery.toLowerCase().trim();
 
-    return assignedClasses.map(cls => {
-      const matchingStudents = cls.students.filter((s: any) => {
-        const nameMatch = s.name?.toLowerCase().includes(q);
-        const nisMatch = s.nis?.toLowerCase().includes(q);
-        const phoneMatch = s.phone?.includes(q);
-        const indMatch = s.placement?.industry?.name?.toLowerCase().includes(q);
-        return nameMatch || nisMatch || phoneMatch || indMatch;
-      });
-      return {
-        ...cls,
-        students: matchingStudents
-      };
-    }).filter(cls => cls.students.length > 0);
-  }, [assignedClasses, searchQuery]);
+    return assignedClasses
+      .filter(cls => classFilter === 'ALL' || cls.className === classFilter)
+      .map(cls => {
+        const matchingStudents = cls.students.filter((s: any) => {
+          if (periodFilter !== 'ALL' && s.periodId !== periodFilter) return false;
+          if (!q) return true;
+          const nameMatch = s.name?.toLowerCase().includes(q);
+          const nisMatch = s.nis?.toLowerCase().includes(q);
+          const phoneMatch = s.phone?.includes(q);
+          const indMatch = s.placement?.industry?.name?.toLowerCase().includes(q);
+          return nameMatch || nisMatch || phoneMatch || indMatch;
+        });
+        return {
+          ...cls,
+          students: matchingStudents
+        };
+      })
+      .filter(cls => cls.students.length > 0);
+  }, [assignedClasses, searchQuery, periodFilter, classFilter]);
+
+  const filteredMetrics = useMemo(() => {
+    const students = filteredClasses.flatMap(cls => cls.students);
+    const count = students.length;
+    const uploadedCertCount = students.filter((s: any) => s.hasUploadedCert).length;
+    const gradedCount = students.filter((s: any) => s.isGraded).length;
+    const isUnfiltered = periodFilter === 'ALL' && classFilter === 'ALL' && !searchQuery.trim();
+    const realHours = isUnfiltered
+      ? totalRealHours
+      : filteredClasses.reduce((sum, cls) => sum + (cls.realHours || 0), 0);
+
+    return {
+      totalStudents: count,
+      uploadedCertCount,
+      gradedCount,
+      realHours
+    };
+  }, [filteredClasses, periodFilter, classFilter, searchQuery, totalRealHours]);
 
   if (status === 'loading' || loading) {
     return (
@@ -152,21 +178,41 @@ export default function TeacherDashboardPage() {
         </div>
 
         {/* STATISTIK CEPAT */}
-        <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 relative z-10 shrink-0">
-          <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center space-x-3.5 min-w-[150px]">
-            <Users className="w-7 h-7 text-indigo-500 shrink-0" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 relative z-10 shrink-0">
+          <div className="p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center space-x-3">
+            <Users className="w-6 h-6 text-indigo-500 shrink-0" />
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Siswa</p>
-              <p className="text-2xl font-black text-indigo-500">{totalStudents} <span className="text-xs font-normal">Siswa</span></p>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Siswa Bimbingan</p>
+              <p className="text-xl font-black text-indigo-500">{filteredMetrics.totalStudents} <span className="text-xs font-normal">Siswa</span></p>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center space-x-3.5 min-w-[170px]">
-            <Clock className="w-7 h-7 text-emerald-500 shrink-0" />
+          <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center space-x-3">
+            <CheckCircle2 className="w-6 h-6 text-amber-500 shrink-0" />
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Upload Sertifikat</p>
+              <p className="text-xl font-black text-amber-500">
+                {filteredMetrics.uploadedCertCount} <span className="text-xs font-normal text-slate-400">/ {filteredMetrics.totalStudents}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center space-x-3">
+            <Award className="w-6 h-6 text-purple-500 shrink-0" />
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sudah Dinilai</p>
+              <p className="text-xl font-black text-purple-500">
+                {filteredMetrics.gradedCount} <span className="text-xs font-normal text-slate-400">/ {filteredMetrics.totalStudents}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center space-x-3">
+            <Clock className="w-6 h-6 text-emerald-500 shrink-0" />
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Jam PKL Real</p>
-              <p className="text-2xl font-black text-emerald-500">
-                {totalRealHours} <span className="text-xs font-normal">Jam</span>
+              <p className="text-xl font-black text-emerald-500">
+                {filteredMetrics.realHours} <span className="text-xs font-normal">Jam</span>
               </p>
               <p className="text-[10px] text-slate-400 mt-0.5">
                 Alokasi: {totalAllocatedHours} Jam (Koef: {coefficient})
@@ -198,20 +244,48 @@ export default function TeacherDashboardPage() {
             </p>
           </div>
 
-          {/* INPUT SEARCH */}
-          <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nama, NIS, no WA, industri..."
+          {/* INPUT SEARCH & FILTER */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+            <select
+              value={periodFilter}
+              onChange={(e) => setPeriodFilter(e.target.value)}
+              className="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="ALL">Semua Periode Prakerin</option>
+              {periods.map(p => (
+                <option key={p.id} value={p.id}>
+                  {p.name} {p.isActive ? '(Aktif)' : ''}
+                </option>
+              ))}
+            </select>
+
+            <select
+              value={classFilter}
+              onChange={(e) => setClassFilter(e.target.value)}
+              className="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+              <option value="ALL">Semua Kelas ({assignedClasses.length})</option>
+              {assignedClasses.map(c => (
+                <option key={c.className} value={c.className}>
+                  {c.className} ({c.students?.length || 0})
+                </option>
+              ))}
+            </select>
+
+            <div className="relative w-full sm:w-64">
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Cari nama, NIS, no WA, industri..."
               className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-xs font-medium border outline-none transition-all ${
                 theme === 'dark' 
                   ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500' 
                   : 'bg-slate-50 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-indigo-600'
               }`}
-            />
+              />
+            </div>
           </div>
         </div>
 
@@ -223,13 +297,17 @@ export default function TeacherDashboardPage() {
           </div>
         ) : filteredClasses.length === 0 ? (
           <div className="text-center py-10 space-y-2">
-            <p className="text-sm font-semibold text-slate-400">Tidak ada siswa atau industri yang cocok dengan kata kunci "{searchQuery}".</p>
+            <p className="text-sm font-semibold text-slate-400">Tidak ada siswa atau industri yang cocok dengan filter / kata kunci.</p>
             <button
               type="button"
-              onClick={() => setSearchQuery('')}
+              onClick={() => {
+                setSearchQuery('');
+                setPeriodFilter('ALL');
+                setClassFilter('ALL');
+              }}
               className="text-xs text-indigo-500 hover:underline font-semibold"
             >
-              Reset Pencarian
+              Reset Filter & Pencarian
             </button>
           </div>
         ) : (
@@ -335,6 +413,18 @@ export default function TeacherDashboardPage() {
                                       <p className="text-[11px] text-slate-400 font-mono mt-0.5">
                                         NIS: {student.nis}
                                       </p>
+                                      <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                        {student.hasUploadedCert && (
+                                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                                            Sertifikat ✓
+                                          </span>
+                                        )}
+                                        {student.isGraded && (
+                                          <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                                            Nilai: {student.placement?.nilaiUjian}
+                                          </span>
+                                        )}
+                                      </div>
                                     </td>
 
                                     {/* INDUSTRI PENEMPATAN */}

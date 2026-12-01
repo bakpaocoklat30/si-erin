@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
+import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 
 const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'];
 const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA'];
@@ -54,6 +55,7 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized - Akses ditolak' }, { status: 401 });
     }
 
+    const periodCtx = await loadPeriodContext();
     const isTeacherScoped = TEACHER_ROLES.includes(userRole);
     const students = await db.student.findMany({
       where: isTeacherScoped ? { teacherId } : {},
@@ -67,6 +69,8 @@ export async function GET() {
           select: {
             id: true,
             status: true,
+            startDate: true,
+            endDate: true,
             industryId: true,
             tujuanPembelajaran: true,
             tpUpdatedAt: true,
@@ -89,18 +93,27 @@ export async function GET() {
       orderBy: [{ className: 'asc' }, { name: 'asc' }],
     });
 
-    const formatted = students.map((s: any) => ({
-      ...s,
-      placement: s.placement
-        ? {
-            ...s.placement,
-            hasCustomTp: Boolean(s.placement.tpUpdatedAt),
-            tpList: normalizeTpList(s.placement.tujuanPembelajaran),
-          }
-        : null,
-    }));
+    const formatted = students.map((s: any) => {
+      const resolvedP = s.placement ? resolvePlacementPeriod(s.placement, periodCtx) : null;
+      return {
+        ...s,
+        periodId: resolvedP?.id || null,
+        periodName: resolvedP?.name || null,
+        placement: s.placement
+          ? {
+              ...s.placement,
+              hasCustomTp: Boolean(s.placement.tpUpdatedAt),
+              tpList: normalizeTpList(s.placement.tujuanPembelajaran),
+            }
+          : null,
+      };
+    });
 
-    return NextResponse.json({ success: true, students: formatted });
+    return NextResponse.json({
+      success: true,
+      students: formatted,
+      periods: periodCtx.allPeriods.map((p: any) => ({ id: p.id, name: p.name, isActive: Boolean(p.isActive) })),
+    });
   } catch (error: any) {
     console.error('Error GET /api/pembimbing/tp-siswa:', error);
     return NextResponse.json({ error: error.message || 'Gagal memuat data TP Siswa' }, { status: 500 });

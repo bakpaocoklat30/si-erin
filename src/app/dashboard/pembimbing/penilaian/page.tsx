@@ -36,8 +36,10 @@ export default function PembimbingPenilaianPage() {
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
   const [students, setStudents] = useState<any[]>([]);
+  const [periods, setPeriods] = useState<{ id: string; name: string; isActive: boolean }[]>([]);
   const [drafts, setDrafts] = useState<Record<string, ScoreDraft>>({});
   const [searchQuery, setSearchQuery] = useState('');
+  const [periodFilter, setPeriodFilter] = useState('ALL');
   const [classFilter, setClassFilter] = useState('ALL');
 
   const [errorMsg, setErrorMsg] = useState('');
@@ -53,6 +55,7 @@ export default function PembimbingPenilaianPage() {
       if (res.ok && json.success) {
         const list = json.students || [];
         setStudents(list);
+        setPeriods(json.periods || []);
         const initialDrafts: Record<string, ScoreDraft> = {};
         list.forEach((s: any) => {
           const pl = s.placement;
@@ -95,6 +98,7 @@ export default function PembimbingPenilaianPage() {
 
   const filteredStudents = useMemo(() => {
     return students.filter((s) => {
+      if (periodFilter !== 'ALL' && s.periodId !== periodFilter) return false;
       if (classFilter !== 'ALL' && s.className !== classFilter) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase().trim();
@@ -106,7 +110,7 @@ export default function PembimbingPenilaianPage() {
       }
       return true;
     });
-  }, [students, searchQuery, classFilter]);
+  }, [students, searchQuery, periodFilter, classFilter]);
 
   const updateDraft = (placementId: string, field: keyof ScoreDraft, value: string) => {
     setDrafts((prev) => ({
@@ -189,7 +193,7 @@ export default function PembimbingPenilaianPage() {
 
       {/* Filter Bar */}
       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-        <div className="sm:col-span-8 relative">
+        <div className="sm:col-span-5 relative">
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
@@ -202,6 +206,22 @@ export default function PembimbingPenilaianPage() {
           />
         </div>
         <div className="sm:col-span-4">
+          <select
+            value={periodFilter}
+            onChange={(e) => setPeriodFilter(e.target.value)}
+            className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-300 text-slate-900'
+            }`}
+          >
+            <option value="ALL">Semua Periode Prakerin</option>
+            {periods.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name} {p.isActive ? '(Aktif)' : ''}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="sm:col-span-3">
           <select
             value={classFilter}
             onChange={(e) => setClassFilter(e.target.value)}

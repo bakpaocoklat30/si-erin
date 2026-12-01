@@ -5,6 +5,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
+import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 
 const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'];
 const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA'];
@@ -19,8 +20,9 @@ export async function GET() {
       return NextResponse.json({ error: 'Unauthorized - Akses ditolak' }, { status: 401 });
     }
 
+    const periodCtx = await loadPeriodContext();
     const isTeacherScoped = TEACHER_ROLES.includes(userRole);
-    const students = await db.student.findMany({
+    const rawStudents = await db.student.findMany({
       where: isTeacherScoped ? { teacherId } : {},
       select: {
         id: true,
@@ -32,6 +34,8 @@ export async function GET() {
           select: {
             id: true,
             status: true,
+            startDate: true,
+            endDate: true,
             nilaiAkhirIndustri: true,
             nilaiAkhirFileUrl: true,
             sertifikatType: true,
@@ -59,7 +63,20 @@ export async function GET() {
       orderBy: [{ className: 'asc' }, { name: 'asc' }],
     });
 
-    return NextResponse.json({ success: true, students });
+    const students = rawStudents.map((s: any) => {
+      const resolvedP = s.placement ? resolvePlacementPeriod(s.placement, periodCtx) : null;
+      return {
+        ...s,
+        periodId: resolvedP?.id || null,
+        periodName: resolvedP?.name || null,
+      };
+    });
+
+    return NextResponse.json({
+      success: true,
+      students,
+      periods: periodCtx.allPeriods.map((p: any) => ({ id: p.id, name: p.name, isActive: Boolean(p.isActive) })),
+    });
   } catch (error: any) {
     console.error('Error GET /api/pembimbing/penilaian:', error);
     return NextResponse.json({ error: error.message || 'Gagal memuat data penilaian' }, { status: 500 });

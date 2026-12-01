@@ -11,6 +11,7 @@ import { NextResponse } from 'next/server';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
+import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 
 export async function GET(request: Request) {
   try {
@@ -45,15 +46,16 @@ export async function GET(request: Request) {
       select: { className: true, totalHours: true, academicYear: true }
     });
 
-    // Ambil koefisien aktif untuk kalkulasi jam aktual (siswa x koefisien)
+    // Ambil periode untuk resolusi periode prakerin
+    const periodCtx = await loadPeriodContext();
     const activePeriod = await db.internshipPeriod.findFirst({
       where: { isActive: true },
       include: { coefficient: true }
     });
     const defaultCoefficient = activePeriod?.coefficient?.coefficient ?? 1.0;
 
-    // Ambil siswa bimbingan dengan industri dan nomor telepon
-    const students = await db.student.findMany({
+    // Ambil siswa bimbingan dengan industri, sertifikat, penilaian, dan nomor telepon
+    const rawStudents = await db.student.findMany({
       where: whereClause,
       select: {
         id: true,
@@ -64,7 +66,17 @@ export async function GET(request: Request) {
         phone: true,
         placement: {
           select: {
+            id: true,
             status: true,
+            startDate: true,
+            endDate: true,
+            sertifikatDepanUrl: true,
+            sertifikatBelakangUrl: true,
+            sertifikatPdfUrl: true,
+            nilaiAkhirIndustri: true,
+            nilaiUjian: true,
+            kehadiranPersen: true,
+            tpUpdatedAt: true,
             industry: {
               select: {
                 id: true,
@@ -79,6 +91,31 @@ export async function GET(request: Request) {
       },
       orderBy: [{ className: 'asc' }, { name: 'asc' }]
     });
+
+    const students = rawStudents.map((s: any) => {
+      const resolvedP = s.placement ? resolvePlacementPeriod(s.placement, periodCtx) : null;
+      const hasUploadedCert = Boolean(
+        s.placement &&
+          (s.placement.sertifikatPdfUrl ||
+            (s.placement.sertifikatDepanUrl && s.placement.sertifikatBelakangUrl))
+      );
+      const isGraded = Boolean(
+        s.placement && s.placement.nilaiUjian !== null && s.placement.nilaiUjian !== undefined
+      );
+      return {
+        ...s,
+        periodId: resolvedP?.id || null,
+        periodName: resolvedP?.name || null,
+        hasUploadedCert,
+        isGraded,
+      };
+    });
+
+    const periodsList = periodCtx.allPeriods.map((p: any) => ({
+      id: p.id,
+      name: p.name,
+      isActive: Boolean(p.isActive),
+    }));
 
     // Jika diminta detail per kelas
     if (classNameParam) {
@@ -149,9 +186,12 @@ export async function GET(request: Request) {
     return NextResponse.json({
       success: true,
       totalStudents: totalStudentsCount,
+      totalUploadedCert: students.filter((s: any) => s.hasUploadedCert).length,
+      totalGraded: students.filter((s: any) => s.isGraded).length,
       totalAllocatedHours,
       totalRealHours: Number(totalRealHours.toFixed(2)),
       coefficient: defaultCoefficient,
+      periods: periodsList,
       classes: classesArray
     });
 
