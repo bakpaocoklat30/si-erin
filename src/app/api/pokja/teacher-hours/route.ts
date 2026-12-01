@@ -143,6 +143,34 @@ export async function GET(request: Request) {
     let coefficientInfo = null;
 
     let classStudents: any[] = [];
+    const classStudentStats: Record<string, { total: number; unplotted: number; plotted: number }> = {};
+    let totalUnplottedStudents = 0;
+    let totalStudentsCount = 0;
+
+    if (!className) {
+      const studentWhere: any = isPokjaScoped && scopedClassNames.length > 0
+        ? { className: { in: scopedClassNames } }
+        : {};
+      const allStudentsForStats = await db.student.findMany({
+        where: studentWhere,
+        select: { className: true, teacherId: true }
+      });
+
+      allStudentsForStats.forEach(s => {
+        const cls = s.className || 'Lainnya';
+        if (!classStudentStats[cls]) {
+          classStudentStats[cls] = { total: 0, unplotted: 0, plotted: 0 };
+        }
+        classStudentStats[cls].total += 1;
+        totalStudentsCount += 1;
+        if (!s.teacherId) {
+          classStudentStats[cls].unplotted += 1;
+          totalUnplottedStudents += 1;
+        } else {
+          classStudentStats[cls].plotted += 1;
+        }
+      });
+    }
 
     if (className) {
       // Ambil data siswa di kelas ini langsung untuk memangkas latency jaringan
@@ -212,6 +240,9 @@ export async function GET(request: Request) {
       teachers,
       classes: scopedClassNames,
       classStudents,
+      classStudentStats,
+      totalUnplottedStudents,
+      totalStudentsCount,
       periodInfo,
       coefficientInfo
     });

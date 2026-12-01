@@ -30,6 +30,9 @@ export default function PokjaTeacherHoursPage() {
   const [allocations, setAllocations] = useState<any[]>([]);
   const [teachers, setTeachers] = useState<any[]>([]);
   const [classesList, setClassesList] = useState<string[]>([]);
+  const [classStudentStats, setClassStudentStats] = useState<Record<string, { total: number; unplotted: number; plotted: number }>>({});
+  const [totalUnplottedStudents, setTotalUnplottedStudents] = useState(0);
+  const [totalStudentsCount, setTotalStudentsCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
   const [successMsg, setSuccessMsg] = useState('');
@@ -69,6 +72,11 @@ export default function PokjaTeacherHoursPage() {
           if (res.classes && Array.isArray(res.classes)) {
             setClassesList(res.classes);
           }
+          if (res.classStudentStats) {
+            setClassStudentStats(res.classStudentStats);
+          }
+          setTotalUnplottedStudents(res.totalUnplottedStudents ?? 0);
+          setTotalStudentsCount(res.totalStudentsCount ?? 0);
         }
       })
       .catch(() => {});
@@ -391,8 +399,26 @@ export default function PokjaTeacherHoursPage() {
           </p>
         </div>
 
-        {/* 🌟 TOMBOL EKSPOR CSV */}
-        <div className="flex items-center space-x-3 shrink-0 relative z-10">
+        {/* 🌟 TOMBOL EKSPOR CSV & INFO BELUM DIPLOT */}
+        <div className="flex flex-wrap items-center gap-3 shrink-0 relative z-10">
+          <div className={`px-4 py-2.5 rounded-2xl border flex items-center space-x-2.5 ${
+            totalUnplottedStudents > 0
+              ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
+              : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+          }`}>
+            {totalUnplottedStudents > 0 ? (
+              <AlertTriangle className="w-4 h-4 shrink-0" />
+            ) : (
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+            )}
+            <div className="text-left">
+              <p className="text-[10px] font-bold uppercase tracking-wider opacity-80">Belum Diplot Pembimbing</p>
+              <p className="text-sm font-black">
+                {totalUnplottedStudents} <span className="text-xs font-medium opacity-80">/ {totalStudentsCount} Siswa</span>
+              </p>
+            </div>
+          </div>
+
           <button
             type="button"
             onClick={handleExportCSV}
@@ -445,6 +471,7 @@ export default function PokjaTeacherHoursPage() {
             {allUniqueClasses.map((clsName) => {
               const classAllocations = allocations.filter(a => a.className === clsName);
               const totalHours = classAllocations.reduce((acc, curr) => acc + (curr.totalHours || 0), 0);
+              const stats = classStudentStats[clsName] || { total: 0, unplotted: 0, plotted: 0 };
               
               return (
                 <Link
@@ -464,6 +491,12 @@ export default function PokjaTeacherHoursPage() {
                   <div className="space-y-2 relative z-10 text-xs">
                     <p className="text-slate-400">Guru Pembimbing: <strong className={theme === 'dark' ? 'text-white' : 'text-slate-900'}>{classAllocations.length} Orang</strong></p>
                     <p className="text-slate-400">Total Alokasi Jam: <strong className="text-emerald-400">{totalHours} Jam</strong></p>
+                    <p className="text-slate-400">
+                      Belum Diplot Pembimbing:{' '}
+                      <strong className={stats.unplotted > 0 ? 'text-amber-500' : 'text-emerald-500'}>
+                        {stats.unplotted} / {stats.total} Siswa
+                      </strong>
+                    </p>
                   </div>
 
                   <div className="pt-3 border-t border-slate-800/50 flex justify-between items-center text-xs font-bold text-emerald-400">
