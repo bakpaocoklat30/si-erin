@@ -16,6 +16,13 @@ const PENARIKAN_PUBLISHED_STATUSES = new Set([
   'MENUNGGU_PENARIKAN',
 ]);
 
+const ASPECT_LABELS = [
+  'Internalisasi dan Penerapan Soft skill',
+  'Penerapan Hard Skills',
+  'Peningkatan dan Pengembangan Hard Skills',
+  'Penyiapan Kemandirian Berwirausaha',
+];
+
 function isSuratPenarikanPublished(placement: any): boolean {
   if (!placement) return false;
   const hasUrl = Boolean(placement.suratPenarikanUrl && String(placement.suratPenarikanUrl).trim() !== '');
@@ -135,13 +142,61 @@ export async function POST(req: Request) {
     const rawType = String(formData.get('sertifikatType') || 'IMAGE').toUpperCase().trim();
     const sertifikatType = rawType === 'PDF' ? 'PDF' : 'IMAGE';
 
-    const rawScore = String(formData.get('nilaiAkhirIndustri') ?? '').trim();
-    if (!rawScore) {
-      return NextResponse.json({ error: 'Nilai akhir dari industri wajib diisi.' }, { status: 400 });
-    }
-    const nilaiAkhirIndustri = Number(rawScore.replace(',', '.'));
-    if (isNaN(nilaiAkhirIndustri) || nilaiAkhirIndustri < 0 || nilaiAkhirIndustri > 100) {
-      return NextResponse.json({ error: 'Nilai akhir industri harus berupa angka antara 0 sampai 100.' }, { status: 400 });
+    const rawDetail = formData.get('nilaiIndustriDetail');
+    let parsedDetails: Array<{ no: number; aspect: string; score: number; description: string }> = [];
+    let nilaiAkhirIndustri: number;
+
+    if (rawDetail && String(rawDetail).trim() !== '') {
+      let rawArr: any[];
+      try {
+        rawArr = JSON.parse(String(rawDetail));
+      } catch {
+        return NextResponse.json({ error: 'Format rincian aspek penilaian tidak valid.' }, { status: 400 });
+      }
+
+      if (!Array.isArray(rawArr) || rawArr.length !== ASPECT_LABELS.length) {
+        return NextResponse.json(
+          { error: 'Keempat aspek penilaian kompetensi wajib diisi lengkap.' },
+          { status: 400 }
+        );
+      }
+
+      for (let i = 0; i < ASPECT_LABELS.length; i++) {
+        const item = rawArr[i] || {};
+        const rawVal = String(item.score ?? '').trim();
+        const numVal = Number(rawVal.replace(',', '.'));
+        if (!rawVal || isNaN(numVal) || numVal < 0 || numVal > 100) {
+          return NextResponse.json(
+            { error: `Nilai untuk aspek "${ASPECT_LABELS[i]}" wajib berupa angka 0 sampai 100.` },
+            { status: 400 }
+          );
+        }
+        const desc = String(item.description ?? '').trim();
+        if (!desc) {
+          return NextResponse.json(
+            { error: `Deskripsi kompetensi untuk aspek "${ASPECT_LABELS[i]}" wajib diisi.` },
+            { status: 400 }
+          );
+        }
+        parsedDetails.push({
+          no: i + 1,
+          aspect: ASPECT_LABELS[i],
+          score: Number(numVal.toFixed(2)),
+          description: desc,
+        });
+      }
+
+      const sum = parsedDetails.reduce((acc, cur) => acc + cur.score, 0);
+      nilaiAkhirIndustri = Number((sum / parsedDetails.length).toFixed(2));
+    } else {
+      const rawScore = String(formData.get('nilaiAkhirIndustri') ?? '').trim();
+      if (!rawScore) {
+        return NextResponse.json({ error: 'Rincian aspek penilaian industri wajib diisi.' }, { status: 400 });
+      }
+      nilaiAkhirIndustri = Number(rawScore.replace(',', '.'));
+      if (isNaN(nilaiAkhirIndustri) || nilaiAkhirIndustri < 0 || nilaiAkhirIndustri > 100) {
+        return NextResponse.json({ error: 'Nilai akhir industri harus berupa angka antara 0 sampai 100.' }, { status: 400 });
+      }
     }
 
     const safeNis = String(student.nis || student.id).replace(/[^a-zA-Z0-9_-]/g, '_');
@@ -203,6 +258,7 @@ export async function POST(req: Request) {
         sertifikatBelakangUrl,
         sertifikatPdfUrl,
         nilaiAkhirIndustri,
+        ...(parsedDetails.length > 0 ? { nilaiIndustriDetail: JSON.stringify(parsedDetails) } : {}),
         nilaiAkhirFileUrl,
         sertifikatUploadedAt: new Date(),
       },

@@ -213,6 +213,7 @@ model InternshipPlacement {
   sertifikatBelakangUrl String?   @db.Text
   sertifikatPdfUrl      String?   @db.Text
   nilaiAkhirIndustri    Float? // Nilai angka akhir dari industri (0 - 100)
+  nilaiIndustriDetail   String?   @db.Text // JSON rincian 4 aspek nilai & deskripsi kompetensi industri
   nilaiAkhirFileUrl     String?   @db.Text // Opsional: berkas lembar nilai akhir terpisah
   sertifikatUploadedAt  DateTime?
   activityPhotos        StudentActivityPhoto[]

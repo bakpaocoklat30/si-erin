@@ -36,8 +36,16 @@ export default function StudentSertifikatPage() {
   const [student, setStudent] = useState<any>(null);
   const [placement, setPlacement] = useState<any>(null);
 
+  const DEFAULT_ASPECTS = [
+    { no: 1, aspect: 'Internalisasi dan Penerapan Soft skill', score: '', description: '' },
+    { no: 2, aspect: 'Penerapan Hard Skills', score: '', description: '' },
+    { no: 3, aspect: 'Peningkatan dan Pengembangan Hard Skills', score: '', description: '' },
+    { no: 4, aspect: 'Penyiapan Kemandirian Berwirausaha', score: '', description: '' },
+  ];
+
   const [sertifikatType, setSertifikatType] = useState<'IMAGE' | 'PDF'>('IMAGE');
   const [nilaiAkhirIndustri, setNilaiAkhirIndustri] = useState<string>('');
+  const [aspekNilai, setAspekNilai] = useState<Array<{ no: number; aspect: string; score: string; description: string }>>(DEFAULT_ASPECTS);
 
   // File inputs
   const [depanFile, setDepanFile] = useState<File | null>(null);
@@ -69,6 +77,23 @@ export default function StudentSertifikatPage() {
           else if (pl.sertifikatType === 'IMAGE') setSertifikatType('IMAGE');
           if (pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined) {
             setNilaiAkhirIndustri(String(pl.nilaiAkhirIndustri));
+          }
+          if (pl.nilaiIndustriDetail) {
+            try {
+              const parsed = typeof pl.nilaiIndustriDetail === 'string'
+                ? JSON.parse(pl.nilaiIndustriDetail)
+                : pl.nilaiIndustriDetail;
+              if (Array.isArray(parsed) && parsed.length === DEFAULT_ASPECTS.length) {
+                setAspekNilai(
+                  DEFAULT_ASPECTS.map((def, idx) => ({
+                    no: def.no,
+                    aspect: def.aspect,
+                    score: parsed[idx]?.score !== undefined && parsed[idx]?.score !== null ? String(parsed[idx].score) : '',
+                    description: parsed[idx]?.description ? String(parsed[idx].description) : '',
+                  }))
+                );
+              }
+            } catch {}
           }
         }
       } else {
@@ -115,16 +140,37 @@ export default function StudentSertifikatPage() {
     }
   };
 
+  const updateAspekField = (index: number, field: 'score' | 'description', value: string) => {
+    setAspekNilai((prev) =>
+      prev.map((item, idx) => (idx === index ? { ...item, [field]: value } : item))
+    );
+  };
+
+  const computedAverageScore = (() => {
+    const nums = aspekNilai.map((a) => Number(a.score.replace(',', '.')));
+    if (aspekNilai.some((a) => !a.score.trim()) || nums.some((n) => isNaN(n))) return null;
+    const sum = nums.reduce((acc, cur) => acc + cur, 0);
+    return Number((sum / nums.length).toFixed(2));
+  })();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
     setSuccessMsg('');
 
-    const parsedScore = Number(nilaiAkhirIndustri.replace(',', '.'));
-    if (!nilaiAkhirIndustri.trim() || isNaN(parsedScore) || parsedScore < 0 || parsedScore > 100) {
-      setErrorMsg('Nilai akhir dari industri wajib diisi dengan angka antara 0 hingga 100.');
-      return;
+    for (const item of aspekNilai) {
+      const parsed = Number(item.score.replace(',', '.'));
+      if (!item.score.trim() || isNaN(parsed) || parsed < 0 || parsed > 100) {
+        setErrorMsg(`Nilai untuk "${item.aspect}" wajib diisi angka antara 0 hingga 100.`);
+        return;
+      }
+      if (!item.description.trim()) {
+        setErrorMsg(`Deskripsi Kompetensi Penilaian untuk "${item.aspect}" wajib diisi sesuai sertifikat industri.`);
+        return;
+      }
     }
+
+    const parsedScore = computedAverageScore ?? Number(nilaiAkhirIndustri.replace(',', '.'));
 
     if (sertifikatType === 'IMAGE') {
       const hasDepan = Boolean(depanFile || placement?.sertifikatDepanUrl);
@@ -146,6 +192,17 @@ export default function StudentSertifikatPage() {
       const fd = new FormData();
       fd.append('sertifikatType', sertifikatType);
       fd.append('nilaiAkhirIndustri', String(parsedScore));
+      fd.append(
+        'nilaiIndustriDetail',
+        JSON.stringify(
+          aspekNilai.map((item) => ({
+            no: item.no,
+            aspect: item.aspect,
+            score: Number(item.score.replace(',', '.')),
+            description: item.description.trim(),
+          }))
+        )
+      );
       if (sertifikatType === 'IMAGE') {
         if (depanFile) fd.append('depanFile', depanFile);
         if (belakangFile) fd.append('belakangFile', belakangFile);
@@ -491,35 +548,88 @@ export default function StudentSertifikatPage() {
 
             {/* Nilai Akhir Industri */}
             <div className="space-y-4 pt-2 border-t border-inherit">
-              <div className="flex items-center space-x-2">
-                <Sparkles className="w-4 h-4 text-amber-500" />
-                <label className="text-sm font-extrabold">2. Nilai Akhir dari Industri</label>
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div className="flex items-center space-x-2">
+                  <Sparkles className="w-4 h-4 text-amber-500" />
+                  <label className="text-sm font-extrabold">2. Penilaian Kompetensi dari Industri</label>
+                </div>
+                <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold">
+                  <span>Rata-rata Nilai Akhir:</span>
+                  <span className="text-sm font-black">
+                    {computedAverageScore !== null ? computedAverageScore : '-'}
+                  </span>
+                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-1.5">
-                  <label className="block text-xs font-bold">Nilai Akhir Industri (Angka 0 - 100) *</label>
-                  <input
-                    type="number"
-                    step="0.01"
-                    min="0"
-                    max="100"
-                    required
-                    value={nilaiAkhirIndustri}
-                    onChange={(e) => setNilaiAkhirIndustri(e.target.value)}
-                    placeholder="Contoh: 92.5"
-                    className={`w-full px-4 py-3 rounded-xl border text-sm font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
-                      theme === 'dark'
-                        ? 'bg-slate-800 border-slate-700 text-white'
-                        : 'bg-white border-slate-300 text-slate-900'
-                    }`}
-                  />
-                  <p className="text-[11px] text-slate-400">
-                    Masukkan nilai rata-rata / nilai akhir yang tertera pada sertifikat atau lembar penilaian industri.
-                  </p>
-                </div>
+              <p className="text-xs text-slate-400">
+                Isi nilai dan deskripsi kompetensi penilaian sesuai dengan yang tertera pada sertifikat / lembar penilaian industri. Nilai akhir akan dihitung otomatis dari rata-rata keempat aspek di bawah ini.
+              </p>
 
-                <div className="space-y-1.5">
+              <div
+                className={`overflow-x-auto rounded-2xl border ${
+                  theme === 'dark' ? 'border-slate-800 bg-slate-900/60' : 'border-slate-200 bg-white'
+                }`}
+              >
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr
+                      className={`text-[11px] font-black uppercase tracking-wider border-b ${
+                        theme === 'dark'
+                          ? 'bg-slate-950/70 border-slate-800 text-slate-400'
+                          : 'bg-slate-50 border-slate-200 text-slate-600'
+                      }`}
+                    >
+                      <th className="py-3 px-3 w-12 text-center">No.</th>
+                      <th className="py-3 px-4 min-w-[210px]">Aspek Penilaian Kompetensi</th>
+                      <th className="py-3 px-3 w-32">Nilai (0-100)</th>
+                      <th className="py-3 px-4 min-w-[260px]">Deskripsi Kompetensi Penilaian</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-xs">
+                    {aspekNilai.map((item, idx) => (
+                      <tr key={item.no} className="align-top">
+                        <td className="py-3.5 px-3 text-center font-bold text-slate-400">{item.no}.</td>
+                        <td className="py-3.5 px-4 font-bold text-slate-800 dark:text-slate-100">
+                          {item.aspect}
+                        </td>
+                        <td className="py-3 px-3">
+                          <input
+                            type="number"
+                            step="0.01"
+                            min="0"
+                            max="100"
+                            required
+                            value={item.score}
+                            onChange={(e) => updateAspekField(idx, 'score', e.target.value)}
+                            placeholder="0 - 100"
+                            className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+                              theme === 'dark'
+                                ? 'bg-slate-800 border-slate-700 text-white'
+                                : 'bg-white border-slate-300 text-slate-900'
+                            }`}
+                          />
+                        </td>
+                        <td className="py-3 px-4">
+                          <textarea
+                            rows={2}
+                            required
+                            value={item.description}
+                            onChange={(e) => updateAspekField(idx, 'description', e.target.value)}
+                            placeholder="Tuliskan deskripsi kompetensi sesuai sertifikat industri..."
+                            className={`w-full px-3 py-2 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 resize-y ${
+                              theme === 'dark'
+                                ? 'bg-slate-800 border-slate-700 text-white placeholder-slate-500'
+                                : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'
+                            }`}
+                          />
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
                     <label className="block text-xs font-bold">Lembar Nilai Terpisah (Opsional)</label>
                     {nilaiFileDisplayUrl && (
@@ -557,7 +667,6 @@ export default function StudentSertifikatPage() {
                     Kosongkan jika nilai sudah tercantum di bagian belakang sertifikat.
                   </p>
                 </div>
-              </div>
             </div>
 
             <div className="pt-2 flex justify-end">
