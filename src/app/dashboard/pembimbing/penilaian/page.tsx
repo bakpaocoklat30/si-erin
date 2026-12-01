@@ -184,10 +184,10 @@ export default function PembimbingPenilaianPage() {
         </Link>
         <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
           <ClipboardList className="w-7 h-7 text-indigo-500" />
-          <span>Input Nilai Ujian &amp; Kehadiran</span>
+          <span>Input Nilai Rapor &amp; Kehadiran</span>
         </h1>
         <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-          Input nilai ujian PKL dan persentase/rekap kehadiran siswa bimbingan. Nilai akhir dari sertifikat industri tampil otomatis di samping setiap siswa.
+          Input nilai rapor PKL dan rekap ketidakhadiran (Sakit / Izin / Alpa) siswa bimbingan. Nilai akhir dari sertifikat industri tampil otomatis di samping setiap siswa.
         </p>
       </div>
 
@@ -341,9 +341,9 @@ export default function PembimbingPenilaianPage() {
                     Siswa belum memiliki data penempatan PKL aktif.
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-bold">Nilai Ujian (0-100)</label>
+                      <label className="block text-[11px] font-bold">Nilai Rapor (0-100)</label>
                       <input
                         type="number"
                         step="0.01"
@@ -359,37 +359,7 @@ export default function PembimbingPenilaianPage() {
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[11px] font-bold">Kehadiran (%)</label>
-                      <input
-                        type="number"
-                        step="0.1"
-                        min="0"
-                        max="100"
-                        value={d.kehadiranPersen}
-                        onChange={(e) => updateDraft(pl.id, 'kehadiranPersen', e.target.value)}
-                        placeholder="0 - 100%"
-                        className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
-                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
-                        }`}
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold text-slate-400">Hadir (Hari)</label>
-                      <input
-                        type="number"
-                        min="0"
-                        value={d.hadirHari}
-                        onChange={(e) => updateDraft(pl.id, 'hadirHari', e.target.value)}
-                        placeholder="0"
-                        className={`w-full px-3 py-2 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 ${
-                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
-                        }`}
-                      />
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="block text-[11px] font-bold text-slate-400">Sakit / Izin / Alpa</label>
+                      <label className="block text-[11px] font-bold text-slate-400">Sakit / Izin / Alpa (Hari)</label>
                       <div className="grid grid-cols-3 gap-1">
                         <input
                           type="number"

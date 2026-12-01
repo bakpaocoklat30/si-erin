@@ -554,7 +554,7 @@ export default function StudentSertifikatPage() {
                   <label className="text-sm font-semibold">2. Penilaian Kompetensi dari Industri</label>
                 </div>
                 <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs font-bold">
-                  <span>Rata-rata Nilai Akhir:</span>
+                  <span>Rata-rata Nilai (Sertifikat):</span>
                   <span className="text-sm font-semibold">
                     {computedAverageScore !== null ? computedAverageScore : '-'}
                   </span>
