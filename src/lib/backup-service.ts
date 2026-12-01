@@ -777,6 +777,8 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
       'nilaiAkhirIndustri', 'nilaiAkhirFileUrl', 'sertifikatUploadedAt',
       'pembimbingIndustriName', 'pembimbingIndustriPhone', 'pembimbingIndustriEmail',
       'pklType', 'jadwalHariAktif', 'waktuMasukPkl', 'waktuPulangPkl',
+      'tujuanPembelajaran', 'tpUpdatedAt', 'nilaiUjian', 'kehadiranPersen',
+      'hadirHari', 'sakitHari', 'izinHari', 'alpaHari', 'catatanPenilaian', 'nilaiUpdatedAt',
       'startDate', 'endDate', 'groupId',
       'appliedAt', 'createdAt', 'updatedAt'
     ]),

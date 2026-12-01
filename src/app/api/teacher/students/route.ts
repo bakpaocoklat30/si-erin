@@ -15,19 +15,20 @@ import { db } from '@/lib/db';
 export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
-    if (!session || !['ADMIN', 'POKJA', 'GURU', 'PEMBIMBING'].includes((session.user as any)?.role)) {
+    const rawRole = String((session?.user as any)?.role || '').toUpperCase().trim();
+    if (!session || !['ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA', 'GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'].includes(rawRole)) {
       return NextResponse.json({ error: 'Unauthorized - Akses ditolak' }, { status: 401 });
     }
 
     const teacherId = (session.user as any).id;
-    const userRole = (session.user as any).role;
+    const userRole = rawRole;
 
     const { searchParams } = new URL(request.url);
     const classNameParam = searchParams.get('className');
 
     let whereClause: any = {};
     // Jika role guru (bukan admin/pokja), filter berdasarkan teacherId
-    if (['GURU', 'PEMBIMBING'].includes(userRole)) {
+    if (['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'].includes(userRole)) {
       whereClause.teacherId = teacherId;
     }
 

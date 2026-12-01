@@ -1,0 +1,481 @@
+'use client';
+
+import { useState, useEffect, useMemo } from 'react';
+import { useSession } from 'next-auth/react';
+import Link from 'next/link';
+import {
+  Award,
+  Save,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+  Search,
+  Building2,
+  ArrowLeft,
+  Eye,
+  X,
+  ExternalLink,
+  ClipboardList,
+} from 'lucide-react';
+import { useTheme } from '@/app/theme-provider';
+
+interface ScoreDraft {
+  nilaiUjian: string;
+  kehadiranPersen: string;
+  hadirHari: string;
+  sakitHari: string;
+  izinHari: string;
+  alpaHari: string;
+  catatanPenilaian: string;
+}
+
+export default function PembimbingPenilaianPage() {
+  const { status } = useSession();
+  const { theme } = useTheme();
+
+  const [loading, setLoading] = useState(true);
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [students, setStudents] = useState<any[]>([]);
+  const [drafts, setDrafts] = useState<Record<string, ScoreDraft>>({});
+  const [searchQuery, setSearchQuery] = useState('');
+  const [classFilter, setClassFilter] = useState('ALL');
+
+  const [errorMsg, setErrorMsg] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
+  const [previewModal, setPreviewModal] = useState<{ url: string; title: string } | null>(null);
+
+  const fetchStudents = async () => {
+    setLoading(true);
+    setErrorMsg('');
+    try {
+      const res = await fetch(`/api/pembimbing/penilaian?t=${Date.now()}`);
+      const json = await res.json();
+      if (res.ok && json.success) {
+        const list = json.students || [];
+        setStudents(list);
+        const initialDrafts: Record<string, ScoreDraft> = {};
+        list.forEach((s: any) => {
+          const pl = s.placement;
+          if (pl) {
+            initialDrafts[pl.id] = {
+              nilaiUjian: pl.nilaiUjian !== null && pl.nilaiUjian !== undefined ? String(pl.nilaiUjian) : '',
+              kehadiranPersen: pl.kehadiranPersen !== null && pl.kehadiranPersen !== undefined ? String(pl.kehadiranPersen) : '',
+              hadirHari: pl.hadirHari !== null && pl.hadirHari !== undefined ? String(pl.hadirHari) : '',
+              sakitHari: pl.sakitHari !== null && pl.sakitHari !== undefined ? String(pl.sakitHari) : '',
+              izinHari: pl.izinHari !== null && pl.izinHari !== undefined ? String(pl.izinHari) : '',
+              alpaHari: pl.alpaHari !== null && pl.alpaHari !== undefined ? String(pl.alpaHari) : '',
+              catatanPenilaian: pl.catatanPenilaian || '',
+            };
+          }
+        });
+        setDrafts(initialDrafts);
+      } else {
+        setErrorMsg(json.error || 'Gagal memuat data penilaian siswa.');
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat memuat data.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (status === 'authenticated') {
+      fetchStudents();
+    }
+  }, [status]);
+
+  const classList = useMemo(() => {
+    const setCls = new Set<string>();
+    students.forEach((s) => {
+      if (s.className) setCls.add(s.className);
+    });
+    return Array.from(setCls).sort();
+  }, [students]);
+
+  const filteredStudents = useMemo(() => {
+    return students.filter((s) => {
+      if (classFilter !== 'ALL' && s.className !== classFilter) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase().trim();
+        const match =
+          s.name?.toLowerCase().includes(q) ||
+          s.nis?.toLowerCase().includes(q) ||
+          s.placement?.industry?.name?.toLowerCase().includes(q);
+        if (!match) return false;
+      }
+      return true;
+    });
+  }, [students, searchQuery, classFilter]);
+
+  const updateDraft = (placementId: string, field: keyof ScoreDraft, value: string) => {
+    setDrafts((prev) => ({
+      ...prev,
+      [placementId]: {
+        ...(prev[placementId] || {
+          nilaiUjian: '',
+          kehadiranPersen: '',
+          hadirHari: '',
+          sakitHari: '',
+          izinHari: '',
+          alpaHari: '',
+          catatanPenilaian: '',
+        }),
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleSaveStudent = async (student: any) => {
+    const pl = student.placement;
+    if (!pl) return;
+    const d = drafts[pl.id];
+    if (!d) return;
+
+    setErrorMsg('');
+    setSuccessMsg('');
+    setSavingId(pl.id);
+
+    try {
+      const res = await fetch('/api/pembimbing/penilaian', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          placementId: pl.id,
+          ...d,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setSuccessMsg(json.message || `Penilaian ${student.name} berhasil disimpan!`);
+      } else {
+        setErrorMsg(json.error || 'Gagal menyimpan penilaian.');
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat menyimpan penilaian.');
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-3">
+        <Loader2 className="w-8 h-8 animate-spin text-indigo-600" />
+        <p className="text-xs font-bold text-slate-400">Memuat data penilaian &amp; nilai sertifikat...</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto space-y-6 pb-16">
+      {/* Header */}
+      <div className="space-y-1">
+        <Link
+          href="/dashboard/pembimbing"
+          className="inline-flex items-center space-x-1.5 text-xs font-bold text-indigo-500 hover:text-indigo-400 mb-1"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>Kembali ke Siswa Bimbingan</span>
+        </Link>
+        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center space-x-2.5">
+          <ClipboardList className="w-7 h-7 text-indigo-500" />
+          <span>Input Nilai Ujian &amp; Kehadiran</span>
+        </h1>
+        <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
+          Input nilai ujian PKL dan persentase/rekap kehadiran siswa bimbingan. Nilai akhir dari sertifikat industri tampil otomatis di samping setiap siswa.
+        </p>
+      </div>
+
+      {/* Filter Bar */}
+      <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+        <div className="sm:col-span-8 relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Cari nama siswa, NIS, atau industri..."
+            className={`w-full pl-10 pr-4 py-2.5 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-300 text-slate-900'
+            }`}
+          />
+        </div>
+        <div className="sm:col-span-4">
+          <select
+            value={classFilter}
+            onChange={(e) => setClassFilter(e.target.value)}
+            className={`w-full px-3.5 py-2.5 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-300 text-slate-900'
+            }`}
+          >
+            <option value="ALL">Semua Kelas ({students.length} Siswa)</option>
+            {classList.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      {errorMsg && (
+        <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs font-bold flex items-center space-x-2">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {successMsg && (
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold flex items-center space-x-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{successMsg}</span>
+        </div>
+      )}
+
+      {/* Daftar Kartu Penilaian Per Siswa */}
+      <div className="space-y-4">
+        {filteredStudents.length === 0 ? (
+          <div
+            className={`p-10 rounded-3xl border text-center text-xs text-slate-400 ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            }`}
+          >
+            Tidak ada siswa bimbingan yang ditemukan.
+          </div>
+        ) : (
+          filteredStudents.map((s) => {
+            const pl = s.placement;
+            const d = pl ? drafts[pl.id] : null;
+            const hasCertScore = pl && pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined;
+            const certFileUrl = pl?.sertifikatPdfUrl || pl?.sertifikatDepanUrl || pl?.nilaiAkhirFileUrl || null;
+
+            return (
+              <div
+                key={s.id}
+                className={`p-5 sm:p-6 rounded-3xl border shadow-lg space-y-4 ${
+                  theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+                }`}
+              >
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-inherit pb-4">
+                  <div className="space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="text-base font-black">{s.name}</h3>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-500">
+                        {s.className}
+                      </span>
+                      <span className="text-xs text-slate-400">NIS: {s.nis}</span>
+                    </div>
+                    <div className="text-xs font-bold text-slate-500 flex items-center space-x-1.5">
+                      <Building2 className="w-3.5 h-3.5 text-indigo-500" />
+                      <span>{pl?.industry?.name || 'Belum memiliki penempatan industri'}</span>
+                    </div>
+                  </div>
+
+                  {/* Badge Nilai dari Sertifikat */}
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div
+                      className={`px-3.5 py-2 rounded-2xl border text-xs font-extrabold flex items-center space-x-2 ${
+                        hasCertScore
+                          ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                          : 'bg-slate-500/10 border-slate-500/20 text-slate-400'
+                      }`}
+                    >
+                      <Award className="w-4 h-4" />
+                      <span>
+                        Nilai Sertifikat: {hasCertScore ? pl.nilaiAkhirIndustri : 'Belum Diunggah'}
+                      </span>
+                    </div>
+
+                    {certFileUrl && (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewModal({ url: certFileUrl, title: `Sertifikat - ${s.name}` })}
+                        className="px-3 py-2 rounded-2xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500/20 text-xs font-bold inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Lihat Sertifikat</span>
+                      </button>
+                    )}
+                    {pl?.sertifikatBelakangUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewModal({ url: pl.sertifikatBelakangUrl, title: `Sertifikat Belakang - ${s.name}` })
+                        }
+                        className="px-3 py-2 rounded-2xl bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500/20 text-xs font-bold inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Belakang</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {!pl || !d ? (
+                  <div className="text-xs text-slate-400 italic">
+                    Siswa belum memiliki data penempatan PKL aktif.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-3 items-end">
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-bold">Nilai Ujian (0-100)</label>
+                      <input
+                        type="number"
+                        step="0.01"
+                        min="0"
+                        max="100"
+                        value={d.nilaiUjian}
+                        onChange={(e) => updateDraft(pl.id, 'nilaiUjian', e.target.value)}
+                        placeholder="0 - 100"
+                        className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-bold">Kehadiran (%)</label>
+                      <input
+                        type="number"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        value={d.kehadiranPersen}
+                        onChange={(e) => updateDraft(pl.id, 'kehadiranPersen', e.target.value)}
+                        placeholder="0 - 100%"
+                        className={`w-full px-3 py-2 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-bold text-slate-400">Hadir (Hari)</label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={d.hadirHari}
+                        onChange={(e) => updateDraft(pl.id, 'hadirHari', e.target.value)}
+                        placeholder="0"
+                        className={`w-full px-3 py-2 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-bold text-slate-400">Sakit / Izin / Alpa</label>
+                      <div className="grid grid-cols-3 gap-1">
+                        <input
+                          type="number"
+                          min="0"
+                          title="Sakit (Hari)"
+                          value={d.sakitHari}
+                          onChange={(e) => updateDraft(pl.id, 'sakitHari', e.target.value)}
+                          placeholder="S"
+                          className={`w-full px-2 py-2 rounded-xl border text-xs text-center outline-none focus:ring-2 focus:ring-indigo-500 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                          }`}
+                        />
+                        <input
+                          type="number"
+                          min="0"
+                          title="Izin (Hari)"
+                          value={d.izinHari}
+                          onChange={(e) => updateDraft(pl.id, 'izinHari', e.target.value)}
+                          placeholder="I"
+                          className={`w-full px-2 py-2 rounded-xl border text-xs text-center outline-none focus:ring-2 focus:ring-indigo-500 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                          }`}
+                        />
+                        <input
+                          type="number"
+                          min="0"
+                          title="Alpa (Hari)"
+                          value={d.alpaHari}
+                          onChange={(e) => updateDraft(pl.id, 'alpaHari', e.target.value)}
+                          placeholder="A"
+                          className={`w-full px-2 py-2 rounded-xl border text-xs text-center outline-none focus:ring-2 focus:ring-indigo-500 ${
+                            theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                          }`}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-2 space-y-1">
+                      <label className="block text-[11px] font-bold text-slate-400">Catatan (Opsional)</label>
+                      <input
+                        type="text"
+                        value={d.catatanPenilaian}
+                        onChange={(e) => updateDraft(pl.id, 'catatanPenilaian', e.target.value)}
+                        placeholder="Catatan ujian/kehadiran..."
+                        className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus:ring-2 focus:ring-indigo-500 ${
+                          theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      disabled={savingId === pl.id}
+                      onClick={() => handleSaveStudent(s)}
+                      className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-black shadow-md shadow-indigo-600/20 flex items-center justify-center space-x-1.5 cursor-pointer"
+                    >
+                      {savingId === pl.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                      <span>Simpan</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })
+        )}
+      </div>
+
+      {/* Modal Preview Sertifikat */}
+      {previewModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+          <div
+            className={`w-full max-w-4xl rounded-3xl overflow-hidden border shadow-2xl ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            }`}
+          >
+            <div className="flex items-center justify-between p-4 border-b border-inherit">
+              <h3 className="text-sm font-extrabold">{previewModal.title}</h3>
+              <div className="flex items-center space-x-2">
+                <a
+                  href={previewModal.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-500 text-xs font-bold inline-flex items-center space-x-1"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Buka Tab Baru</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setPreviewModal(null)}
+                  className="p-1.5 rounded-xl hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+            <div className="p-4 max-h-[75vh] overflow-auto flex items-center justify-center bg-black/10">
+              {previewModal.url.toLowerCase().endsWith('.pdf') ? (
+                <iframe src={previewModal.url} className="w-full h-[65vh] rounded-xl border-0" />
+              ) : (
+                <img
+                  src={previewModal.url}
+                  alt={previewModal.title}
+                  className="max-w-full max-h-[68vh] object-contain rounded-xl shadow"
+                />
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

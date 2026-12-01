@@ -226,6 +226,18 @@ model InternshipPlacement {
   waktuMasukPkl           String? // Contoh: "08:00"
   waktuPulangPkl          String? // Contoh: "17:00"
 
+  // FIELD TP SISWA & PENILAIAN PEMBIMBING
+  tujuanPembelajaran    String?   @db.Text
+  tpUpdatedAt           DateTime?
+  nilaiUjian            Float?
+  kehadiranPersen       Float?
+  hadirHari             Int?
+  sakitHari             Int?
+  izinHari              Int?
+  alpaHari              Int?
+  catatanPenilaian      String?   @db.Text
+  nilaiUpdatedAt        DateTime?
+
   startDate           DateTime?
   endDate             DateTime?
   groupId             String?
