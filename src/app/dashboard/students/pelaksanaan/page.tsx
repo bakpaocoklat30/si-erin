@@ -18,6 +18,10 @@ import {
   AlertCircle,
   ArrowLeft,
   Building2,
+  Home,
+  School,
+  Navigation,
+  Layers,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -35,8 +39,21 @@ export default function PelaksanaanPklPage() {
   const [pembimbingIndustriName, setPembimbingIndustriName] = useState('');
   const [pembimbingIndustriPhone, setPembimbingIndustriPhone] = useState('');
   const [pembimbingIndustriEmail, setPembimbingIndustriEmail] = useState('');
-  const [pklType, setPklType] = useState<'On Site' | 'Remote'>('On Site');
+  const [pklType, setPklType] = useState<'On Site' | 'Remote' | 'Hybrid'>('On Site');
   const [jadwalHariAktif, setJadwalHariAktif] = useState<string[]>(['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat']);
+  const [jadwalDetail, setJadwalDetail] = useState<Record<string, 'On Site' | 'WFH'>>({
+    Senin: 'On Site',
+    Selasa: 'On Site',
+    Rabu: 'On Site',
+    Kamis: 'On Site',
+    Jumat: 'On Site',
+  });
+  const [wfhLocationType, setWfhLocationType] = useState<'RUMAH' | 'SEKOLAH'>('RUMAH');
+  const [wfhLatitude, setWfhLatitude] = useState('');
+  const [wfhLongitude, setWfhLongitude] = useState('');
+  const [wfhAddress, setWfhAddress] = useState('');
+  const [gettingGps, setGettingGps] = useState(false);
+  const [gpsNotice, setGpsNotice] = useState('');
   const [waktuMasukPkl, setWaktuMasukPkl] = useState('08:00');
   const [waktuPulangPkl, setWaktuPulangPkl] = useState('17:00');
 
@@ -57,12 +74,27 @@ export default function PelaksanaanPklPage() {
           setPembimbingIndustriName(pel.pembimbingIndustriName || '');
           setPembimbingIndustriPhone(pel.pembimbingIndustriPhone || '');
           setPembimbingIndustriEmail(pel.pembimbingIndustriEmail || '');
-          setPklType(pel.pklType === 'Remote' ? 'Remote' : 'On Site');
-          setJadwalHariAktif(
+          setPklType(
+            pel.pklType === 'Hybrid' ? 'Hybrid' : pel.pklType === 'Remote' ? 'Remote' : 'On Site'
+          );
+          const days =
             Array.isArray(pel.jadwalHariAktif) && pel.jadwalHariAktif.length > 0
               ? pel.jadwalHariAktif
-              : ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat']
-          );
+              : ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+          setJadwalHariAktif(days);
+          if (pel.jadwalDetail && typeof pel.jadwalDetail === 'object') {
+            setJadwalDetail(pel.jadwalDetail);
+          } else {
+            const initDetail: Record<string, 'On Site' | 'WFH'> = {};
+            days.forEach((d: string) => {
+              initDetail[d] = pel.pklType === 'Remote' ? 'WFH' : 'On Site';
+            });
+            setJadwalDetail(initDetail);
+          }
+          setWfhLocationType(pel.wfhLocationType === 'SEKOLAH' ? 'SEKOLAH' : 'RUMAH');
+          setWfhLatitude(pel.wfhLatitude !== null && pel.wfhLatitude !== undefined ? String(pel.wfhLatitude) : '');
+          setWfhLongitude(pel.wfhLongitude !== null && pel.wfhLongitude !== undefined ? String(pel.wfhLongitude) : '');
+          setWfhAddress(pel.wfhAddress || '');
           setWaktuMasukPkl(pel.waktuMasukPkl || '08:00');
           setWaktuPulangPkl(pel.waktuPulangPkl || '17:00');
         }
@@ -83,10 +115,50 @@ export default function PelaksanaanPklPage() {
   }, [status]);
 
   const toggleDay = (day: string) => {
-    setJadwalHariAktif((prev) =>
-      prev.includes(day)
-        ? prev.filter((d) => d !== day)
-        : ALL_DAYS.filter((d) => prev.includes(d) || d === day)
+    setJadwalHariAktif((prev) => {
+      const exists = prev.includes(day);
+      if (exists) {
+        return prev.filter((d) => d !== day);
+      }
+      setJadwalDetail((dPrev) => ({
+        ...dPrev,
+        [day]: dPrev[day] || (pklType === 'Remote' ? 'WFH' : 'On Site'),
+      }));
+      return ALL_DAYS.filter((d) => prev.includes(d) || d === day);
+    });
+  };
+
+  const toggleDayMode = (day: string) => {
+    setJadwalDetail((prev) => ({
+      ...prev,
+      [day]: prev[day] === 'WFH' ? 'On Site' : 'WFH',
+    }));
+  };
+
+  const handleGetGps = () => {
+    setGpsNotice('');
+    setErrorMsg('');
+    if (typeof window === 'undefined' || !navigator.geolocation) {
+      setErrorMsg('Browser tidak mendukung fitur GPS.');
+      return;
+    }
+    setGettingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setWfhLatitude(pos.coords.latitude.toFixed(6));
+        setWfhLongitude(pos.coords.longitude.toFixed(6));
+        setGpsNotice(`Koordinat GPS berhasil diambil (akurasi ±${Math.round(pos.coords.accuracy)} m).`);
+        setGettingGps(false);
+      },
+      (err) => {
+        setGettingGps(false);
+        if (err.code === 1) {
+          setErrorMsg('Izin lokasi ditolak. Pastikan akses lokasi diizinkan di browser (atau gunakan HTTPS).');
+        } else {
+          setErrorMsg('Gagal mengambil koordinat GPS. Anda dapat mengisi Latitude & Longitude secara manual.');
+        }
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
     );
   };
 
@@ -107,6 +179,14 @@ export default function PelaksanaanPklPage() {
       setErrorMsg('Pilih minimal 1 hari kerja aktif (Senin–Minggu).');
       return;
     }
+    if (pklType === 'Remote' || pklType === 'Hybrid') {
+      const latNum = Number(wfhLatitude.replace(',', '.'));
+      const lngNum = Number(wfhLongitude.replace(',', '.'));
+      if (!wfhLatitude.trim() || !wfhLongitude.trim() || isNaN(latNum) || isNaN(lngNum)) {
+        setErrorMsg('Koordinat Latitude dan Longitude lokasi WFH (Rumah/Sekolah) wajib diisi.');
+        return;
+      }
+    }
 
     setSubmitting(true);
     try {
@@ -119,6 +199,11 @@ export default function PelaksanaanPklPage() {
           pembimbingIndustriEmail: pembimbingIndustriEmail.trim(),
           pklType,
           jadwalHariAktif,
+          jadwalDetail,
+          wfhLocationType,
+          wfhLatitude: wfhLatitude.trim() ? Number(wfhLatitude.replace(',', '.')) : null,
+          wfhLongitude: wfhLongitude.trim() ? Number(wfhLongitude.replace(',', '.')) : null,
+          wfhAddress: wfhAddress.trim(),
           waktuMasukPkl,
           waktuPulangPkl,
         }),
@@ -293,9 +378,9 @@ export default function PelaksanaanPklPage() {
             </div>
 
             {/* 2. Tipe PKL */}
-            <div className="space-y-3 pt-2 border-t border-inherit">
+            <div className="space-y-4 pt-2 border-t border-inherit">
               <label className="block text-sm font-semibold">2. Tipe Pelaksanaan PKL *</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button
                   type="button"
                   onClick={() => setPklType('On Site')}
@@ -311,7 +396,7 @@ export default function PelaksanaanPklPage() {
                   <div>
                     <div className="text-xs font-semibold">On Site</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                      Siswa hadir langsung di kantor/lokasi industri mitra.
+                      Hadir langsung di lokasi industri mitra setiap hari kerja.
                     </div>
                   </div>
                 </button>
@@ -329,13 +414,140 @@ export default function PelaksanaanPklPage() {
                 >
                   <Laptop className={`w-5 h-5 mt-0.5 shrink-0 ${pklType === 'Remote' ? 'text-indigo-500' : 'text-slate-400'}`} />
                   <div>
-                    <div className="text-xs font-semibold">Remote</div>
+                    <div className="text-xs font-semibold">Remote / WFH</div>
                     <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
-                      Siswa melaksanakan PKL secara daring / jarak jauh.
+                      Melaksanakan PKL secara daring dari rumah atau sekolah.
+                    </div>
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setPklType('Hybrid')}
+                  className={`p-4 rounded-2xl border text-left transition-colors flex items-start space-x-3 cursor-pointer ${
+                    pklType === 'Hybrid'
+                      ? 'bg-indigo-600/10 border-indigo-500 ring-2 ring-indigo-500/20'
+                      : theme === 'dark'
+                      ? 'bg-slate-800/50 border-slate-700 hover:border-slate-600'
+                      : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <Layers className={`w-5 h-5 mt-0.5 shrink-0 ${pklType === 'Hybrid' ? 'text-indigo-500' : 'text-slate-400'}`} />
+                  <div>
+                    <div className="text-xs font-semibold">Hybrid (Onsite &amp; WFH)</div>
+                    <div className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                      Kombinasi On Site dan WFH yang dapat diatur manual per hari.
                     </div>
                   </div>
                 </button>
               </div>
+
+              {(pklType === 'Remote' || pklType === 'Hybrid') && (
+                <div
+                  className={`p-4 sm:p-5 rounded-2xl border space-y-4 ${
+                    theme === 'dark' ? 'bg-slate-950/60 border-white/10' : 'bg-slate-50 border-slate-200'
+                  }`}
+                >
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-xs font-semibold flex items-center space-x-1.5">
+                        <Navigation className="w-4 h-4 text-blue-500" />
+                        <span>Koordinat Lokasi Absen WFH (Rumah / Sekolah) *</span>
+                      </h3>
+                      <p className="text-[11px] text-slate-400 mt-0.5">
+                        Digunakan sebagai titik lokasi absen saat jadwal hari kerja berstatus WFH.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      disabled={gettingGps}
+                      onClick={handleGetGps}
+                      className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold inline-flex items-center space-x-1.5 cursor-pointer transition-colors shrink-0"
+                    >
+                      {gettingGps ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Navigation className="w-3.5 h-3.5" />}
+                      <span>{gettingGps ? 'Mengambil GPS...' : 'Ambil Lokasi GPS Saat Ini'}</span>
+                    </button>
+                  </div>
+
+                  {gpsNotice && (
+                    <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-medium">
+                      {gpsNotice}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => setWfhLocationType('RUMAH')}
+                      className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-center space-x-2 cursor-pointer transition-colors ${
+                        wfhLocationType === 'RUMAH'
+                          ? 'bg-blue-600 text-white border-blue-600'
+                          : theme === 'dark'
+                          ? 'bg-slate-900 border-slate-700 text-slate-300'
+                          : 'bg-white border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <Home className="w-4 h-4" />
+                      <span>Rumah</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setWfhLocationType('SEKOLAH')}
+                      className={`p-3 rounded-xl border text-xs font-semibold flex items-center justify-center space-x-2 cursor-pointer transition-colors ${
+                        wfhLocationType === 'SEKOLAH'
+                          ? 'bg-blue-600 text-white border-blue-600'
+                          : theme === 'dark'
+                          ? 'bg-slate-900 border-slate-700 text-slate-300'
+                          : 'bg-white border-slate-200 text-slate-700'
+                      }`}
+                    >
+                      <School className="w-4 h-4" />
+                      <span>Sekolah</span>
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold">Latitude *</label>
+                      <input
+                        type="text"
+                        required
+                        value={wfhLatitude}
+                        onChange={(e) => setWfhLatitude(e.target.value)}
+                        placeholder="-6.938..."
+                        className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500 ${
+                          theme === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold">Longitude *</label>
+                      <input
+                        type="text"
+                        required
+                        value={wfhLongitude}
+                        onChange={(e) => setWfhLongitude(e.target.value)}
+                        placeholder="109.13..."
+                        className={`w-full px-3 py-2 rounded-xl border text-xs font-mono outline-none focus:ring-2 focus:ring-blue-500 ${
+                          theme === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+                    <div className="space-y-1">
+                      <label className="block text-[11px] font-semibold">Keterangan Lokasi (Opsional)</label>
+                      <input
+                        type="text"
+                        value={wfhAddress}
+                        onChange={(e) => setWfhAddress(e.target.value)}
+                        placeholder={wfhLocationType === 'SEKOLAH' ? 'Contoh: Lab RPL SMKN 1' : 'Contoh: Rumah Jl. Merpati No. 5'}
+                        className={`w-full px-3 py-2 rounded-xl border text-xs outline-none focus:ring-2 focus:ring-blue-500 ${
+                          theme === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        }`}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* 3. Jadwal Kerja & Jam Masuk/Pulang */}
@@ -364,25 +576,59 @@ export default function PelaksanaanPklPage() {
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-bold">Pilih Hari Kerja Aktif *</label>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <label className="block text-xs font-bold">Pilih Hari Kerja Aktif *</label>
+                  {pklType === 'Hybrid' && (
+                    <span className="text-[11px] text-blue-500 font-medium">
+                      Mode Hybrid: klik tombol On Site / WFH di bawah setiap hari aktif untuk mengatur manual.
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2">
                   {ALL_DAYS.map((day) => {
                     const active = jadwalHariAktif.includes(day);
+                    const dayMode =
+                      pklType === 'On Site'
+                        ? 'On Site'
+                        : pklType === 'Remote'
+                        ? 'WFH'
+                        : jadwalDetail[day] === 'WFH'
+                        ? 'WFH'
+                        : 'On Site';
                     return (
-                      <button
-                        key={day}
-                        type="button"
-                        onClick={() => toggleDay(day)}
-                        className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
-                          active
-                            ? 'bg-indigo-600 border-indigo-600 text-white shadow-md'
-                            : theme === 'dark'
-                            ? 'bg-slate-800/50 border-slate-700 text-slate-400 hover:border-slate-500'
-                            : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'
-                        }`}
-                      >
-                        {day}
-                      </button>
+                      <div key={day} className="flex flex-col gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => toggleDay(day)}
+                          className={`py-2.5 px-3 rounded-xl border text-xs font-semibold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-indigo-600 border-indigo-600 text-white shadow-sm'
+                              : theme === 'dark'
+                              ? 'bg-slate-800/50 border-slate-700 text-slate-400 hover:border-slate-500'
+                              : 'bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300'
+                          }`}
+                        >
+                          {day}
+                        </button>
+                        {active && pklType === 'Hybrid' && (
+                          <button
+                            type="button"
+                            onClick={() => toggleDayMode(day)}
+                            className={`py-1 px-2 rounded-lg text-[10px] font-semibold border cursor-pointer transition-colors ${
+                              dayMode === 'WFH'
+                                ? 'bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400'
+                                : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
+                            }`}
+                          >
+                            {dayMode}
+                          </button>
+                        )}
+                        {active && pklType !== 'Hybrid' && (
+                          <span className="text-center text-[10px] text-slate-400 font-medium">
+                            {dayMode}
+                          </span>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

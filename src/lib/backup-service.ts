@@ -780,7 +780,7 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
       'sertifikatType', 'sertifikatDepanUrl', 'sertifikatBelakangUrl', 'sertifikatPdfUrl',
       'nilaiAkhirIndustri', 'nilaiIndustriDetail', 'nilaiAkhirFileUrl', 'laporanFileUrl', 'sertifikatUploadedAt',
       'pembimbingIndustriName', 'pembimbingIndustriPhone', 'pembimbingIndustriEmail',
-      'pklType', 'jadwalHariAktif', 'waktuMasukPkl', 'waktuPulangPkl',
+      'pklType', 'jadwalHariAktif', 'jadwalDetail', 'wfhLocationType', 'wfhLatitude', 'wfhLongitude', 'wfhAddress', 'waktuMasukPkl', 'waktuPulangPkl',
       'tujuanPembelajaran', 'tpUpdatedAt', 'nilaiUjian', 'kehadiranPersen',
       'hadirHari', 'sakitHari', 'izinHari', 'alpaHari', 'catatanPenilaian', 'nilaiUpdatedAt',
       'startDate', 'endDate', 'groupId',

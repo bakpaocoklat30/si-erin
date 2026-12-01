@@ -223,8 +223,13 @@ model InternshipPlacement {
   pembimbingIndustriName  String?
   pembimbingIndustriPhone String?
   pembimbingIndustriEmail String?
-  pklType                 String? // "On Site" | "Remote"
+  pklType                 String? // "On Site" | "Remote" | "Hybrid"
   jadwalHariAktif         String? @db.Text // JSON array hari aktif: ["Senin","Selasa",...]
+  jadwalDetail            String? @db.Text // JSON objek per hari: {"Senin":"On Site","Selasa":"WFH"}
+  wfhLocationType         String? // "RUMAH" | "SEKOLAH"
+  wfhLatitude             Float?
+  wfhLongitude            Float?
+  wfhAddress              String? @db.Text
   waktuMasukPkl           String? // Contoh: "08:00"
   waktuPulangPkl          String? // Contoh: "17:00"
 

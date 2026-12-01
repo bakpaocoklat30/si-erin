@@ -7,7 +7,35 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 
 const VALID_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
-const VALID_PKL_TYPES = ['On Site', 'Remote'];
+const VALID_PKL_TYPES = ['On Site', 'Remote', 'Hybrid'];
+const VALID_WFH_LOCATION_TYPES = ['RUMAH', 'SEKOLAH'];
+
+function parseJadwalDetail(raw: any, activeDays: string[], pklType: string): Record<string, 'On Site' | 'WFH'> {
+  let parsed: Record<string, any> = {};
+  if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+    parsed = raw;
+  } else if (typeof raw === 'string' && raw.trim() !== '') {
+    try {
+      const json = JSON.parse(raw);
+      if (json && typeof json === 'object' && !Array.isArray(json)) {
+        parsed = json;
+      }
+    } catch {}
+  }
+
+  const result: Record<string, 'On Site' | 'WFH'> = {};
+  for (const day of activeDays) {
+    if (pklType === 'On Site') {
+      result[day] = 'On Site';
+    } else if (pklType === 'Remote') {
+      result[day] = 'WFH';
+    } else {
+      const val = String(parsed[day] || '').trim();
+      result[day] = val === 'WFH' ? 'WFH' : 'On Site';
+    }
+  }
+  return result;
+}
 
 function parseJadwalHari(raw: any): string[] {
   if (Array.isArray(raw)) {
@@ -67,15 +95,28 @@ export async function GET() {
 
     // Fallback awal ke data master industri jika siswa belum pernah mengisi
     const rawWorkType = String(pl?.pklType || ind?.workType || 'On Site').toLowerCase();
-    const defaultPklType = rawWorkType.includes('remote') ? 'Remote' : 'On Site';
+    const defaultPklType = rawWorkType.includes('hybrid')
+      ? 'Hybrid'
+      : rawWorkType.includes('remote')
+      ? 'Remote'
+      : 'On Site';
+
+    const resolvedPklType = VALID_PKL_TYPES.includes(pl?.pklType) ? pl.pklType : defaultPklType;
+    const parsedDays = parseJadwalHari(pl?.jadwalHariAktif);
+    const activeDays = parsedDays.length > 0 ? parsedDays : ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
 
     const pelaksanaan = pl
       ? {
           pembimbingIndustriName: pl.pembimbingIndustriName ?? ind?.contactPerson ?? '',
           pembimbingIndustriPhone: pl.pembimbingIndustriPhone ?? ind?.phone ?? '',
           pembimbingIndustriEmail: pl.pembimbingIndustriEmail ?? ind?.email ?? '',
-          pklType: pl.pklType || defaultPklType,
-          jadwalHariAktif: parseJadwalHari(pl.jadwalHariAktif),
+          pklType: resolvedPklType,
+          jadwalHariAktif: parsedDays,
+          jadwalDetail: parseJadwalDetail(pl.jadwalDetail, activeDays, resolvedPklType),
+          wfhLocationType: pl.wfhLocationType === 'SEKOLAH' ? 'SEKOLAH' : 'RUMAH',
+          wfhLatitude: pl.wfhLatitude ?? null,
+          wfhLongitude: pl.wfhLongitude ?? null,
+          wfhAddress: pl.wfhAddress ?? '',
           waktuMasukPkl: pl.waktuMasukPkl || '08:00',
           waktuPulangPkl: pl.waktuPulangPkl || '17:00',
         }
@@ -119,6 +160,17 @@ export async function PUT(req: Request) {
     const pembimbingIndustriEmail = String(body.pembimbingIndustriEmail || '').trim();
     const pklType = String(body.pklType || '').trim();
     const jadwalHariAktif = parseJadwalHari(body.jadwalHariAktif);
+    const jadwalDetail = parseJadwalDetail(body.jadwalDetail, jadwalHariAktif, pklType);
+    const wfhLocationType = VALID_WFH_LOCATION_TYPES.includes(String(body.wfhLocationType || '').toUpperCase())
+      ? String(body.wfhLocationType).toUpperCase()
+      : 'RUMAH';
+    const rawLat = body.wfhLatitude !== null && body.wfhLatitude !== undefined && String(body.wfhLatitude).trim() !== ''
+      ? Number(body.wfhLatitude)
+      : null;
+    const rawLng = body.wfhLongitude !== null && body.wfhLongitude !== undefined && String(body.wfhLongitude).trim() !== ''
+      ? Number(body.wfhLongitude)
+      : null;
+    const wfhAddress = String(body.wfhAddress || '').trim();
     const waktuMasukPkl = String(body.waktuMasukPkl || '').trim();
     const waktuPulangPkl = String(body.waktuPulangPkl || '').trim();
 
@@ -132,10 +184,24 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Format email pembimbing tidak valid.' }, { status: 400 });
     }
     if (!VALID_PKL_TYPES.includes(pklType)) {
-      return NextResponse.json({ error: 'Tipe PKL harus "On Site" atau "Remote".' }, { status: 400 });
+      return NextResponse.json({ error: 'Tipe PKL harus "On Site", "Remote", atau "Hybrid".' }, { status: 400 });
     }
     if (jadwalHariAktif.length === 0) {
       return NextResponse.json({ error: 'Pilih minimal 1 hari kerja aktif (Senin–Minggu).' }, { status: 400 });
+    }
+    if (pklType === 'Remote' || pklType === 'Hybrid') {
+      if (rawLat === null || rawLng === null || isNaN(rawLat) || isNaN(rawLng)) {
+        return NextResponse.json(
+          { error: 'Koordinat Latitude dan Longitude lokasi WFH (Rumah/Sekolah) wajib diisi untuk tipe Remote/Hybrid.' },
+          { status: 400 }
+        );
+      }
+      if (rawLat < -90 || rawLat > 90 || rawLng < -180 || rawLng > 180) {
+        return NextResponse.json(
+          { error: 'Koordinat Latitude (-90 s.d. 90) atau Longitude (-180 s.d. 180) tidak valid.' },
+          { status: 400 }
+        );
+      }
     }
     const timeRegex = /^([01]\d|2[0-3]):([0-5]\d)$/;
     if (!timeRegex.test(waktuMasukPkl) || !timeRegex.test(waktuPulangPkl)) {
@@ -150,6 +216,11 @@ export async function PUT(req: Request) {
         pembimbingIndustriEmail: pembimbingIndustriEmail || null,
         pklType,
         jadwalHariAktif: JSON.stringify(jadwalHariAktif),
+        jadwalDetail: JSON.stringify(jadwalDetail),
+        wfhLocationType: pklType === 'On Site' ? null : wfhLocationType,
+        wfhLatitude: pklType === 'On Site' ? null : rawLat,
+        wfhLongitude: pklType === 'On Site' ? null : rawLng,
+        wfhAddress: pklType === 'On Site' ? null : (wfhAddress || null),
         waktuMasukPkl,
         waktuPulangPkl,
       },
