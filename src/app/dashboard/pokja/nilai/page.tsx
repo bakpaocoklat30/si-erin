@@ -38,7 +38,7 @@ export default function PokjaNilaiSiswaPage() {
   const [statusFilter, setStatusFilter] = useState('ALL');
 
   // Preview modal sertifikat & TP
-  const [previewModal, setPreviewModal] = useState<{ url: string; title: string } | null>(null);
+  const [previewModal, setPreviewModal] = useState<{ url: string; title: string; placement?: any } | null>(null);
   const [tpModalStudent, setTpModalStudent] = useState<any>(null);
 
   const fetchNilai = async () => {
@@ -156,7 +156,13 @@ export default function PokjaNilaiSiswaPage() {
           <button
             key={b.label}
             type="button"
-            onClick={() => setPreviewModal({ url: b.url, title: `Sertifikat (${b.label}) - ${studentName}` })}
+            onClick={() =>
+              setPreviewModal({
+                url: b.url,
+                title: `Detail Sertifikat (${b.label}) - ${studentName}`,
+                placement: pl,
+              })
+            }
             className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors cursor-pointer"
           >
             <Eye className="w-3 h-3" />
@@ -539,16 +545,73 @@ export default function PokjaNilaiSiswaPage() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="p-4 flex-1 overflow-auto flex items-center justify-center bg-slate-950/30">
-              {previewModal.url.toLowerCase().endsWith('.pdf') ? (
-                <iframe src={previewModal.url} className="w-full h-[70vh] rounded-xl border border-slate-700" />
-              ) : (
-                <img
-                  src={previewModal.url}
-                  alt={previewModal.title}
-                  className="max-w-full max-h-[70vh] object-contain rounded-xl"
-                />
-              )}
+            <div className="p-4 flex-1 overflow-auto space-y-5">
+              <div className="flex items-center justify-center bg-slate-950/30 rounded-2xl p-2">
+                {previewModal.url.toLowerCase().endsWith('.pdf') ? (
+                  <iframe src={previewModal.url} className="w-full h-[55vh] rounded-xl border border-slate-700" />
+                ) : (
+                  <img
+                    src={previewModal.url}
+                    alt={previewModal.title}
+                    className="max-w-full max-h-[55vh] object-contain rounded-xl"
+                  />
+                )}
+              </div>
+
+              {previewModal.placement && (() => {
+                const pl = previewModal.placement;
+                let details: any[] = [];
+                if (pl.nilaiIndustriDetail) {
+                  try {
+                    const parsed = typeof pl.nilaiIndustriDetail === 'string'
+                      ? JSON.parse(pl.nilaiIndustriDetail)
+                      : pl.nilaiIndustriDetail;
+                    if (Array.isArray(parsed)) details = parsed;
+                  } catch {}
+                }
+                return (
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-xs font-black uppercase tracking-wider text-slate-400">
+                        Rincian Nilai & Deskripsi Kompetensi Industri
+                      </h4>
+                      {pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined && (
+                        <span className="px-3 py-1 rounded-xl text-xs font-black bg-emerald-500/10 text-emerald-500 border border-emerald-500/30">
+                          Nilai Akhir: {pl.nilaiAkhirIndustri}
+                        </span>
+                      )}
+                    </div>
+                    {details.length > 0 ? (
+                      <div className={`overflow-x-auto rounded-2xl border ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
+                        <table className="w-full text-left border-collapse text-xs">
+                          <thead>
+                            <tr className={`text-[11px] font-black uppercase tracking-wider border-b ${theme === 'dark' ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-600'}`}>
+                              <th className="py-2.5 px-3 w-10 text-center">No.</th>
+                              <th className="py-2.5 px-3">Aspek Penilaian Kompetensi</th>
+                              <th className="py-2.5 px-3 w-20 text-center">Nilai</th>
+                              <th className="py-2.5 px-3">Deskripsi Kompetensi Penilaian</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                            {details.map((item: any, idx: number) => (
+                              <tr key={idx}>
+                                <td className="py-2.5 px-3 text-center font-bold text-slate-400">{item.no ?? idx + 1}.</td>
+                                <td className="py-2.5 px-3 font-bold">{item.aspect}</td>
+                                <td className="py-2.5 px-3 text-center font-black text-indigo-500">{item.score}</td>
+                                <td className="py-2.5 px-3 text-slate-500 dark:text-slate-300">{item.description || '-'}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <p className="text-xs text-slate-400 italic">
+                        Rincian deskripsi kompetensi per aspek belum diisi oleh siswa.
+                      </p>
+                    )}
+                  </div>
+                );
+              })()}
             </div>
           </div>
         </div>

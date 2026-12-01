@@ -98,6 +98,7 @@ export async function GET(request: Request) {
               sertifikatBelakangUrl: true,
               sertifikatPdfUrl: true,
               nilaiAkhirIndustri: true,
+              nilaiIndustriDetail: true,
               nilaiUjian: true,
               kehadiranPersen: true,
               hadirHari: true,
