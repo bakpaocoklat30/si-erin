@@ -29,7 +29,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Filter,
-  FileText
+  FileText,
+  KeyRound
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 import Link from 'next/link';
@@ -50,8 +51,9 @@ export default function AdminManageUsersPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [itemsPerPage, setItemsPerPage] = useState(10);
 
-  // States untuk Checklist / Bulk Delete
+  // States untuk Checklist / Bulk Actions
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [bulkResetting, setBulkResetting] = useState(false);
 
   // States untuk Modal
   const [showDetailModal, setShowDetailModal] = useState(false);
@@ -146,6 +148,39 @@ export default function AdminManageUsersPage() {
       fetchData();
     } catch (err) {
       alert('Terjadi kesalahan jaringan saat menghapus data massal.');
+    }
+  };
+
+  const handleBulkResetPassword = async () => {
+    if (selectedIds.length === 0) return;
+    if (
+      !confirm(
+        `Reset password ${selectedIds.length} pengguna terpilih? Akun guru akan dikembalikan ke NIP masing-masing, dan siswa ke NIS/username.`
+      )
+    ) {
+      return;
+    }
+
+    setBulkResetting(true);
+    setErrorMsg('');
+    setSuccessMsg('');
+    try {
+      const res = await fetch('/api/admin/users/bulk-reset-password', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ userIds: selectedIds }),
+      });
+      const result = await res.json();
+      if (res.ok && result.success) {
+        setSuccessMsg(result.message);
+        setSelectedIds([]);
+      } else {
+        setErrorMsg(result.error || 'Gagal mereset password secara massal.');
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat mereset password massal.');
+    } finally {
+      setBulkResetting(false);
     }
   };
 
@@ -353,18 +388,30 @@ export default function AdminManageUsersPage() {
 
       {/* BULK ACTION FLOATING BAR (Jika ada yang dicentang) */}
       {selectedIds.length > 0 && (
-        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex items-center justify-between shadow-sm animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="p-4 rounded-2xl bg-indigo-600 text-white flex flex-wrap items-center justify-between gap-3 shadow-sm animate-in fade-in slide-in-from-top-2 duration-200">
           <div className="flex items-center space-x-3 text-sm font-bold">
             <CheckSquare className="w-5 h-5" />
             <span>{selectedIds.length} pengguna dipilih pada halaman ini</span>
           </div>
-          <button
-            onClick={handleBulkDelete}
-            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md transition-colors flex items-center space-x-2 cursor-pointer"
-          >
-            <Trash2 className="w-4 h-4" />
-            <span>Hapus Terpilih ({selectedIds.length})</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={bulkResetting}
+              onClick={handleBulkResetPassword}
+              className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center space-x-2 cursor-pointer"
+            >
+              <KeyRound className="w-4 h-4" />
+              <span>{bulkResetting ? 'Mereset...' : `Reset Password (${selectedIds.length})`}</span>
+            </button>
+            <button
+              type="button"
+              onClick={handleBulkDelete}
+              className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-sm transition-colors flex items-center space-x-2 cursor-pointer"
+            >
+              <Trash2 className="w-4 h-4" />
+              <span>Hapus Terpilih ({selectedIds.length})</span>
+            </button>
+          </div>
         </div>
       )}
 
