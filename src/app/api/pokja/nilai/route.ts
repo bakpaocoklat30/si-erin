@@ -8,6 +8,42 @@ import { db } from '@/lib/db';
 import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 import { buildXlsxBuffer } from '@/lib/xlsx-builder';
 
+const DEFAULT_TPS = [
+  { id: 'tp-1', kode: 'TP 1', tujuan: 'Menerapkan soft skills yang dibutuhkan dalam dunia kerja', capaian: '' },
+  { id: 'tp-2', kode: 'TP 2', tujuan: 'Menerapkan norma, POS, dan K3LH yang ada pada dunia kerja', capaian: '' },
+  { id: 'tp-3', kode: 'TP 3', tujuan: 'Memahami alur bisnis dunia kerja tempat PKL dan wawasan wirausaha', capaian: '' },
+  { id: 'tp-4', kode: 'TP 4', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+  { id: 'tp-5', kode: 'TP 5', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+  { id: 'tp-6', kode: 'TP 6', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+];
+
+function normalizeTpList(raw: any): Array<{ id: string; kode: string; tujuan: string; capaian?: string }> {
+  let parsedArr: any[] = [];
+  if (Array.isArray(raw)) {
+    parsedArr = raw;
+  } else if (typeof raw === 'string' && raw.trim() !== '') {
+    try {
+      const json = JSON.parse(raw);
+      if (Array.isArray(json)) parsedArr = json;
+    } catch {
+      parsedArr = [{ id: 'tp-4', tujuan: raw.trim(), capaian: '' }];
+    }
+  }
+
+  return DEFAULT_TPS.map((def, idx) => {
+    const found = parsedArr[idx];
+    return {
+      id: def.id,
+      kode: def.kode,
+      tujuan:
+        found && typeof found.tujuan === 'string' && found.tujuan.trim() !== ''
+          ? found.tujuan
+          : def.tujuan,
+      capaian: found?.capaian ? String(found.capaian).trim() : '',
+    };
+  });
+}
+
 export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
@@ -69,6 +105,7 @@ export async function GET(request: Request) {
               izinHari: true,
               alpaHari: true,
               catatanPenilaian: true,
+              tujuanPembelajaran: true,
               tpUpdatedAt: true,
               industry: {
                 select: {
@@ -96,6 +133,8 @@ export async function GET(request: Request) {
         pl && (pl.sertifikatPdfUrl || (pl.sertifikatDepanUrl && pl.sertifikatBelakangUrl))
       );
       const isGraded = Boolean(pl && pl.nilaiUjian !== null && pl.nilaiUjian !== undefined);
+      const hasCustomTp = Boolean(pl && pl.tpUpdatedAt);
+      const tpList = pl ? normalizeTpList(pl.tujuanPembelajaran) : [];
 
       return {
         ...s,
@@ -103,6 +142,8 @@ export async function GET(request: Request) {
         periodName: resolvedP?.name || null,
         hasUploadedCert,
         isGraded,
+        hasCustomTp,
+        placement: pl ? { ...pl, tpList } : null,
       };
     });
 
@@ -114,6 +155,8 @@ export async function GET(request: Request) {
         if (filterStatus === 'BELUM_DINILAI' && s.isGraded) return false;
         if (filterStatus === 'SUDAH_SERTIFIKAT' && !s.hasUploadedCert) return false;
         if (filterStatus === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
+        if (filterStatus === 'SUDAH_TP' && !s.hasCustomTp) return false;
+        if (filterStatus === 'BELUM_TP' && s.hasCustomTp) return false;
         if (searchQuery) {
           const match =
             s.name?.toLowerCase().includes(searchQuery) ||
@@ -143,10 +186,22 @@ export async function GET(request: Request) {
         'Izin (Hari)',
         'Alpa (Hari)',
         'Catatan Penilaian',
+        'Status TP',
+        'TP 1',
+        'TP 2',
+        'TP 3',
+        'TP 4',
+        'TP 5',
+        'TP 6',
       ];
 
       const rows = filteredForExport.map((s: any, idx: number) => {
         const pl = s.placement;
+        const tpCells = [0, 1, 2, 3, 4, 5].map((i) => {
+          const tp = pl?.tpList?.[i];
+          if (!tp) return '-';
+          return tp.capaian ? `${tp.tujuan} [${tp.capaian}]` : tp.tujuan;
+        });
         return [
           idx + 1,
           s.nis || '-',
@@ -165,6 +220,8 @@ export async function GET(request: Request) {
           pl?.izinHari ?? '-',
           pl?.alpaHari ?? '-',
           pl?.catatanPenilaian || '-',
+          s.hasCustomTp ? 'Sudah Diisi' : 'Belum Diisi',
+          ...tpCells,
         ];
       });
 

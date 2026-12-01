@@ -16,6 +16,7 @@ import {
   X,
   Building2,
   UserCheck,
+  BookOpen,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -36,8 +37,9 @@ export default function PokjaNilaiSiswaPage() {
   const [classFilter, setClassFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
 
-  // Preview modal sertifikat
+  // Preview modal sertifikat & TP
   const [previewModal, setPreviewModal] = useState<{ url: string; title: string } | null>(null);
+  const [tpModalStudent, setTpModalStudent] = useState<any>(null);
 
   const fetchNilai = async () => {
     setLoading(true);
@@ -81,6 +83,8 @@ export default function PokjaNilaiSiswaPage() {
       if (statusFilter === 'BELUM_DINILAI' && s.isGraded) return false;
       if (statusFilter === 'SUDAH_SERTIFIKAT' && !s.hasUploadedCert) return false;
       if (statusFilter === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
+      if (statusFilter === 'SUDAH_TP' && !s.hasCustomTp) return false;
+      if (statusFilter === 'BELUM_TP' && s.hasCustomTp) return false;
 
       if (q) {
         const match =
@@ -353,6 +357,8 @@ export default function PokjaNilaiSiswaPage() {
             <option value="BELUM_DINILAI">Belum Dinilai Ujian</option>
             <option value="SUDAH_SERTIFIKAT">Sudah Upload Sertifikat</option>
             <option value="BELUM_SERTIFIKAT">Belum Upload Sertifikat</option>
+            <option value="SUDAH_TP">TP Sudah Diisi</option>
+            <option value="BELUM_TP">TP Belum Diisi</option>
           </select>
         </div>
       </div>
@@ -377,12 +383,13 @@ export default function PokjaNilaiSiswaPage() {
                 <th className="py-3.5 px-4">Sertifikat & Nilai Industri</th>
                 <th className="py-3.5 px-4">Nilai Ujian</th>
                 <th className="py-3.5 px-4">Kehadiran</th>
+                <th className="py-3.5 px-4">TP Siswa</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80 text-xs">
               {filteredStudents.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-12 text-center text-slate-400 font-semibold">
+                  <td colSpan={7} className="py-12 text-center text-slate-400 font-semibold">
                     Tidak ada data nilai siswa yang cocok dengan filter saat ini.
                   </td>
                 </tr>
@@ -477,6 +484,34 @@ export default function PokjaNilaiSiswaPage() {
                           <span className="text-[11px] text-slate-400 italic">-</span>
                         )}
                       </td>
+
+                      <td className="py-3.5 px-4">
+                        {pl ? (
+                          <div className="space-y-1.5">
+                            {s.hasCustomTp ? (
+                              <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                Diisi ✓
+                              </span>
+                            ) : (
+                              <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-500/10 text-slate-500 border border-slate-500/20">
+                                Default
+                              </span>
+                            )}
+                            <div>
+                              <button
+                                type="button"
+                                onClick={() => setTpModalStudent(s)}
+                                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 transition-colors cursor-pointer"
+                              >
+                                <BookOpen className="w-3 h-3" />
+                                <span>Lihat TP</span>
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-slate-400 italic">-</span>
+                        )}
+                      </td>
                     </tr>
                   );
                 })
@@ -514,6 +549,55 @@ export default function PokjaNilaiSiswaPage() {
                   className="max-w-full max-h-[70vh] object-contain rounded-xl"
                 />
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Detail TP Siswa */}
+      {tpModalStudent && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div
+            className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[85vh] ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-bold">Tujuan Pembelajaran (TP 1 - TP 6)</h3>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  {tpModalStudent.name} ({tpModalStudent.className}) • {tpModalStudent.placement?.industry?.name || '-'}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTpModalStudent(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-3 overflow-y-auto">
+              {(tpModalStudent.placement?.tpList || []).map((tp: any) => (
+                <div
+                  key={tp.id}
+                  className={`p-3.5 rounded-2xl border space-y-1 ${
+                    theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2 py-0.5 rounded-md text-[10px] font-black bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                      {tp.kode}
+                    </span>
+                    {tp.capaian && (
+                      <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400">
+                        Capaian: {tp.capaian}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs leading-relaxed">{tp.tujuan}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
