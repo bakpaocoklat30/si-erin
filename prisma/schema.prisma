@@ -215,6 +215,7 @@ model InternshipPlacement {
   nilaiAkhirIndustri    Float? // Nilai angka akhir dari industri (0 - 100)
   nilaiIndustriDetail   String?   @db.Text // JSON rincian 4 aspek nilai & deskripsi kompetensi industri
   nilaiAkhirFileUrl     String?   @db.Text // Opsional: berkas lembar nilai akhir terpisah
+  laporanFileUrl        String?   @db.Text // File laporan atau presentasi ujian PKL
   sertifikatUploadedAt  DateTime?
   activityPhotos        StudentActivityPhoto[]
 

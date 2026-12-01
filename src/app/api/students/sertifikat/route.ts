@@ -36,6 +36,10 @@ function getSafeExtension(file: File, allowedExts: string[], fallbackExt: string
   if (mime === 'image/png') return 'png';
   if (mime === 'image/webp') return 'webp';
   if (mime === 'image/jpeg' || mime === 'image/jpg') return 'jpg';
+  if (mime === 'application/vnd.openxmlformats-officedocument.presentationml.presentation') return 'pptx';
+  if (mime === 'application/vnd.ms-powerpoint') return 'ppt';
+  if (mime === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') return 'docx';
+  if (mime === 'application/msword') return 'doc';
 
   const origExt = (file.name?.split('.').pop() || '').toLowerCase();
   if (allowedExts.includes(origExt)) return origExt;
@@ -48,9 +52,10 @@ async function saveUploadedFile(file: File, prefix: string, safeNis: string, all
     throw new Error(`Format file tidak didukung (${file.name}). Gunakan: ${allowedExts.join(', ').toUpperCase()}`);
   }
 
-  const maxBytes = ext === 'pdf' ? 10 * 1024 * 1024 : 5 * 1024 * 1024;
+  const isDocOrPresentation = ['pdf', 'ppt', 'pptx', 'doc', 'docx'].includes(ext);
+  const maxBytes = isDocOrPresentation ? 20 * 1024 * 1024 : 5 * 1024 * 1024;
   if (file.size > maxBytes) {
-    throw new Error(`Ukuran file "${file.name}" melebihi batas maksimum (${ext === 'pdf' ? '10MB' : '5MB'}).`);
+    throw new Error(`Ukuran file "${file.name}" melebihi batas maksimum (${isDocOrPresentation ? '20MB' : '5MB'}).`);
   }
 
   const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'sertifikat');
@@ -206,6 +211,7 @@ export async function POST(req: Request) {
     let sertifikatBelakangUrl: string | null = existing.sertifikatBelakangUrl || null;
     let sertifikatPdfUrl: string | null = existing.sertifikatPdfUrl || null;
     let nilaiAkhirFileUrl: string | null = existing.nilaiAkhirFileUrl || null;
+    let laporanFileUrl: string | null = existing.laporanFileUrl || null;
 
     if (sertifikatType === 'IMAGE') {
       const depanFile = formData.get('depanFile') as File | null;
@@ -250,6 +256,17 @@ export async function POST(req: Request) {
       nilaiAkhirFileUrl = await saveUploadedFile(nilaiFile, 'nilai_akhir', safeNis, ['pdf', 'jpg', 'jpeg', 'png', 'webp'], 'pdf');
     }
 
+    const laporanFile = formData.get('laporanFile') as File | null;
+    if (laporanFile && laporanFile.size > 0) {
+      laporanFileUrl = await saveUploadedFile(
+        laporanFile,
+        'laporan_presentasi',
+        safeNis,
+        ['pdf', 'ppt', 'pptx', 'doc', 'docx'],
+        'pdf'
+      );
+    }
+
     const updatedPlacement = await (db.internshipPlacement as any).update({
       where: { id: student.placement.id },
       data: {
@@ -260,6 +277,7 @@ export async function POST(req: Request) {
         nilaiAkhirIndustri,
         ...(parsedDetails.length > 0 ? { nilaiIndustriDetail: JSON.stringify(parsedDetails) } : {}),
         nilaiAkhirFileUrl,
+        laporanFileUrl,
         sertifikatUploadedAt: new Date(),
       },
       include: {

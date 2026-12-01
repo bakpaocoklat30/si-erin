@@ -213,7 +213,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           { name: 'Upload Foto Kegiatan', href: '/dashboard/students/foto-kegiatan', icon: Camera }
         ] : []),
         ...(hasSuratPenarikan ? [
-          { name: 'Upload Sertifikat & Nilai', href: '/dashboard/students/sertifikat', icon: Award }
+          { name: 'Upload Portofolio', href: '/dashboard/students/sertifikat', icon: Award }
         ] : []),
       ]
     },

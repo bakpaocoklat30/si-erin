@@ -333,6 +333,17 @@ export default function PembimbingPenilaianPage() {
                         <span>Belakang</span>
                       </button>
                     )}
+                    {pl?.laporanFileUrl && (
+                      <a
+                        href={pl.laporanFileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-3 py-2 rounded-2xl bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 text-xs font-bold inline-flex items-center space-x-1"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>Laporan/PPT</span>
+                      </a>
+                    )}
                   </div>
                 </div>
 

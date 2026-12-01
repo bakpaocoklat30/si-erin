@@ -52,6 +52,7 @@ export default function StudentSertifikatPage() {
   const [belakangFile, setBelakangFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [nilaiFile, setNilaiFile] = useState<File | null>(null);
+  const [laporanFile, setLaporanFile] = useState<File | null>(null);
 
   // Local preview URLs for newly selected files
   const [depanLocalPreview, setDepanLocalPreview] = useState<string | null>(null);
@@ -210,6 +211,7 @@ export default function StudentSertifikatPage() {
         if (pdfFile) fd.append('pdfFile', pdfFile);
       }
       if (nilaiFile) fd.append('nilaiFile', nilaiFile);
+      if (laporanFile) fd.append('laporanFile', laporanFile);
 
       const res = await fetch('/api/students/sertifikat', {
         method: 'POST',
@@ -223,9 +225,10 @@ export default function StudentSertifikatPage() {
         setBelakangFile(null);
         setPdfFile(null);
         setNilaiFile(null);
+        setLaporanFile(null);
         setDepanLocalPreview(null);
         setBelakangLocalPreview(null);
-        setSuccessMsg('Sertifikat PKL dan nilai akhir industri berhasil disimpan!');
+        setSuccessMsg('Portofolio PKL (sertifikat, nilai, dan laporan/presentasi) berhasil disimpan!');
         setRedirectCountdown(5);
         setShowCelebration(true);
       } else {
@@ -258,6 +261,7 @@ export default function StudentSertifikatPage() {
   const belakangDisplayUrl = belakangLocalPreview || placement?.sertifikatBelakangUrl || null;
   const pdfDisplayUrl = placement?.sertifikatPdfUrl || null;
   const nilaiFileDisplayUrl = placement?.nilaiAkhirFileUrl || null;
+  const laporanFileDisplayUrl = placement?.laporanFileUrl || null;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-12">
@@ -273,10 +277,10 @@ export default function StudentSertifikatPage() {
           </Link>
           <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center space-x-2.5">
             <Award className="w-7 h-7 text-amber-500" />
-            <span>Upload Sertifikat &amp; Nilai Akhir PKL</span>
+            <span>Upload Portofolio PKL</span>
           </h1>
           <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>
-            Unggah sertifikat PKL (foto depan &amp; belakang atau PDF) beserta nilai akhir yang diberikan oleh industri mitra.
+            Unggah sertifikat PKL (foto depan &amp; belakang atau PDF), nilai kompetensi industri, serta file laporan/presentasi yang digunakan saat ujian.
           </p>
         </div>
 
@@ -289,7 +293,7 @@ export default function StudentSertifikatPage() {
             }`}
           >
             {isUploaded ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
-            <span>{isUploaded ? 'Sertifikat & Nilai Tersimpan' : 'Belum Diunggah'}</span>
+            <span>{isUploaded ? 'Portofolio Tersimpan' : 'Belum Diunggah'}</span>
           </div>
         )}
       </div>
@@ -669,6 +673,75 @@ export default function StudentSertifikatPage() {
                 </div>
             </div>
 
+            {/* 3. File Laporan / Presentasi Ujian */}
+            <div className="space-y-3 pt-2 border-t border-inherit">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <FileText className="w-4 h-4 text-blue-500" />
+                  <label className="text-sm font-semibold">3. File Laporan / Presentasi Ujian PKL</label>
+                </div>
+                {laporanFileDisplayUrl && (
+                  <div className="flex items-center space-x-2">
+                    {laporanFileDisplayUrl.toLowerCase().endsWith('.pdf') ? (
+                      <button
+                        type="button"
+                        onClick={() => setPreviewModal({ url: laporanFileDisplayUrl, title: 'Laporan / Presentasi Ujian PKL' })}
+                        className="text-xs font-bold text-indigo-500 hover:text-indigo-400 inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Lihat</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={laporanFileDisplayUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-bold text-indigo-500 hover:text-indigo-400 inline-flex items-center space-x-1"
+                      >
+                        <Eye className="w-3.5 h-3.5" />
+                        <span>Unduh File</span>
+                      </a>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              <label
+                className={`flex flex-col items-center justify-center p-5 rounded-2xl border-2 border-dashed cursor-pointer hover:border-blue-500 transition-colors ${
+                  theme === 'dark' ? 'border-slate-700 bg-slate-800/40' : 'border-slate-300 bg-slate-50'
+                }`}
+              >
+                <Upload className="w-6 h-6 text-blue-500 mb-1.5" />
+                <span className="text-xs font-bold text-center">
+                  {laporanFile
+                    ? laporanFile.name
+                    : laporanFileDisplayUrl
+                    ? 'Ganti File Laporan / Presentasi'
+                    : 'Klik untuk Unggah File Laporan atau Slide Presentasi'}
+                </span>
+                <span className="text-[10px] text-slate-400 mt-0.5">
+                  Format PDF, PPT, PPTX, DOC, atau DOCX (Maksimal 20 MB)
+                </span>
+                <input
+                  type="file"
+                  accept=".pdf,.ppt,.pptx,.doc,.docx,application/pdf,application/vnd.ms-powerpoint,application/vnd.openxmlformats-officedocument.presentationml.presentation,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  className="hidden"
+                  onChange={(e) => handleFilePick(e, setLaporanFile)}
+                />
+              </label>
+
+              {(laporanFile || laporanFileDisplayUrl) && (
+                <div className="text-[11px] font-bold text-emerald-500 flex items-center space-x-1">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>
+                    {laporanFile
+                      ? 'File laporan/presentasi siap diunggah'
+                      : 'File laporan/presentasi sudah tersimpan di server'}
+                  </span>
+                </div>
+              )}
+            </div>
+
             <div className="pt-2 flex justify-end">
               <button
                 type="submit"
@@ -676,7 +749,7 @@ export default function StudentSertifikatPage() {
                 className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center space-x-2 cursor-pointer transition-colors"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                <span>{submitting ? 'Menyimpan...' : 'Simpan Sertifikat & Nilai Akhir'}</span>
+                <span>{submitting ? 'Menyimpan...' : 'Simpan Portofolio PKL'}</span>
               </button>
             </div>
           </form>
