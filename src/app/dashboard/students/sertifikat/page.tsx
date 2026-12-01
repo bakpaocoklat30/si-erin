@@ -30,6 +30,7 @@ export default function StudentSertifikatPage() {
 
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  const [savingLaporan, setSavingLaporan] = useState(false);
   const [showCelebration, setShowCelebration] = useState(false);
   const [redirectCountdown, setRedirectCountdown] = useState(5);
   const [hasSuratPenarikan, setHasSuratPenarikan] = useState(false);
@@ -238,6 +239,35 @@ export default function StudentSertifikatPage() {
       setErrorMsg('Terjadi kesalahan jaringan saat mengunggah berkas.');
     } finally {
       setSubmitting(false);
+    }
+  };
+
+  const handleSaveLaporanOnly = async () => {
+    if (!laporanFile) return;
+    setErrorMsg('');
+    setSuccessMsg('');
+    setSavingLaporan(true);
+    try {
+      const fd = new FormData();
+      fd.append('uploadOnlyLaporan', 'true');
+      fd.append('laporanFile', laporanFile);
+
+      const res = await fetch('/api/students/sertifikat', {
+        method: 'POST',
+        body: fd,
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setPlacement(json.data);
+        setLaporanFile(null);
+        setSuccessMsg(json.message || 'File laporan / presentasi ujian berhasil disimpan!');
+      } else {
+        setErrorMsg(json.error || 'Gagal menyimpan file laporan / presentasi.');
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat mengunggah file laporan.');
+    } finally {
+      setSavingLaporan(false);
     }
   };
 
@@ -731,15 +761,31 @@ export default function StudentSertifikatPage() {
               </label>
 
               {(laporanFile || laporanFileDisplayUrl) && (
-                <div className="text-[11px] font-bold text-emerald-500 flex items-center space-x-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  <span>
-                    {laporanFile
-                      ? 'File laporan/presentasi siap diunggah'
-                      : 'File laporan/presentasi sudah tersimpan di server'}
-                  </span>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="text-[11px] font-bold text-emerald-500 flex items-center space-x-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>
+                      {laporanFile
+                        ? 'File laporan/presentasi siap diunggah'
+                        : 'File laporan/presentasi sudah tersimpan di server'}
+                    </span>
+                  </div>
+                  {laporanFile && (
+                    <button
+                      type="button"
+                      disabled={savingLaporan}
+                      onClick={handleSaveLaporanOnly}
+                      className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center space-x-1.5 cursor-pointer transition-colors"
+                    >
+                      {savingLaporan ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
+                      <span>{savingLaporan ? 'Mengunggah...' : 'Simpan File Laporan Saja'}</span>
+                    </button>
+                  )}
                 </div>
               )}
+              <p className="text-[11px] text-slate-400">
+                File laporan/presentasi bersifat terpisah — Anda dapat menyimpan sertifikat &amp; nilai terlebih dahulu, lalu mengunggah laporan/presentasi di lain waktu.
+              </p>
             </div>
 
             <div className="pt-2 flex justify-end">
@@ -749,7 +795,13 @@ export default function StudentSertifikatPage() {
                 className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-semibold shadow-sm flex items-center space-x-2 cursor-pointer transition-colors"
               >
                 {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                <span>{submitting ? 'Menyimpan...' : 'Simpan Portofolio PKL'}</span>
+                <span>
+                  {submitting
+                    ? 'Menyimpan...'
+                    : laporanFile
+                    ? 'Simpan Sertifikat, Nilai & Laporan'
+                    : 'Simpan Sertifikat & Nilai'}
+                </span>
               </button>
             </div>
           </form>

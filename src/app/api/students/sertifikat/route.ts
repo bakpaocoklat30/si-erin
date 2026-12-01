@@ -144,6 +144,33 @@ export async function POST(req: Request) {
     }
 
     const formData = await req.formData();
+    const safeNis = String(student.nis || student.id).replace(/[^a-zA-Z0-9_-]/g, '_');
+
+    // Mode khusus: simpan file laporan/presentasi secara terpisah
+    if (String(formData.get('uploadOnlyLaporan') || '') === 'true') {
+      const laporanFile = formData.get('laporanFile') as File | null;
+      if (!laporanFile || laporanFile.size === 0) {
+        return NextResponse.json({ error: 'Pilih file laporan atau presentasi terlebih dahulu.' }, { status: 400 });
+      }
+      const laporanFileUrl = await saveUploadedFile(
+        laporanFile,
+        'laporan_presentasi',
+        safeNis,
+        ['pdf', 'ppt', 'pptx', 'doc', 'docx'],
+        'pdf'
+      );
+      const updatedPlacement = await (db.internshipPlacement as any).update({
+        where: { id: student.placement.id },
+        data: { laporanFileUrl },
+        include: { industry: true },
+      });
+      return NextResponse.json({
+        success: true,
+        message: 'File laporan / presentasi ujian berhasil disimpan!',
+        data: updatedPlacement,
+      });
+    }
+
     const rawType = String(formData.get('sertifikatType') || 'IMAGE').toUpperCase().trim();
     const sertifikatType = rawType === 'PDF' ? 'PDF' : 'IMAGE';
 
@@ -204,7 +231,6 @@ export async function POST(req: Request) {
       }
     }
 
-    const safeNis = String(student.nis || student.id).replace(/[^a-zA-Z0-9_-]/g, '_');
     const existing = student.placement as any;
 
     let sertifikatDepanUrl: string | null = existing.sertifikatDepanUrl || null;
