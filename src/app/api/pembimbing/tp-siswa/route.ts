@@ -9,25 +9,39 @@ import { db } from '@/lib/db';
 const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'];
 const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA'];
 
-function parseTpList(raw: any): Array<{ id: string; tujuan: string; capaian?: string }> {
+const DEFAULT_TPS = [
+  { id: 'tp-1', kode: 'TP 1', tujuan: 'Menerapkan soft skills yang dibutuhkan dalam dunia kerja', capaian: '' },
+  { id: 'tp-2', kode: 'TP 2', tujuan: 'Menerapkan norma, POS, dan K3LH yang ada pada dunia kerja', capaian: '' },
+  { id: 'tp-3', kode: 'TP 3', tujuan: 'Memahami alur bisnis dunia kerja tempat PKL dan wawasan wirausaha', capaian: '' },
+  { id: 'tp-4', kode: 'TP 4', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+  { id: 'tp-5', kode: 'TP 5', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+  { id: 'tp-6', kode: 'TP 6', tujuan: 'Menerapkan kompetensi teknis pada ', capaian: '' },
+];
+
+function normalizeTpList(raw: any): Array<{ id: string; kode: string; tujuan: string; capaian?: string }> {
+  let parsedArr: any[] = [];
   if (Array.isArray(raw)) {
-    return raw
-      .map((item, idx) => ({
-        id: String(item?.id || `tp-${idx + 1}`),
-        tujuan: String(item?.tujuan || item?.deskripsi || '').trim(),
-        capaian: item?.capaian ? String(item.capaian).trim() : '',
-      }))
-      .filter((item) => item.tujuan !== '');
-  }
-  if (typeof raw === 'string' && raw.trim() !== '') {
+    parsedArr = raw;
+  } else if (typeof raw === 'string' && raw.trim() !== '') {
     try {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parseTpList(parsed);
+      const json = JSON.parse(raw);
+      if (Array.isArray(json)) parsedArr = json;
     } catch {
-      return [{ id: 'tp-1', tujuan: raw.trim(), capaian: '' }];
+      parsedArr = [{ id: 'tp-4', tujuan: raw.trim(), capaian: '' }];
     }
   }
-  return [];
+
+  return DEFAULT_TPS.map((def, idx) => {
+    const found = parsedArr[idx];
+    return {
+      id: def.id,
+      kode: def.kode,
+      tujuan: found && typeof found.tujuan === 'string' && found.tujuan.trim() !== ''
+        ? found.tujuan
+        : def.tujuan,
+      capaian: found?.capaian ? String(found.capaian).trim() : '',
+    };
+  });
 }
 
 export async function GET() {
@@ -56,12 +70,17 @@ export async function GET() {
             industryId: true,
             tujuanPembelajaran: true,
             tpUpdatedAt: true,
+            sertifikatDepanUrl: true,
+            sertifikatBelakangUrl: true,
+            sertifikatPdfUrl: true,
+            nilaiAkhirFileUrl: true,
             industry: {
               select: {
                 id: true,
                 name: true,
                 sector: true,
                 address: true,
+                jobDescription: true,
               },
             },
           },
@@ -75,7 +94,8 @@ export async function GET() {
       placement: s.placement
         ? {
             ...s.placement,
-            tpList: parseTpList(s.placement.tujuanPembelajaran),
+            hasCustomTp: Boolean(s.placement.tpUpdatedAt),
+            tpList: normalizeTpList(s.placement.tujuanPembelajaran),
           }
         : null,
     }));
@@ -104,10 +124,7 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'ID penempatan siswa wajib disertakan.' }, { status: 400 });
     }
 
-    const cleanTpList = parseTpList(tpList);
-    if (cleanTpList.length === 0) {
-      return NextResponse.json({ error: 'Isi minimal 1 Tujuan Pembelajaran (TP).' }, { status: 400 });
-    }
+    const cleanTpList = normalizeTpList(tpList);
 
     const targetPlacement = await db.internshipPlacement.findUnique({
       where: { id: placementId },
@@ -146,7 +163,7 @@ export async function PUT(req: Request) {
 
       return NextResponse.json({
         success: true,
-        message: `TP Siswa berhasil disimpan untuk ${targetIds.length} siswa bimbingan di industri yang sama!`,
+        message: `TP 1–6 berhasil disimpan untuk ${targetIds.length} siswa bimbingan di industri yang sama!`,
         updatedCount: targetIds.length,
         tpList: cleanTpList,
       });
@@ -162,7 +179,7 @@ export async function PUT(req: Request) {
 
     return NextResponse.json({
       success: true,
-      message: 'Tujuan Pembelajaran (TP) siswa berhasil disimpan!',
+      message: 'Tujuan Pembelajaran (TP 1–6) siswa berhasil disimpan!',
       updatedCount: 1,
       tpList: cleanTpList,
     });
