@@ -12,7 +12,7 @@ FROM node:20-alpine AS deps
 WORKDIR /app
 
 # 🛡️ FIX KRITIS: Instal libc6-compat, openssl, dan ca-certificates untuk Prisma ORM
-RUN apk add --no-cache libc6-compat openssl ca-certificates
+RUN sed -i 's|https://|http://|g' /etc/apk/repositories && apk add --no-cache libc6-compat openssl ca-certificates
 
 # Salin berkas manifest dependensi
 COPY package.json package-lock.json* ./
@@ -25,7 +25,7 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 
 # 🛡️ FIX KRITIS: Pastikan openssl juga terinstal di stage builder untuk Prisma Client Generation
-RUN apk add --no-cache openssl ca-certificates
+RUN sed -i 's|https://|http://|g' /etc/apk/repositories && apk add --no-cache openssl ca-certificates
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
@@ -47,7 +47,7 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 
 # 🛡️ FIX KRITIS: Instal openssl & postgresql-client di runtime runner agar Prisma Client dan modul Restore Database dapat berjalan tanpa crash
-RUN apk add --no-cache openssl ca-certificates postgresql-client
+RUN sed -i 's|https://|http://|g' /etc/apk/repositories && apk add --no-cache openssl ca-certificates postgresql-client
 
 ENV NODE_ENV production
 ENV NEXT_TELEMETRY_DISABLED 1
