@@ -5,6 +5,8 @@ build
 dist
 .git
 .gitignore
+public/uploads
+public/uploads/**
 .env
 .env.local
 .env.development.local
