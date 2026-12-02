@@ -282,19 +282,507 @@ export function buildSuratTugasXml(
   return xml;
 }
 
+function loadJatengLogoBuffer(): Buffer | null {
+  try {
+    const sppdPath = path.join(process.cwd(), 'template', 'SPPD TTE.docx');
+    if (fs.existsSync(sppdPath)) {
+      const zip = new AdmZip(sppdPath);
+      const entry = zip.getEntry('word/media/image1.jpeg') || zip.getEntry('word/media/image2.jpeg');
+      if (entry) return entry.getData();
+    }
+  } catch (err) {
+    console.warn('Gagal memuat logo Jateng dari template SPPD:', err);
+  }
+  return null;
+}
+
+const NO_BORDER = {
+  top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+  bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+  left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+  right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+};
+
+function buildSuratTugasSection(
+  assignment: MonitoringAssignmentData,
+  logoBuffer: Buffer | null,
+  options?: GeneratorOptions
+) {
+  const useTte = options?.useTteTags !== false;
+  let letterNo = assignment.letterNumber && assignment.letterNumber.trim() !== '' ? assignment.letterNumber.trim() : '';
+  if (!useTte) {
+    if (!letterNo || letterNo === '${nomor_naskah}') {
+      letterNo = '800.1.11.1 /1000/2026';
+    }
+  } else if (!letterNo) {
+    letterNo = '${nomor_naskah}';
+  }
+
+  const dayAndDateStr = formatIndonesianDayAndDateRange(assignment.monitoringDate, assignment.returnDate);
+  const signatureDate = formatIndonesianDate(assignment.monitoringDate);
+  const signatureDateStr = useTte ? '${tanggal_naskah}' : signatureDate;
+
+  const mainTeacher = assignment.teacher || ({} as any);
+  const companionList = parseCompanionTeachers(assignment.companionTeachers);
+  const allTeachers = [
+    {
+      name: mainTeacher.name || '-',
+      nip: mainTeacher.nip || mainTeacher.username || '-',
+      role: 'Guru',
+    },
+    ...companionList.map((c) => ({
+      name: c.name,
+      nip: c.nip || '-',
+      role: 'Guru',
+    })),
+  ];
+
+  const rawTargetIndustries = parseTargetIndustries(assignment.targetIndustries);
+  const allIndustries = [
+    {
+      name: assignment.industry?.name || '-',
+      address: assignment.industry?.address || assignment.industry?.regency || '',
+    },
+    ...rawTargetIndustries.map((ind: any) => ({
+      name: ind.name,
+      address: ind.address || ind.regency || '',
+    })),
+  ];
+
+  const isCompact = allIndustries.length >= 4 || allTeachers.length >= 2;
+  const bodySize = isCompact ? 22 : 24; // 11pt or 12pt
+  const lineSpacing = isCompact ? 240 : 276;
+  const font = 'Times New Roman';
+
+  const kopTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      bottom: { style: BorderStyle.DOUBLE, size: 12, color: '000000' },
+    },
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            width: { size: 15, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            verticalAlign: VerticalAlign.CENTER,
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 60 },
+                children: logoBuffer
+                  ? [
+                      new ImageRun({
+                        data: logoBuffer,
+                        transformation: { width: 68, height: 74 },
+                        type: 'jpg',
+                      }),
+                    ]
+                  : [],
+              }),
+            ],
+          }),
+          new TableCell({
+            width: { size: 85, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            verticalAlign: VerticalAlign.CENTER,
+            children: [
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 0, line: 240 },
+                children: [new TextRun({ text: 'PEMERINTAH PROVINSI JAWA TENGAH', font, size: 24, bold: true })],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 0, line: 240 },
+                children: [new TextRun({ text: 'DINAS PENDIDIKAN', font, size: 24, bold: true })],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 0, line: 260 },
+                children: [
+                  new TextRun({
+                    text: 'SEKOLAH MENENGAH KEJURUAN NEGERI 1 ADIWERNA',
+                    font,
+                    size: 26,
+                    bold: true,
+                  }),
+                ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 20, after: 0, line: 220 },
+                children: [
+                  new TextRun({
+                    text: 'JL. Raya 2 PO BOX 24 Adiwerna, Kabupaten Tegal, Jawa Tengah Kode Pos 52194',
+                    font,
+                    size: 18,
+                  }),
+                ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 0, line: 220 },
+                children: [
+                  new TextRun({
+                    text: 'Telepon (0283) 443768, Fax. (0283) 445494',
+                    font,
+                    size: 18,
+                  }),
+                ],
+              }),
+              new Paragraph({
+                alignment: AlignmentType.CENTER,
+                spacing: { before: 0, after: 80, line: 220 },
+                children: [
+                  new TextRun({
+                    text: 'Laman https://smkn1adw.sch.id Pos-el: mail@smkn1adw.sch.id',
+                    font,
+                    size: 18,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      }),
+    ],
+  });
+
+  // Rows untuk tabel Kepada
+  const teacherRows: TableRow[] = [];
+  allTeachers.forEach((t, idx) => {
+    const numPrefix = allTeachers.length > 1 ? `${idx + 1}. ` : '';
+    const indentPrefix = allTeachers.length > 1 ? '    ' : '';
+    const fields: Array<{ label: string; value: string; bold?: boolean }> = [
+      { label: `${numPrefix}Nama`, value: t.name, bold: true },
+      { label: `${indentPrefix}NIP`, value: t.nip },
+      { label: `${indentPrefix}Jabatan`, value: t.role },
+    ];
+
+    fields.forEach((f, fIdx) => {
+      const isFirstOverall = idx === 0 && fIdx === 0;
+      const isLastOfTeacher = fIdx === fields.length - 1 && idx < allTeachers.length - 1;
+      teacherRows.push(
+        new TableRow({
+          children: [
+            new TableCell({
+              width: { size: 16, type: WidthType.PERCENTAGE },
+              borders: NO_BORDER,
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: 0, line: lineSpacing },
+                  children: isFirstOverall
+                    ? [new TextRun({ text: 'Kepada', font, size: bodySize })]
+                    : [],
+                }),
+              ],
+            }),
+            new TableCell({
+              width: { size: 4, type: WidthType.PERCENTAGE },
+              borders: NO_BORDER,
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: 0, line: lineSpacing },
+                  children: isFirstOverall
+                    ? [new TextRun({ text: ':', font, size: bodySize })]
+                    : [],
+                }),
+              ],
+            }),
+            new TableCell({
+              width: { size: 18, type: WidthType.PERCENTAGE },
+              borders: NO_BORDER,
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: isLastOfTeacher ? 60 : 0, line: lineSpacing },
+                  children: [new TextRun({ text: f.label, font, size: bodySize })],
+                }),
+              ],
+            }),
+            new TableCell({
+              width: { size: 4, type: WidthType.PERCENTAGE },
+              borders: NO_BORDER,
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: isLastOfTeacher ? 60 : 0, line: lineSpacing },
+                  children: [new TextRun({ text: ':', font, size: bodySize })],
+                }),
+              ],
+            }),
+            new TableCell({
+              width: { size: 58, type: WidthType.PERCENTAGE },
+              borders: NO_BORDER,
+              children: [
+                new Paragraph({
+                  spacing: { before: 0, after: isLastOfTeacher ? 60 : 0, line: lineSpacing },
+                  children: [new TextRun({ text: f.value, font, size: bodySize, bold: Boolean(f.bold) })],
+                }),
+              ],
+            }),
+          ],
+        })
+      );
+    });
+  });
+
+  const kepadaTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      ...NO_BORDER,
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    },
+    rows: teacherRows,
+  });
+
+  const purposeStr = assignment.purpose || 'Melaksanakan kegiatan Monitoring siswa Praktik Kerja Lapangan (PKL)';
+  const untukParagraphs: Paragraph[] = [];
+  if (allIndustries.length === 1) {
+    untukParagraphs.push(
+      new Paragraph({
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { before: 0, after: 0, line: lineSpacing },
+        children: [
+          new TextRun({
+            text: `${purposeStr} ${dayAndDateStr} di ${allIndustries[0].name} yang beralamat di ${allIndustries[0].address || '-'}.`,
+            font,
+            size: bodySize,
+          }),
+        ],
+      })
+    );
+  } else {
+    untukParagraphs.push(
+      new Paragraph({
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { before: 0, after: 40, line: lineSpacing },
+        children: [
+          new TextRun({
+            text: `${purposeStr} ${dayAndDateStr} di :`,
+            font,
+            size: bodySize,
+          }),
+        ],
+      })
+    );
+    allIndustries.forEach((ind, idx) => {
+      untukParagraphs.push(
+        new Paragraph({
+          alignment: AlignmentType.JUSTIFIED,
+          indent: { left: 360, hanging: 360 },
+          spacing: { before: 0, after: isCompact ? 20 : 40, line: lineSpacing },
+          children: [
+            new TextRun({
+              text: `${idx + 1}. ${ind.name}${ind.address ? ' — ' + ind.address : ''}`,
+              font,
+              size: bodySize,
+            }),
+          ],
+        })
+      );
+    });
+  }
+
+  const untukTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      ...NO_BORDER,
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    },
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            width: { size: 16, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            children: [
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [new TextRun({ text: 'Untuk', font, size: bodySize })],
+              }),
+            ],
+          }),
+          new TableCell({
+            width: { size: 4, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            children: [
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [new TextRun({ text: ':', font, size: bodySize })],
+              }),
+            ],
+          }),
+          new TableCell({
+            width: { size: 80, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            children: untukParagraphs,
+          }),
+        ],
+      }),
+    ],
+  });
+
+  const headmasterName = options?.schoolSetting?.headmaster || 'Joko Pramono, S.Pd., M.Ds';
+  const headmasterNip = options?.schoolSetting?.headmasterNip || '19690316 199802 1 004';
+
+  const signatureTable = new Table({
+    width: { size: 100, type: WidthType.PERCENTAGE },
+    borders: {
+      ...NO_BORDER,
+      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
+    },
+    rows: [
+      new TableRow({
+        children: [
+          new TableCell({
+            width: { size: 54, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            children: [new Paragraph({ children: [] })],
+          }),
+          new TableCell({
+            width: { size: 46, type: WidthType.PERCENTAGE },
+            borders: NO_BORDER,
+            children: [
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [new TextRun({ text: `Adiwerna, ${signatureDateStr}`, font, size: bodySize })],
+              }),
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [
+                  new TextRun({
+                    text: useTte ? '${jabatan_pengirim}' : 'Kepala SMK Negeri 1 Adiwerna,',
+                    font,
+                    size: bodySize,
+                  }),
+                ],
+              }),
+              new Paragraph({
+                spacing: { before: 360, after: 360, line: lineSpacing },
+                children: useTte
+                  ? [new TextRun({ text: '${ttd_pengirim}', font, size: bodySize })]
+                  : [],
+              }),
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [
+                  new TextRun({
+                    text: useTte ? '${nama_pengirim}' : headmasterName,
+                    font,
+                    size: bodySize,
+                    bold: true,
+                    underline: {},
+                  }),
+                ],
+              }),
+              new Paragraph({
+                spacing: { before: 0, after: 0, line: lineSpacing },
+                children: [
+                  new TextRun({
+                    text: `NIP ${useTte ? '${nip_pengirim}' : headmasterNip}`,
+                    font,
+                    size: bodySize,
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      }),
+    ],
+  });
+
+  return {
+    properties: {
+      page: {
+        size: { width: 11906, height: 16838 }, // A4
+        margin: { top: 680, right: 1134, bottom: 680, left: 1134 },
+      },
+    },
+    children: [
+      kopTable,
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 200, after: 40 },
+        children: [
+          new TextRun({
+            text: 'SURAT PERINTAH TUGAS',
+            font,
+            size: 26,
+            bold: true,
+            underline: {},
+          }),
+        ],
+      }),
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 0, after: isCompact ? 160 : 220 },
+        children: [
+          new TextRun({
+            text: `Nomor : ${letterNo}`,
+            font,
+            size: bodySize,
+          }),
+        ],
+      }),
+      new Paragraph({
+        spacing: { before: 0, after: isCompact ? 100 : 140, line: lineSpacing },
+        children: [
+          new TextRun({
+            text: 'Kepala SMK Negeri 1 Adiwerna :',
+            font,
+            size: bodySize,
+          }),
+        ],
+      }),
+      new Paragraph({
+        alignment: AlignmentType.CENTER,
+        spacing: { before: 0, after: isCompact ? 120 : 160 },
+        children: [
+          new TextRun({
+            text: 'MEMERINTAHKAN',
+            font,
+            size: bodySize,
+            bold: true,
+          }),
+        ],
+      }),
+      kepadaTable,
+      new Paragraph({ spacing: { before: isCompact ? 80 : 140, after: 0 }, children: [] }),
+      untukTable,
+      new Paragraph({
+        alignment: AlignmentType.JUSTIFIED,
+        spacing: { before: isCompact ? 140 : 200, after: isCompact ? 180 : 260, line: lineSpacing },
+        children: [
+          new TextRun({
+            text: 'Demikian untuk dilaksanakan dengan penuh tanggung jawab dan melaporkan hasil kegiatan selesai melaksanakan tugas.',
+            font,
+            size: bodySize,
+          }),
+        ],
+      }),
+      signatureTable,
+    ],
+  };
+}
+
 export async function generateSuratTugasDocx(
   assignment: MonitoringAssignmentData,
   options?: GeneratorOptions
 ): Promise<Buffer> {
-  const templatePath = path.join(process.cwd(), 'template', 'Surat Tugas Monitoring PKL.docx');
-  if (!fs.existsSync(templatePath)) {
-    throw new Error(`File template Surat Tugas tidak ditemukan di: ${templatePath}`);
-  }
-  const zip = new AdmZip(templatePath);
-  const baseXml = zip.readAsText('word/document.xml');
-  const xml = buildSuratTugasXml(baseXml, assignment, options);
-  zip.updateFile('word/document.xml', Buffer.from(xml, 'utf8'));
-  return zip.toBuffer();
+  const logoBuffer = loadJatengLogoBuffer();
+  const doc = new Document({
+    sections: [buildSuratTugasSection(assignment, logoBuffer, options)],
+  });
+  return Packer.toBuffer(doc);
 }
 
 export async function generateMergedSuratTugasDocx(
@@ -304,35 +792,11 @@ export async function generateMergedSuratTugasDocx(
   if (!assignments || assignments.length === 0) {
     throw new Error('Tidak ada penugasan yang dipilih.');
   }
-  if (assignments.length === 1) {
-    return generateSuratTugasDocx(assignments[0], options);
-  }
-
-  const templatePath = path.join(process.cwd(), 'template', 'Surat Tugas Monitoring PKL.docx');
-  if (!fs.existsSync(templatePath)) {
-    throw new Error(`File template Surat Tugas tidak ditemukan di: ${templatePath}`);
-  }
-  const zip = new AdmZip(templatePath);
-  const baseXml = zip.readAsText('word/document.xml');
-
-  const pageBreak = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
-  const bodyContents: string[] = [];
-
-  for (const item of assignments) {
-    const xml = buildSuratTugasXml(baseXml, item, options);
-    bodyContents.push(extractBodyContent(xml));
-  }
-
-  const sectPr = extractSectPr(baseXml) || `<w:sectPr><w:pgSz w:w="12240" w:h="18708" w:code="9"/><w:pgMar w:top="567" w:right="850" w:bottom="567" w:left="850" w:header="708" w:footer="708" w:gutter="0"/><w:cols w:space="708"/><w:docGrid w:linePitch="360"/></w:sectPr>`;
-  const bodyStartIdx = baseXml.indexOf('<w:body>') + '<w:body>'.length;
-  const mergedXml =
-    baseXml.substring(0, bodyStartIdx) +
-    bodyContents.join(pageBreak) +
-    sectPr +
-    '</w:body></w:document>';
-
-  zip.updateFile('word/document.xml', Buffer.from(mergedXml, 'utf8'));
-  return zip.toBuffer();
+  const logoBuffer = loadJatengLogoBuffer();
+  const doc = new Document({
+    sections: assignments.map((item) => buildSuratTugasSection(item, logoBuffer, options)),
+  });
+  return Packer.toBuffer(doc);
 }
 
 // Helper Angka Romawi untuk Lembar 2 SPPD
