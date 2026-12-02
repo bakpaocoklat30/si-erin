@@ -282,20 +282,6 @@ export function buildSuratTugasXml(
   return xml;
 }
 
-function loadJatengLogoBuffer(): Buffer | null {
-  try {
-    const sppdPath = path.join(process.cwd(), 'template', 'SPPD TTE.docx');
-    if (fs.existsSync(sppdPath)) {
-      const zip = new AdmZip(sppdPath);
-      const entry = zip.getEntry('word/media/image1.jpeg') || zip.getEntry('word/media/image2.jpeg');
-      if (entry) return entry.getData();
-    }
-  } catch (err) {
-    console.warn('Gagal memuat logo Jateng dari template SPPD:', err);
-  }
-  return null;
-}
-
 const NO_BORDER = {
   top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
   bottom: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
@@ -303,9 +289,8 @@ const NO_BORDER = {
   right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
 };
 
-function buildSuratTugasSection(
+function buildSuratTugasBodyChildren(
   assignment: MonitoringAssignmentData,
-  logoBuffer: Buffer | null,
   options?: GeneratorOptions
 ) {
   const useTte = options?.useTteTags !== false;
@@ -353,106 +338,6 @@ function buildSuratTugasSection(
   const bodySize = isCompact ? 22 : 24; // 11pt or 12pt
   const lineSpacing = isCompact ? 240 : 276;
   const font = 'Times New Roman';
-
-  const kopTable = new Table({
-    width: { size: 100, type: WidthType.PERCENTAGE },
-    borders: {
-      top: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
-      left: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
-      right: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
-      insideHorizontal: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
-      insideVertical: { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' },
-      bottom: { style: BorderStyle.DOUBLE, size: 12, color: '000000' },
-    },
-    rows: [
-      new TableRow({
-        children: [
-          new TableCell({
-            width: { size: 15, type: WidthType.PERCENTAGE },
-            borders: NO_BORDER,
-            verticalAlign: VerticalAlign.CENTER,
-            children: [
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 60 },
-                children: logoBuffer
-                  ? [
-                      new ImageRun({
-                        data: logoBuffer,
-                        transformation: { width: 68, height: 74 },
-                        type: 'jpg',
-                      }),
-                    ]
-                  : [],
-              }),
-            ],
-          }),
-          new TableCell({
-            width: { size: 85, type: WidthType.PERCENTAGE },
-            borders: NO_BORDER,
-            verticalAlign: VerticalAlign.CENTER,
-            children: [
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 0, line: 240 },
-                children: [new TextRun({ text: 'PEMERINTAH PROVINSI JAWA TENGAH', font, size: 24, bold: true })],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 0, line: 240 },
-                children: [new TextRun({ text: 'DINAS PENDIDIKAN', font, size: 24, bold: true })],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 0, line: 260 },
-                children: [
-                  new TextRun({
-                    text: 'SEKOLAH MENENGAH KEJURUAN NEGERI 1 ADIWERNA',
-                    font,
-                    size: 26,
-                    bold: true,
-                  }),
-                ],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 20, after: 0, line: 220 },
-                children: [
-                  new TextRun({
-                    text: 'JL. Raya 2 PO BOX 24 Adiwerna, Kabupaten Tegal, Jawa Tengah Kode Pos 52194',
-                    font,
-                    size: 18,
-                  }),
-                ],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 0, line: 220 },
-                children: [
-                  new TextRun({
-                    text: 'Telepon (0283) 443768, Fax. (0283) 445494',
-                    font,
-                    size: 18,
-                  }),
-                ],
-              }),
-              new Paragraph({
-                alignment: AlignmentType.CENTER,
-                spacing: { before: 0, after: 80, line: 220 },
-                children: [
-                  new TextRun({
-                    text: 'Laman https://smkn1adw.sch.id Pos-el: mail@smkn1adw.sch.id',
-                    font,
-                    size: 18,
-                  }),
-                ],
-              }),
-            ],
-          }),
-        ],
-      }),
-    ],
-  });
 
   // Rows untuk tabel Kepada
   const teacherRows: TableRow[] = [];
@@ -666,7 +551,7 @@ function buildSuratTugasSection(
                 ],
               }),
               new Paragraph({
-                spacing: { before: 360, after: 360, line: lineSpacing },
+                spacing: { before: 340, after: 340, line: lineSpacing },
                 children: useTte
                   ? [new TextRun({ text: '${ttd_pengirim}', font, size: bodySize })]
                   : [],
@@ -700,89 +585,127 @@ function buildSuratTugasSection(
     ],
   });
 
-  return {
-    properties: {
-      page: {
-        size: { width: 11906, height: 16838 }, // A4
-        margin: { top: 680, right: 1134, bottom: 680, left: 1134 },
-      },
-    },
-    children: [
-      kopTable,
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 200, after: 40 },
-        children: [
-          new TextRun({
-            text: 'SURAT PERINTAH TUGAS',
-            font,
-            size: 26,
-            bold: true,
-            underline: {},
-          }),
-        ],
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 0, after: isCompact ? 160 : 220 },
-        children: [
-          new TextRun({
-            text: `Nomor : ${letterNo}`,
-            font,
-            size: bodySize,
-          }),
-        ],
-      }),
-      new Paragraph({
-        spacing: { before: 0, after: isCompact ? 100 : 140, line: lineSpacing },
-        children: [
-          new TextRun({
-            text: 'Kepala SMK Negeri 1 Adiwerna :',
-            font,
-            size: bodySize,
-          }),
-        ],
-      }),
-      new Paragraph({
-        alignment: AlignmentType.CENTER,
-        spacing: { before: 0, after: isCompact ? 120 : 160 },
-        children: [
-          new TextRun({
-            text: 'MEMERINTAHKAN',
-            font,
-            size: bodySize,
-            bold: true,
-          }),
-        ],
-      }),
-      kepadaTable,
-      new Paragraph({ spacing: { before: isCompact ? 80 : 140, after: 0 }, children: [] }),
-      untukTable,
-      new Paragraph({
-        alignment: AlignmentType.JUSTIFIED,
-        spacing: { before: isCompact ? 140 : 200, after: isCompact ? 180 : 260, line: lineSpacing },
-        children: [
-          new TextRun({
-            text: 'Demikian untuk dilaksanakan dengan penuh tanggung jawab dan melaporkan hasil kegiatan selesai melaksanakan tugas.',
-            font,
-            size: bodySize,
-          }),
-        ],
-      }),
-      signatureTable,
-    ],
-  };
+  return [
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { before: 120, after: 40 },
+      children: [
+        new TextRun({
+          text: 'SURAT PERINTAH TUGAS',
+          font,
+          size: 26,
+          bold: true,
+          underline: {},
+        }),
+      ],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { before: 0, after: isCompact ? 160 : 220 },
+      children: [
+        new TextRun({
+          text: `Nomor : ${letterNo}`,
+          font,
+          size: bodySize,
+        }),
+      ],
+    }),
+    new Paragraph({
+      spacing: { before: 0, after: isCompact ? 100 : 140, line: lineSpacing },
+      children: [
+        new TextRun({
+          text: 'Kepala SMK Negeri 1 Adiwerna :',
+          font,
+          size: bodySize,
+        }),
+      ],
+    }),
+    new Paragraph({
+      alignment: AlignmentType.CENTER,
+      spacing: { before: 0, after: isCompact ? 120 : 160 },
+      children: [
+        new TextRun({
+          text: 'MEMERINTAHKAN',
+          font,
+          size: bodySize,
+          bold: true,
+        }),
+      ],
+    }),
+    kepadaTable,
+    new Paragraph({ spacing: { before: isCompact ? 80 : 140, after: 0 }, children: [] }),
+    untukTable,
+    new Paragraph({
+      alignment: AlignmentType.JUSTIFIED,
+      spacing: { before: isCompact ? 140 : 200, after: isCompact ? 180 : 240, line: lineSpacing },
+      children: [
+        new TextRun({
+          text: 'Demikian untuk dilaksanakan dengan penuh tanggung jawab dan melaporkan hasil kegiatan selesai melaksanakan tugas.',
+          font,
+          size: bodySize,
+        }),
+      ],
+    }),
+    signatureTable,
+  ];
+}
+
+async function buildSuratTugasFromSppdKop(
+  assignments: MonitoringAssignmentData[],
+  options?: GeneratorOptions
+): Promise<Buffer> {
+  const sppdTemplatePath = path.join(process.cwd(), 'template', 'SPPD TTE.docx');
+  if (!fs.existsSync(sppdTemplatePath)) {
+    throw new Error(`File template SPPD tidak ditemukan di: ${sppdTemplatePath}`);
+  }
+
+  const zip = new AdmZip(sppdTemplatePath);
+  const sppdXml = zip.readAsText('word/document.xml');
+
+  const bodyStartIdx = sppdXml.indexOf('<w:body>') + '<w:body>'.length;
+  const sppdTitleIdx = sppdXml.indexOf('SPPD)');
+  if (bodyStartIdx === -1 || sppdTitleIdx === -1) {
+    throw new Error('Struktur kop pada template SPPD TTE.docx tidak dikenali.');
+  }
+  const sppdTitlePStart = sppdXml.lastIndexOf('<w:p ', sppdTitleIdx);
+  const kopPrefixXml = sppdXml.substring(bodyStartIdx, sppdTitlePStart);
+
+  const pageBreak = '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+  const pageContents: string[] = [];
+
+  for (const item of assignments) {
+    const tempDoc = new Document({
+      sections: [
+        {
+          children: buildSuratTugasBodyChildren(item, options),
+        },
+      ],
+    });
+    const tempBuf = await Packer.toBuffer(tempDoc);
+    const tempZip = new AdmZip(tempBuf);
+    const tempXml = tempZip.readAsText('word/document.xml');
+    const bodyContent = extractBodyContent(tempXml);
+    pageContents.push(kopPrefixXml + bodyContent);
+  }
+
+  const sectPr =
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:code="9"/><w:pgMar w:top="400" w:right="1500" w:bottom="400" w:left="1500" w:header="400" w:footer="400" w:gutter="0"/><w:cols w:space="720"/><w:docGrid w:linePitch="360"/></w:sectPr>';
+
+  const finalXml =
+    sppdXml.substring(0, bodyStartIdx) +
+    pageContents.join(pageBreak) +
+    sectPr +
+    '</w:body></w:document>';
+
+  zip.updateFile('word/document.xml', Buffer.from(finalXml, 'utf8'));
+  return zip.toBuffer();
 }
 
 export async function generateSuratTugasDocx(
   assignment: MonitoringAssignmentData,
   options?: GeneratorOptions
 ): Promise<Buffer> {
-  const logoBuffer = loadJatengLogoBuffer();
-  const doc = new Document({
-    sections: [buildSuratTugasSection(assignment, logoBuffer, options)],
-  });
-  return Packer.toBuffer(doc);
+  return buildSuratTugasFromSppdKop([assignment], options);
 }
 
 export async function generateMergedSuratTugasDocx(
@@ -792,11 +715,7 @@ export async function generateMergedSuratTugasDocx(
   if (!assignments || assignments.length === 0) {
     throw new Error('Tidak ada penugasan yang dipilih.');
   }
-  const logoBuffer = loadJatengLogoBuffer();
-  const doc = new Document({
-    sections: assignments.map((item) => buildSuratTugasSection(item, logoBuffer, options)),
-  });
-  return Packer.toBuffer(doc);
+  return buildSuratTugasFromSppdKop(assignments, options);
 }
 
 // Helper Angka Romawi untuk Lembar 2 SPPD
