@@ -244,6 +244,22 @@ export default function PermohonanSuratKelompokPage() {
     return ['SEMUA', ...Array.from(setJur)];
   }, [verifiedGroups, dbDepartments]);
 
+  const isGroupPendingPermohonan = (g: any) => {
+    const hasPenarikan =
+      Boolean(g.suratPenarikanUrl) ||
+      Boolean(g.nomorPenarikan) ||
+      g.placements?.some(
+        (p: any) =>
+          Boolean(p.suratPenarikanUrl) ||
+          Boolean(p.nomorPenarikan) ||
+          ['COMPLETED', 'SUDAH_DITARIK', 'SELESAI_PKL', 'SELESAI'].includes(
+            String(p.status || '').toUpperCase()
+          )
+      );
+    if (hasPenarikan) return false;
+    return !g.suratTugasUrl || g.placements?.some((p: any) => p.status === 'PEMBUATAN_SURAT' || p.status === 'DISETUJUI');
+  };
+
   // Hitung Statistik Jumlah Kelompok Berdasarkan Status Penerbitan Surat
   const letterStatusCounts = useMemo(() => {
     let pending = 0;
@@ -252,7 +268,7 @@ export default function PermohonanSuratKelompokPage() {
 
     verifiedGroups.forEach((g) => {
       total++;
-      const isPending = !g.suratTugasUrl || g.placements?.some((p: any) => p.status === 'PEMBUATAN_SURAT' || p.status === 'DISETUJUI');
+      const isPending = isGroupPendingPermohonan(g);
       if (isPending) {
         pending++;
       } else {
@@ -275,7 +291,7 @@ export default function PermohonanSuratKelompokPage() {
       const matchPeriodFilter = selectedPeriodFilter === 'SEMUA' || (g.periodName && g.periodName.toLowerCase() === selectedPeriodFilter.toLowerCase());
 
       // Filter Berdasarkan Status Surat
-      const isPending = !g.suratTugasUrl || g.placements?.some((p: any) => p.status === 'PEMBUATAN_SURAT' || p.status === 'DISETUJUI');
+      const isPending = isGroupPendingPermohonan(g);
       let matchStatus = true;
       if (letterStatusFilter === 'PENDING') {
         matchStatus = isPending; // Hanya yang belum punya surat atau sedang dalam antrean pembuatan surat
@@ -1040,7 +1056,7 @@ export default function PermohonanSuratKelompokPage() {
       <div className="space-y-6">
         {filteredGroups.length > 0 ? (
           filteredGroups.map((group) => {
-            const isPendingGroup = !group.suratTugasUrl || group.placements?.some((p: any) => p.status === 'PEMBUATAN_SURAT' || p.status === 'DISETUJUI');
+            const isPendingGroup = isGroupPendingPermohonan(group);
             const hasSurat = !isPendingGroup;
             const studentList = group.students || group.placements || [];
             const groupDeptName = group.departmentName || studentList[0]?.department || 'Teknik Kejuruan';
