@@ -77,9 +77,10 @@ export async function GET(
     const resolvedPeriod = resolvePlacementPeriod(
       {
         groupId: student.placement?.groupId,
+        periodId: student.placement?.periodId,
         startDate: student.placement?.startDate,
         endDate: student.placement?.endDate,
-        student: { className: student.className, department: student.department },
+        student: { classId: student.classId, className: student.className, department: student.department },
       },
       periodCtx
     );
@@ -93,10 +94,39 @@ export async function GET(
       academicYearName = ay?.year || null;
     }
 
+    let monitoringPhotos: Array<{ url: string; caption: string | null; monitoringDate: any; teacherName: string | null }> = [];
+    if (student.placement?.industryId) {
+      const targetIndId = student.placement.industryId;
+      const assignments = await db.monitoringAssignment.findMany({
+        where: { industryId: targetIndId },
+        include: { teacher: { select: { name: true } } },
+        orderBy: { monitoringDate: 'desc' },
+      });
+      for (const m of assignments) {
+        let rawPhotos: any[] = [];
+        if (Array.isArray(m.activityPhotos)) rawPhotos = m.activityPhotos;
+        else if (typeof m.activityPhotos === 'string') {
+          try { rawPhotos = JSON.parse(m.activityPhotos); } catch {}
+        }
+        for (const p of rawPhotos) {
+          const url = typeof p === 'string' ? p : p?.url;
+          if (url) {
+            monitoringPhotos.push({
+              url: String(url),
+              caption: typeof p === 'object' ? p?.caption || null : null,
+              monitoringDate: m.monitoringDate,
+              teacherName: m.teacher?.name || null,
+            });
+          }
+        }
+      }
+    }
+
     return NextResponse.json({
       success: true,
       data: {
         ...student,
+        monitoringPhotos,
         period: resolvedPeriod
           ? {
               id: resolvedPeriod.id,

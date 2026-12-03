@@ -586,21 +586,104 @@ export default function PokjaStudentDetailPage() {
                 ))}
               </div>
 
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* 4b. Galeri Foto Kegiatan PKL Siswa & Dokumentasi Monitoring */}
+      {pl && (
+        <div className={cardCls}>
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-inherit pb-2.5">
+            <h2 className="text-sm font-semibold flex items-center space-x-2">
+              <Camera className="w-4 h-4 stroke-[1.5] text-blue-500" />
+              <span>
+                Foto Kegiatan PKL ({Array.isArray(pl.activityPhotos) ? pl.activityPhotos.length : 0})
+              </span>
+            </h2>
+          </div>
+
+          {(!Array.isArray(pl.activityPhotos) || pl.activityPhotos.length === 0) &&
+          (!Array.isArray(student.monitoringPhotos) || student.monitoringPhotos.length === 0) ? (
+            <p className="text-xs text-slate-400 py-4 text-center">
+              Belum ada foto kegiatan PKL yang diupload.
+            </p>
+          ) : (
+            <div className="space-y-5">
               {Array.isArray(pl.activityPhotos) && pl.activityPhotos.length > 0 && (
-                <div className="pt-2 border-t border-inherit">
-                  <p className={`${labelCls} mb-2 flex items-center space-x-1.5`}>
-                    <Camera className="w-3.5 h-3.5" />
-                    <span>Foto Kegiatan ({pl.activityPhotos.length})</span>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                  {pl.activityPhotos.map((ph: any) => (
+                    <button
+                      type="button"
+                      key={ph.id}
+                      onClick={() =>
+                        setPreviewDoc({
+                          title: `${ph.category || 'KEGIATAN'}${ph.caption ? ` — ${ph.caption}` : ''}`,
+                          url: ph.photoUrl,
+                        })
+                      }
+                      className={`group rounded-xl border overflow-hidden text-left transition-all hover:ring-2 hover:ring-indigo-500 cursor-pointer ${
+                        theme === 'dark' ? 'border-white/10 bg-slate-950/60' : 'border-slate-200 bg-slate-50'
+                      }`}
+                    >
+                      <div className="aspect-square overflow-hidden bg-slate-200 dark:bg-slate-800 relative">
+                        <img
+                          src={ph.photoUrl}
+                          alt={ph.caption || ph.category || 'Foto Kegiatan'}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                        />
+                        {ph.category && (
+                          <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-black/65 text-white backdrop-blur-sm">
+                            {ph.category}
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-2 space-y-0.5">
+                        <p className="text-[11px] font-medium line-clamp-2">
+                          {ph.caption || 'Dokumentasi kegiatan PKL'}
+                        </p>
+                        {ph.createdAt && (
+                          <p className="text-[10px] text-slate-400">{formatDateId(ph.createdAt)}</p>
+                        )}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {Array.isArray(student.monitoringPhotos) && student.monitoringPhotos.length > 0 && (
+                <div className="pt-3 border-t border-inherit space-y-2.5">
+                  <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    Dokumentasi Monitoring Guru di Industri ({student.monitoringPhotos.length})
                   </p>
-                  <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
-                    {pl.activityPhotos.slice(0, 8).map((ph: any) => (
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                    {student.monitoringPhotos.map((mp: any, idx: number) => (
                       <button
                         type="button"
-                        key={ph.id}
-                        onClick={() => setPreviewDoc({ title: ph.caption || ph.category || 'Foto Kegiatan', url: ph.photoUrl })}
-                        className="block aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 cursor-pointer"
+                        key={idx}
+                        onClick={() =>
+                          setPreviewDoc({
+                            title: `Foto Monitoring${mp.teacherName ? ` (${mp.teacherName})` : ''}`,
+                            url: mp.url,
+                          })
+                        }
+                        className={`group rounded-xl border overflow-hidden text-left transition-all hover:ring-2 hover:ring-indigo-500 cursor-pointer ${
+                          theme === 'dark' ? 'border-white/10 bg-slate-950/60' : 'border-slate-200 bg-slate-50'
+                        }`}
                       >
-                        <img src={ph.photoUrl} alt={ph.caption || ph.category} className="w-full h-full object-cover" />
+                        <div className="aspect-square overflow-hidden bg-slate-200 dark:bg-slate-800">
+                          <img
+                            src={mp.url}
+                            alt={mp.caption || 'Foto Monitoring'}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform"
+                          />
+                        </div>
+                        <div className="p-2 space-y-0.5">
+                          <p className="text-[11px] font-medium line-clamp-1">
+                            {mp.teacherName || 'Guru Monitoring'}
+                          </p>
+                          <p className="text-[10px] text-slate-400">{formatDateId(mp.monitoringDate)}</p>
+                        </div>
                       </button>
                     ))}
                   </div>
@@ -609,7 +692,7 @@ export default function PokjaStudentDetailPage() {
             </div>
           )}
         </div>
-      </div>
+      )}
 
       {/* 5. Penilaian Industri, Nilai Rapor & TP 1-6 */}
       {pl && (
