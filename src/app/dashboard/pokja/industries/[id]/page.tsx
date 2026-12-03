@@ -529,9 +529,11 @@ export default function PokjaIndustryDetailPage() {
                             <td className="px-3 py-2.5">
                               <Link
                                 href={`/dashboard/pokja/rekap-kelas/${st.studentId}`}
-                                className="font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+                                className="font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center space-x-1 group"
+                                title="Lihat profil &amp; detail PKL siswa"
                               >
-                                {st.name}
+                                <span>{st.name}</span>
+                                <ExternalLink className="w-3 h-3 opacity-60 group-hover:opacity-100 transition-opacity" />
                               </Link>
                               <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
                                 <span className="font-mono tabular-nums">{st.nis}</span> · {st.className}
