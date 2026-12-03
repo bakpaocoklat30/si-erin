@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { useTheme } from '@/app/theme-provider';
 import { useSession } from 'next-auth/react';
 import { 
   Loader2, Users, Search, AlertCircle, BarChart3, Filter, ArrowUpDown, ArrowUp, ArrowDown,
-  Download, FileSpreadsheet, CheckCircle2
+  Download, FileSpreadsheet, CheckCircle2, Eye
 } from 'lucide-react';
 
 const BELUM_MENDAFTAR = ['BELUM_MENDAFTAR'];
@@ -745,6 +746,11 @@ export default function PokjaRekapKelasPage() {
                         )}
                       </div>
                     </th>
+
+                    {/* Aksi Detail */}
+                    <th className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 text-center">
+                      Aksi
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -782,11 +788,20 @@ export default function PokjaRekapKelasPage() {
                             <span className="text-slate-400 italic">Belum ada pembimbing</span>
                           )}
                         </td>
+                        <td className="px-6 py-4 text-center">
+                          <Link
+                            href={`/dashboard/pokja/rekap-kelas/${student.id}`}
+                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                          >
+                            <Eye className="w-3.5 h-3.5" />
+                            <span>Detail</span>
+                          </Link>
+                        </td>
                       </tr>
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={7} className="px-6 py-12 text-center text-slate-500">
+                      <td colSpan={8} className="px-6 py-12 text-center text-slate-500">
                         Tidak ada data siswa yang sesuai filter
                       </td>
                     </tr>
