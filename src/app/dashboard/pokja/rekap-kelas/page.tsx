@@ -768,9 +768,19 @@ export default function PokjaRekapKelasPage() {
                         </td>
                         <td className="px-3 py-3">
                           {student.placement?.industry?.name ? (
-                            <span className="font-medium text-indigo-600 dark:text-indigo-400 leading-snug block">
-                              {student.placement.industry.name}
-                            </span>
+                            student.placement?.industry?.id ? (
+                              <Link
+                                href={`/dashboard/pokja/industries/${student.placement.industry.id}`}
+                                className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline leading-snug block"
+                                title="Lihat detail DUDI & riwayat PKL"
+                              >
+                                {student.placement.industry.name}
+                              </Link>
+                            ) : (
+                              <span className="font-medium text-indigo-600 dark:text-indigo-400 leading-snug block">
+                                {student.placement.industry.name}
+                              </span>
+                            )
                           ) : (
                             <span className="text-slate-400 italic">Belum ada instansi</span>
                           )}

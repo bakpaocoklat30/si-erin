@@ -19,6 +19,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import { 
   Building2, 
@@ -28,6 +29,7 @@ import {
   Upload, 
   Edit3, 
   Trash2, 
+  Eye,
   Globe, 
   Phone, 
   MapPin, 
@@ -1745,6 +1747,13 @@ export default function PokjaIndustriesPage() {
                     </div>
 
                     <div className="flex items-center space-x-2">
+                      <Link
+                        href={`/dashboard/pokja/industries/${ind.id}`}
+                        className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-300 transition-colors"
+                        title="Lihat Detail & Riwayat PKL"
+                      >
+                        <Eye className="w-4 h-4" />
+                      </Link>
                       <button
                         type="button"
                         onClick={() => handleOpenEditModal(ind)}
@@ -1936,6 +1945,13 @@ export default function PokjaIndustriesPage() {
                         {/* ⚡ 6. TOMBOL AKSI */}
                         <td className="p-4 pr-6 text-right">
                           <div className="flex items-center justify-end space-x-2">
+                            <Link
+                              href={`/dashboard/pokja/industries/${ind.id}`}
+                              className="p-2 rounded-xl bg-slate-200 hover:bg-indigo-600 hover:text-white dark:bg-slate-800 text-slate-950 dark:text-slate-200 transition-colors border border-slate-300 dark:border-slate-700 shadow-sm"
+                              title="Lihat Detail & Riwayat PKL"
+                            >
+                              <Eye className="w-4 h-4" />
+                            </Link>
                             <button
                               type="button"
                               onClick={() => handleOpenEditModal(ind)}

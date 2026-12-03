@@ -93,6 +93,7 @@ export async function GET(request: Request) {
             status: true,
             industry: {
               select: {
+                id: true,
                 name: true
               }
             }
