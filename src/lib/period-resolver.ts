@@ -31,6 +31,7 @@ export async function loadPeriodContext(): Promise<PeriodContext> {
 export function resolvePlacementPeriod(
   p: {
     groupId?: string | null;
+    periodId?: string | null;
     startDate?: Date | string | null;
     endDate?: Date | string | null;
     student?: { className?: string | null; department?: string | null } | null;
@@ -46,6 +47,12 @@ export function resolvePlacementPeriod(
       const match = periods.find(x => x.id === g.periodId);
       if (match) return match;
     }
+  }
+
+  // 1b. Prioritaskan jika penempatan sudah menyimpan periodId secara eksplisit
+  if (p.periodId) {
+    const match = periods.find(x => x.id === p.periodId);
+    if (match) return match;
   }
 
   // 2. Cek apakah kelas siswa secara eksplisit ditautkan ke periode tertentu

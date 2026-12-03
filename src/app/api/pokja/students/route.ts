@@ -117,9 +117,13 @@ export async function GET(request: Request) {
       }
     }
 
+    const urlObj = new URL(request.url);
+    const studentStatusParam = (urlObj.searchParams.get('studentStatus') || 'AKTIF').toUpperCase();
+
     // Filter untuk mengecualikan akun pengelola sistem
     let whereClause: any = {
       AND: [
+        ...(studentStatusParam !== 'ALL' ? [{ studentStatus: studentStatusParam }] : []),
         {
           NOT: {
             OR: [
@@ -176,6 +180,8 @@ export async function GET(request: Request) {
         bpjsStatus: true,
         cvStatus: true,
         isAllowedPkl: true,
+        studentStatus: true,
+        graduationYear: true,
         teacherId: true,
         createdAt: true,
         updatedAt: true,

@@ -46,9 +46,9 @@ export async function GET(request: Request) {
       }
     ];
 
-    // 1. Hitung Total Siswa Murni (Bersih dari akun Admin & Pokja)
+    // 1. Hitung Total Siswa Murni (Bersih dari akun Admin & Pokja, hanya siswa aktif)
     const totalStudents = await db.student.count({
-      where: studentWhere
+      where: { AND: [studentWhere, { studentStatus: 'AKTIF' }] }
     });
 
     // 2. Hitung Total Industri Mitra dari Database

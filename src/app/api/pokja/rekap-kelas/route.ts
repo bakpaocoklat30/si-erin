@@ -19,9 +19,13 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const academicYearId = searchParams.get('academicYearId');
     const className = searchParams.get('className');
+    const studentStatusParam = (searchParams.get('studentStatus') || 'AKTIF').toUpperCase();
 
     // Filter departemen Pokja
     let studentWhere: any = {};
+    if (studentStatusParam !== 'ALL') {
+      studentWhere.studentStatus = studentStatusParam;
+    }
     if (userRole === 'POKJA' || userRole === 'TIM_POKJA') {
       if (userDepartment && userDepartment.toLowerCase() !== 'semua jurusan' && userDepartment.toLowerCase() !== 'all') {
         studentWhere.department = { contains: userDepartment, mode: 'insensitive' };

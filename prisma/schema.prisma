@@ -172,6 +172,8 @@ model Student {
   cvStatus         String?              @default("BELUM_UPLOAD")
   cvUrl            String?
   isAllowedPkl     Boolean              @default(false)
+  studentStatus    String               @default("AKTIF") // "AKTIF" | "LULUS"
+  graduationYear   String?
   teacherId        String?
   teacher          User?                @relation("TeacherStudents", fields: [teacherId], references: [id], onDelete: SetNull)
   placement        InternshipPlacement?
@@ -248,6 +250,7 @@ model InternshipPlacement {
   startDate           DateTime?
   endDate             DateTime?
   groupId             String?
+  periodId            String?
   appliedAt           DateTime  @default(now())
   createdAt           DateTime  @default(now())
   updatedAt           DateTime  @updatedAt

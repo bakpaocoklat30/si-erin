@@ -108,6 +108,7 @@ export async function GET(
       const resolvedPeriod = resolvePlacementPeriod(
         {
           groupId: pl.groupId,
+          periodId: pl.periodId,
           startDate: pl.startDate,
           endDate: pl.endDate,
           student: { className: stu.className, department: stu.department },

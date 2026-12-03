@@ -59,6 +59,17 @@ export default function PokjaStudentsPage() {
   const [successMsg, setSuccessMsg] = useState('');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedClassFilter, setSelectedClassFilter] = useState('ALL');
+  const [studentStatusFilter, setStudentStatusFilter] = useState<'AKTIF' | 'LULUS' | 'ALL'>('AKTIF');
+
+  // State Modal Siklus Angkatan (Luluskan / Kenaikan Kelas)
+  const [showLifecycleModal, setShowLifecycleModal] = useState(false);
+  const [lifecycleTab, setLifecycleTab] = useState<'GRADUATE' | 'PROMOTE'>('GRADUATE');
+  const [lifecycleFromClass, setLifecycleFromClass] = useState('');
+  const [lifecycleToClass, setLifecycleToClass] = useState('');
+  const [lifecycleGradYear, setLifecycleGradYear] = useState(String(new Date().getFullYear()));
+  const [lifecyclePeriodId, setLifecyclePeriodId] = useState('');
+  const [lifecycleError, setLifecycleError] = useState('');
+  const [lifecycleSubmitting, setLifecycleSubmitting] = useState(false);
 
   // State Pagination Limit (5, 10, 25, 50, 100)
   const [itemsPerPage, setItemsPerPage] = useState<number>(10);
@@ -100,11 +111,12 @@ export default function PokjaStudentsPage() {
   const [copied, setCopied] = useState(false);
 
   // Fetch Data Siswa Pokja
-  const fetchStudents = async () => {
+  const fetchStudents = async (statusOverride?: 'AKTIF' | 'LULUS' | 'ALL') => {
     setLoading(true);
     setErrorMsg('');
     try {
-      const res = await fetch('/api/pokja/students');
+      const targetStatus = statusOverride || studentStatusFilter;
+      const res = await fetch(`/api/pokja/students?studentStatus=${targetStatus}&t=${Date.now()}`);
       const json = await res.json();
 
       if (res.ok && json.success) {
@@ -122,9 +134,60 @@ export default function PokjaStudentsPage() {
 
   useEffect(() => {
     if (status === 'authenticated') {
-      fetchStudents();
+      fetchStudents(studentStatusFilter);
     }
-  }, [status]);
+  }, [status, studentStatusFilter]);
+
+  useEffect(() => {
+    if (showLifecycleModal && availablePeriods.length === 0) {
+      fetch('/api/pokja/periods')
+        .then((r) => r.json())
+        .then((d) => {
+          if (d.success && Array.isArray(d.data)) setAvailablePeriods(d.data);
+        })
+        .catch(() => {});
+    }
+  }, [showLifecycleModal, availablePeriods.length]);
+
+  const handleLifecycleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLifecycleSubmitting(true);
+    setLifecycleError('');
+    try {
+      const payload =
+        lifecycleTab === 'GRADUATE'
+          ? {
+              action: 'GRADUATE',
+              fromClassName: lifecycleFromClass,
+              graduationYear: lifecycleGradYear,
+            }
+          : {
+              action: 'PROMOTE',
+              fromClassName: lifecycleFromClass,
+              toClassName: lifecycleToClass,
+              newPeriodId: lifecyclePeriodId || undefined,
+            };
+
+      const res = await fetch('/api/pokja/students/lifecycle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setShowLifecycleModal(false);
+        setSuccessMsg(json.message);
+        setTimeout(() => setSuccessMsg(''), 6000);
+        await fetchStudents(studentStatusFilter);
+      } else {
+        setLifecycleError(json.error || 'Gagal memproses perubahan angkatan.');
+      }
+    } catch {
+      setLifecycleError('Terjadi kesalahan jaringan saat memproses siklus kelas.');
+    } finally {
+      setLifecycleSubmitting(false);
+    }
+  };
 
   const [selectedStatusFilters, setSelectedStatusFilters] = useState<string[]>([]);
   const [isStatusDropdownOpen, setIsStatusDropdownOpen] = useState(false);
@@ -433,14 +496,28 @@ export default function PokjaStudentsPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={fetchStudents}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
-        >
-          <RefreshCw className="w-4 h-4" />
-          <span>Refresh Data</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setLifecycleError('');
+              setLifecycleFromClass(uniqueClasses[0] || '');
+              setShowLifecycleModal(true);
+            }}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 cursor-pointer shadow-md"
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>Luluskan / Naik Kelas</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => fetchStudents()}
+            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 cursor-pointer shadow-md"
+          >
+            <RefreshCw className="w-4 h-4" />
+            <span>Refresh Data</span>
+          </button>
+        </div>
       </div>
 
       {/* ALERT NOTIFIKASI ERROR / SUCCESS */}
@@ -512,6 +589,23 @@ export default function PokjaStudentsPage() {
 
         {/* FILTER KELAS & LIMIT CONTROLLER */}
         <div className="flex flex-wrap items-center gap-3 self-end md:self-auto">
+          {/* FILTER STATUS SISWA (AKTIF / LULUS / SEMUA) */}
+          <select
+            value={studentStatusFilter}
+            onChange={(e) => {
+              setStudentStatusFilter(e.target.value as 'AKTIF' | 'LULUS' | 'ALL');
+              setCurrentPage(1);
+            }}
+            className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold border outline-none cursor-pointer transition-colors ${
+              theme === 'dark' ? 'bg-slate-950 border-slate-800 text-emerald-300' : 'bg-slate-50 border-slate-200 text-emerald-700'
+            }`}
+            title="Filter Status Keaktifan Siswa"
+          >
+            <option value="AKTIF">Siswa Aktif</option>
+            <option value="LULUS">Alumni / Lulus</option>
+            <option value="ALL">Semua (Aktif + Lulus)</option>
+          </select>
+
           {/* MULTI-SELECT DROPDOWN STATUS */}
           <div className="relative">
             <button
@@ -1346,6 +1440,184 @@ export default function PokjaStudentsPage() {
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <KeyRound className="w-4 h-4" />}
                   <span>Reset {selectedStudentIds.length} Password</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL SIKLUS ANGKATAN (LULUSKAN XII / NAIKKAN XI -> XII) */}
+      {showLifecycleModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div
+            className={`w-full max-w-lg rounded-2xl border shadow-2xl overflow-hidden ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-6 py-4 border-b border-inherit flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <GraduationCap className="w-5 h-5 text-indigo-500" />
+                <h3 className="text-sm font-bold">Kelola Angkatan &amp; Kenaikan Kelas</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLifecycleModal(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-500/10 text-slate-400 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="px-6 pt-4 flex space-x-2 border-b border-inherit pb-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setLifecycleTab('GRADUATE');
+                  setLifecycleError('');
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  lifecycleTab === 'GRADUATE'
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-500/10 text-slate-500 dark:text-slate-300'
+                }`}
+              >
+                1. Luluskan / Arsipkan Kelas
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLifecycleTab('PROMOTE');
+                  setLifecycleError('');
+                }}
+                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                  lifecycleTab === 'PROMOTE'
+                    ? 'bg-indigo-600 text-white'
+                    : 'bg-slate-500/10 text-slate-500 dark:text-slate-300'
+                }`}
+              >
+                2. Naikkan Kelas (XI → XII)
+              </button>
+            </div>
+
+            <form onSubmit={handleLifecycleSubmit} className="p-6 space-y-4 text-xs">
+              {lifecycleError && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-start space-x-2">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{lifecycleError}</span>
+                </div>
+              )}
+
+              {lifecycleTab === 'GRADUATE' ? (
+                <>
+                  <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Siswa pada kelas yang dipilih akan ditandai <strong>LULUS</strong> agar tidak bercampur dengan adik kelas saat kenaikan kelas ke nama kelas yang sama (mis. <code>XII TKJ 1</code>).{' '}
+                    <strong>Riwayat PKL &amp; nilai di Detail Industri tetap tersimpan utuh.</strong>
+                  </p>
+                  <div>
+                    <label className="font-semibold block mb-1">Pilih Kelas yang Diluluskan *</label>
+                    <select
+                      required
+                      value={lifecycleFromClass}
+                      onChange={(e) => setLifecycleFromClass(e.target.value)}
+                      className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                        theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
+                    >
+                      <option value="">-- Pilih Kelas --</option>
+                      {uniqueClasses.map((cls) => (
+                        <option key={cls} value={cls}>
+                          {cls}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="font-semibold block mb-1">Tahun Lulus</label>
+                    <input
+                      type="text"
+                      value={lifecycleGradYear}
+                      onChange={(e) => setLifecycleGradYear(e.target.value)}
+                      placeholder="Contoh: 2026"
+                      className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                        theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
+                    />
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+                    Memindahkan seluruh siswa <strong>AKTIF</strong> dari kelas asal ke kelas tujuan. Jika kelas tujuan masih memiliki siswa aktif angkatan sebelumnya, sistem akan meminta Anda meluluskannya terlebih dahulu.
+                  </p>
+                  <div>
+                    <label className="font-semibold block mb-1">Kelas Asal (Mis. XI TKJ 1) *</label>
+                    <select
+                      required
+                      value={lifecycleFromClass}
+                      onChange={(e) => setLifecycleFromClass(e.target.value)}
+                      className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                        theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
+                    >
+                      <option value="">-- Pilih Kelas Asal --</option>
+                      {uniqueClasses.map((cls) => (
+                        <option key={cls} value={cls}>
+                          {cls}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="font-semibold block mb-1">Kelas Tujuan (Mis. XII TKJ 1) *</label>
+                    <input
+                      type="text"
+                      required
+                      value={lifecycleToClass}
+                      onChange={(e) => setLifecycleToClass(e.target.value)}
+                      placeholder="Contoh: XII TKJ 1"
+                      className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                        theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
+                    />
+                  </div>
+                  <div>
+                    <label className="font-semibold block mb-1">Tautkan ke Periode PKL Baru (Opsional)</label>
+                    <select
+                      value={lifecyclePeriodId}
+                      onChange={(e) => setLifecyclePeriodId(e.target.value)}
+                      className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                        theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                      }`}
+                    >
+                      <option value="">-- Biarkan / Tidak Diubah --</option>
+                      {availablePeriods.map((p: any) => (
+                        <option key={p.id} value={p.id}>
+                          {p.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </>
+              )}
+
+              <div className="pt-3 border-t border-inherit flex justify-end space-x-2">
+                <button
+                  type="button"
+                  onClick={() => setShowLifecycleModal(false)}
+                  className="px-4 py-2 rounded-xl border border-inherit font-semibold cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={lifecycleSubmitting}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+                >
+                  {lifecycleSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>
+                    {lifecycleTab === 'GRADUATE' ? 'Arsipkan sebagai Lulus' : 'Proses Kenaikan Kelas'}
+                  </span>
                 </button>
               </div>
             </form>

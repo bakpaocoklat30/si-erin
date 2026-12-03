@@ -67,7 +67,7 @@ export async function GET(request: Request) {
       userDepartment.toLowerCase() !== 'semua jurusan' &&
       userDepartment.toUpperCase() !== 'ALL';
 
-    const studentWhere: any = {};
+    const studentWhere: any = { studentStatus: 'AKTIF' };
     if (isPokjaScoped) {
       studentWhere.department = { contains: userDepartment, mode: 'insensitive' };
     }

@@ -45,6 +45,7 @@ export async function GET(request: Request) {
         orderBy: { name: 'asc' }
       }),
       db.student.findMany({
+        where: { studentStatus: 'AKTIF' },
         include: {
           placement: {
             include: { industry: true }

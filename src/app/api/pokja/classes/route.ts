@@ -62,6 +62,7 @@ export async function GET(request: Request) {
       classRooms.map(async (cls) => {
         const studentCount = await db.student.count({
           where: {
+            studentStatus: 'AKTIF',
             className: {
               equals: cls.name,
               mode: 'insensitive'
@@ -130,23 +131,25 @@ export async function GET(request: Request) {
       }
     }
 
-    const studentCondition: any = targetClassNames.length > 0 
-      ? { 
-          AND: [
-            { OR: targetClassNames.map(name => ({ className: { equals: name, mode: 'insensitive' } })) },
-            ...(isPokjaScoped ? [{ department: { contains: userDepartment, mode: 'insensitive' } }] : [])
-          ]
-        } 
-      : (isPokjaScoped ? { department: { contains: userDepartment, mode: 'insensitive' } } : {});
-      
-    const placementCondition: any = targetClassNames.length > 0 
-      ? { 
-          AND: [
-            { OR: targetClassNames.map(name => ({ student: { className: { equals: name, mode: 'insensitive' } } })) },
-            ...(isPokjaScoped ? [{ student: { department: { contains: userDepartment, mode: 'insensitive' } } }] : [])
-          ]
-        } 
-      : (isPokjaScoped ? { student: { department: { contains: userDepartment, mode: 'insensitive' } } } : {});
+    const studentCondition: any = {
+      AND: [
+        { studentStatus: 'AKTIF' },
+        ...(targetClassNames.length > 0
+          ? [{ OR: targetClassNames.map(name => ({ className: { equals: name, mode: 'insensitive' } })) }]
+          : []),
+        ...(isPokjaScoped ? [{ department: { contains: userDepartment, mode: 'insensitive' } }] : [])
+      ]
+    };
+
+    const placementCondition: any = {
+      AND: [
+        { student: { studentStatus: 'AKTIF' } },
+        ...(targetClassNames.length > 0
+          ? [{ OR: targetClassNames.map(name => ({ student: { className: { equals: name, mode: 'insensitive' } } })) }]
+          : []),
+        ...(isPokjaScoped ? [{ student: { department: { contains: userDepartment, mode: 'insensitive' } } }] : [])
+      ]
+    };
 
     const [
       statusDiterima,
