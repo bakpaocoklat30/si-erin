@@ -101,16 +101,91 @@ export async function PUT(req: Request) {
     }
 
     const body = await req.json();
-    const {
-      placementId,
-      nilaiUjian,
-      kehadiranPersen,
-      hadirHari,
-      sakitHari,
-      izinHari,
-      alpaHari,
-      catatanPenilaian,
-    } = body;
+
+    const toNullableInt = (v: any) => {
+      if (v === '' || v === null || v === undefined) return null;
+      const n = parseInt(String(v), 10);
+      return isNaN(n) || n < 0 ? 0 : n;
+    };
+
+    const parseAndValidateItem = (item: any) => {
+      const parsedUjian =
+        item.nilaiUjian === '' || item.nilaiUjian === null || item.nilaiUjian === undefined
+          ? null
+          : Number(String(item.nilaiUjian).replace(',', '.'));
+      if (parsedUjian !== null && (isNaN(parsedUjian) || parsedUjian < 0 || parsedUjian > 100)) {
+        throw new Error('Nilai ujian harus antara 0 sampai 100.');
+      }
+
+      const parsedKehadiran =
+        item.kehadiranPersen === '' || item.kehadiranPersen === null || item.kehadiranPersen === undefined
+          ? null
+          : Number(String(item.kehadiranPersen).replace(',', '.'));
+      if (parsedKehadiran !== null && (isNaN(parsedKehadiran) || parsedKehadiran < 0 || parsedKehadiran > 100)) {
+        throw new Error('Persentase kehadiran harus antara 0 sampai 100%.');
+      }
+
+      return {
+        nilaiUjian: parsedUjian,
+        kehadiranPersen: parsedKehadiran,
+        hadirHari: toNullableInt(item.hadirHari),
+        sakitHari: toNullableInt(item.sakitHari),
+        izinHari: toNullableInt(item.izinHari),
+        alpaHari: toNullableInt(item.alpaHari),
+        catatanPenilaian: item.catatanPenilaian ? String(item.catatanPenilaian).trim() : null,
+      };
+    };
+
+    // Bulk mode: { items: [{ placementId, ... }] }
+    if (Array.isArray(body.items)) {
+      if (body.items.length === 0) {
+        return NextResponse.json({ error: 'Pilih minimal 1 siswa untuk disimpan.' }, { status: 400 });
+      }
+
+      const placementIds = body.items.map((x: any) => String(x.placementId || '')).filter(Boolean);
+      const existingPlacements = await db.internshipPlacement.findMany({
+        where: { id: { in: placementIds } },
+        include: { student: true },
+      });
+      const plMap = new Map(existingPlacements.map((p) => [p.id, p]));
+
+      const now = new Date();
+      const updates: any[] = [];
+
+      for (const item of body.items) {
+        const pid = String(item.placementId || '');
+        const target = plMap.get(pid);
+        if (!target) continue;
+        if (TEACHER_ROLES.includes(userRole) && target.student?.teacherId !== teacherId) {
+          return NextResponse.json(
+            { error: `Anda bukan pembimbing untuk siswa ${target.student?.name || pid}.` },
+            { status: 403 }
+          );
+        }
+        let validated;
+        try {
+          validated = parseAndValidateItem(item);
+        } catch (err: any) {
+          return NextResponse.json({ error: err.message }, { status: 400 });
+        }
+        updates.push(
+          (db.internshipPlacement as any).update({
+            where: { id: pid },
+            data: { ...validated, nilaiUpdatedAt: now },
+          })
+        );
+      }
+
+      const updatedResults = await Promise.all(updates);
+      return NextResponse.json({
+        success: true,
+        message: `Berhasil menyimpan/memperbarui nilai untuk ${updatedResults.length} siswa!`,
+        data: updatedResults,
+      });
+    }
+
+    // Single mode
+    const { placementId } = body;
 
     if (!placementId) {
       return NextResponse.json({ error: 'ID penempatan siswa wajib disertakan.' }, { status: 400 });
@@ -129,38 +204,17 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Anda bukan pembimbing siswa ini.' }, { status: 403 });
     }
 
-    const parsedUjian =
-      nilaiUjian === '' || nilaiUjian === null || nilaiUjian === undefined
-        ? null
-        : Number(String(nilaiUjian).replace(',', '.'));
-    if (parsedUjian !== null && (isNaN(parsedUjian) || parsedUjian < 0 || parsedUjian > 100)) {
-      return NextResponse.json({ error: 'Nilai ujian harus antara 0 sampai 100.' }, { status: 400 });
+    let validated;
+    try {
+      validated = parseAndValidateItem(body);
+    } catch (err: any) {
+      return NextResponse.json({ error: err.message }, { status: 400 });
     }
-
-    const parsedKehadiran =
-      kehadiranPersen === '' || kehadiranPersen === null || kehadiranPersen === undefined
-        ? null
-        : Number(String(kehadiranPersen).replace(',', '.'));
-    if (parsedKehadiran !== null && (isNaN(parsedKehadiran) || parsedKehadiran < 0 || parsedKehadiran > 100)) {
-      return NextResponse.json({ error: 'Persentase kehadiran harus antara 0 sampai 100%.' }, { status: 400 });
-    }
-
-    const toNullableInt = (v: any) => {
-      if (v === '' || v === null || v === undefined) return null;
-      const n = parseInt(String(v), 10);
-      return isNaN(n) || n < 0 ? 0 : n;
-    };
 
     const updated = await (db.internshipPlacement as any).update({
       where: { id: placementId },
       data: {
-        nilaiUjian: parsedUjian,
-        kehadiranPersen: parsedKehadiran,
-        hadirHari: toNullableInt(hadirHari),
-        sakitHari: toNullableInt(sakitHari),
-        izinHari: toNullableInt(izinHari),
-        alpaHari: toNullableInt(alpaHari),
-        catatanPenilaian: catatanPenilaian ? String(catatanPenilaian).trim() : null,
+        ...validated,
         nilaiUpdatedAt: new Date(),
       },
     });
