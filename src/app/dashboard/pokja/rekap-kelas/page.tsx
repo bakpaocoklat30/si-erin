@@ -658,59 +658,23 @@ export default function PokjaRekapKelasPage() {
             theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
           }`}>
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-sm whitespace-nowrap">
+              <table className="w-full text-left text-xs">
                 <thead className={`bg-slate-50 dark:bg-slate-800/50 border-b ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
                   <tr>
-                    <th className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 w-16 text-center">No</th>
+                    <th className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 w-10 text-center">No</th>
                     
-                    {/* NIS */}
-                    <th 
-                      onClick={() => handleSort('nis')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
-                      title="Klik untuk mengurutkan NIS"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span>NIS</span>
-                        {sortField === 'nis' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'nis' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
-                      </div>
-                    </th>
-
-                    {/* Nama Siswa */}
+                    {/* Nama Siswa / NIS / Kelas */}
                     <th 
                       onClick={() => handleSort('name')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
+                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
                       title="Klik untuk mengurutkan Nama Siswa"
                     >
                       <div className="flex items-center gap-1.5">
-                        <span>Nama Siswa</span>
+                        <span>Siswa &amp; Kelas</span>
                         {sortField === 'name' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : sortField === 'name' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
-                      </div>
-                    </th>
-
-                    {/* Kelas */}
-                    <th 
-                      onClick={() => handleSort('className')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors text-center"
-                      title="Klik untuk mengurutkan Kelas"
-                    >
-                      <div className="flex items-center justify-center gap-1.5">
-                        <span>Kelas</span>
-                        {sortField === 'className' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'className' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
                           <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
                         )}
@@ -720,15 +684,15 @@ export default function PokjaRekapKelasPage() {
                     {/* Status Terakhir */}
                     <th 
                       onClick={() => handleSort('status')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
+                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
                       title="Klik untuk mengurutkan Status"
                     >
                       <div className="flex items-center gap-1.5">
-                        <span>Status Terakhir</span>
+                        <span>Status</span>
                         {sortField === 'status' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : sortField === 'status' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
                           <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
                         )}
@@ -738,15 +702,15 @@ export default function PokjaRekapKelasPage() {
                     {/* Industri / Instansi Penempatan */}
                     <th 
                       onClick={() => handleSort('industry')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
+                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
                       title="Klik untuk mengurutkan Industri / Instansi Penempatan"
                     >
                       <div className="flex items-center gap-1.5">
-                        <span>Industri / Instansi Penempatan</span>
+                        <span>Industri Penempatan</span>
                         {sortField === 'industry' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : sortField === 'industry' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
                           <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
                         )}
@@ -756,15 +720,15 @@ export default function PokjaRekapKelasPage() {
                     {/* Guru Pembimbing */}
                     <th 
                       onClick={() => handleSort('teacher')}
-                      className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
+                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
                       title="Klik untuk mengurutkan Guru Pembimbing"
                     >
                       <div className="flex items-center gap-1.5">
-                        <span>Guru Pembimbing</span>
+                        <span>Pembimbing</span>
                         {sortField === 'teacher' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : sortField === 'teacher' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                         ) : (
                           <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
                         )}
@@ -772,7 +736,7 @@ export default function PokjaRekapKelasPage() {
                     </th>
 
                     {/* Aksi Detail */}
-                    <th className="px-6 py-4 font-bold text-slate-500 dark:text-slate-400 text-center">
+                    <th className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 text-center w-24">
                       Aksi
                     </th>
                   </tr>
@@ -781,48 +745,49 @@ export default function PokjaRekapKelasPage() {
                   {filteredStudents.length > 0 ? (
                     filteredStudents.map((student, idx) => (
                       <tr key={student.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="px-4 py-3.5 text-center font-medium">{idx + 1}</td>
-                        <td className="px-4 py-3.5 font-mono text-xs">{student.nis}</td>
-                        <td className="px-4 py-3.5 font-bold">
+                        <td className="px-3 py-3 text-center font-medium tabular-nums text-slate-400">{idx + 1}</td>
+                        <td className="px-3 py-3">
                           <Link
                             href={`/dashboard/pokja/rekap-kelas/${student.id}`}
-                            className="text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 hover:underline"
+                            className="font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 hover:underline block leading-snug"
                           >
                             {student.name}
                           </Link>
+                          <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                            <span className="font-mono tabular-nums">{student.nis}</span>
+                            <span>·</span>
+                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium text-[10px]">
+                              {student.className}
+                            </span>
+                          </div>
                         </td>
-                        <td className="px-6 py-4 text-center">
-                          <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-semibold">
-                            {student.className}
-                          </span>
-                        </td>
-                        <td className="px-6 py-4">
-                          <span className={`px-2.5 py-1 rounded-full text-xs font-bold border ${getStatusColor(student.placement?.status)}`}>
+                        <td className="px-3 py-3">
+                          <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${getStatusColor(student.placement?.status)}`}>
                             {formatStatus(student.placement?.status)}
                           </span>
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-3 py-3">
                           {student.placement?.industry?.name ? (
-                            <span className="font-semibold text-indigo-600 dark:text-indigo-400">
+                            <span className="font-medium text-indigo-600 dark:text-indigo-400 leading-snug block">
                               {student.placement.industry.name}
                             </span>
                           ) : (
                             <span className="text-slate-400 italic">Belum ada instansi</span>
                           )}
                         </td>
-                        <td className="px-6 py-4">
+                        <td className="px-3 py-3">
                           {student.teacher?.name ? (
-                            <span className="font-medium text-slate-700 dark:text-slate-300">
+                            <span className="font-medium text-slate-700 dark:text-slate-300 leading-snug block">
                               {student.teacher.name}
                             </span>
                           ) : (
                             <span className="text-slate-400 italic">Belum ada pembimbing</span>
                           )}
                         </td>
-                        <td className="px-6 py-4 text-center">
+                        <td className="px-3 py-3 text-center">
                           <Link
                             href={`/dashboard/pokja/rekap-kelas/${student.id}`}
-                            className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors"
+                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors whitespace-nowrap"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             <span>Detail</span>
@@ -832,7 +797,7 @@ export default function PokjaRekapKelasPage() {
                     ))
                   ) : (
                     <tr>
-                      <td colSpan={8} className="px-6 py-12 text-center text-slate-500">
+                      <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
                         Tidak ada data siswa yang sesuai filter
                       </td>
                     </tr>
