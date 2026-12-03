@@ -2,6 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useMemo, useCallback } from 'react';
+import PokjaSubNav from '@/components/pokja-subnav';
 import { 
   Users, Search, Building2, CheckCircle2, ChevronLeft, ChevronRight,
   Plus, Trash2, Calendar, FileText, X, CheckSquare, Square,
@@ -461,6 +462,7 @@ export default function ManualPlacementPage() {
     <div className={`min-h-screen p-4 sm:p-6 lg:p-8 space-y-6 transition-colors duration-200 ${
       isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50/70 text-slate-900'
     }`}>
+      <PokjaSubNav group="kelompok" />
 
       {/* ============================================================== */}
       {/* 1. TOP HEADER & BREADCRUMB                                      */}

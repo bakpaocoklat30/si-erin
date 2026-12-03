@@ -2,6 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useMemo } from 'react';
+import PokjaSubNav from '@/components/pokja-subnav';
 import {
   Award,
   Search,
@@ -223,6 +224,7 @@ export default function PokjaNilaiSiswaPage() {
         theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
       }`}
     >
+      <PokjaSubNav group="rekap" />
       {/* Header Banner */}
       <div
         className={`border rounded-2xl p-6 sm:p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${

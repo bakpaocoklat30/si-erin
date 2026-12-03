@@ -14,6 +14,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useCallback } from 'react';
+import PokjaSubNav from '@/components/pokja-subnav';
 import { 
   Clock, Users, Trash2, ShieldCheck, AlertCircle, X, Calendar, Calculator, CheckCircle2, UserPlus, Check, UserCheck, AlertTriangle, Building2, User, Search, Download 
 } from 'lucide-react';
@@ -376,6 +377,7 @@ export default function PokjaTeacherHoursPage() {
 
   return (
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+      <PokjaSubNav group="pengaturan" />
       
       {/* Header Banner DENGAN TOMBOL EKSPOR CSV */}
       <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${

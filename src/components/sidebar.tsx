@@ -64,6 +64,7 @@ interface MenuItem {
   name: string;
   href: string;
   icon: any;
+  matchPaths?: string[];
 }
 
 interface MenuGroup {
@@ -157,36 +158,54 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
   // ----------------------------------------------------------------------
   const pokjaGroups: MenuGroup[] = [
     {
-      groupLabel: 'Utama & Analitik Pokja',
+      groupLabel: 'Utama & Pelaporan',
       items: [
         { name: 'Dashboard Pokja', href: '/dashboard', icon: LayoutDashboard },
-        { name: 'Analytics & Ekspor Data', href: '/dashboard/pokja/analytics', icon: BarChart3 },
-        { name: 'Rekapitulasi Kelas', href: '/dashboard/pokja/rekap-kelas', icon: FileSpreadsheet },
-        { name: 'Nilai Siswa', href: '/dashboard/pokja/nilai', icon: Award },
-      ]
+        {
+          name: 'Rekapitulasi & Nilai',
+          href: '/dashboard/pokja/rekap-kelas',
+          icon: FileSpreadsheet,
+          matchPaths: ['/dashboard/pokja/rekap-kelas', '/dashboard/pokja/nilai', '/dashboard/pokja/analytics'],
+        },
+      ],
     },
     {
-      groupLabel: 'Verifikasi & Pengelompokan',
+      groupLabel: 'Operasional PKL',
       items: [
-        { name: 'Verifikasi Pengajuan PKL', href: '/dashboard/pokja/verifikasi', icon: UserCheck },
-        { name: 'Kelompok Prakerin & Pembimbing', href: '/dashboard/pokja/kelompok', icon: Users },
-          { name: 'Penempatan PKL Manual', href: '/dashboard/pokja/placements/manual', icon: ShieldCheck },
-        { name: 'Perizinan Kegiatan Sekolah', href: '/dashboard/pokja/events', icon: Calendar },
-        { name: 'Jadwal & Tugas Monitoring', href: '/dashboard/pokja/monitoring', icon: ClipboardCheck },
-        { name: 'Manajemen Data Siswa', href: '/dashboard/pokja/students', icon: GraduationCap },
-      ]
+        { name: 'Verifikasi Pengajuan', href: '/dashboard/pokja/verifikasi', icon: UserCheck },
+        {
+          name: 'Kelompok & Penempatan',
+          href: '/dashboard/pokja/kelompok',
+          icon: Users,
+          matchPaths: ['/dashboard/pokja/kelompok', '/dashboard/pokja/placements'],
+        },
+        { name: 'Monitoring & SPPD', href: '/dashboard/pokja/monitoring', icon: ClipboardCheck },
+        { name: 'Perizinan Kegiatan', href: '/dashboard/pokja/events', icon: Calendar },
+      ],
     },
     {
-      groupLabel: 'Master Parameter & Mitra',
+      groupLabel: 'Master Data & Pengaturan',
       items: [
-        { name: 'Industri Mitra PKL', href: '/dashboard/pokja/industries', icon: Building2 },
-        { name: 'Alokasi Jam PKL', href: '/dashboard/pokja/hours', icon: Clock },
-        { name: 'Manajemen Kelas & Jurusan', href: '/dashboard/pokja/classes', icon: Layers },
-        { name: 'Periode Pelaksanaan PKL', href: '/dashboard/pokja/periods', icon: Calendar },
-        { name: 'Kategori Industri Mitra', href: '/dashboard/pokja/categories', icon: Briefcase },
-        { name: 'Pengaturan Akun & Password', href: '/dashboard/settings', icon: Settings },
-      ]
-    }
+        {
+          name: 'Industri Mitra PKL',
+          href: '/dashboard/pokja/industries',
+          icon: Building2,
+          matchPaths: ['/dashboard/pokja/industries', '/dashboard/pokja/categories'],
+        },
+        {
+          name: 'Data Siswa & Kelas',
+          href: '/dashboard/pokja/students',
+          icon: GraduationCap,
+          matchPaths: ['/dashboard/pokja/students', '/dashboard/pokja/classes'],
+        },
+        {
+          name: 'Pengaturan PKL & Akun',
+          href: '/dashboard/pokja/periods',
+          icon: Settings,
+          matchPaths: ['/dashboard/pokja/periods', '/dashboard/pokja/hours', '/dashboard/settings'],
+        },
+      ],
+    },
   ];
 
   // ----------------------------------------------------------------------
@@ -438,6 +457,8 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
                   ) || (
                     itemBaseHref === '/dashboard/pembimbing' &&
                     pathname?.startsWith('/dashboard/pembimbing/classes')
+                  ) || Boolean(
+                    item.matchPaths?.some((p) => pathname === p || pathname?.startsWith(p + '/'))
                   );
 
                   return (

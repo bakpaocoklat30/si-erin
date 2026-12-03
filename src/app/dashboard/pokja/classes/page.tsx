@@ -9,6 +9,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useMemo } from 'react';
+import PokjaSubNav from '@/components/pokja-subnav';
 import { 
   Layers, 
   Calendar, 
@@ -201,6 +202,7 @@ export default function PokjaClassesPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
+      <PokjaSubNav group="siswa" />
       
       
       {/* DONUT CHART STATISTIK GLOBAL */}

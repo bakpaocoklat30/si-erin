@@ -15,6 +15,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import PokjaSubNav from '@/components/pokja-subnav';
 import { 
   Calendar, 
   Plus, 
@@ -509,6 +510,7 @@ export default function PokjaPeriodsPage() {
 
   return (
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+      <PokjaSubNav group="pengaturan" />
       
       {/* HEADER BANNER */}
       <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
