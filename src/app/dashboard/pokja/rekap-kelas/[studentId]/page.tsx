@@ -267,16 +267,23 @@ export default function PokjaStudentDetailPage() {
                         <span>{ind.phone}</span>
                       </span>
                     )}
-                    {ind.latitude !== null && ind.longitude !== null && (
-                      <a
-                        href={`https://www.google.com/maps?q=${ind.latitude},${ind.longitude}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
-                      >
-                        <MapPin className="w-3 h-3" />
-                        <span>Lihat Peta Industri</span>
-                      </a>
+                    {ind.latitude !== null && ind.longitude !== null ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-[11px] tabular-nums">
+                          Koordinat: {ind.latitude}, {ind.longitude}
+                        </span>
+                        <a
+                          href={`https://www.google.com/maps?q=${ind.latitude},${ind.longitude}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
+                        >
+                          <MapPin className="w-3 h-3" />
+                          <span>Lihat Peta Industri</span>
+                        </a>
+                      </div>
+                    ) : (
+                      <span>Koordinat: Belum diisi</span>
                     )}
                   </div>
                 </>

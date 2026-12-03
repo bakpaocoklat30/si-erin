@@ -303,17 +303,25 @@ export default function ManualPlacementPage() {
   };
 
   // Remove a student from group
-  const handleRemoveStudent = async (placementId: string, studentName: string) => {
+  const handleRemoveStudent = async (placementId: string | undefined, studentId: string, studentName: string) => {
+    if (!selectedGroup?.id) return;
     if (!confirm(`Keluarkan siswa "${studentName}" dari kelompok ${selectedGroup?.industry?.name}?\nStatus penempatan siswa akan di-reset.`)) {
       return;
     }
 
-    setRemovingStudentId(placementId);
+    const lockKey = placementId || studentId;
+    setRemovingStudentId(lockKey);
+    setErrorMsg('');
     try {
-      const res = await fetch(`/api/pokja/placement-groups/${selectedGroup.id}/students?placementId=${placementId}`, { 
+      const params = new URLSearchParams();
+      if (placementId) params.set('placementId', placementId);
+      if (studentId) params.set('studentId', studentId);
+
+      const res = await fetch(`/api/pokja/placement-groups/${selectedGroup.id}/students?${params.toString()}`, { 
         method: 'DELETE' 
       });
-      if (!res.ok) throw new Error('Gagal mengeluarkan siswa');
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || 'Gagal mengeluarkan siswa');
 
       setSuccessMsg(`Siswa "${studentName}" berhasil dikeluarkan.`);
       await Promise.all([
@@ -1073,12 +1081,13 @@ export default function ManualPlacementPage() {
                                 </td>
                                 <td className="py-3.5 px-4 text-center">
                                   <button 
-                                    onClick={() => handleRemoveStudent(s.placementId, s.name)}
-                                    disabled={removingStudentId === s.placementId}
-                                    className="inline-flex items-center justify-center p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl transition disabled:opacity-50"
+                                    type="button"
+                                    onClick={() => handleRemoveStudent(s.placementId, s.id, s.name)}
+                                    disabled={Boolean(removingStudentId && removingStudentId === (s.placementId || s.id))}
+                                    className="inline-flex items-center justify-center p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 dark:hover:bg-rose-950/50 rounded-xl transition disabled:opacity-50 cursor-pointer"
                                     title="Keluarkan dari Kelompok"
                                   >
-                                    {removingStudentId === s.placementId ? (
+                                    {removingStudentId && removingStudentId === (s.placementId || s.id) ? (
                                       <div className="w-3.5 h-3.5 border-2 border-rose-500 border-t-transparent rounded-full animate-spin" />
                                     ) : (
                                       <Trash2 className="w-4 h-4" />

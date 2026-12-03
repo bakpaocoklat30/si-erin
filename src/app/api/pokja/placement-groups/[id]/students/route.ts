@@ -265,7 +265,7 @@ export async function POST(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: { id: string } }
+  context: { params: Promise<{ id: string }> | { id: string } }
 ) {
   try {
     const session = await getServerSession(authOptions);
@@ -277,16 +277,58 @@ export async function DELETE(
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const url = new URL(request.url);
-    const placementId = url.searchParams.get('placementId');
+    const resolvedParams = context.params instanceof Promise ? await context.params : context.params;
+    const groupId = resolvedParams?.id;
 
-    if (placementId) {
-      await db.internshipPlacement.delete({ where: { id: placementId } });
-      return NextResponse.json({ success: true, message: 'Siswa dihapus dari kelompok.' });
+    const url = new URL(request.url);
+    let placementId = url.searchParams.get('placementId');
+    let studentId = url.searchParams.get('studentId');
+
+    if (!placementId && !studentId) {
+      try {
+        const body = await request.json();
+        placementId = body?.placementId || null;
+        studentId = body?.studentId || null;
+      } catch {}
     }
 
-    return NextResponse.json({ error: 'placementId dibutuhkan' }, { status: 400 });
+    const cleanPlacementId =
+      placementId && placementId !== 'undefined' && placementId !== 'null' ? placementId.trim() : '';
+    const cleanStudentId =
+      studentId && studentId !== 'undefined' && studentId !== 'null' ? studentId.trim() : '';
+
+    if (cleanPlacementId) {
+      const deleted = await db.internshipPlacement.deleteMany({
+        where: { id: cleanPlacementId },
+      });
+      if (deleted.count > 0) {
+        return NextResponse.json({ success: true, message: 'Siswa dihapus dari kelompok.' });
+      }
+    }
+
+    if (cleanStudentId) {
+      const whereClause: any = { studentId: cleanStudentId };
+      if (groupId && groupId !== 'undefined' && groupId !== 'null') {
+        whereClause.groupId = groupId;
+      }
+      const deleted = await db.internshipPlacement.deleteMany({
+        where: whereClause,
+      });
+      if (deleted.count > 0) {
+        return NextResponse.json({ success: true, message: 'Siswa dihapus dari kelompok.' });
+      }
+      // Fallback: jika groupId di placement berbeda/null, hapus berdasarkan studentId
+      const fallbackDeleted = await db.internshipPlacement.deleteMany({
+        where: { studentId: cleanStudentId },
+      });
+      if (fallbackDeleted.count > 0) {
+        return NextResponse.json({ success: true, message: 'Siswa dihapus dari kelompok.' });
+      }
+    }
+
+    return NextResponse.json({ error: 'Data penempatan siswa tidak ditemukan untuk dihapus.' }, { status: 404 });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error('Error DELETE /api/pokja/placement-groups/[id]/students:', error);
+    return NextResponse.json({ error: error.message || 'Gagal menghapus siswa dari kelompok' }, { status: 500 });
   }
 }
