@@ -153,6 +153,21 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
     
   ];
 
+  const pembimbingBimbinganGroup: MenuGroup = {
+    groupLabel: 'Bimbingan & Penugasan',
+    items: [
+      {
+        name: 'Siswa Bimbingan',
+        href: '/dashboard/pembimbing',
+        icon: Users,
+        matchPaths: ['/dashboard/pembimbing/siswa'],
+      },
+      { name: 'TP Siswa', href: '/dashboard/pembimbing/tp-siswa', icon: BookOpen },
+      { name: 'Nilai Ujian & Kehadiran', href: '/dashboard/pembimbing/penilaian', icon: Award },
+      { name: 'Tugas Monitoring & SPPD', href: '/dashboard/pembimbing/penugasan', icon: ClipboardCheck },
+    ]
+  };
+
   // ----------------------------------------------------------------------
   // 2. NAVIGASI MENU TIM POKJA PRAKERIN (STREAMLINED - TANPA MANAJEMEN PERSURATAN)
   // ----------------------------------------------------------------------
@@ -189,6 +204,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
         { name: 'Perizinan Kegiatan', href: '/dashboard/pokja/events', icon: Clock },
       ],
     },
+    pembimbingBimbinganGroup,
     {
       groupLabel: 'Master Data & Pengaturan',
       items: [
@@ -281,20 +297,7 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
   // 5. NAVIGASI MENU GURU PEMBIMBING
   // ----------------------------------------------------------------------
   const pembimbingGroups: MenuGroup[] = [
-    {
-      groupLabel: 'Bimbingan & Penugasan',
-      items: [
-        {
-          name: 'Siswa Bimbingan',
-          href: '/dashboard/pembimbing',
-          icon: Users,
-          matchPaths: ['/dashboard/pembimbing/siswa'],
-        },
-        { name: 'TP Siswa', href: '/dashboard/pembimbing/tp-siswa', icon: BookOpen },
-        { name: 'Nilai Ujian & Kehadiran', href: '/dashboard/pembimbing/penilaian', icon: Award },
-        { name: 'Tugas Monitoring & SPPD', href: '/dashboard/pembimbing/penugasan', icon: ClipboardCheck },
-      ]
-    },
+    pembimbingBimbinganGroup,
     {
       groupLabel: 'Akun Saya',
       items: [
