@@ -23,6 +23,11 @@ import {
   Camera,
   Home,
   School,
+  Eye,
+  X,
+  CheckCircle2,
+  XCircle,
+  Download,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -56,6 +61,37 @@ export default function PokjaStudentDetailPage() {
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
   const [student, setStudent] = useState<any>(null);
+  const [previewDoc, setPreviewDoc] = useState<{ title: string; url: string } | null>(null);
+  const [verifyingDoc, setVerifyingDoc] = useState<'cv' | 'bpjs' | null>(null);
+
+  const handleVerifyDoc = async (docType: 'cv' | 'bpjs', nextStatus: 'DISETUJUI' | 'DITOLAK') => {
+    if (!student?.id) return;
+    setVerifyingDoc(docType);
+    try {
+      const payload =
+        docType === 'cv'
+          ? { id: student.id, cvStatus: nextStatus }
+          : { id: student.id, bpjsStatus: nextStatus };
+      const res = await fetch('/api/pokja/students', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setStudent((prev: any) =>
+          prev
+            ? {
+                ...prev,
+                ...(docType === 'cv' ? { cvStatus: nextStatus } : { bpjsStatus: nextStatus }),
+              }
+            : prev
+        );
+      }
+    } finally {
+      setVerifyingDoc(null);
+    }
+  };
 
   useEffect(() => {
     if (!studentId) return;
@@ -196,35 +232,101 @@ export default function PokjaStudentDetailPage() {
             </div>
             <div>
               <p className={labelCls}>Berkas CV</p>
-              <div className="flex items-center space-x-2 mt-0.5">
-                <span className="font-medium">{student.cvStatus || 'BELUM_UPLOAD'}</span>
+              <div className="flex flex-wrap items-center gap-2 mt-1">
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                    student.cvStatus === 'DISETUJUI'
+                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                      : student.cvStatus === 'DITOLAK'
+                      ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                      : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
+                  }`}
+                >
+                  {student.cvStatus || 'BELUM_UPLOAD'}
+                </span>
                 {student.cvUrl && (
-                  <a
-                    href={student.cvUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
-                  >
-                    <span>Lihat</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDoc({ title: `Berkas CV — ${student.name}`, url: student.cvUrl })}
+                      className="px-2 py-0.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                    >
+                      <Eye className="w-3 h-3" />
+                      <span>Lihat</span>
+                    </button>
+                    {student.cvStatus !== 'DISETUJUI' && (
+                      <button
+                        type="button"
+                        disabled={verifyingDoc === 'cv'}
+                        onClick={() => handleVerifyDoc('cv', 'DISETUJUI')}
+                        className="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Setujui</span>
+                      </button>
+                    )}
+                    {student.cvStatus !== 'DITOLAK' && (
+                      <button
+                        type="button"
+                        disabled={verifyingDoc === 'cv'}
+                        onClick={() => handleVerifyDoc('cv', 'DITOLAK')}
+                        className="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <XCircle className="w-3 h-3" />
+                        <span>Tolak</span>
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
             </div>
             <div>
               <p className={labelCls}>Berkas BPJS</p>
-              <div className="flex items-center space-x-2 mt-0.5">
-                <span className="font-medium">{student.bpjsStatus || 'BELUM_UPLOAD'}</span>
+              <div className="flex flex-wrap items-center gap-2 mt-1">
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-semibold border ${
+                    student.bpjsStatus === 'DISETUJUI'
+                      ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
+                      : student.bpjsStatus === 'DITOLAK'
+                      ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20'
+                      : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
+                  }`}
+                >
+                  {student.bpjsStatus || 'BELUM_UPLOAD'}
+                </span>
                 {student.bpjsUrl && (
-                  <a
-                    href={student.bpjsUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center space-x-1"
-                  >
-                    <span>Lihat</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewDoc({ title: `Berkas BPJS — ${student.name}`, url: student.bpjsUrl })}
+                      className="px-2 py-0.5 rounded-md bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                    >
+                      <Eye className="w-3 h-3" />
+                      <span>Lihat</span>
+                    </button>
+                    {student.bpjsStatus !== 'DISETUJUI' && (
+                      <button
+                        type="button"
+                        disabled={verifyingDoc === 'bpjs'}
+                        onClick={() => handleVerifyDoc('bpjs', 'DISETUJUI')}
+                        className="px-2 py-0.5 rounded-md bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <CheckCircle2 className="w-3 h-3" />
+                        <span>Setujui</span>
+                      </button>
+                    )}
+                    {student.bpjsStatus !== 'DITOLAK' && (
+                      <button
+                        type="button"
+                        disabled={verifyingDoc === 'bpjs'}
+                        onClick={() => handleVerifyDoc('bpjs', 'DITOLAK')}
+                        className="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 disabled:opacity-50 text-white text-[11px] font-medium inline-flex items-center space-x-1 cursor-pointer"
+                      >
+                        <XCircle className="w-3 h-3" />
+                        <span>Tolak</span>
+                      </button>
+                    )}
+                  </>
                 )}
               </div>
             </div>
@@ -626,6 +728,61 @@ export default function PokjaStudentDetailPage() {
                 )}
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {/* Modal Preview Dokumen (Mendukung Base64 Data URL & File URL) */}
+      {previewDoc && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+          <div
+            className={`w-full max-w-4xl rounded-2xl border shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${
+              theme === 'dark' ? 'bg-slate-900 border-white/15 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-5 py-3.5 border-b border-inherit flex items-center justify-between">
+              <h3 className="text-sm font-semibold">{previewDoc.title}</h3>
+              <button
+                type="button"
+                onClick={() => setPreviewDoc(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-500/10 text-slate-400 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-4 flex-1 overflow-auto flex items-center justify-center bg-slate-950/40 min-h-[420px]">
+              {previewDoc.url.startsWith('data:image/') ||
+              /\.(png|jpe?g|webp|gif)(\?.*)?$/i.test(previewDoc.url) ? (
+                <img
+                  src={previewDoc.url}
+                  alt={previewDoc.title}
+                  className="max-w-full max-h-[70vh] object-contain rounded-xl border border-slate-700"
+                />
+              ) : (
+                <iframe
+                  src={previewDoc.url}
+                  title={previewDoc.title}
+                  className="w-full h-[70vh] rounded-xl border border-slate-700 bg-white"
+                />
+              )}
+            </div>
+            <div className="px-5 py-3 border-t border-inherit flex items-center justify-end space-x-2">
+              <a
+                href={previewDoc.url}
+                download={previewDoc.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}
+                className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold inline-flex items-center space-x-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Unduh Berkas</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => setPreviewDoc(null)}
+                className="px-3.5 py-2 rounded-xl border border-inherit text-xs font-medium hover:bg-slate-500/10 cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </div>
       )}
