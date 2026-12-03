@@ -35,6 +35,7 @@ export default function PembimbingPenilaianPage() {
 
   const [loading, setLoading] = useState(true);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [confirmSaveStudent, setConfirmSaveStudent] = useState<any | null>(null);
   const [students, setStudents] = useState<any[]>([]);
   const [periods, setPeriods] = useState<{ id: string; name: string; isActive: boolean }[]>([]);
   const [drafts, setDrafts] = useState<Record<string, ScoreDraft>>({});
@@ -151,6 +152,14 @@ export default function PembimbingPenilaianPage() {
       });
       const json = await res.json();
       if (res.ok && json.success) {
+        const savedAt = json.data?.nilaiUpdatedAt || new Date().toISOString();
+        setStudents((prev) =>
+          prev.map((item) =>
+            item.id === student.id && item.placement
+              ? { ...item, placement: { ...item.placement, nilaiUpdatedAt: savedAt } }
+              : item
+          )
+        );
         setSuccessMsg(json.message || `Penilaian ${student.name} berhasil disimpan!`);
       } else {
         setErrorMsg(json.error || 'Gagal menyimpan penilaian.');
@@ -334,15 +343,19 @@ export default function PembimbingPenilaianPage() {
                       </button>
                     )}
                     {pl?.laporanFileUrl && (
-                      <a
-                        href={pl.laporanFileUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-2 rounded-2xl bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 text-xs font-bold inline-flex items-center space-x-1"
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewModal({
+                            url: pl.laporanFileUrl,
+                            title: `Laporan / Presentasi Ujian - ${s.name}`,
+                          })
+                        }
+                        className="px-3 py-2 rounded-2xl bg-blue-500/10 text-blue-500 hover:bg-blue-500/20 text-xs font-bold inline-flex items-center space-x-1 cursor-pointer"
                       >
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <Eye className="w-3.5 h-3.5" />
                         <span>Laporan/PPT</span>
-                      </a>
+                      </button>
                     )}
                   </div>
                 </div>
@@ -424,13 +437,28 @@ export default function PembimbingPenilaianPage() {
                     <button
                       type="button"
                       disabled={savingId === pl.id}
-                      onClick={() => handleSaveStudent(s)}
+                      onClick={() => setConfirmSaveStudent(s)}
                       className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
                     >
                       {savingId === pl.id ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
                       <span>Simpan</span>
                     </button>
                   </div>
+                )}
+                {pl?.nilaiUpdatedAt && (
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                    Terakhir dinilai pada{' '}
+                    <strong className="font-medium">
+                      {new Date(pl.nilaiUpdatedAt).toLocaleString('id-ID', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}{' '}
+                      WIB
+                    </strong>
+                  </p>
                 )}
               </div>
             );
@@ -449,14 +477,23 @@ export default function PembimbingPenilaianPage() {
             <div className="flex items-center justify-between p-4 border-b border-inherit">
               <h3 className="text-sm font-semibold">{previewModal.title}</h3>
               <div className="flex items-center space-x-2">
+                {!previewModal.url.startsWith('data:') && (
+                  <a
+                    href={previewModal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-500 text-xs font-bold inline-flex items-center space-x-1"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Buka Tab Baru</span>
+                  </a>
+                )}
                 <a
                   href={previewModal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-xl bg-indigo-500/10 text-indigo-500 text-xs font-bold inline-flex items-center space-x-1"
+                  download={previewModal.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}
+                  className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center space-x-1"
                 >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Buka Tab Baru</span>
+                  <span>Unduh</span>
                 </a>
                 <button
                   type="button"
@@ -469,8 +506,8 @@ export default function PembimbingPenilaianPage() {
             </div>
             <div className="p-4 max-h-[78vh] overflow-auto space-y-5">
               <div className="flex items-center justify-center bg-black/10 rounded-2xl p-2">
-                {previewModal.url.toLowerCase().endsWith('.pdf') ? (
-                  <iframe src={previewModal.url} className="w-full h-[55vh] rounded-xl border-0" />
+                {previewModal.url.startsWith('data:application/pdf') || previewModal.url.toLowerCase().endsWith('.pdf') ? (
+                  <iframe src={previewModal.url} className="w-full h-[55vh] rounded-xl border-0 bg-white" />
                 ) : (
                   <img
                     src={previewModal.url}
@@ -534,6 +571,76 @@ export default function PembimbingPenilaianPage() {
                   </div>
                 );
               })()}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Konfirmasi Simpan Nilai */}
+      {confirmSaveStudent && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4">
+          <div
+            className={`w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-5 py-4 border-b border-inherit flex items-center justify-between">
+              <h3 className="text-sm font-bold">Konfirmasi Penyimpanan Nilai</h3>
+              <button
+                type="button"
+                onClick={() => setConfirmSaveStudent(null)}
+                className="p-1 rounded-lg hover:bg-slate-500/10 text-slate-400 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-5 space-y-3 text-xs">
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Apakah Anda yakin ingin menyimpan nilai ujian &amp; kehadiran untuk siswa{' '}
+                <strong>{confirmSaveStudent.name}</strong> ({confirmSaveStudent.className})?
+              </p>
+              {confirmSaveStudent.placement && drafts[confirmSaveStudent.placement.id] && (
+                <div className="p-3 rounded-xl border border-inherit bg-slate-500/5 space-y-1 text-[11px]">
+                  <p>
+                    Nilai Rapor: <strong>{drafts[confirmSaveStudent.placement.id].nilaiUjian || '-'}</strong>
+                  </p>
+                  <p>
+                    Ketidakhadiran (S / I / A):{' '}
+                    <strong>
+                      {drafts[confirmSaveStudent.placement.id].sakitHari || 0} /{' '}
+                      {drafts[confirmSaveStudent.placement.id].izinHari || 0} /{' '}
+                      {drafts[confirmSaveStudent.placement.id].alpaHari || 0} hari
+                    </strong>
+                  </p>
+                  {drafts[confirmSaveStudent.placement.id].catatanPenilaian && (
+                    <p>Catatan: {drafts[confirmSaveStudent.placement.id].catatanPenilaian}</p>
+                  )}
+                </div>
+              )}
+              <p className="text-[11px] text-slate-400">
+                Waktu penilaian akan tercatat otomatis pada sistem.
+              </p>
+            </div>
+            <div className="px-5 py-3.5 border-t border-inherit flex justify-end space-x-2">
+              <button
+                type="button"
+                onClick={() => setConfirmSaveStudent(null)}
+                className="px-4 py-2 rounded-xl border border-inherit text-xs font-semibold cursor-pointer"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  const target = confirmSaveStudent;
+                  setConfirmSaveStudent(null);
+                  await handleSaveStudent(target);
+                }}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center space-x-1.5 cursor-pointer"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>Ya, Simpan Nilai</span>
+              </button>
             </div>
           </div>
         </div>

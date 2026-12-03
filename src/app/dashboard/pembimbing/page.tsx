@@ -9,11 +9,12 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import Link from 'next/link';
 import { useState, useEffect, useMemo } from 'react';
 import { 
   Users, Building2, BookOpen, ShieldCheck, AlertCircle, Loader2, 
   Clock, Phone, MessageSquare, Search, ChevronDown, ChevronUp, 
-  MapPin, CheckCircle2, Calculator, ExternalLink, Award 
+  MapPin, CheckCircle2, Calculator, ExternalLink, Award, Eye 
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -464,22 +465,30 @@ export default function TeacherDashboardPage() {
                                       )}
                                     </td>
 
-                                    {/* AKSI CHAT WHATSAPP */}
+                                    {/* AKSI DETAIL & CHAT WHATSAPP */}
                                     <td className="py-3.5 px-4 text-center">
-                                      {waLink ? (
-                                        <a
-                                          href={waLink}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm cursor-pointer"
-                                          title={`Kirim pesan WhatsApp ke ${student.name}`}
+                                      <div className="inline-flex items-center space-x-1.5">
+                                        <Link
+                                          href={`/dashboard/pembimbing/siswa/${student.id}`}
+                                          className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors shadow-sm"
+                                          title={`Lihat detail PKL, dokumen & foto kegiatan ${student.name}`}
                                         >
-                                          <MessageSquare className="w-3.5 h-3.5" />
-                                          <span>Chat WA</span>
-                                        </a>
-                                      ) : (
-                                        <span className="text-slate-500 text-[11px]">-</span>
-                                      )}
+                                          <Eye className="w-3.5 h-3.5" />
+                                          <span>Detail</span>
+                                        </Link>
+                                        {waLink ? (
+                                          <a
+                                            href={waLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors shadow-sm cursor-pointer"
+                                            title={`Kirim pesan WhatsApp ke ${student.name}`}
+                                          >
+                                            <MessageSquare className="w-3.5 h-3.5" />
+                                            <span>WA</span>
+                                          </a>
+                                        ) : null}
+                                      </div>
                                     </td>
                                   </tr>
                                 );

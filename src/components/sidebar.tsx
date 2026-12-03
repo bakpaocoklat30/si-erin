@@ -284,10 +284,15 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
     {
       groupLabel: 'Bimbingan & Penugasan',
       items: [
-        { name: 'Siswa Bimbingan', href: '/dashboard/pembimbing', icon: Users },
+        {
+          name: 'Siswa Bimbingan',
+          href: '/dashboard/pembimbing',
+          icon: Users,
+          matchPaths: ['/dashboard/pembimbing/siswa'],
+        },
         { name: 'TP Siswa', href: '/dashboard/pembimbing/tp-siswa', icon: BookOpen },
         { name: 'Nilai Ujian & Kehadiran', href: '/dashboard/pembimbing/penilaian', icon: Award },
-        { name: 'Penugasan Surat Tugas', href: '/dashboard/pembimbing/penugasan', icon: ClipboardCheck },
+        { name: 'Tugas Monitoring & SPPD', href: '/dashboard/pembimbing/penugasan', icon: ClipboardCheck },
       ]
     },
     {
