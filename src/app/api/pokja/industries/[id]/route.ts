@@ -25,7 +25,7 @@ export async function GET(
       return NextResponse.json({ error: 'ID industri tidak valid' }, { status: 400 });
     }
 
-    const [industry, periodCtx, academicYears] = await Promise.all([
+    const [industry, periodCtx, academicYears, allMonitorings] = await Promise.all([
       db.industry.findUnique({
         where: { id: industryId },
         include: {
@@ -56,6 +56,30 @@ export async function GET(
       }),
       loadPeriodContext(),
       db.academicYear.findMany(),
+      db.monitoringAssignment.findMany({
+        include: {
+          teacher: {
+            select: {
+              id: true,
+              name: true,
+              nip: true,
+              rank: true,
+              golongan: true,
+              jobTitle: true,
+              phone: true,
+            },
+          },
+          period: {
+            select: {
+              id: true,
+              name: true,
+              startDate: true,
+              endDate: true,
+            },
+          },
+        },
+        orderBy: { monitoringDate: 'desc' },
+      }),
     ]);
 
     if (!industry) {
@@ -143,12 +167,73 @@ export async function GET(
 
     const { placements: _omit, ...industryData } = industry;
 
+    const parseJsonArray = (val: any): any[] => {
+      if (Array.isArray(val)) return val;
+      if (typeof val === 'string') {
+        try {
+          const parsed = JSON.parse(val);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+      return [];
+    };
+
+    const sppdAssignments = allMonitorings
+      .filter((m) => {
+        if (m.industryId === industryId) return true;
+        const targets = parseJsonArray(m.targetIndustries);
+        return targets.some((t: any) => t?.id === industryId);
+      })
+      .map((m) => {
+        const companions = parseJsonArray(m.companionTeachers).map((c: any) => ({
+          name: c?.name || '-',
+          nip: c?.nip || null,
+          rank: c?.rank || null,
+          role: c?.role || null,
+        }));
+
+        const photos = parseJsonArray(m.activityPhotos)
+          .map((p: any) => {
+            if (typeof p === 'string') return { url: p, caption: null };
+            if (p && typeof p === 'object' && p.url) return { url: String(p.url), caption: p.caption || null };
+            return null;
+          })
+          .filter(Boolean);
+
+        return {
+          id: m.id,
+          monitoringDate: m.monitoringDate,
+          returnDate: m.returnDate,
+          status: m.status,
+          letterNumber: m.letterNumber,
+          sppdNumber: m.sppdNumber,
+          purpose: m.purpose,
+          transportType: m.transportType,
+          departurePlace: m.departurePlace,
+          destinationPlace: m.destinationPlace,
+          department: m.department,
+          notes: m.notes,
+          period: m.period,
+          teacher: m.teacher,
+          companionTeachers: companions,
+          attachments: {
+            suratTugasUrl: m.suratTugasUrl || null,
+            sppdUrl: m.sppdUrl || null,
+            laporanUrl: m.laporanUrl || null,
+            activityPhotos: photos,
+          },
+        };
+      });
+
     return NextResponse.json({
       success: true,
       data: {
         industry: industryData,
         totalStudents: industry.placements.length,
         periodGroups,
+        sppdAssignments,
       },
     });
   } catch (error: any) {
