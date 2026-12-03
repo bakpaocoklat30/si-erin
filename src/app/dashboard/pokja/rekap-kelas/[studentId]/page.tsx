@@ -251,7 +251,18 @@ export default function PokjaStudentDetailPage() {
 
             <div className="pt-2 border-t border-inherit">
               <p className={labelCls}>Industri / Instansi Penempatan</p>
-              <p className="font-semibold text-sm mt-0.5">{ind?.name || 'Belum ada penempatan industri'}</p>
+              {ind?.id ? (
+                <Link
+                  href={`/dashboard/pokja/industries/${ind.id}`}
+                  className="font-semibold text-sm mt-0.5 text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center space-x-1.5 group"
+                  title="Lihat profil lengkap industri &amp; riwayat PKL"
+                >
+                  <span>{ind.name}</span>
+                  <ExternalLink className="w-3.5 h-3.5 opacity-70 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              ) : (
+                <p className="font-semibold text-sm mt-0.5">{ind?.name || 'Belum ada penempatan industri'}</p>
+              )}
               {ind && (
                 <>
                   <p className="text-slate-500 dark:text-slate-400 mt-0.5">
