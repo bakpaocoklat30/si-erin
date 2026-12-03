@@ -43,7 +43,6 @@ const SUB_NAV_ITEMS: Record<
   pengaturan: [
     { label: 'Periode PKL', href: '/dashboard/pokja/periods', icon: Calendar },
     { label: 'Alokasi Jam PKL', href: '/dashboard/pokja/hours', icon: Clock },
-    { label: 'Pengaturan Akun', href: '/dashboard/settings', icon: Settings },
   ],
 };
 

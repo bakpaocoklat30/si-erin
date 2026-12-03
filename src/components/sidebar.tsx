@@ -179,8 +179,14 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           icon: Users,
           matchPaths: ['/dashboard/pokja/kelompok', '/dashboard/pokja/placements'],
         },
+        {
+          name: 'Manajemen Jam & Periode PKL',
+          href: '/dashboard/pokja/periods',
+          icon: Calendar,
+          matchPaths: ['/dashboard/pokja/periods', '/dashboard/pokja/hours'],
+        },
         { name: 'Monitoring & SPPD', href: '/dashboard/pokja/monitoring', icon: ClipboardCheck },
-        { name: 'Perizinan Kegiatan', href: '/dashboard/pokja/events', icon: Calendar },
+        { name: 'Perizinan Kegiatan', href: '/dashboard/pokja/events', icon: Clock },
       ],
     },
     {
@@ -199,10 +205,9 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           matchPaths: ['/dashboard/pokja/students', '/dashboard/pokja/classes'],
         },
         {
-          name: 'Pengaturan PKL & Akun',
-          href: '/dashboard/pokja/periods',
+          name: 'Pengaturan Akun & Password',
+          href: '/dashboard/settings',
           icon: Settings,
-          matchPaths: ['/dashboard/pokja/periods', '/dashboard/pokja/hours', '/dashboard/settings'],
         },
       ],
     },
