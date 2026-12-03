@@ -25,7 +25,8 @@ import {
   Users,
   Lock,
   Unlock,
-  Building2
+  Building2,
+  Plus
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 import { PieChart as RePieChart, Pie, Cell, Tooltip, ResponsiveContainer, Legend } from 'recharts';
@@ -41,11 +42,21 @@ export default function PokjaClassesPage() {
 
   const [classes, setClasses] = useState<any[]>([]);
   const [periods, setPeriods] = useState<any[]>([]);
+  const [departments, setDepartments] = useState<any[]>([]);
+  const [academicYears, setAcademicYears] = useState<any[]>([]);
   const [searchTerm, setSearchTerm] = useState('');
   const [stats, setStats] = useState<any>(null);
   const [selectedStatClasses, setSelectedStatClasses] = useState<string[]>([]);
   const [selectedStatPeriod, setSelectedStatPeriod] = useState<string>('');
   const [selectedStatAcademicYear, setSelectedStatAcademicYear] = useState<string>('');
+
+  // State Modal Tambah Kelas Baru
+  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [newClassName, setNewClassName] = useState('');
+  const [newClassDeptId, setNewClassDeptId] = useState('');
+  const [newClassAcademicYearId, setNewClassAcademicYearId] = useState('');
+  const [newClassPeriodId, setNewClassPeriodId] = useState('NONE');
+  const [newClassAllowedPkl, setNewClassAllowedPkl] = useState(true);
 
   // State Centang Kelas
   const [selectedClassIds, setSelectedClassIds] = useState<string[]>([]);
@@ -69,6 +80,8 @@ export default function PokjaClassesPage() {
       if (res.ok && json.success) {
         setClasses(json.data || []);
         setPeriods(json.periods || []);
+        setDepartments(json.departments || []);
+        setAcademicYears(json.academicYears || []);
         setStats(json.stats || null);
       } else {
         setErrorMsg(json.error || 'Gagal memuat data kelas.');
@@ -86,6 +99,39 @@ export default function PokjaClassesPage() {
       fetchData();
     }
   }, [status, selectedStatClasses, selectedStatPeriod, selectedStatAcademicYear]);
+
+  const handleCreateClass = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/pokja/classes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: newClassName,
+          departmentId: newClassDeptId,
+          academicYearId: newClassAcademicYearId || null,
+          periodId: newClassPeriodId,
+          isAllowedPkl: newClassAllowedPkl,
+        }),
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setShowCreateModal(false);
+        setNewClassName('');
+        setSuccessMsg(json.message);
+        setTimeout(() => setSuccessMsg(''), 4000);
+        await fetchData();
+      } else {
+        setErrorMsg(json.error || 'Gagal menambahkan kelas baru.');
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat menambahkan kelas.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   // Filter Kelas berdasarkan Pencarian
   const filteredClasses = useMemo(() => {
@@ -348,14 +394,30 @@ export default function PokjaClassesPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={fetchData}
-          className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 shrink-0 cursor-pointer shadow-md"
-        >
-          <RefreshCw className="w-4 h-4" />
-          <span>Refresh Data</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setNewClassDeptId(departments[0]?.id || '');
+              setNewClassAcademicYearId(academicYears[0]?.id || '');
+              setNewClassPeriodId('NONE');
+              setNewClassAllowedPkl(true);
+              setShowCreateModal(true);
+            }}
+            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 cursor-pointer shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Tambah Kelas Baru</span>
+          </button>
+          <button
+            type="button"
+            onClick={fetchData}
+            className="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-4 py-2.5 rounded-2xl text-xs font-bold transition-colors flex items-center space-x-2 cursor-pointer shadow-md"
+          >
+            <RefreshCw className="w-4 h-4" />
+            <span>Refresh Data</span>
+          </button>
+        </div>
       </div>
 
       {/* NOTIFIKASI ERROR / SUCCESS */}
@@ -444,7 +506,12 @@ export default function PokjaClassesPage() {
                         </button>
                       </td>
 
-                      <td className="p-4 font-bold text-sm text-indigo-300">{c.name}</td>
+                      <td className="p-4 font-bold text-sm text-indigo-300">
+                        <div>{c.name}</div>
+                        <span className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                          TA: {c.academicYear?.year || c.period?.academicYear?.year || 'Belum diatur'}
+                        </span>
+                      </td>
                       <td className="p-4 font-semibold text-slate-300">{c.department?.name || '-'}</td>
 
                       <td className="p-4 text-center font-bold">
@@ -593,6 +660,118 @@ export default function PokjaClassesPage() {
                 >
                   {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>Simpan Perubahan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL TAMBAH KELAS BARU (MULTI-ANGKATAN / TAHUN PELAJARAN) */}
+      {showCreateModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className={`w-full max-w-md rounded-2xl border shadow-2xl overflow-hidden ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-700 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+          }`}>
+            <div className="px-6 py-4 border-b border-inherit flex items-center justify-between">
+              <div className="flex items-center space-x-2">
+                <Plus className="w-4 h-4 text-indigo-500" />
+                <h3 className="text-sm font-bold">Tambah Kelas Baru</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowCreateModal(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-500/10 text-slate-400 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <form onSubmit={handleCreateClass} className="p-6 space-y-4 text-xs">
+              <p className="text-slate-400 leading-relaxed">
+                Anda dapat membuat kelas dengan nama sama (mis. <code>XII TKJ 1</code>) untuk Tahun Pelajaran berbeda agar dua angkatan dapat berjalan paralel.
+              </p>
+              <div>
+                <label className="font-semibold block mb-1">Nama Kelas *</label>
+                <input
+                  type="text"
+                  required
+                  value={newClassName}
+                  onChange={(e) => setNewClassName(e.target.value)}
+                  placeholder="Contoh: XII TKJ 1"
+                  className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                    theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                  }`}
+                />
+              </div>
+              <div>
+                <label className="font-semibold block mb-1">Jurusan *</label>
+                <select
+                  required
+                  value={newClassDeptId}
+                  onChange={(e) => setNewClassDeptId(e.target.value)}
+                  className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                    theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  {departments.map((d: any) => (
+                    <option key={d.id} value={d.id}>{d.name}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="font-semibold block mb-1">Tahun Pelajaran *</label>
+                <select
+                  required
+                  value={newClassAcademicYearId}
+                  onChange={(e) => setNewClassAcademicYearId(e.target.value)}
+                  className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                    theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  <option value="">-- Pilih Tahun Pelajaran --</option>
+                  {academicYears.map((ay: any) => (
+                    <option key={ay.id} value={ay.id}>{ay.year}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="font-semibold block mb-1">Periode Prakerin (Opsional)</label>
+                <select
+                  value={newClassPeriodId}
+                  onChange={(e) => setNewClassPeriodId(e.target.value)}
+                  className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                    theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                  }`}
+                >
+                  <option value="NONE">-- Belum Diatur --</option>
+                  {periods.map((p: any) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
+              </div>
+              <label className="flex items-center space-x-2 cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newClassAllowedPkl}
+                  onChange={(e) => setNewClassAllowedPkl(e.target.checked)}
+                />
+                <span>Izinkan pengajuan PKL untuk kelas ini</span>
+              </label>
+              <div className="pt-3 border-t border-inherit flex justify-end space-x-2">
+                <button
+                  type="button"
+                  onClick={() => setShowCreateModal(false)}
+                  className="px-4 py-2 rounded-xl border border-inherit font-semibold cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold inline-flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  {submitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>Simpan Kelas</span>
                 </button>
               </div>
             </form>

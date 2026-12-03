@@ -19,6 +19,7 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const academicYearId = searchParams.get('academicYearId');
     const className = searchParams.get('className');
+    const classId = searchParams.get('classId');
     const studentStatusParam = (searchParams.get('studentStatus') || 'AKTIF').toUpperCase();
 
     // Filter departemen Pokja
@@ -32,12 +33,25 @@ export async function GET(request: Request) {
       }
     }
     
-    // Filter by class name if provided
-    if (className && className !== 'ALL') {
+    // Filter by classId / className / academicYearId
+    if (classId && classId !== 'ALL') {
+      const targetClass = await db.classRoom.findUnique({ where: { id: classId } });
+      if (targetClass) {
+        const sameNameCount = await db.classRoom.count({
+          where: { name: { equals: targetClass.name, mode: 'insensitive' } },
+        });
+        studentWhere.OR = [
+          { classId: targetClass.id },
+          ...(sameNameCount <= 1
+            ? [{ classId: null, className: { equals: targetClass.name, mode: 'insensitive' as const } }]
+            : []),
+        ];
+      } else {
+        studentWhere.classId = classId;
+      }
+    } else if (className && className !== 'ALL') {
       studentWhere.className = { equals: className, mode: 'insensitive' };
     } else if (academicYearId && academicYearId !== 'ALL') {
-      // If no specific class is provided, but academic year is provided,
-      // get all classes in that academic year
       const periodsInYear = await db.internshipPeriod.findMany({
         where: { academicYearId },
         select: { id: true }
@@ -45,15 +59,24 @@ export async function GET(request: Request) {
       const periodIds = periodsInYear.map(p => p.id);
       
       const classesInYear = await db.classRoom.findMany({
-        where: { periodId: { in: periodIds } },
-        select: { name: true }
+        where: {
+          OR: [
+            { academicYearId },
+            ...(periodIds.length > 0 ? [{ periodId: { in: periodIds } }] : []),
+          ],
+        },
+        select: { id: true, name: true }
       });
+      const classIds = classesInYear.map(c => c.id);
       const classNames = classesInYear.map(c => c.name);
       
-      if (classNames.length > 0) {
-        studentWhere.className = { in: classNames };
+      if (classIds.length > 0) {
+        studentWhere.OR = [
+          { classId: { in: classIds } },
+          { classId: null, className: { in: classNames } },
+        ];
       } else {
-        studentWhere.className = '___NO_CLASSES___'; // dummy to return empty if no classes found
+        studentWhere.className = '___NO_CLASSES___';
       }
     }
 
@@ -70,11 +93,14 @@ export async function GET(request: Request) {
     const classRooms = await db.classRoom.findMany({
       where: classWhere,
       include: {
+        academicYear: {
+          select: { id: true, year: true }
+        },
         period: {
-          select: { academicYearId: true }
+          select: { academicYearId: true, academicYear: { select: { id: true, year: true } } }
         }
       },
-      orderBy: { name: 'asc' }
+      orderBy: [{ name: 'asc' }, { createdAt: 'asc' }]
     });
 
     const students = await db.student.findMany({

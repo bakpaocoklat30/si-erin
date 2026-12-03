@@ -52,13 +52,13 @@ export default function PokjaRekapKelasPage() {
     fetchData(selectedAcademicYear, selectedClassRoom);
   }, [selectedAcademicYear, selectedClassRoom]);
 
-  const fetchData = async (academicYearId: string, className: string) => {
+  const fetchData = async (academicYearId: string, classId: string) => {
     setLoading(true);
     setErrorMsg('');
     try {
       const params = new URLSearchParams();
       if (academicYearId && academicYearId !== 'ALL') params.set('academicYearId', academicYearId);
-      if (className && className !== 'ALL') params.set('className', className);
+      if (classId && classId !== 'ALL') params.set('classId', classId);
       
       const res = await fetch(`/api/pokja/rekap-kelas?${params.toString()}`);
       const json = await res.json();
@@ -81,7 +81,9 @@ export default function PokjaRekapKelasPage() {
 
   const filteredClassRooms = useMemo(() => {
     if (selectedAcademicYear === 'ALL') return classRooms;
-    return classRooms.filter(c => c.academicYearId === selectedAcademicYear);
+    return classRooms.filter(
+      (c) => c.academicYearId === selectedAcademicYear || c.period?.academicYearId === selectedAcademicYear
+    );
   }, [classRooms, selectedAcademicYear]);
 
   const filteredStudents = useMemo(() => {
@@ -528,9 +530,14 @@ export default function PokjaRekapKelasPage() {
               }`}
             >
               <option value="ALL">-- Semua Kelas --</option>
-              {filteredClassRooms.map(c => (
-                <option key={c.id} value={c.name}>{c.name}</option>
-              ))}
+              {filteredClassRooms.map(c => {
+                const yr = c.academicYear?.year || c.period?.academicYear?.year;
+                return (
+                  <option key={c.id} value={c.id}>
+                    {c.name}{yr ? ` (${yr})` : ''}
+                  </option>
+                );
+              })}
             </select>
           </div>
 

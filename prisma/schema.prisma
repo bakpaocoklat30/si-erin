@@ -48,6 +48,7 @@ model AcademicYear {
   year      String             @unique
   isActive  Boolean            @default(false)
   periods   InternshipPeriod[]
+  classes   ClassRoom[]
   createdAt DateTime           @default(now())
   updatedAt DateTime           @updatedAt
 }
@@ -62,15 +63,21 @@ model Department {
 }
 
 model ClassRoom {
-  id           String            @id @default(cuid())
-  name         String            @unique
-  departmentId String
-  department   Department        @relation(fields: [departmentId], references: [id], onDelete: Cascade)
-  isAllowedPkl Boolean           @default(false)
-  periodId     String?
-  period       InternshipPeriod? @relation(fields: [periodId], references: [id], onDelete: SetNull)
-  createdAt    DateTime          @default(now())
-  updatedAt    DateTime          @updatedAt
+  id             String            @id @default(cuid())
+  name           String
+  departmentId   String
+  department     Department        @relation(fields: [departmentId], references: [id], onDelete: Cascade)
+  isAllowedPkl   Boolean           @default(false)
+  periodId       String?
+  period         InternshipPeriod? @relation(fields: [periodId], references: [id], onDelete: SetNull)
+  academicYearId String?
+  academicYear   AcademicYear?     @relation(fields: [academicYearId], references: [id], onDelete: SetNull)
+  students       Student[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  @@unique([name, academicYearId])
+  @@index([academicYearId])
 }
 
 model InternshipPeriod {
@@ -162,6 +169,8 @@ model Student {
   nisn             String?
   name             String
   className        String
+  classId          String?
+  classRoom        ClassRoom?           @relation(fields: [classId], references: [id], onDelete: SetNull)
   department       String
   phone            String
   parentName       String?

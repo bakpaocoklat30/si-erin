@@ -172,6 +172,15 @@ export async function GET(request: Request) {
         nisn: true,
         name: true,
         className: true,
+        classId: true,
+        classRoom: {
+          select: {
+            id: true,
+            name: true,
+            academicYearId: true,
+            academicYear: { select: { year: true } },
+          },
+        },
         department: true,
         phone: true,
         parentName: true,

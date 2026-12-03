@@ -4,6 +4,7 @@ export interface PeriodContext {
   periods: any[];
   groupMap: Map<string, any>;
   classMap: Map<string, any>;
+  classIdMap: Map<string, any>;
 }
 
 /**
@@ -20,8 +21,9 @@ export async function loadPeriodContext(): Promise<PeriodContext> {
 
   const groupMap = new Map<string, any>(groups.map(g => [g.id, g]));
   const classMap = new Map<string, any>(classes.map(c => [c.name.toLowerCase().trim(), c]));
+  const classIdMap = new Map<string, any>(classes.map(c => [c.id, c]));
 
-  return { periods, groupMap, classMap };
+  return { periods, groupMap, classMap, classIdMap };
 }
 
 /**
@@ -34,11 +36,11 @@ export function resolvePlacementPeriod(
     periodId?: string | null;
     startDate?: Date | string | null;
     endDate?: Date | string | null;
-    student?: { className?: string | null; department?: string | null } | null;
+    student?: { classId?: string | null; className?: string | null; department?: string | null } | null;
   },
   context: PeriodContext
 ): any | null {
-  const { periods, groupMap, classMap } = context;
+  const { periods, groupMap, classMap, classIdMap } = context;
 
   // 1. Prioritaskan jika penempatan terikat ke PlacementGroup (kelompok manual)
   if (p.groupId && groupMap.has(p.groupId)) {
@@ -55,7 +57,14 @@ export function resolvePlacementPeriod(
     if (match) return match;
   }
 
-  // 2. Cek apakah kelas siswa secara eksplisit ditautkan ke periode tertentu
+  // 2. Cek apakah kelas siswa (prioritaskan classId, lalu className) secara eksplisit ditautkan ke periode tertentu
+  if (p.student?.classId && classIdMap.has(p.student.classId)) {
+    const cls = classIdMap.get(p.student.classId);
+    if (cls?.periodId) {
+      const match = periods.find(x => x.id === cls.periodId);
+      if (match) return match;
+    }
+  }
   if (p.student?.className) {
     const cls = classMap.get(p.student.className.toLowerCase().trim());
     if (cls?.periodId) {

@@ -66,6 +66,8 @@ export default function PokjaStudentsPage() {
   const [lifecycleTab, setLifecycleTab] = useState<'GRADUATE' | 'PROMOTE'>('GRADUATE');
   const [lifecycleFromClass, setLifecycleFromClass] = useState('');
   const [lifecycleToClass, setLifecycleToClass] = useState('');
+  const [lifecycleToClassId, setLifecycleToClassId] = useState('');
+  const [availableClassRooms, setAvailableClassRooms] = useState<any[]>([]);
   const [lifecycleGradYear, setLifecycleGradYear] = useState(String(new Date().getFullYear()));
   const [lifecyclePeriodId, setLifecyclePeriodId] = useState('');
   const [lifecycleError, setLifecycleError] = useState('');
@@ -139,11 +141,19 @@ export default function PokjaStudentsPage() {
   }, [status, studentStatusFilter]);
 
   useEffect(() => {
-    if (showLifecycleModal && availablePeriods.length === 0) {
-      fetch('/api/pokja/periods')
+    if (showLifecycleModal) {
+      if (availablePeriods.length === 0) {
+        fetch('/api/pokja/periods')
+          .then((r) => r.json())
+          .then((d) => {
+            if (d.success && Array.isArray(d.data)) setAvailablePeriods(d.data);
+          })
+          .catch(() => {});
+      }
+      fetch('/api/pokja/classes')
         .then((r) => r.json())
         .then((d) => {
-          if (d.success && Array.isArray(d.data)) setAvailablePeriods(d.data);
+          if (d.success && Array.isArray(d.data)) setAvailableClassRooms(d.data);
         })
         .catch(() => {});
     }
@@ -164,7 +174,7 @@ export default function PokjaStudentsPage() {
           : {
               action: 'PROMOTE',
               fromClassName: lifecycleFromClass,
-              toClassName: lifecycleToClass,
+              ...(lifecycleToClassId ? { toClassId: lifecycleToClassId } : { toClassName: lifecycleToClass }),
               newPeriodId: lifecyclePeriodId || undefined,
             };
 
@@ -1569,18 +1579,43 @@ export default function PokjaStudentsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-semibold block mb-1">Kelas Tujuan (Mis. XII TKJ 1) *</label>
-                    <input
-                      type="text"
-                      required
-                      value={lifecycleToClass}
-                      onChange={(e) => setLifecycleToClass(e.target.value)}
-                      placeholder="Contoh: XII TKJ 1"
+                    <label className="font-semibold block mb-1">Pilih Kelas Tujuan (Dari Manajemen Kelas) *</label>
+                    <select
+                      value={lifecycleToClassId}
+                      onChange={(e) => {
+                        setLifecycleToClassId(e.target.value);
+                        if (e.target.value) setLifecycleToClass('');
+                      }}
                       className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
                         theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
                       }`}
-                    />
+                    >
+                      <option value="">-- Ketik Manual di Bawah / Pilih Kelas --</option>
+                      {availableClassRooms.map((c: any) => {
+                        const yr = c.academicYear?.year || c.period?.academicYear?.year || 'Tanpa TA';
+                        return (
+                          <option key={c.id} value={c.id}>
+                            {c.name} — TA {yr} ({c._count?.students ?? 0} siswa)
+                          </option>
+                        );
+                      })}
+                    </select>
                   </div>
+                  {!lifecycleToClassId && (
+                    <div>
+                      <label className="font-semibold block mb-1">Atau Ketik Nama Kelas Tujuan *</label>
+                      <input
+                        type="text"
+                        required={!lifecycleToClassId}
+                        value={lifecycleToClass}
+                        onChange={(e) => setLifecycleToClass(e.target.value)}
+                        placeholder="Contoh: XII TKJ 1"
+                        className={`w-full px-3 py-2.5 rounded-xl border outline-none ${
+                          theme === 'dark' ? 'bg-slate-950 border-slate-700' : 'bg-slate-50 border-slate-300'
+                        }`}
+                      />
+                    </div>
+                  )}
                   <div>
                     <label className="font-semibold block mb-1">Tautkan ke Periode PKL Baru (Opsional)</label>
                     <select

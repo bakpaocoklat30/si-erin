@@ -20,8 +20,9 @@ export async function GET(request: Request) {
       return NextResponse.json({ success: true, isAllowedPkl: false });
     }
 
-    const classRoom = await db.classRoom.findUnique({
-      where: { name: className }
+    const classRoom = await db.classRoom.findFirst({
+      where: { name: { equals: className, mode: 'insensitive' } },
+      orderBy: { isAllowedPkl: 'desc' },
     });
 
     return NextResponse.json({ 

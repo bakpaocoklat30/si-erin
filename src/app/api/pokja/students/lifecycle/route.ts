@@ -97,17 +97,30 @@ export async function POST(request: Request) {
 
     if (action === 'PROMOTE') {
       const fromClassName = String(body.fromClassName || '').trim();
-      const toClassName = String(body.toClassName || '').trim();
+      const fromClassId = body.fromClassId ? String(body.fromClassId).trim() : null;
+      const toClassNameInput = String(body.toClassName || '').trim();
+      const toClassId = body.toClassId ? String(body.toClassId).trim() : null;
       const newPeriodId = body.newPeriodId ? String(body.newPeriodId).trim() : null;
       const allowMerge = Boolean(body.allowMerge);
 
-      if (!fromClassName || !toClassName) {
+      let targetClassRoom: any = null;
+      if (toClassId) {
+        targetClassRoom = await db.classRoom.findUnique({ where: { id: toClassId } });
+        if (!targetClassRoom) {
+          return NextResponse.json({ success: false, error: 'Kelas tujuan tidak ditemukan.' }, { status: 404 });
+        }
+      }
+
+      const toClassName = targetClassRoom ? targetClassRoom.name : toClassNameInput;
+
+      if ((!fromClassName && !fromClassId) || !toClassName) {
         return NextResponse.json(
           { success: false, error: 'Kelas asal dan kelas tujuan wajib diisi.' },
           { status: 400 }
         );
       }
-      if (fromClassName.toLowerCase() === toClassName.toLowerCase()) {
+
+      if (!toClassId && fromClassName.toLowerCase() === toClassName.toLowerCase()) {
         return NextResponse.json(
           { success: false, error: 'Kelas asal dan kelas tujuan tidak boleh sama.' },
           { status: 400 }
@@ -116,63 +129,84 @@ export async function POST(request: Request) {
 
       // Cek apakah masih ada siswa AKTIF di kelas tujuan agar tidak bercampur antar-angkatan
       const activeInTarget = await db.student.count({
-        where: {
-          studentStatus: 'AKTIF',
-          className: { equals: toClassName, mode: 'insensitive' },
-          ...deptFilter,
-        },
+        where: toClassId
+          ? { studentStatus: 'AKTIF', classId: toClassId, ...deptFilter }
+          : { studentStatus: 'AKTIF', className: { equals: toClassName, mode: 'insensitive' }, ...deptFilter },
       });
 
       if (activeInTarget > 0 && !allowMerge) {
         return NextResponse.json(
           {
             success: false,
-            error: `Kelas tujuan "${toClassName}" masih memiliki ${activeInTarget} siswa AKTIF. Luluskan / arsipkan angkatan sebelumnya terlebih dahulu agar data tidak bercampur.`,
+            error: `Kelas tujuan "${toClassName}" masih memiliki ${activeInTarget} siswa AKTIF. Pilih kelas tujuan untuk tahun pelajaran baru atau luluskan angkatan sebelumnya terlebih dahulu.`,
           },
           { status: 409 }
         );
       }
 
       const sourceStudents = await db.student.findMany({
-        where: {
-          studentStatus: 'AKTIF',
-          className: { equals: fromClassName, mode: 'insensitive' },
-          ...deptFilter,
-        },
+        where: fromClassId
+          ? {
+              studentStatus: 'AKTIF',
+              OR: [
+                { classId: fromClassId },
+                ...(fromClassName
+                  ? [{ classId: null, className: { equals: fromClassName, mode: 'insensitive' as const } }]
+                  : []),
+              ],
+              ...deptFilter,
+            }
+          : {
+              studentStatus: 'AKTIF',
+              className: { equals: fromClassName, mode: 'insensitive' },
+              ...deptFilter,
+            },
         include: { placement: true },
       });
 
       if (sourceStudents.length === 0) {
         return NextResponse.json(
-          { success: false, error: `Tidak ada siswa AKTIF di kelas "${fromClassName}".` },
+          { success: false, error: `Tidak ada siswa AKTIF di kelas "${fromClassName || fromClassId}".` },
           { status: 404 }
         );
       }
 
-      // Jika siswa XI sudah mengajukan PKL dan periode baru dipilih, ikatkan periodId ke placement
-      if (newPeriodId) {
+      const effectivePeriodId = newPeriodId || targetClassRoom?.periodId || null;
+
+      // Jika siswa XI sudah mengajukan PKL dan periode baru tersedia, ikatkan periodId ke placement
+      if (effectivePeriodId) {
         for (const st of sourceStudents) {
           if (st.placement && !st.placement.periodId) {
             await db.internshipPlacement.update({
               where: { id: st.placement.id },
-              data: { periodId: newPeriodId },
+              data: { periodId: effectivePeriodId },
             });
           }
         }
-        await db.classRoom.updateMany({
-          where: { name: { equals: toClassName, mode: 'insensitive' } },
-          data: { periodId: newPeriodId },
-        });
+        if (toClassId) {
+          await db.classRoom.update({
+            where: { id: toClassId },
+            data: { periodId: effectivePeriodId },
+          });
+        } else {
+          await db.classRoom.updateMany({
+            where: { name: { equals: toClassName, mode: 'insensitive' } },
+            data: { periodId: effectivePeriodId },
+          });
+        }
       }
 
       const promoted = await db.student.updateMany({
         where: { id: { in: sourceStudents.map((s) => s.id) } },
-        data: { className: toClassName },
+        data: {
+          className: toClassName,
+          ...(toClassId ? { classId: toClassId } : {}),
+        },
       });
 
       return NextResponse.json({
         success: true,
-        message: `${promoted.count} siswa berhasil dinaikkan dari "${fromClassName}" ke "${toClassName}".`,
+        message: `${promoted.count} siswa berhasil dinaikkan ke "${toClassName}".`,
         count: promoted.count,
       });
     }

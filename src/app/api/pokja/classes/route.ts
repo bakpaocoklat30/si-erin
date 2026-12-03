@@ -47,26 +47,41 @@ export async function GET(request: Request) {
       };
     }
 
-    // Ambil data kelas beserta relasi department dan period
+    // Ambil data kelas beserta relasi department, period, dan academicYear
     const classRooms = await db.classRoom.findMany({
       where: classWhere,
       include: {
         department: true,
-        period: true
+        academicYear: true,
+        period: {
+          include: {
+            academicYear: true,
+          },
+        },
       },
-      orderBy: { name: 'asc' }
+      orderBy: [{ name: 'asc' }, { createdAt: 'asc' }]
     });
 
-    // Hitung akumulasi siswa per kelas dari tabel Student
+    const nameCounts = new Map<string, number>();
+    for (const c of classRooms) {
+      const k = c.name.toLowerCase().trim();
+      nameCounts.set(k, (nameCounts.get(k) || 0) + 1);
+    }
+
+    // Hitung akumulasi siswa aktif per kelas (prioritaskan classId, fallback classId=null jika belum ada duplikat nama)
     const classesWithCounts = await Promise.all(
       classRooms.map(async (cls) => {
+        const key = cls.name.toLowerCase().trim();
+        const isUniqueName = (nameCounts.get(key) || 0) <= 1;
         const studentCount = await db.student.count({
           where: {
             studentStatus: 'AKTIF',
-            className: {
-              equals: cls.name,
-              mode: 'insensitive'
-            }
+            OR: [
+              { classId: cls.id },
+              ...(isUniqueName
+                ? [{ classId: null, className: { equals: cls.name, mode: 'insensitive' as const } }]
+                : []),
+            ],
           }
         });
 
@@ -173,13 +188,17 @@ export async function GET(request: Request) {
       statusDiterima + statusSudahDitarik + statusSelesaiPkl + statusDitolak + statusPengajuan + statusProses;
     const belumMengajukan = Math.max(0, totalSiswaFiltered - totalPlaced);
 
-    const departments = await db.department.findMany({ orderBy: { name: 'asc' } });
+    const [departments, academicYears] = await Promise.all([
+      db.department.findMany({ orderBy: { name: 'asc' } }),
+      db.academicYear.findMany({ orderBy: { year: 'desc' } }),
+    ]);
 
     return NextResponse.json({
       success: true,
       data: classesWithCounts,
       periods,
       departments,
+      academicYears,
       stats: {
         diterima: statusDiterima,
         sudahDitarik: statusSudahDitarik,
@@ -206,13 +225,14 @@ export async function PUT(request: Request) {
     }
 
     const body = await request.json();
-    const { id, classIds, isAllowedPkl, periodId } = body;
+    const { id, classIds, isAllowedPkl, periodId, academicYearId } = body;
 
     // Skenario A: Update Massal (Bulk Assignment via `classIds`)
     if (Array.isArray(classIds) && classIds.length > 0) {
       const updateData: any = {};
       if (typeof isAllowedPkl === 'boolean') updateData.isAllowedPkl = isAllowedPkl;
       if (periodId !== undefined) updateData.periodId = periodId === 'NONE' ? null : periodId;
+      if (academicYearId !== undefined) updateData.academicYearId = academicYearId === 'NONE' ? null : academicYearId;
 
       const bulkResult = await db.classRoom.updateMany({
         where: {
@@ -236,11 +256,12 @@ export async function PUT(request: Request) {
     const updateData: any = {};
     if (typeof isAllowedPkl === 'boolean') updateData.isAllowedPkl = isAllowedPkl;
     if (periodId !== undefined) updateData.periodId = periodId === 'NONE' ? null : periodId;
+    if (academicYearId !== undefined) updateData.academicYearId = academicYearId === 'NONE' ? null : academicYearId;
 
     const updatedClass = await db.classRoom.update({
       where: { id },
       data: updateData,
-      include: { department: true, period: true }
+      include: { department: true, period: true, academicYear: true }
     });
 
     return NextResponse.json({
@@ -252,5 +273,80 @@ export async function PUT(request: Request) {
   } catch (error: any) {
     console.error('Error updating class:', error);
     return NextResponse.json({ error: error.message || 'Gagal memperbarui kelas' }, { status: 500 });
+  }
+}
+
+// 3. POST: Tambah Kelas Baru (Mendukung Nama Kelas Sama untuk Tahun Pelajaran Berbeda)
+export async function POST(request: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    if (!session || ((session.user as any)?.role !== 'POKJA' && (session.user as any)?.role !== 'ADMIN')) {
+      return NextResponse.json({ error: 'Unauthorized - Akses khusus Pokja / Admin' }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const name = String(body.name || '').trim();
+    const departmentId = String(body.departmentId || '').trim();
+    const academicYearId = body.academicYearId ? String(body.academicYearId).trim() : null;
+    const periodId = body.periodId && body.periodId !== 'NONE' ? String(body.periodId).trim() : null;
+    const isAllowedPkl = Boolean(body.isAllowedPkl);
+
+    if (!name || !departmentId) {
+      return NextResponse.json({ error: 'Nama kelas dan jurusan wajib diisi.' }, { status: 400 });
+    }
+
+    // Cek apakah sudah ada kelas dengan nama & tahun pelajaran yang sama
+    const existingSameYear = await db.classRoom.findFirst({
+      where: {
+        name: { equals: name, mode: 'insensitive' },
+        academicYearId: academicYearId || null,
+      },
+    });
+    if (existingSameYear) {
+      return NextResponse.json(
+        { error: `Kelas "${name}" untuk tahun pelajaran tersebut sudah ada.` },
+        { status: 409 }
+      );
+    }
+
+    // Jika sudah ada kelas lama dengan nama sama (mis. XII TKJ 1 2026/2027),
+    // ikatkan siswa legacy (classId = null) ke kelas lama tsb agar tidak tercampur dengan kelas baru!
+    const existingOldClass = await db.classRoom.findFirst({
+      where: { name: { equals: name, mode: 'insensitive' } },
+      orderBy: { createdAt: 'asc' },
+    });
+    if (existingOldClass) {
+      await db.student.updateMany({
+        where: {
+          classId: null,
+          className: { equals: existingOldClass.name, mode: 'insensitive' },
+        },
+        data: { classId: existingOldClass.id },
+      });
+    }
+
+    const created = await db.classRoom.create({
+      data: {
+        name,
+        departmentId,
+        academicYearId,
+        periodId,
+        isAllowedPkl,
+      },
+      include: {
+        department: true,
+        period: true,
+        academicYear: true,
+      },
+    });
+
+    return NextResponse.json({
+      success: true,
+      message: `Kelas "${created.name}" berhasil ditambahkan!`,
+      data: created,
+    });
+  } catch (error: any) {
+    console.error('Error creating class:', error);
+    return NextResponse.json({ error: error.message || 'Gagal menambahkan kelas baru' }, { status: 500 });
   }
 }
