@@ -30,6 +30,7 @@ import {
   uploadOrUpdateFileInDrive 
 } from '@/lib/gdrive';
 import { PDFDocument, rgb, StandardFonts } from 'pdf-lib';
+import { generateSuratTugasDocx, generateSppdDocx } from '@/lib/docx-generator';
 
 const execPromise = util.promisify(exec);
 
@@ -1173,6 +1174,63 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
         }
       }
     }
+
+    // 3. Surat Pengantaran (Penerjunan) & Surat Penarikan per Industri/Periode
+    const pengantaranUrl = placementAny.suratPengantaranUrl;
+    if (pengantaranUrl && String(pengantaranUrl).trim() !== '') {
+      const uniqueKey = `PENGANTARAN|${academicYearName}|${departmentName}|${periodName}|${safeIndustryName}`;
+      if (!processedIndustryDocs.has(uniqueKey)) {
+        processedIndustryDocs.add(uniqueKey);
+        try {
+          const resolved = await resolveFileBuffer(pengantaranUrl);
+          if (resolved) {
+            const { periodFolderId } = await getPeriodFolder(academicYearName, departmentName, periodName);
+            const pengantaranFolderId = await getOrCreateFolder(drive, 'Pengantaran', periodFolderId, folderCache);
+            const fileName = `${safeIndustryName}.pdf`;
+            const uploadRes = await uploadOrUpdateFileInDrive(drive, fileName, resolved.mimeType, resolved.buffer, pengantaranFolderId);
+            if (uploadRes.action === 'created') totalSynced++;
+            else totalUpdated++;
+            syncDetails.push({
+              type: 'PENGANTARAN',
+              path: `${academicYearName}/${departmentName}/${periodName}/Pengantaran`,
+              fileName,
+              action: uploadRes.action,
+            });
+          }
+        } catch (err: any) {
+          totalFailed++;
+          console.error(`[BACKUP SERVICE] Gagal mengunggah Surat Pengantaran ${safeIndustryName}:`, err?.message || err);
+        }
+      }
+    }
+
+    const penarikanUrl = placementAny.suratPenarikanUrl;
+    if (penarikanUrl && String(penarikanUrl).trim() !== '') {
+      const uniqueKey = `PENARIKAN|${academicYearName}|${departmentName}|${periodName}|${safeIndustryName}`;
+      if (!processedIndustryDocs.has(uniqueKey)) {
+        processedIndustryDocs.add(uniqueKey);
+        try {
+          const resolved = await resolveFileBuffer(penarikanUrl);
+          if (resolved) {
+            const { periodFolderId } = await getPeriodFolder(academicYearName, departmentName, periodName);
+            const penarikanFolderId = await getOrCreateFolder(drive, 'Penarikan', periodFolderId, folderCache);
+            const fileName = `${safeIndustryName}.pdf`;
+            const uploadRes = await uploadOrUpdateFileInDrive(drive, fileName, resolved.mimeType, resolved.buffer, penarikanFolderId);
+            if (uploadRes.action === 'created') totalSynced++;
+            else totalUpdated++;
+            syncDetails.push({
+              type: 'PENARIKAN',
+              path: `${academicYearName}/${departmentName}/${periodName}/Penarikan`,
+              fileName,
+              action: uploadRes.action,
+            });
+          }
+        } catch (err: any) {
+          totalFailed++;
+          console.error(`[BACKUP SERVICE] Gagal mengunggah Surat Penarikan ${safeIndustryName}:`, err?.message || err);
+        }
+      }
+    }
   }
 
   // B. PROSES DOKUMEN SISWA (CV & BPJS KETENAGAKERJAAN)
@@ -1387,7 +1445,7 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
     
     let assignmentDept = assign.department || assign.period?.department || assign.teacher?.department || assign.industry?.department;
     if (!assignmentDept || assignmentDept.toUpperCase() === 'ALL' || assignmentDept.toLowerCase() === 'semua jurusan') {
-      assignmentDept = 'Teknik Komputer dan Jaringan';
+      assignmentDept = 'Umum';
     }
     const departmentName = sanitizeFolderName(assignmentDept);
 
@@ -1406,7 +1464,7 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
       const hasilKegiatanFolderId = await getOrCreateFolder(drive, 'Laporan Kegiatan', tujuanFolderId, folderCache);
       const dokumentasiFolderId = await getOrCreateFolder(drive, 'Dokumentasi Kegiatan', tujuanFolderId, folderCache);
 
-      // 1. FILE ASLI - Surat Tugas Ber-TTE (hanya berkas resmi yang telah diunggah di aplikasi)
+      // 1. FILE ASLI - Surat Tugas Ber-TTE (atau Draft DOCX jika belum diupload TTE)
       if (assign.suratTugasUrl && String(assign.suratTugasUrl).trim() !== '') {
         try {
           const resolved = await resolveFileBuffer(assign.suratTugasUrl);
@@ -1434,9 +1492,32 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
           });
           console.error(`[BACKUP SERVICE] Gagal mengunggah Surat Tugas ${safeTeacherName}:`, err?.message || err);
         }
+      } else {
+        try {
+          const draftFolderId = await getOrCreateFolder(drive, 'Draft DOCX', tujuanFolderId, folderCache);
+          const docxBuf = await generateSuratTugasDocx(assign as any, { schoolSetting: schoolSettings[0], useTteTags: false });
+          const fileName = `Surat_Tugas_${safeTeacherName}_${safeIndustryName}${dateStr ? `_${dateStr}` : ''}.docx`;
+          const uploadRes = await uploadOrUpdateFileInDrive(
+            drive,
+            fileName,
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            docxBuf,
+            draftFolderId
+          );
+          if (uploadRes.action === 'created') totalSynced++;
+          else totalUpdated++;
+          syncDetails.push({
+            type: 'PENUGASAN_TUGAS_DOCX',
+            path: `${academicYearName}/${departmentName}/${periodName}/Penugasan/${category}/Draft DOCX`,
+            fileName,
+            action: uploadRes.action,
+          });
+        } catch (err: any) {
+          console.warn(`[BACKUP SERVICE] Lewati auto-generate Surat Tugas DOCX ${safeTeacherName}:`, err?.message || err);
+        }
       }
 
-      // 2. FILE ASLI - SPPD Ber-TTE (hanya berkas resmi yang telah diunggah di aplikasi)
+      // 2. FILE ASLI - SPPD Ber-TTE (atau Draft DOCX jika belum diupload TTE)
       if (assign.sppdUrl && String(assign.sppdUrl).trim() !== '') {
         try {
           const resolved = await resolveFileBuffer(assign.sppdUrl);
@@ -1463,6 +1544,29 @@ export async function executeFullBackupSystem(options?: { isCron?: boolean }): P
             error: err?.message || String(err),
           });
           console.error(`[BACKUP SERVICE] Gagal mengunggah SPPD ${safeTeacherName}:`, err?.message || err);
+        }
+      } else {
+        try {
+          const draftFolderId = await getOrCreateFolder(drive, 'Draft DOCX', tujuanFolderId, folderCache);
+          const docxBuf = await generateSppdDocx(assign as any, { schoolSetting: schoolSettings[0], useTteTags: false });
+          const fileName = `SPPD_${safeTeacherName}_${safeIndustryName}${dateStr ? `_${dateStr}` : ''}.docx`;
+          const uploadRes = await uploadOrUpdateFileInDrive(
+            drive,
+            fileName,
+            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            docxBuf,
+            draftFolderId
+          );
+          if (uploadRes.action === 'created') totalSynced++;
+          else totalUpdated++;
+          syncDetails.push({
+            type: 'PENUGASAN_SPPD_DOCX',
+            path: `${academicYearName}/${departmentName}/${periodName}/Penugasan/${category}/Draft DOCX`,
+            fileName,
+            action: uploadRes.action,
+          });
+        } catch (err: any) {
+          console.warn(`[BACKUP SERVICE] Lewati auto-generate SPPD DOCX ${safeTeacherName}:`, err?.message || err);
         }
       }
 
