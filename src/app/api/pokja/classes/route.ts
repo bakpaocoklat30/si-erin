@@ -12,6 +12,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { PKL_STATUS_GROUPS } from '@/lib/pkl-status';
 
 // 1. GET: Ambil Master Kelas (beserta jumlah siswa dari tabel Student), Periode, dan Jurusan
 export async function GET(request: Request) {
@@ -147,12 +148,26 @@ export async function GET(request: Request) {
         } 
       : (isPokjaScoped ? { student: { department: { contains: userDepartment, mode: 'insensitive' } } } : {});
 
-    const statusDiterima = await db.internshipPlacement.count({ where: { status: { in: ['DITERIMA', 'DISETUJUI_INDUSTRI', 'DITERIMA_INDUSTRI', 'COMPLETED'] }, ...placementCondition } });
-    const statusDitolak = await db.internshipPlacement.count({ where: { status: { in: ['DITOLAK', 'DITOLAK_INDUSTRI', 'DITOLAK_POKJA'] }, ...placementCondition } });
-    const statusPengajuan = await db.internshipPlacement.count({ where: { status: { in: ['PENGAJUAN_DIKIRIM', 'MENUNGGU_PERSETUJUAN_POKJA'] }, ...placementCondition } });
-    const statusProses = await db.internshipPlacement.count({ where: { status: { in: ['DIPROSES_INDUSTRI', 'SURAT_DITERBITKAN', 'REVIEW_POKJA', 'PEMBUATAN_SURAT', 'SENT_DUDI', 'SURAT_TERBIT'] }, ...placementCondition } });
-    const totalPlaced = statusDiterima + statusDitolak + statusPengajuan + statusProses;
-    const totalSiswaFiltered = await db.student.count({ where: studentCondition as any });
+    const [
+      statusDiterima,
+      statusSudahDitarik,
+      statusSelesaiPkl,
+      statusDitolak,
+      statusPengajuan,
+      statusProses,
+      totalSiswaFiltered,
+    ] = await Promise.all([
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.DITERIMA] }, ...placementCondition } }),
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.SUDAH_DITARIK] }, ...placementCondition } }),
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.SELESAI_PKL] }, ...placementCondition } }),
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.DITOLAK] }, ...placementCondition } }),
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.MENGAJUKAN] }, ...placementCondition } }),
+      db.internshipPlacement.count({ where: { status: { in: [...PKL_STATUS_GROUPS.MENUNGGU_BALASAN] }, ...placementCondition } }),
+      db.student.count({ where: studentCondition as any }),
+    ]);
+
+    const totalPlaced =
+      statusDiterima + statusSudahDitarik + statusSelesaiPkl + statusDitolak + statusPengajuan + statusProses;
     const belumMengajukan = Math.max(0, totalSiswaFiltered - totalPlaced);
 
     const departments = await db.department.findMany({ orderBy: { name: 'asc' } });
@@ -164,6 +179,8 @@ export async function GET(request: Request) {
       departments,
       stats: {
         diterima: statusDiterima,
+        sudahDitarik: statusSudahDitarik,
+        selesaiPkl: statusSelesaiPkl,
         ditolak: statusDitolak,
         menunggu: statusPengajuan + statusProses,
         belum: belumMengajukan,

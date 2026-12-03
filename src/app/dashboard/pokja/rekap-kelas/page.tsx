@@ -8,11 +8,7 @@ import {
   Loader2, Users, Search, AlertCircle, BarChart3, Filter, ArrowUpDown, ArrowUp, ArrowDown,
   Download, FileSpreadsheet, CheckCircle2, Eye
 } from 'lucide-react';
-
-const BELUM_MENDAFTAR = ['BELUM_MENDAFTAR'];
-const MENGAJUKAN = ['PENGAJUAN_DIKIRIM', 'REVIEW_POKJA', 'PEMBUATAN_SURAT', 'SURAT_DITERBITKAN', 'LETTER_ISSUED'];
-const MENUNGGU_BALASAN = ['KIRIM_SURAT', 'SENT_DUDI'];
-const DITERIMA = ['DISETUJUI_INDUSTRI', 'REQUEST_PENGANTARAN', 'MENUNGGU_PEMBERANGKATAN', 'PENGANTARAN_DITERBITKAN', 'REQUEST_PENARIKAN', 'MENUNGGU_PENARIKAN', 'PENARIKAN_DITERBITKAN', 'DITERIMA', 'DITERIMA_INDUSTRI', 'COMPLETED', 'SELESAI_PKL'];
+import { classifyPklStatus } from '@/lib/pkl-status';
 
 export default function PokjaRekapKelasPage() {
   const { theme } = useTheme();
@@ -92,19 +88,7 @@ export default function PokjaRekapKelasPage() {
 
     // Filter status
     if (selectedStatus !== 'ALL') {
-      result = result.filter(s => {
-        const status = s.placement?.status;
-        if (selectedStatus === 'BELUM_MENDAFTAR') {
-          return !s.placement || !status || BELUM_MENDAFTAR.includes(status);
-        } else if (selectedStatus === 'MENGAJUKAN') {
-          return status && MENGAJUKAN.includes(status);
-        } else if (selectedStatus === 'MENUNGGU_BALASAN') {
-          return status && MENUNGGU_BALASAN.includes(status);
-        } else if (selectedStatus === 'DITERIMA') {
-          return status && DITERIMA.includes(status);
-        }
-        return true;
-      });
+      result = result.filter(s => classifyPklStatus(s.placement?.status) === selectedStatus);
     }
 
     // Filter pencarian (Nama, NIS, Industri, dan Guru Pembimbing)
@@ -159,20 +143,19 @@ export default function PokjaRekapKelasPage() {
     let mengajukan = 0;
     let menunggu = 0;
     let diterima = 0;
+    let sudahDitarik = 0;
+    let selesaiPkl = 0;
+    let ditolak = 0;
 
     students.forEach(s => {
-      const status = s.placement?.status;
-      if (!s.placement || !status || BELUM_MENDAFTAR.includes(status)) {
-        belumMendaftar++;
-      } else if (MENGAJUKAN.includes(status)) {
-        mengajukan++;
-      } else if (MENUNGGU_BALASAN.includes(status)) {
-        menunggu++;
-      } else if (DITERIMA.includes(status)) {
-        diterima++;
-      } else {
-        belumMendaftar++; // Fallback
-      }
+      const cat = classifyPklStatus(s.placement?.status);
+      if (cat === 'BELUM_MENDAFTAR') belumMendaftar++;
+      else if (cat === 'MENGAJUKAN') mengajukan++;
+      else if (cat === 'MENUNGGU_BALASAN') menunggu++;
+      else if (cat === 'DITERIMA') diterima++;
+      else if (cat === 'SUDAH_DITARIK') sudahDitarik++;
+      else if (cat === 'SELESAI_PKL') selesaiPkl++;
+      else if (cat === 'DITOLAK') ditolak++;
     });
 
     const total = students.length || 1; // avoid div by 0
@@ -182,26 +165,40 @@ export default function PokjaRekapKelasPage() {
       mengajukan,
       menunggu,
       diterima,
+      sudahDitarik,
+      selesaiPkl,
+      ditolak,
       pctBelumMendaftar: (belumMendaftar / total) * 100,
       pctMengajukan: (mengajukan / total) * 100,
       pctMenunggu: (menunggu / total) * 100,
       pctDiterima: (diterima / total) * 100,
+      pctSudahDitarik: (sudahDitarik / total) * 100,
+      pctSelesaiPkl: (selesaiPkl / total) * 100,
+      pctDitolak: (ditolak / total) * 100,
     };
   }, [students]);
 
   const formatStatus = (status?: string) => {
-    if (!status || BELUM_MENDAFTAR.includes(status)) return 'Belum Mendaftar PKL';
-    if (MENGAJUKAN.includes(status)) return 'Mengajukan PKL';
-    if (MENUNGGU_BALASAN.includes(status)) return 'Menunggu Balasan PKL';
-    if (DITERIMA.includes(status)) return 'Diterima Industri';
-    return status.replace(/_/g, ' ');
+    const cat = classifyPklStatus(status);
+    if (cat === 'BELUM_MENDAFTAR') return 'Belum Mendaftar PKL';
+    if (cat === 'MENGAJUKAN') return 'Mengajukan PKL';
+    if (cat === 'MENUNGGU_BALASAN') return 'Menunggu Balasan PKL';
+    if (cat === 'DITERIMA') return 'Diterima Industri';
+    if (cat === 'SUDAH_DITARIK') return 'Sudah Ditarik';
+    if (cat === 'SELESAI_PKL') return 'Selesai PKL';
+    if (cat === 'DITOLAK') return 'Ditolak';
+    return String(status || '').replace(/_/g, ' ');
   };
 
   const getStatusColor = (status?: string) => {
-    if (!status || BELUM_MENDAFTAR.includes(status)) return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border-slate-300';
-    if (MENGAJUKAN.includes(status)) return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-blue-200';
-    if (MENUNGGU_BALASAN.includes(status)) return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200';
-    if (DITERIMA.includes(status)) return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border-emerald-200';
+    const cat = classifyPklStatus(status);
+    if (cat === 'BELUM_MENDAFTAR') return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border-slate-300';
+    if (cat === 'MENGAJUKAN') return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-blue-200';
+    if (cat === 'MENUNGGU_BALASAN') return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200';
+    if (cat === 'DITERIMA') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border-emerald-200';
+    if (cat === 'SUDAH_DITARIK') return 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400 border-sky-200';
+    if (cat === 'SELESAI_PKL') return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 border-indigo-200';
+    if (cat === 'DITOLAK') return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200';
     return 'bg-slate-100 text-slate-700 border-slate-200';
   };
 
@@ -549,6 +546,9 @@ export default function PokjaRekapKelasPage() {
               <option value="MENGAJUKAN">Mengajukan PKL</option>
               <option value="MENUNGGU_BALASAN">Menunggu Balasan PKL</option>
               <option value="DITERIMA">Diterima Industri</option>
+              <option value="SUDAH_DITARIK">Sudah Ditarik</option>
+              <option value="SELESAI_PKL">Selesai PKL</option>
+              <option value="DITOLAK">Ditolak</option>
             </select>
           </div>
 
@@ -591,39 +591,63 @@ export default function PokjaRekapKelasPage() {
             <h3 className="font-bold mb-4 text-lg">Statistik Kelas ({stats.total} Siswa)</h3>
             
             <div className="w-full h-6 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner mb-6">
+              <div style={{ width: `${stats.pctSelesaiPkl}%` }} className="h-full bg-indigo-500 transition-colors duration-500" title="Selesai PKL"></div>
+              <div style={{ width: `${stats.pctSudahDitarik}%` }} className="h-full bg-sky-500 transition-colors duration-500" title="Sudah Ditarik"></div>
               <div style={{ width: `${stats.pctDiterima}%` }} className="h-full bg-emerald-500 transition-colors duration-500" title="Diterima Industri"></div>
               <div style={{ width: `${stats.pctMenunggu}%` }} className="h-full bg-amber-500 transition-colors duration-500" title="Menunggu Balasan PKL"></div>
               <div style={{ width: `${stats.pctMengajukan}%` }} className="h-full bg-blue-500 transition-colors duration-500" title="Mengajukan PKL"></div>
+              <div style={{ width: `${stats.pctDitolak}%` }} className="h-full bg-red-500 transition-colors duration-500" title="Ditolak"></div>
               <div style={{ width: `${stats.pctBelumMendaftar}%` }} className="h-full bg-slate-300 dark:bg-slate-600 transition-colors duration-500" title="Belum Mendaftar PKL"></div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl border bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col">
-                <span className="text-xs font-bold text-slate-500 mb-1">Belum Mendaftar</span>
-                <div className="flex items-end gap-2">
-                  <span className="text-2xl font-semibold text-slate-700 dark:text-slate-300">{stats.belumMendaftar}</span>
-                  <span className="text-sm font-medium text-slate-400 mb-1">({stats.pctBelumMendaftar.toFixed(1)}%)</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+              <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col">
+                <span className="text-[11px] font-bold text-slate-500 mb-1">Belum Mendaftar</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-slate-700 dark:text-slate-300 tabular-nums">{stats.belumMendaftar}</span>
+                  <span className="text-xs font-medium text-slate-400 mb-0.5 tabular-nums">({stats.pctBelumMendaftar.toFixed(1)}%)</span>
                 </div>
               </div>
-              <div className="p-4 rounded-xl border bg-blue-50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/30 flex flex-col">
-                <span className="text-xs font-bold text-blue-600 dark:text-blue-400 mb-1">Mengajukan PKL</span>
-                <div className="flex items-end gap-2">
-                  <span className="text-2xl font-semibold text-blue-700 dark:text-blue-300">{stats.mengajukan}</span>
-                  <span className="text-sm font-medium text-blue-500 mb-1">({stats.pctMengajukan.toFixed(1)}%)</span>
+              <div className="p-3.5 rounded-xl border bg-blue-50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 mb-1">Mengajukan</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-blue-700 dark:text-blue-300 tabular-nums">{stats.mengajukan}</span>
+                  <span className="text-xs font-medium text-blue-500 mb-0.5 tabular-nums">({stats.pctMengajukan.toFixed(1)}%)</span>
                 </div>
               </div>
-              <div className="p-4 rounded-xl border bg-amber-50 dark:bg-amber-900/10 border-amber-100 dark:border-amber-900/30 flex flex-col">
-                <span className="text-xs font-bold text-amber-600 dark:text-amber-400 mb-1">Menunggu Balasan</span>
-                <div className="flex items-end gap-2">
-                  <span className="text-2xl font-semibold text-amber-700 dark:text-amber-300">{stats.menunggu}</span>
-                  <span className="text-sm font-medium text-amber-500 mb-1">({stats.pctMenunggu.toFixed(1)}%)</span>
+              <div className="p-3.5 rounded-xl border bg-amber-50 dark:bg-amber-900/10 border-amber-100 dark:border-amber-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">Menunggu Balasan</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-amber-700 dark:text-amber-300 tabular-nums">{stats.menunggu}</span>
+                  <span className="text-xs font-medium text-amber-500 mb-0.5 tabular-nums">({stats.pctMenunggu.toFixed(1)}%)</span>
                 </div>
               </div>
-              <div className="p-4 rounded-xl border bg-emerald-50 dark:bg-emerald-900/10 border-emerald-100 dark:border-emerald-900/30 flex flex-col">
-                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 mb-1">Diterima Industri</span>
-                <div className="flex items-end gap-2">
-                  <span className="text-2xl font-semibold text-emerald-700 dark:text-emerald-300">{stats.diterima}</span>
-                  <span className="text-sm font-medium text-emerald-500 mb-1">({stats.pctDiterima.toFixed(1)}%)</span>
+              <div className="p-3.5 rounded-xl border bg-emerald-50 dark:bg-emerald-900/10 border-emerald-100 dark:border-emerald-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">Diterima Industri</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">{stats.diterima}</span>
+                  <span className="text-xs font-medium text-emerald-500 mb-0.5 tabular-nums">({stats.pctDiterima.toFixed(1)}%)</span>
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl border bg-sky-50 dark:bg-sky-900/10 border-sky-100 dark:border-sky-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-sky-600 dark:text-sky-400 mb-1">Sudah Ditarik</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-sky-700 dark:text-sky-300 tabular-nums">{stats.sudahDitarik}</span>
+                  <span className="text-xs font-medium text-sky-500 mb-0.5 tabular-nums">({stats.pctSudahDitarik.toFixed(1)}%)</span>
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl border bg-indigo-50 dark:bg-indigo-900/10 border-indigo-100 dark:border-indigo-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mb-1">Selesai PKL</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">{stats.selesaiPkl}</span>
+                  <span className="text-xs font-medium text-indigo-500 mb-0.5 tabular-nums">({stats.pctSelesaiPkl.toFixed(1)}%)</span>
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl border bg-red-50 dark:bg-red-900/10 border-red-100 dark:border-red-900/30 flex flex-col">
+                <span className="text-[11px] font-bold text-red-600 dark:text-red-400 mb-1">Ditolak</span>
+                <div className="flex items-end gap-1.5">
+                  <span className="text-xl font-semibold text-red-700 dark:text-red-300 tabular-nums">{stats.ditolak}</span>
+                  <span className="text-xs font-medium text-red-500 mb-0.5 tabular-nums">({stats.pctDitolak.toFixed(1)}%)</span>
                 </div>
               </div>
             </div>

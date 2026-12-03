@@ -265,17 +265,23 @@ export default function PokjaClassesPage() {
             <p className="text-sm text-slate-400 max-w-md mx-auto md:mx-0">
               Persentase keseluruhan siswa berdasarkan status pengajuan Praktik Kerja Lapangan (PKL) saat ini.
             </p>
-            <div className="flex flex-wrap justify-center md:justify-start gap-3 mt-4">
-              <div className="px-4 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
+            <div className="flex flex-wrap justify-center md:justify-start gap-2.5 mt-4">
+              <div className="px-3.5 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold">
                 Diterima: {stats.diterima}
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold">
+              <div className="px-3.5 py-2 rounded-2xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-xs font-bold">
+                Sudah Ditarik: {stats.sudahDitarik || 0}
+              </div>
+              <div className="px-3.5 py-2 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-bold">
+                Selesai PKL: {stats.selesaiPkl || 0}
+              </div>
+              <div className="px-3.5 py-2 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-xs font-bold">
                 Menunggu: {stats.menunggu}
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold">
+              <div className="px-3.5 py-2 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-bold">
                 Ditolak: {stats.ditolak}
               </div>
-              <div className="px-4 py-2 rounded-2xl bg-slate-500/10 border border-slate-500/20 text-slate-600 dark:text-slate-400 text-xs font-bold">
+              <div className="px-3.5 py-2 rounded-2xl bg-slate-500/10 border border-slate-500/20 text-slate-600 dark:text-slate-400 text-xs font-bold">
                 Belum: {stats.belum}
               </div>
             </div>
@@ -287,6 +293,8 @@ export default function PokjaClassesPage() {
                 <Pie
                   data={[
                     { name: 'Diterima', value: stats.diterima, color: '#10b981' },
+                    { name: 'Sudah Ditarik', value: stats.sudahDitarik || 0, color: '#0ea5e9' },
+                    { name: 'Selesai PKL', value: stats.selesaiPkl || 0, color: '#6366f1' },
                     { name: 'Menunggu', value: stats.menunggu, color: '#f59e0b' },
                     { name: 'Ditolak', value: stats.ditolak, color: '#ef4444' },
                     { name: 'Belum Mengajukan', value: stats.belum, color: theme === 'dark' ? '#334155' : '#cbd5e1' },
@@ -303,6 +311,8 @@ export default function PokjaClassesPage() {
                 >
                   {[
                     { name: 'Diterima', value: stats.diterima, color: '#10b981' },
+                    { name: 'Sudah Ditarik', value: stats.sudahDitarik || 0, color: '#0ea5e9' },
+                    { name: 'Selesai PKL', value: stats.selesaiPkl || 0, color: '#6366f1' },
                     { name: 'Menunggu', value: stats.menunggu, color: '#f59e0b' },
                     { name: 'Ditolak', value: stats.ditolak, color: '#ef4444' },
                     { name: 'Belum Mengajukan', value: stats.belum, color: theme === 'dark' ? '#334155' : '#cbd5e1' },
