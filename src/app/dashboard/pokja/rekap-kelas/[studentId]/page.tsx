@@ -571,15 +571,14 @@ export default function PokjaStudentDetailPage() {
                       {doc.sub && <p className="text-[10px] text-slate-400 truncate">{doc.sub}</p>}
                     </div>
                     {doc.url ? (
-                      <a
-                        href={doc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-2.5 py-1 rounded-lg bg-blue-600 text-white text-[11px] font-medium shrink-0 inline-flex items-center space-x-1"
+                      <button
+                        type="button"
+                        onClick={() => setPreviewDoc({ title: `${doc.label} — ${student.name}`, url: doc.url })}
+                        className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium shrink-0 inline-flex items-center space-x-1 cursor-pointer"
                       >
+                        <Eye className="w-3 h-3" />
                         <span>Buka</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
+                      </button>
                     ) : (
                       <span className="text-[11px] text-slate-400 shrink-0">Belum ada</span>
                     )}
@@ -595,15 +594,14 @@ export default function PokjaStudentDetailPage() {
                   </p>
                   <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                     {pl.activityPhotos.slice(0, 8).map((ph: any) => (
-                      <a
+                      <button
+                        type="button"
                         key={ph.id}
-                        href={ph.photoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-white/10"
+                        onClick={() => setPreviewDoc({ title: ph.caption || ph.category || 'Foto Kegiatan', url: ph.photoUrl })}
+                        className="block aspect-square rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 cursor-pointer"
                       >
                         <img src={ph.photoUrl} alt={ph.caption || ph.category} className="w-full h-full object-cover" />
-                      </a>
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -767,6 +765,17 @@ export default function PokjaStudentDetailPage() {
               )}
             </div>
             <div className="px-5 py-3 border-t border-inherit flex items-center justify-end space-x-2">
+              {!previewDoc.url.startsWith('data:') && (
+                <a
+                  href={previewDoc.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl border border-inherit text-xs font-semibold inline-flex items-center space-x-1.5 hover:bg-slate-500/10"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Tab Baru</span>
+                </a>
+              )}
               <a
                 href={previewDoc.url}
                 download={previewDoc.title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}
