@@ -45,8 +45,8 @@ export default withAuth(
       return NextResponse.redirect(new URL('/dashboard', req.url));
     }
 
-    // 4. Proteksi khusus rute Guru Pembimbing / Pembimbing
-    if (path.startsWith('/dashboard/pembimbing') && !['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'ADMIN', 'SUPER_ADMIN'].includes(role)) {
+    // 4. Proteksi khusus rute Guru Pembimbing / Pembimbing (juga izinkan Tim Pokja yang membimbing siswa)
+    if (path.startsWith('/dashboard/pembimbing') && !['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'POKJA', 'TIM_POKJA', 'ADMIN', 'SUPER_ADMIN'].includes(role)) {
       return NextResponse.redirect(new URL('/dashboard', req.url));
     }
 
