@@ -47,6 +47,8 @@ export default function PokjaClassHoursDetailPage() {
   const [loadingStudents, setLoadingStudents] = useState(false);
   const [selectedStudentIds, setSelectedStudentIds] = useState<string[]>([]);
   const [studentSearchQuery, setStudentSearchQuery] = useState('');
+  const [studentSortBy, setStudentSortBy] = useState<'name_asc' | 'name_desc' | 'industry_asc' | 'industry_desc'>('name_asc');
+  const [hideAssignedStudents, setHideAssignedStudents] = useState(false);
 
   // State tahapan pemuatan data
   const [loadingStep, setLoadingStep] = useState<string>('Memulai sinkronisasi data...');
@@ -324,15 +326,37 @@ export default function PokjaClassHoursDetailPage() {
     return nameMatch || roleMatch || deptMatch;
   });
 
-  // Filter siswa pencarian
-  const filteredStudents = classStudents.filter((s: any) => {
-    if (!studentSearchQuery) return true;
-    const q = studentSearchQuery.toLowerCase();
-    const nameMatch = s.name?.toLowerCase().includes(q);
-    const nisMatch = s.nis?.toLowerCase().includes(q);
-    const indMatch = s.placement?.industry?.name?.toLowerCase().includes(q);
-    return nameMatch || nisMatch || indMatch;
-  });
+  // Filter & urutkan siswa untuk plotting pembimbing
+  const filteredStudents = classStudents
+    .filter((s: any) => {
+      if (hideAssignedStudents && (s.teacherId || s.teacher?.name)) {
+        return false;
+      }
+      if (!studentSearchQuery) return true;
+      const q = studentSearchQuery.toLowerCase();
+      const nameMatch = s.name?.toLowerCase().includes(q);
+      const nisMatch = s.nis?.toLowerCase().includes(q);
+      const indMatch = s.placement?.industry?.name?.toLowerCase().includes(q);
+      return nameMatch || nisMatch || indMatch;
+    })
+    .sort((a: any, b: any) => {
+      if (studentSortBy === 'name_asc') {
+        return (a.name || '').localeCompare(b.name || '', 'id');
+      }
+      if (studentSortBy === 'name_desc') {
+        return (b.name || '').localeCompare(a.name || '', 'id');
+      }
+      const indA = (a.placement?.industry?.name || '').trim();
+      const indB = (b.placement?.industry?.name || '').trim();
+      if (!indA && indB) return 1;
+      if (indA && !indB) return -1;
+      const cmp =
+        studentSortBy === 'industry_asc'
+          ? indA.localeCompare(indB, 'id')
+          : indB.localeCompare(indA, 'id');
+      if (cmp !== 0) return cmp;
+      return (a.name || '').localeCompare(b.name || '', 'id');
+    });
 
   if (loading) {
     return (
@@ -846,10 +870,14 @@ export default function PokjaClassHoursDetailPage() {
                         <div className="flex gap-2">
                           <button
                             type="button"
-                            onClick={() => setSelectedStudentIds(classStudents.map((s: any) => s.id))}
+                            onClick={() =>
+                              setSelectedStudentIds((prev) =>
+                                Array.from(new Set([...prev, ...filteredStudents.map((s: any) => s.id)]))
+                              )
+                            }
                             className="px-2.5 py-1 text-xs rounded-lg bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500 hover:text-white transition"
                           >
-                            Pilih Semua
+                            Pilih Semua ({filteredStudents.length})
                           </button>
                           <button
                             type="button"
@@ -861,20 +889,56 @@ export default function PokjaClassHoursDetailPage() {
                         </div>
                       </div>
 
-                      {/* SEARCH SISWA */}
-                      <div className="relative">
-                        <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-                        <input
-                          type="text"
-                          value={studentSearchQuery}
-                          onChange={(e) => setStudentSearchQuery(e.target.value)}
-                          placeholder="Cari nama siswa, NIS, atau nama industri tempat PKL..."
-                          className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-colors ${
-                            theme === 'dark' 
-                              ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500' 
-                              : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:border-indigo-600'
+                      {/* SEARCH, SORT & FILTER SISWA */}
+                      <div className="flex flex-col md:flex-row gap-2.5 items-stretch md:items-center">
+                        <div className="relative flex-1">
+                          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <input
+                            type="text"
+                            value={studentSearchQuery}
+                            onChange={(e) => setStudentSearchQuery(e.target.value)}
+                            placeholder="Cari nama siswa, NIS, atau nama industri tempat PKL..."
+                            className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm font-medium border outline-none transition-colors ${
+                              theme === 'dark' 
+                                ? 'bg-slate-950 border-slate-800 text-white placeholder-slate-500 focus:border-indigo-500' 
+                                : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400 focus:border-indigo-600'
+                            }`}
+                          />
+                        </div>
+
+                        <select
+                          value={studentSortBy}
+                          onChange={(e) => setStudentSortBy(e.target.value as any)}
+                          className={`px-3 py-2.5 rounded-xl text-xs font-semibold border outline-none cursor-pointer ${
+                            theme === 'dark'
+                              ? 'bg-slate-950 border-slate-800 text-slate-200 focus:border-indigo-500'
+                              : 'bg-white border-slate-200 text-slate-700 focus:border-indigo-600'
                           }`}
-                        />
+                          title="Urutkan daftar siswa"
+                        >
+                          <option value="name_asc">Urutkan: Nama (A–Z)</option>
+                          <option value="name_desc">Urutkan: Nama (Z–A)</option>
+                          <option value="industry_asc">Urutkan: Industri (A–Z)</option>
+                          <option value="industry_desc">Urutkan: Industri (Z–A)</option>
+                        </select>
+
+                        <label
+                          className={`inline-flex items-center space-x-2 px-3 py-2.5 rounded-xl text-xs font-semibold border cursor-pointer select-none ${
+                            hideAssignedStudents
+                              ? 'bg-indigo-600/15 border-indigo-500 text-indigo-500'
+                              : theme === 'dark'
+                              ? 'bg-slate-950 border-slate-800 text-slate-300'
+                              : 'bg-white border-slate-200 text-slate-700'
+                          }`}
+                        >
+                          <input
+                            type="checkbox"
+                            checked={hideAssignedStudents}
+                            onChange={(e) => setHideAssignedStudents(e.target.checked)}
+                            className="w-3.5 h-3.5 accent-indigo-600 rounded cursor-pointer"
+                          />
+                          <span>Sembunyikan sudah dibimbing</span>
+                        </label>
                       </div>
 
                       <form onSubmit={handleSaveAssignedStudents} className="space-y-4">
