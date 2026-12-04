@@ -62,8 +62,8 @@ export async function GET(
       return NextResponse.json({ error: 'Data siswa tidak ditemukan' }, { status: 404 });
     }
 
-    // Pastikan pembimbing hanya mengakses siswa bimbingannya sendiri (kecuali Admin/Pokja)
-    if (['PEMBIMBING', 'GURU'].includes(userRole) && student.teacherId !== currentUserId) {
+    // Pastikan pembimbing / pokja hanya mengakses siswa bimbingannya sendiri (kecuali Admin)
+    if (['PEMBIMBING', 'GURU', 'POKJA', 'TIM_POKJA'].includes(userRole) && student.teacherId !== currentUserId) {
       return NextResponse.json({ error: 'Siswa ini bukan siswa bimbingan Anda' }, { status: 403 });
     }
 

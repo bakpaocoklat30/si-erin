@@ -9,7 +9,7 @@ export async function GET(request: Request) {
   try {
     const session = await getServerSession(authOptions);
     const userRole = String((session?.user as any)?.role || '').toUpperCase();
-    if (!session || !['GURU', 'PEMBIMBING', 'ADMIN', 'SUPER_ADMIN', 'POKJA'].includes(userRole)) {
+    if (!session || !['GURU', 'PEMBIMBING', 'ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA'].includes(userRole)) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 

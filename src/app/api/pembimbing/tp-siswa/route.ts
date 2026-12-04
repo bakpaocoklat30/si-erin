@@ -7,8 +7,8 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 
-const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'];
-const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN', 'POKJA', 'TIM_POKJA'];
+const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'POKJA', 'TIM_POKJA'];
+const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN'];
 
 const DEFAULT_TPS = [
   { id: 'tp-1', kode: 'TP 1', tujuan: 'Menerapkan soft skills yang dibutuhkan dalam dunia kerja', capaian: '' },
@@ -58,7 +58,7 @@ export async function GET() {
     const periodCtx = await loadPeriodContext();
     const isTeacherScoped = TEACHER_ROLES.includes(userRole);
     const students = await db.student.findMany({
-      where: isTeacherScoped ? { teacherId } : {},
+      where: isTeacherScoped ? { teacherId, studentStatus: 'AKTIF' } : { studentStatus: 'AKTIF' },
       select: {
         id: true,
         nis: true,

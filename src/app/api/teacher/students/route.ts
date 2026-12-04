@@ -27,9 +27,9 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const classNameParam = searchParams.get('className');
 
-    let whereClause: any = {};
-    // Jika role guru (bukan admin/pokja), filter berdasarkan teacherId
-    if (['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB'].includes(userRole)) {
+    let whereClause: any = { studentStatus: 'AKTIF' };
+    // Filter berdasarkan teacherId untuk guru pembimbing maupun tim pokja yang membimbing siswa
+    if (['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'POKJA', 'TIM_POKJA'].includes(userRole)) {
       whereClause.teacherId = teacherId;
     }
 
