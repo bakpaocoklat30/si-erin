@@ -32,21 +32,30 @@ export async function GET(request: Request) {
       }
     });
 
-    // 2. Ambil seluruh data Kelas (ClassRoom)
+    // 2. Ambil seluruh data Kelas (ClassRoom) beserta Tahun Pelajaran
     const classRooms = await db.classRoom.findMany({
-      orderBy: { name: 'asc' },
+      orderBy: [{ name: 'asc' }, { createdAt: 'asc' }],
       include: {
         department: true,
-        period: true
+        academicYear: true,
+        period: {
+          include: { academicYear: true }
+        }
       }
     });
 
-    // 3. Hitung jumlah siswa secara presisi untuk setiap Jurusan dan Kelas dari tabel `Student`
+    const nameCounts = new Map<string, number>();
+    for (const c of classRooms) {
+      const k = c.name.toLowerCase().trim();
+      nameCounts.set(k, (nameCounts.get(k) || 0) + 1);
+    }
+
+    // 3. Hitung jumlah siswa aktif secara presisi untuk setiap Jurusan dan Kelas dari tabel `Student`
     const departmentsWithCounts = await Promise.all(
       departments.map(async (dept) => {
-        // Hitung total siswa yang departemennya cocok dengan nama atau kode jurusan
         const studentCount = await db.student.count({
           where: {
+            studentStatus: 'AKTIF',
             department: {
               contains: dept.name,
               mode: 'insensitive'
@@ -65,13 +74,16 @@ export async function GET(request: Request) {
 
     const classesWithCounts = await Promise.all(
       classRooms.map(async (cls) => {
-        // Hitung total siswa yang namanya/kelasnya cocok dengan nama kelas
+        const isUniqueName = (nameCounts.get(cls.name.toLowerCase().trim()) || 0) <= 1;
         const studentCount = await db.student.count({
           where: {
-            className: {
-              equals: cls.name,
-              mode: 'insensitive'
-            }
+            studentStatus: 'AKTIF',
+            OR: [
+              { classId: cls.id },
+              ...(isUniqueName
+                ? [{ classId: null, className: { equals: cls.name, mode: 'insensitive' as const } }]
+                : []),
+            ],
           }
         });
 

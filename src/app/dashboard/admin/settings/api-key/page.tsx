@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { 
   Key, 
   Copy, 
@@ -195,6 +196,7 @@ print(response.json())`
 
   return (
     <div className="p-6 sm:p-10 max-w-7xl mx-auto space-y-8">
+      <AdminSubNav group="pengaturan" />
       {/* HEADER SECTION */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
         <div>

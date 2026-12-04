@@ -8,6 +8,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import AdminSubNav from '@/components/admin-subnav';
 import { useState, useEffect, useMemo } from 'react';
 import { 
   RotateCcw, 
@@ -162,6 +163,7 @@ export default function AdminResetProgressPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
+      <AdminSubNav group="siswa" />
       
       {/* BANNER HEADER */}
       <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${

@@ -12,6 +12,7 @@
 // ----------------------------------------------------------------------
 
 import { useState, useEffect } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { useTheme } from '@/app/theme-provider';
 import { 
   MessageSquare, ShieldCheck, RefreshCw, Send, CheckCircle2, 
@@ -274,6 +275,7 @@ export default function WhatsAppSettingsPage() {
     <div className={`min-h-full p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-100/70 text-slate-900'
     }`}>
+      <AdminSubNav group="pengaturan" />
       {/* HEADER BANNER */}
       <div className={`p-8 rounded-2xl border shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
         theme === 'dark'

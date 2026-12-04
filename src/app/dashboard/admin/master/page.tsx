@@ -10,6 +10,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import AdminSubNav from '@/components/admin-subnav';
 import { useState, useEffect, useCallback } from 'react';
 import { 
   Database, 
@@ -258,7 +259,12 @@ export default function AdminMasterPage() {
     } else if (activeTab === 'department') {
       setFormData(prev => ({ ...prev, name: safeStr(item.name), code: safeStr(item.code) }));
     } else if (activeTab === 'class') {
-      setFormData(prev => ({ ...prev, name: safeStr(item.name), departmentId: item.departmentId || '' }));
+      setFormData(prev => ({
+        ...prev,
+        name: safeStr(item.name),
+        departmentId: item.departmentId || '',
+        academicYearId: item.academicYearId || '',
+      }));
     } else if (activeTab === 'period') {
       const formattedStart = item.startDate ? new Date(item.startDate).toISOString().split('T')[0] : '';
       const formattedEnd = item.endDate ? new Date(item.endDate).toISOString().split('T')[0] : '';
@@ -350,6 +356,7 @@ export default function AdminMasterPage() {
           name: formData.name,
           code: formData.code,
           departmentId: formData.departmentId,
+          academicYearId: activeTab === 'class' ? (formData.academicYearId || null) : undefined,
           isActive: Boolean(formData.isActive)
         };
 
@@ -425,6 +432,7 @@ export default function AdminMasterPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
+      <AdminSubNav group="master" />
       
       {/* HEADER BANNER */}
       <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
@@ -671,6 +679,7 @@ export default function AdminMasterPage() {
                         <th className="p-4">{activeTab === 'academic_year' ? 'Tahun Pelajaran' : activeTab === 'department' ? 'Nama Jurusan' : 'Nama Kelas'}</th>
                         {activeTab === 'department' && <th className="p-4">Kode Singkat</th>}
                         {activeTab === 'class' && <th className="p-4">Program Keahlian</th>}
+                        {activeTab === 'class' && <th className="p-4">Tahun Pelajaran</th>}
                         {activeTab === 'academic_year' && <th className="p-4">Status Aktif</th>}
                       </>
                     )}
@@ -719,6 +728,13 @@ export default function AdminMasterPage() {
                             <td className="p-4 font-bold">{displayStr}</td>
                             {activeTab === 'department' && <td className="p-4 font-semibold text-indigo-400">{safeStr(item.code)}</td>}
                             {activeTab === 'class' && <td className="p-4 text-slate-400">{safeStr(item.department?.name || item.department)}</td>}
+                            {activeTab === 'class' && (
+                              <td className="p-4">
+                                <span className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                                  {safeStr(item.academicYear?.year || item.period?.academicYear?.year || 'Belum diatur')}
+                                </span>
+                              </td>
+                            )}
                             {activeTab === 'academic_year' && (
                               <td className="p-4">
                                 <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold ${
@@ -980,23 +996,42 @@ export default function AdminMasterPage() {
                   )}
 
                   {activeTab === 'class' && (
-                    <div>
-                      <label className="block text-xs font-semibold text-slate-400 mb-1.5">Hubungkan ke Jurusan</label>
-                      <select
-                        required
-                        value={formData.departmentId}
-                        onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
-                          theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
-                        }`}
-                      >
-                        <option value="">-- Pilih Jurusan / Program Keahlian --</option>
-                        {departments.map((dept) => (
-                          <option key={dept.id} value={dept.id}>
-                            {safeStr(dept.name)} ({safeStr(dept.code)})
-                          </option>
-                        ))}
-                      </select>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-400 mb-1.5">Hubungkan ke Jurusan</label>
+                        <select
+                          required
+                          value={formData.departmentId}
+                          onChange={(e) => setFormData({ ...formData, departmentId: e.target.value })}
+                          className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
+                            theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
+                          }`}
+                        >
+                          <option value="">-- Pilih Jurusan / Program Keahlian --</option>
+                          {departments.map((dept) => (
+                            <option key={dept.id} value={dept.id}>
+                              {safeStr(dept.name)} ({safeStr(dept.code)})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-400 mb-1.5">Tahun Pelajaran</label>
+                        <select
+                          value={formData.academicYearId}
+                          onChange={(e) => setFormData({ ...formData, academicYearId: e.target.value })}
+                          className={`w-full px-4 py-3 rounded-xl border text-sm outline-none transition-colors ${
+                            theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-200 text-slate-900 focus:border-indigo-500'
+                          }`}
+                        >
+                          <option value="">-- Umum / Belum Diatur --</option>
+                          {academicYears.map((ay) => (
+                            <option key={ay.id} value={ay.id}>
+                              {safeStr(ay.year || ay)}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
                     </div>
                   )}
 

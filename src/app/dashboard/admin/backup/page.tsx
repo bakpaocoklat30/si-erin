@@ -10,6 +10,7 @@
 // ----------------------------------------------------------------------
 
 import { useState, useEffect } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { 
   Database, 
   UploadCloud, 
@@ -268,6 +269,7 @@ export default function AdminBackupPage() {
 
   return (
     <div className="space-y-6">
+      <AdminSubNav group="keamanan" />
       
       {/* TOP HEADER BANNER SECTION */}
       <div className="bg-slate-900 border border-white/10 rounded-2xl p-6 sm:p-8 text-white shadow-sm relative overflow-hidden">

@@ -314,33 +314,58 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
       groupLabel: 'Sistem & Konfigurasi',
       items: [
         { name: 'Dashboard Utama', href: '/dashboard', icon: LayoutDashboard },
-        { name: 'Analytics Persuratan TU', href: '/dashboard/tata-usaha', icon: ShieldCheck },
-        { name: 'Pengaturan Sekolah', href: '/dashboard/admin/settings/school', icon: Building },
-        { name: 'Master Data', href: '/dashboard/admin/master', icon: Database },
-        { name: 'Eksplorasi Jurusan & Kelas', href: '/dashboard/admin/departments', icon: Layers },
+        {
+          name: 'Master Data & Kelas',
+          href: '/dashboard/admin/master',
+          icon: Database,
+          matchPaths: ['/dashboard/admin/master', '/dashboard/admin/departments'],
+        },
+        {
+          name: 'Pengaturan & Integrasi',
+          href: '/dashboard/admin/settings/school',
+          icon: Building,
+          matchPaths: [
+            '/dashboard/admin/settings/school',
+            '/dashboard/admin/settings/whatsapp',
+            '/dashboard/admin/settings/api-key',
+          ],
+        },
       ]
     },
     {
       groupLabel: 'Manajemen Persuratan PKL',
-      items: persuratanMenuItems
+      items: [
+        { name: 'Analytics Persuratan TU', href: '/dashboard/tata-usaha', icon: ShieldCheck },
+        ...persuratanMenuItems,
+      ]
     },
     {
-      groupLabel: 'Manajemen User & Industri',
+      groupLabel: 'Pengguna, Siswa & Industri',
       items: [
-        { name: 'Manajemen Guru', href: '/dashboard/admin/teachers', icon: GraduationCap },
-        { name: 'Kelola Pengguna', href: '/dashboard/admin/users', icon: Users },
-        { name: 'Import CSV Siswa', href: '/dashboard/admin/students/import', icon: FileSpreadsheet },
+        {
+          name: 'Kelola Pengguna & Guru',
+          href: '/dashboard/admin/users',
+          icon: Users,
+          matchPaths: ['/dashboard/admin/users', '/dashboard/admin/teachers'],
+        },
+        {
+          name: 'Import & Reset Siswa',
+          href: '/dashboard/admin/students/import',
+          icon: FileSpreadsheet,
+          matchPaths: ['/dashboard/admin/students/import', '/dashboard/admin/students/reset'],
+        },
         { name: 'Industri Mitra (Read-Only)', href: '/dashboard/admin/industries', icon: Building2 },
       ]
     },
     {
-      groupLabel: 'Keamanan & Backup',
+      groupLabel: 'Keamanan, Backup & Akun',
       items: [
-        { name: 'Audit Trail Logs', href: '/dashboard/admin/audit-logs', icon: ShieldAlert },
-        { name: 'Pencadangan Google Drive', href: '/dashboard/admin/backup', icon: UploadCloud },
-        { name: 'WhatsApp Gateway (WAHA)', href: '/dashboard/admin/settings/whatsapp', icon: MessageSquare },
-        { name: 'Integrasi API Eksternal', href: '/dashboard/admin/settings/api-key', icon: Key },
-        { name: 'Reset Progress Siswa', href: '/dashboard/admin/students/reset', icon: Clock },
+        {
+          name: 'Backup & Audit Keamanan',
+          href: '/dashboard/admin/backup',
+          icon: UploadCloud,
+          matchPaths: ['/dashboard/admin/backup', '/dashboard/admin/audit-logs'],
+        },
         { name: 'Pengaturan Akun & Password', href: '/dashboard/settings', icon: Settings },
       ]
     }

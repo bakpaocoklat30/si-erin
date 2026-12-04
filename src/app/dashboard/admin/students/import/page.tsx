@@ -9,7 +9,8 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { 
   FileSpreadsheet, 
   UploadCloud, 
@@ -34,7 +35,24 @@ export default function AdminImportStudentsPage() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [resultReport, setResultReport] = useState<any>(null);
+  const [academicYears, setAcademicYears] = useState<any[]>([]);
+  const [selectedAcademicYearId, setSelectedAcademicYearId] = useState<string>('');
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (status === 'authenticated') {
+      fetch('/api/admin/master?type=academic_year')
+        .then((r) => r.json())
+        .then((res) => {
+          if (res.success && Array.isArray(res.data)) {
+            setAcademicYears(res.data);
+            const active = res.data.find((y: any) => y.isActive) || res.data[0];
+            if (active?.id) setSelectedAcademicYearId(active.id);
+          }
+        })
+        .catch(() => {});
+    }
+  }, [status]);
 
   // Download contoh template CSV 3 Kolom
   const handleDownloadTemplate = () => {
@@ -95,7 +113,10 @@ export default function AdminImportStudentsPage() {
         const res = await fetch('/api/admin/students/import', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ csvData: csvText })
+          body: JSON.stringify({
+            csvData: csvText,
+            academicYearId: selectedAcademicYearId || undefined,
+          })
         });
 
         const result = await res.json();
@@ -145,6 +166,7 @@ export default function AdminImportStudentsPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
+      <AdminSubNav group="siswa" />
       
       {/* HEADER BANNER */}
       <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
@@ -260,6 +282,28 @@ export default function AdminImportStudentsPage() {
         theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
       }`}>
         
+        <div>
+          <label className="block text-xs font-bold text-slate-400 mb-1.5">
+            Target Tahun Pelajaran (untuk menautkan kelas secara tepat)
+          </label>
+          <select
+            value={selectedAcademicYearId}
+            onChange={(e) => setSelectedAcademicYearId(e.target.value)}
+            className={`w-full max-w-md px-4 py-2.5 rounded-xl border text-xs font-semibold outline-none ${
+              theme === 'dark'
+                ? 'bg-slate-950 border-slate-800 text-white focus:border-indigo-500'
+                : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+            }`}
+          >
+            <option value="">-- Otomatis (Tahun Pelajaran Aktif) --</option>
+            {academicYears.map((ay: any) => (
+              <option key={ay.id} value={ay.id}>
+                {ay.year} {ay.isActive ? '(Aktif)' : ''}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div 
           onClick={() => fileInputRef.current?.click()}
           className={`border-2 border-dashed rounded-2xl p-10 text-center transition-colors cursor-pointer flex flex-col items-center justify-center space-y-4 ${

@@ -52,8 +52,12 @@ export async function GET(request: Request) {
     } else if (type === 'class') {
       const model = prismaAny.classRoom || prismaAny.classroom || prismaAny.ClassRoom;
       const data = model ? await model.findMany({ 
-        include: { department: true }, 
-        orderBy: { name: 'asc' } 
+        include: {
+          department: true,
+          academicYear: true,
+          period: { include: { academicYear: true } },
+        }, 
+        orderBy: [{ name: 'asc' }, { createdAt: 'asc' }] 
       }) : [];
       return NextResponse.json({ success: true, data });
     } else if (type === 'teachers') {
@@ -94,7 +98,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { type, name, code, isActive, departmentId } = body;
+    const { type, name, code, isActive, departmentId, academicYearId } = body;
 
     if (!name || name.trim() === '') {
       return NextResponse.json({ error: 'Nama data tidak boleh kosong' }, { status: 400 });
@@ -207,8 +211,10 @@ export async function POST(request: Request) {
       const newItem = await model.create({
         data: { 
           name: name.trim(), 
-          departmentId: departmentId 
-        }
+          departmentId: departmentId,
+          ...(academicYearId ? { academicYearId: String(academicYearId) } : {}),
+        },
+        include: { department: true, academicYear: true },
       });
       return NextResponse.json({ success: true, message: 'Kelas berhasil ditambahkan', data: newItem });
     }
@@ -233,7 +239,7 @@ export async function PUT(request: Request) {
     }
 
     const body = await request.json();
-    const { id, type, name, code, isActive, departmentId } = body;
+    const { id, type, name, code, isActive, departmentId, academicYearId } = body;
 
     if (!id || !name || name.trim() === '') {
       return NextResponse.json({ error: 'ID dan Nama data wajib diisi' }, { status: 400 });
@@ -287,8 +293,10 @@ export async function PUT(request: Request) {
         where: { id },
         data: { 
           name: name.trim(), 
-          departmentId: departmentId 
-        }
+          departmentId: departmentId,
+          ...(academicYearId !== undefined ? { academicYearId: academicYearId || null } : {}),
+        },
+        include: { department: true, academicYear: true },
       });
       return NextResponse.json({ success: true, message: 'Kelas berhasil diperbarui', data: updatedItem });
     }

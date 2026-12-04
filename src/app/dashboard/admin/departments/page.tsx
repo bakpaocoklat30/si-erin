@@ -8,6 +8,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
+import AdminSubNav from '@/components/admin-subnav';
 import { useState, useEffect, useCallback } from 'react';
 import { 
   Layers, 
@@ -301,6 +302,7 @@ export default function AdminDepartmentsHierarchyPage() {
 
   return (
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 ${theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
+      <AdminSubNav group="master" />
       
       {/* Header Banner */}
       <div className={`border rounded-2xl p-8 shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
@@ -483,7 +485,10 @@ export default function AdminDepartmentsHierarchyPage() {
                     <h4 className={`text-base font-bold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
                       {cls.name}
                     </h4>
-                    <p className="text-[10px] text-slate-400 mt-0.5">Ditempatkan: {cls.placedStudents || 0} siswa</p>
+                    <span className="inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/10 text-sky-500 border border-sky-500/20">
+                      TA: {cls.academicYear?.year || cls.period?.academicYear?.year || 'Belum diatur'}
+                    </span>
+                    <p className="text-[10px] text-slate-400 mt-1">Ditempatkan: {cls.placedStudents || 0} siswa</p>
                   </div>
 
                   <div className="space-y-1 pt-2 border-t border-inherit">

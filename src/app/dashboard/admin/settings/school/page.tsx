@@ -10,6 +10,7 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { 
   Building2, 
   Save, 
@@ -199,6 +200,7 @@ export default function SchoolSettingsPage() {
     <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
       theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-100/70 text-slate-900'
     }`}>
+      <AdminSubNav group="pengaturan" />
       
       {/* HEADER BANNER */}
       <div className={`p-8 rounded-2xl border shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-6 ${

@@ -16,6 +16,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import AdminSubNav from '@/components/admin-subnav';
 import { useSession } from 'next-auth/react';
 import { useTheme } from '@/app/theme-provider';
 import Link from 'next/link';
@@ -506,6 +507,7 @@ export default function AdminTeachersManagementPage() {
 
   return (
     <div className="space-y-6 pb-12">
+      <AdminSubNav group="pengguna" />
       {/* 1. HEADER SECTION */}
       <div className="relative overflow-hidden rounded-2xl bg-slate-900 border border-white/10 p-6 sm:p-8 text-white shadow-sm border border-indigo-500/20">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">

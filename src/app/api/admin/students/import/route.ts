@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const { csvData } = body;
+    const { csvData, academicYearId } = body;
 
     if (!csvData) {
       return NextResponse.json({ error: 'Data CSV tidak ditemukan atau kosong' }, { status: 400 });
@@ -75,6 +75,26 @@ export async function POST(request: Request) {
     let importedCount = 0;
     let updatedCount = 0;
     const errors: string[] = [];
+
+    const [allClassRooms, activeAcademicYear] = await Promise.all([
+      db.classRoom.findMany({ orderBy: { createdAt: 'asc' } }),
+      academicYearId
+        ? Promise.resolve({ id: String(academicYearId) })
+        : db.academicYear.findFirst({ where: { isActive: true }, select: { id: true } }),
+    ]);
+    const targetAcademicYearId = activeAcademicYear?.id || null;
+
+    const resolveClassId = (clsName: string): string | null => {
+      const norm = clsName.toLowerCase().trim();
+      if (targetAcademicYearId) {
+        const exact = allClassRooms.find(
+          (c) => c.name.toLowerCase().trim() === norm && c.academicYearId === targetAcademicYearId
+        );
+        if (exact) return exact.id;
+      }
+      const matches = allClassRooms.filter((c) => c.name.toLowerCase().trim() === norm);
+      return matches.length === 1 ? matches[0].id : (matches[0]?.id ?? null);
+    };
 
     for (let index = 0; index < rows.length; index++) {
       const row = rows[index];
@@ -124,12 +144,14 @@ export async function POST(request: Request) {
 
         // B. Sinkronisasi ke tabel Student (Master Data Akademik)
         const existingStudent = await db.student.findUnique({ where: { nis } });
+        const matchedClassId = resolveClassId(className);
 
         await db.student.upsert({
           where: { nis },
           update: {
             name: name,
             className: className,
+            ...(matchedClassId ? { classId: matchedClassId } : {}),
             department: finalDepartment,
             phone: finalPhone
           },
@@ -137,6 +159,7 @@ export async function POST(request: Request) {
             nis: nis,
             name: name,
             className: className,
+            ...(matchedClassId ? { classId: matchedClassId } : {}),
             department: finalDepartment,
             phone: finalPhone,
             isAllowedPkl: false,
