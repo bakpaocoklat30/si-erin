@@ -560,7 +560,8 @@ export default function PokjaStudentDetailPage() {
                   { label: 'Sertifikat (Depan)', url: pl.sertifikatDepanUrl },
                   { label: 'Sertifikat (Belakang)', url: pl.sertifikatBelakangUrl },
                   { label: 'Laporan / Presentasi Ujian', url: pl.laporanFileUrl },
-                ].map((doc) => (
+                  { label: 'Link Laporan / Flipbook', url: pl.laporanLinkUrl, isExternalLink: true },
+                ].map((doc: any) => (
                   <div
                     key={doc.label}
                     className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 ${
@@ -572,14 +573,26 @@ export default function PokjaStudentDetailPage() {
                       {doc.sub && <p className="text-[10px] text-slate-400 truncate">{doc.sub}</p>}
                     </div>
                     {doc.url ? (
-                      <button
-                        type="button"
-                        onClick={() => setPreviewDoc({ title: `${doc.label} — ${student.name}`, url: doc.url })}
-                        className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium shrink-0 inline-flex items-center space-x-1 cursor-pointer"
-                      >
-                        <Eye className="w-3 h-3" />
-                        <span>Buka</span>
-                      </button>
+                      doc.isExternalLink ? (
+                        <a
+                          href={doc.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-medium shrink-0 inline-flex items-center space-x-1"
+                        >
+                          <span>Buka Link</span>
+                          <ExternalLink className="w-3 h-3" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setPreviewDoc({ title: `${doc.label} — ${student.name}`, url: doc.url })}
+                          className="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-medium shrink-0 inline-flex items-center space-x-1 cursor-pointer"
+                        >
+                          <Eye className="w-3 h-3" />
+                          <span>Buka</span>
+                        </button>
+                      )
                     ) : (
                       <span className="text-[11px] text-slate-400 shrink-0">Belum ada</span>
                     )}

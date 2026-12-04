@@ -146,27 +146,44 @@ export async function POST(req: Request) {
     const formData = await req.formData();
     const safeNis = String(student.nis || student.id).replace(/[^a-zA-Z0-9_-]/g, '_');
 
-    // Mode khusus: simpan file laporan/presentasi secara terpisah
+    const normalizeOptionalUrl = (raw: FormDataEntryValue | null): string | null | undefined => {
+      if (raw === null) return undefined;
+      const trimmed = String(raw).trim();
+      if (!trimmed) return null;
+      return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    };
+
+    // Mode khusus: simpan file/link laporan/presentasi secara terpisah
     if (String(formData.get('uploadOnlyLaporan') || '') === 'true') {
       const laporanFile = formData.get('laporanFile') as File | null;
-      if (!laporanFile || laporanFile.size === 0) {
-        return NextResponse.json({ error: 'Pilih file laporan atau presentasi terlebih dahulu.' }, { status: 400 });
+      const parsedLink = normalizeOptionalUrl(formData.get('laporanLinkUrl'));
+
+      if ((!laporanFile || laporanFile.size === 0) && parsedLink === undefined) {
+        return NextResponse.json({ error: 'Pilih file laporan atau isi link laporan/flipbook terlebih dahulu.' }, { status: 400 });
       }
-      const laporanFileUrl = await saveUploadedFile(
-        laporanFile,
-        'laporan_presentasi',
-        safeNis,
-        ['pdf', 'ppt', 'pptx', 'doc', 'docx'],
-        'pdf'
-      );
+
+      const updateData: any = {};
+      if (laporanFile && laporanFile.size > 0) {
+        updateData.laporanFileUrl = await saveUploadedFile(
+          laporanFile,
+          'laporan_presentasi',
+          safeNis,
+          ['pdf', 'ppt', 'pptx', 'doc', 'docx'],
+          'pdf'
+        );
+      }
+      if (parsedLink !== undefined) {
+        updateData.laporanLinkUrl = parsedLink;
+      }
+
       const updatedPlacement = await (db.internshipPlacement as any).update({
         where: { id: student.placement.id },
-        data: { laporanFileUrl },
+        data: updateData,
         include: { industry: true },
       });
       return NextResponse.json({
         success: true,
-        message: 'File laporan / presentasi ujian berhasil disimpan!',
+        message: 'Laporan / link flipbook ujian berhasil disimpan!',
         data: updatedPlacement,
       });
     }
@@ -238,6 +255,9 @@ export async function POST(req: Request) {
     let sertifikatPdfUrl: string | null = existing.sertifikatPdfUrl || null;
     let nilaiAkhirFileUrl: string | null = existing.nilaiAkhirFileUrl || null;
     let laporanFileUrl: string | null = existing.laporanFileUrl || null;
+    const parsedLaporanLink = normalizeOptionalUrl(formData.get('laporanLinkUrl'));
+    const laporanLinkUrl: string | null =
+      parsedLaporanLink !== undefined ? parsedLaporanLink : (existing.laporanLinkUrl || null);
 
     if (sertifikatType === 'IMAGE') {
       const depanFile = formData.get('depanFile') as File | null;
@@ -304,6 +324,7 @@ export async function POST(req: Request) {
         ...(parsedDetails.length > 0 ? { nilaiIndustriDetail: JSON.stringify(parsedDetails) } : {}),
         nilaiAkhirFileUrl,
         laporanFileUrl,
+        laporanLinkUrl,
         sertifikatUploadedAt: new Date(),
       },
       include: {

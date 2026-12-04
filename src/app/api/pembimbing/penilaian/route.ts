@@ -40,6 +40,7 @@ export async function GET() {
             nilaiIndustriDetail: true,
             nilaiAkhirFileUrl: true,
             laporanFileUrl: true,
+            laporanLinkUrl: true,
             sertifikatType: true,
             sertifikatDepanUrl: true,
             sertifikatBelakangUrl: true,

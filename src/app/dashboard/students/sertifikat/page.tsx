@@ -54,6 +54,7 @@ export default function StudentSertifikatPage() {
   const [pdfFile, setPdfFile] = useState<File | null>(null);
   const [nilaiFile, setNilaiFile] = useState<File | null>(null);
   const [laporanFile, setLaporanFile] = useState<File | null>(null);
+  const [laporanLinkUrl, setLaporanLinkUrl] = useState<string>('');
 
   // Local preview URLs for newly selected files
   const [depanLocalPreview, setDepanLocalPreview] = useState<string | null>(null);
@@ -80,6 +81,7 @@ export default function StudentSertifikatPage() {
           if (pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined) {
             setNilaiAkhirIndustri(String(pl.nilaiAkhirIndustri));
           }
+          setLaporanLinkUrl(pl.laporanLinkUrl || '');
           if (pl.nilaiIndustriDetail) {
             try {
               const parsed = typeof pl.nilaiIndustriDetail === 'string'
@@ -213,6 +215,7 @@ export default function StudentSertifikatPage() {
       }
       if (nilaiFile) fd.append('nilaiFile', nilaiFile);
       if (laporanFile) fd.append('laporanFile', laporanFile);
+      fd.append('laporanLinkUrl', laporanLinkUrl.trim());
 
       const res = await fetch('/api/students/sertifikat', {
         method: 'POST',
@@ -243,14 +246,17 @@ export default function StudentSertifikatPage() {
   };
 
   const handleSaveLaporanOnly = async () => {
-    if (!laporanFile) return;
+    const trimmedLink = laporanLinkUrl.trim();
+    const linkChanged = trimmedLink !== (placement?.laporanLinkUrl || '');
+    if (!laporanFile && !linkChanged) return;
     setErrorMsg('');
     setSuccessMsg('');
     setSavingLaporan(true);
     try {
       const fd = new FormData();
       fd.append('uploadOnlyLaporan', 'true');
-      fd.append('laporanFile', laporanFile);
+      if (laporanFile) fd.append('laporanFile', laporanFile);
+      fd.append('laporanLinkUrl', trimmedLink);
 
       const res = await fetch('/api/students/sertifikat', {
         method: 'POST',
@@ -260,12 +266,13 @@ export default function StudentSertifikatPage() {
       if (res.ok && json.success) {
         setPlacement(json.data);
         setLaporanFile(null);
-        setSuccessMsg(json.message || 'File laporan / presentasi ujian berhasil disimpan!');
+        setLaporanLinkUrl(json.data?.laporanLinkUrl || '');
+        setSuccessMsg(json.message || 'Laporan / link flipbook ujian berhasil disimpan!');
       } else {
-        setErrorMsg(json.error || 'Gagal menyimpan file laporan / presentasi.');
+        setErrorMsg(json.error || 'Gagal menyimpan laporan / link flipbook.');
       }
     } catch {
-      setErrorMsg('Terjadi kesalahan jaringan saat mengunggah file laporan.');
+      setErrorMsg('Terjadi kesalahan jaringan saat menyimpan laporan.');
     } finally {
       setSavingLaporan(false);
     }
@@ -760,17 +767,56 @@ export default function StudentSertifikatPage() {
                 />
               </label>
 
-              {(laporanFile || laporanFileDisplayUrl) && (
+              {(laporanFile || laporanFileDisplayUrl || laporanLinkUrl.trim() !== (placement?.laporanLinkUrl || '')) && (
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="text-[11px] font-bold text-emerald-500 flex items-center space-x-1">
                     <CheckCircle2 className="w-3.5 h-3.5" />
                     <span>
                       {laporanFile
                         ? 'File laporan/presentasi siap diunggah'
-                        : 'File laporan/presentasi sudah tersimpan di server'}
+                        : laporanFileDisplayUrl
+                        ? 'File laporan/presentasi sudah tersimpan di server'
+                        : 'Link laporan/flipbook siap disimpan'}
                     </span>
                   </div>
-                  {laporanFile && (
+                </div>
+              )}
+
+              {/* Kolom URL Opsional untuk Laporan / Flipbook */}
+              <div
+                className={`p-4 rounded-2xl border space-y-2.5 ${
+                  theme === 'dark' ? 'bg-slate-800/40 border-slate-700' : 'bg-slate-50 border-slate-200'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-xs font-semibold">
+                    Link Laporan / Flipbook (Opsional)
+                  </label>
+                  {placement?.laporanLinkUrl && (
+                    <a
+                      href={placement.laporanLinkUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-bold text-blue-500 hover:underline inline-flex items-center space-x-1"
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>Buka Link Tersimpan</span>
+                    </a>
+                  )}
+                </div>
+                <input
+                  type="url"
+                  value={laporanLinkUrl}
+                  onChange={(e) => setLaporanLinkUrl(e.target.value)}
+                  placeholder="https://heyzine.com/flip-book/... atau link Google Drive / Canva"
+                  className={`w-full px-3.5 py-2.5 rounded-xl border text-xs outline-none focus:ring-2 focus:ring-blue-500 ${
+                    theme === 'dark'
+                      ? 'bg-slate-900 border-slate-700 text-white placeholder-slate-500'
+                      : 'bg-white border-slate-300 text-slate-900 placeholder-slate-400'
+                  }`}
+                />
+                {(laporanFile || laporanLinkUrl.trim() !== (placement?.laporanLinkUrl || '')) && (
+                  <div className="flex justify-end">
                     <button
                       type="button"
                       disabled={savingLaporan}
@@ -778,13 +824,14 @@ export default function StudentSertifikatPage() {
                       className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold flex items-center space-x-1.5 cursor-pointer transition-colors"
                     >
                       {savingLaporan ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
-                      <span>{savingLaporan ? 'Mengunggah...' : 'Simpan File Laporan Saja'}</span>
+                      <span>{savingLaporan ? 'Menyimpan...' : 'Simpan Laporan / Link Saja'}</span>
                     </button>
-                  )}
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
+
               <p className="text-[11px] text-slate-400">
-                File laporan/presentasi bersifat terpisah — Anda dapat menyimpan sertifikat &amp; nilai terlebih dahulu, lalu mengunggah laporan/presentasi di lain waktu.
+                File maupun link laporan/flipbook bersifat opsional dan terpisah — Anda dapat menyimpan sertifikat &amp; nilai terlebih dahulu, lalu mengunggah file atau menempelkan link laporan/flipbook di lain waktu.
               </p>
             </div>
 

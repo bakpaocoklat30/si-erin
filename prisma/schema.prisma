@@ -227,6 +227,7 @@ model InternshipPlacement {
   nilaiIndustriDetail   String?   @db.Text // JSON rincian 4 aspek nilai & deskripsi kompetensi industri
   nilaiAkhirFileUrl     String?   @db.Text // Opsional: berkas lembar nilai akhir terpisah
   laporanFileUrl        String?   @db.Text // File laporan atau presentasi ujian PKL
+  laporanLinkUrl        String?   @db.Text // Opsional: tautan eksternal laporan / flipbook PKL
   sertifikatUploadedAt  DateTime?
   activityPhotos        StudentActivityPhoto[]
 
