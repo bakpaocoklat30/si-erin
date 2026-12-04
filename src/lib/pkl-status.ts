@@ -47,3 +47,14 @@ export function classifyPklStatus(rawStatus?: string | null): PklStatusCategory 
   if ((PKL_STATUS_GROUPS.DITOLAK as readonly string[]).includes(s)) return 'DITOLAK';
   return 'BELUM_MENDAFTAR';
 }
+
+export function isPlacementWithdrawn(placement?: {
+  status?: string | null;
+  suratPenarikanUrl?: string | null;
+  nomorPenarikan?: string | null;
+} | null): boolean {
+  if (!placement) return false;
+  if (placement.suratPenarikanUrl || placement.nomorPenarikan) return true;
+  const cat = classifyPklStatus(placement.status);
+  return cat === 'SUDAH_DITARIK' || cat === 'SELESAI_PKL';
+}

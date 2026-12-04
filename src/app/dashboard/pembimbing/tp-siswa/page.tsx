@@ -357,7 +357,7 @@ export default function PembimbingTpSiswaPage() {
                                 : 'bg-amber-500/15 text-amber-500'
                             }`}
                           >
-                            {!hasPlacement ? 'Kosong' : isFilled ? 'Sudah Diisi' : 'Default'}
+                            {!hasPlacement ? 'Kosong' : !s.isWithdrawn ? 'Sedang PKL' : isFilled ? 'Sudah Diisi' : 'Default'}
                           </span>
                         </button>
                       );
@@ -492,6 +492,12 @@ export default function PembimbingTpSiswaPage() {
               </div>
 
               {/* Daftar TP 1 - TP 6 */}
+              {!selectedStudent.isWithdrawn && (
+                <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-medium">
+                  Siswa ini masih <strong>Sedang Berlangsung PKL</strong>. Pengisian TP 1–6 hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).
+                </div>
+              )}
+
               <div className="space-y-3">
                 {tpList.map((item, idx) => {
                   const isStandard = idx < 3;
@@ -529,6 +535,7 @@ export default function PembimbingTpSiswaPage() {
                       <textarea
                         rows={2}
                         required
+                        disabled={!selectedStudent.isWithdrawn}
                         value={item.tujuan}
                         onChange={(e) =>
                           setTpList((prev) =>
@@ -536,7 +543,7 @@ export default function PembimbingTpSiswaPage() {
                           )
                         }
                         placeholder="Menerapkan kompetensi teknis pada ..."
-                        className={`w-full px-3.5 py-2 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 ${
+                        className={`w-full px-3.5 py-2 rounded-xl border text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed ${
                           theme === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
                         }`}
                       />
@@ -553,9 +560,10 @@ export default function PembimbingTpSiswaPage() {
               >
                 <input
                   type="checkbox"
+                  disabled={!selectedStudent.isWithdrawn}
                   checked={applyToSameIndustry}
                   onChange={(e) => setApplyToSameIndustry(e.target.checked)}
-                  className="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500"
+                  className="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 disabled:opacity-50"
                 />
                 <div className="text-xs">
                   <span className="font-semibold flex items-center space-x-1.5">
@@ -573,8 +581,8 @@ export default function PembimbingTpSiswaPage() {
               <div className="flex justify-end">
                 <button
                   type="submit"
-                  disabled={saving}
-                  className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold shadow-sm flex items-center space-x-2 cursor-pointer"
+                  disabled={saving || !selectedStudent.isWithdrawn}
+                  className="px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-sm flex items-center space-x-2 cursor-pointer"
                 >
                   {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                   <span>{saving ? 'Menyimpan...' : 'Simpan TP 1–6'}</span>
@@ -642,7 +650,13 @@ export default function PembimbingTpSiswaPage() {
                   return null;
                 }
                 return (
-                  <div className="space-y-3">
+                  {!selectedStudent.isWithdrawn && (
+                <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-medium">
+                  Siswa ini masih <strong>Sedang Berlangsung PKL</strong>. Pengisian TP 1–6 hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).
+                </div>
+              )}
+
+              <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-semibold text-slate-400">
                         Rincian Nilai & Deskripsi Kompetensi Industri

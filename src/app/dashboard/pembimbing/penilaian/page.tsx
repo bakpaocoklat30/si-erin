@@ -196,7 +196,10 @@ export default function PembimbingPenilaianPage() {
   };
 
   const gradableFilteredIds = useMemo(
-    () => filteredStudents.filter((s) => Boolean(s.placement?.id)).map((s) => s.placement.id as string),
+    () =>
+      filteredStudents
+        .filter((s) => Boolean(s.placement?.id && s.isWithdrawn))
+        .map((s) => s.placement.id as string),
     [filteredStudents]
   );
 
@@ -448,7 +451,8 @@ export default function PembimbingPenilaianPage() {
             const isGraded = Boolean(pl?.nilaiUpdatedAt) || (pl?.nilaiUjian !== null && pl?.nilaiUjian !== undefined);
             const isEditing = Boolean(pl && editingIds[pl.id]);
             const isLocked = Boolean(pl && isGraded && !isEditing);
-            const isSelected = Boolean(pl && selectedPlacementIds.includes(pl.id));
+            const isWithdrawn = Boolean(s.isWithdrawn);
+            const isSelected = Boolean(pl && isWithdrawn && selectedPlacementIds.includes(pl.id));
 
             return (
               <div
@@ -463,7 +467,7 @@ export default function PembimbingPenilaianPage() {
               >
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-inherit pb-4">
                   <div className="flex items-start space-x-3">
-                    {pl && (
+                    {pl && isWithdrawn && (
                       <button
                         type="button"
                         onClick={() => toggleSelectOne(pl.id)}
@@ -484,6 +488,11 @@ export default function PembimbingPenilaianPage() {
                           {s.className}
                         </span>
                         <span className="text-xs text-slate-400">NIS: {s.nis}</span>
+                        {pl && !isWithdrawn && (
+                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/25">
+                            <span>Sedang Berlangsung PKL</span>
+                          </span>
+                        )}
                         {isGraded && (
                           <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                             <Lock className="w-2.5 h-2.5" />
@@ -571,6 +580,10 @@ export default function PembimbingPenilaianPage() {
                 {!pl || !d ? (
                   <div className="text-xs text-slate-400 italic">
                     Siswa belum memiliki data penempatan PKL aktif.
+                  </div>
+                ) : !isWithdrawn ? (
+                  <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-medium">
+                    Siswa ini masih <strong>Sedang Berlangsung PKL</strong>. Input nilai ujian &amp; kehadiran hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">

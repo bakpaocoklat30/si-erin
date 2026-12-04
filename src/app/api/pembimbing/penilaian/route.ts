@@ -6,6 +6,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
+import { isPlacementWithdrawn } from '@/lib/pkl-status';
 
 const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'POKJA', 'TIM_POKJA'];
 const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN'];
@@ -34,6 +35,8 @@ export async function GET() {
           select: {
             id: true,
             status: true,
+            suratPenarikanUrl: true,
+            nomorPenarikan: true,
             startDate: true,
             endDate: true,
             nilaiAkhirIndustri: true,
@@ -77,6 +80,7 @@ export async function GET() {
         ...s,
         periodId: resolvedP?.id || null,
         periodName: resolvedP?.name || null,
+        isWithdrawn: isPlacementWithdrawn(s.placement),
       };
     });
 
@@ -163,6 +167,12 @@ export async function PUT(req: Request) {
             { status: 403 }
           );
         }
+        if (!isPlacementWithdrawn(target)) {
+          return NextResponse.json(
+            { error: `Siswa ${target.student?.name || pid} belum ditarik. Nilai hanya dapat diisi setelah Surat Penarikan diterbitkan.` },
+            { status: 403 }
+          );
+        }
         let validated;
         try {
           validated = parseAndValidateItem(item);
@@ -203,6 +213,13 @@ export async function PUT(req: Request) {
 
     if (TEACHER_ROLES.includes(userRole) && targetPlacement.student?.teacherId !== teacherId) {
       return NextResponse.json({ error: 'Anda bukan pembimbing siswa ini.' }, { status: 403 });
+    }
+
+    if (!isPlacementWithdrawn(targetPlacement)) {
+      return NextResponse.json(
+        { error: 'Penilaian ujian hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).' },
+        { status: 403 }
+      );
     }
 
     let validated;

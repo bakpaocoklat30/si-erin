@@ -337,13 +337,23 @@ export default function TeacherDashboardPage() {
                         {cls.className.substring(0, 3)}
                       </div>
                       <div>
-                        <div className="flex items-center space-x-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <h4 className="text-base font-semibold text-slate-900 dark:text-white">
                             Kelas {cls.className}
                           </h4>
                           <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                             {studentCount} Siswa
                           </span>
+                          {cls.academicYear && (
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                              TA {cls.academicYear}
+                            </span>
+                          )}
+                          {cls.periodName && (
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                              {cls.periodName}
+                            </span>
+                          )}
                         </div>
                         <p className="text-xs text-slate-400 mt-0.5">
                           Jurusan: {cls.department || 'Teknik Komputer dan Jaringan'}
@@ -414,6 +424,17 @@ export default function TeacherDashboardPage() {
                                         NIS: {student.nis}
                                       </p>
                                       <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                                        {student.placement && (
+                                          student.isWithdrawn ? (
+                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                                              {student.pklCategory === 'SELESAI_PKL' ? 'Selesai PKL' : 'Sudah Ditarik'}
+                                            </span>
+                                          ) : (
+                                            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+                                              Sedang Berlangsung PKL
+                                            </span>
+                                          )
+                                        )}
                                         {student.hasUploadedCert && (
                                           <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
                                             Sertifikat ✓

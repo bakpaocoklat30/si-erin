@@ -6,6 +6,7 @@ import { getServerSession } from 'next-auth';
 import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
+import { isPlacementWithdrawn } from '@/lib/pkl-status';
 
 const TEACHER_ROLES = ['GURU', 'PEMBIMBING', 'TEACHER', 'GURUPMB', 'POKJA', 'TIM_POKJA'];
 const ALLOWED_ROLES = [...TEACHER_ROLES, 'ADMIN', 'SUPER_ADMIN'];
@@ -69,6 +70,8 @@ export async function GET() {
           select: {
             id: true,
             status: true,
+            suratPenarikanUrl: true,
+            nomorPenarikan: true,
             startDate: true,
             endDate: true,
             industryId: true,
@@ -106,6 +109,7 @@ export async function GET() {
         ...s,
         periodId: resolvedP?.id || null,
         periodName: resolvedP?.name || null,
+        isWithdrawn: isPlacementWithdrawn(s.placement),
         placement: s.placement
           ? {
               ...s.placement,
@@ -160,6 +164,13 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Anda bukan pembimbing siswa ini.' }, { status: 403 });
     }
 
+    if (!isPlacementWithdrawn(targetPlacement)) {
+      return NextResponse.json(
+        { error: 'TP siswa hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).' },
+        { status: 403 }
+      );
+    }
+
     const serialized = JSON.stringify(cleanTpList);
     const now = new Date();
 
@@ -169,10 +180,10 @@ export async function PUT(req: Request) {
           industryId: targetPlacement.industryId,
           ...(isTeacherScoped ? { student: { teacherId } } : {}),
         },
-        select: { id: true },
+        select: { id: true, status: true, suratPenarikanUrl: true, nomorPenarikan: true },
       });
 
-      const targetIds = siblingPlacements.map((p) => p.id);
+      const targetIds = siblingPlacements.filter((p) => isPlacementWithdrawn(p)).map((p) => p.id);
       await (db.internshipPlacement as any).updateMany({
         where: { id: { in: targetIds } },
         data: {
