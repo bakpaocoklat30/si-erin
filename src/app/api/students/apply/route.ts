@@ -241,11 +241,13 @@ export async function GET() {
         }
       }
 
-      if (!activePeriod && student.className) {
-        const studentClassRoom = await db.classRoom.findFirst({
-          where: { name: { equals: student.className, mode: 'insensitive' } },
-          include: { period: true }
-        });
+      if (!activePeriod && (student.classId || student.className)) {
+        const studentClassRoom = student.classId
+          ? await db.classRoom.findUnique({ where: { id: student.classId }, include: { period: true } })
+          : await db.classRoom.findFirst({
+              where: { name: { equals: student.className, mode: 'insensitive' } },
+              include: { period: true },
+            });
         if (studentClassRoom?.period) {
           activePeriod = studentClassRoom.period;
         }
@@ -556,11 +558,13 @@ export async function POST(request: Request) {
     let periodQuota = industry.totalQuota || 0;
     let isUnlimitedPeriod = false;
 
-    if (student.className) {
-      const studentClassRoom = await db.classRoom.findFirst({
-        where: { name: { equals: student.className, mode: 'insensitive' } },
-        include: { period: true }
-      });
+    if (student.classId || student.className) {
+      const studentClassRoom = student.classId
+        ? await db.classRoom.findUnique({ where: { id: student.classId }, include: { period: true } })
+        : await db.classRoom.findFirst({
+            where: { name: { equals: student.className, mode: 'insensitive' } },
+            include: { period: true },
+          });
       if (studentClassRoom?.period) {
         studentActivePeriod = studentClassRoom.period;
       }
@@ -669,10 +673,12 @@ export async function POST(request: Request) {
       finalEndDate = new Date(studentActivePeriod.endDate);
     } else {
       // Fallback ke periode yang ditautkan ke kelas siswa
-      const classRoom = await db.classRoom.findFirst({
-        where: { name: { equals: student.className, mode: 'insensitive' } },
-        include: { period: true }
-      });
+      const classRoom = student.classId
+        ? await db.classRoom.findUnique({ where: { id: student.classId }, include: { period: true } })
+        : await db.classRoom.findFirst({
+            where: { name: { equals: student.className, mode: 'insensitive' } },
+            include: { period: true },
+          });
       if (classRoom?.period?.startDate && classRoom?.period?.endDate) {
         finalStartDate = new Date(classRoom.period.startDate);
         finalEndDate = new Date(classRoom.period.endDate);

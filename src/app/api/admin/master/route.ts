@@ -118,7 +118,69 @@ export async function POST(request: Request) {
           isActive: isYearActive 
         }
       });
-      return NextResponse.json({ success: true, message: 'Tahun Pelajaran berhasil ditambahkan', data: newItem });
+
+      // Otomatis duplikasi daftar kelas (mis. XII TKJ 1-4) untuk Tahun Pelajaran baru tanpa menghapus kelas lama
+      const classRoomModel = prismaAny.classRoom || prismaAny.classroom || prismaAny.ClassRoom;
+      const studentModel = prismaAny.student || prismaAny.Student;
+      let clonedCount = 0;
+
+      if (classRoomModel) {
+        const existingClasses = await classRoomModel.findMany({
+          orderBy: [{ createdAt: 'asc' }, { name: 'asc' }],
+        });
+
+        // 1. Kunci siswa legacy (classId = null) ke kelas lama mereka sebelum kelas baru dibuat
+        if (studentModel) {
+          const oldestByName = new Map<string, any>();
+          for (const cls of existingClasses) {
+            const key = String(cls.name || '').toLowerCase().trim();
+            if (key && !oldestByName.has(key)) oldestByName.set(key, cls);
+          }
+          for (const cls of oldestByName.values()) {
+            await studentModel.updateMany({
+              where: {
+                classId: null,
+                className: { equals: cls.name, mode: 'insensitive' },
+              },
+              data: { classId: cls.id },
+            });
+          }
+        }
+
+        // 2. Ambil daftar unik (name, departmentId) lalu buat kelas baru untuk tahun ajaran ini
+        const uniqueTemplates = new Map<string, { name: string; departmentId: string }>();
+        for (const cls of existingClasses) {
+          const key = `${String(cls.name || '').toLowerCase().trim()}__${cls.departmentId}`;
+          if (cls.name && cls.departmentId && !uniqueTemplates.has(key)) {
+            uniqueTemplates.set(key, { name: cls.name, departmentId: cls.departmentId });
+          }
+        }
+
+        for (const tpl of uniqueTemplates.values()) {
+          try {
+            await classRoomModel.create({
+              data: {
+                name: tpl.name,
+                departmentId: tpl.departmentId,
+                academicYearId: newItem.id,
+                isAllowedPkl: false,
+                periodId: null,
+              },
+            });
+            clonedCount++;
+          } catch {
+            // Abaikan jika sudah ada
+          }
+        }
+      }
+
+      return NextResponse.json({
+        success: true,
+        message: clonedCount > 0
+          ? `Tahun Pelajaran berhasil ditambahkan beserta ${clonedCount} kelas baru!`
+          : 'Tahun Pelajaran berhasil ditambahkan',
+        data: newItem,
+      });
       
     } else if (type === 'department') {
       const deptCode = code && code.trim() !== '' ? code.trim() : name.substring(0, 3).toUpperCase();

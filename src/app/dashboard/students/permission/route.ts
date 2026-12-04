@@ -9,21 +9,39 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
 import { NextResponse } from 'next/server';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
     const className = searchParams.get('className');
+    const classIdParam = searchParams.get('classId');
 
-    if (!className) {
+    let resolvedClassId = classIdParam;
+    if (!resolvedClassId) {
+      const session = await getServerSession(authOptions);
+      const userId = (session?.user as any)?.id;
+      if (userId) {
+        const st = await db.student.findUnique({
+          where: { userId },
+          select: { classId: true },
+        });
+        if (st?.classId) resolvedClassId = st.classId;
+      }
+    }
+
+    if (!resolvedClassId && !className) {
       return NextResponse.json({ success: true, isAllowedPkl: false });
     }
 
-    const classRoom = await db.classRoom.findFirst({
-      where: { name: { equals: className, mode: 'insensitive' } },
-      orderBy: { isAllowedPkl: 'desc' },
-    });
+    const classRoom = resolvedClassId
+      ? await db.classRoom.findUnique({ where: { id: resolvedClassId } })
+      : await db.classRoom.findFirst({
+          where: { name: { equals: className!, mode: 'insensitive' } },
+          orderBy: { isAllowedPkl: 'desc' },
+        });
 
     return NextResponse.json({ 
       success: true, 

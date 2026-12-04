@@ -31,18 +31,35 @@ export async function POST(request: Request) {
 
     if (action === 'GRADUATE') {
       const fromClassName = String(body.fromClassName || '').trim();
+      const fromClassId = body.fromClassId ? String(body.fromClassId).trim() : null;
       const graduationYear = String(body.graduationYear || new Date().getFullYear()).trim();
 
-      if (!fromClassName) {
+      if (!fromClassName && !fromClassId) {
         return NextResponse.json({ success: false, error: 'Pilih kelas yang akan diluluskan.' }, { status: 400 });
       }
 
+      const targetClass = fromClassId
+        ? await db.classRoom.findUnique({ where: { id: fromClassId } })
+        : null;
+      const effectiveName = targetClass?.name || fromClassName;
+
       const targetStudents = await db.student.findMany({
-        where: {
-          studentStatus: 'AKTIF',
-          className: { equals: fromClassName, mode: 'insensitive' },
-          ...deptFilter,
-        },
+        where: fromClassId
+          ? {
+              studentStatus: 'AKTIF',
+              OR: [
+                { classId: fromClassId },
+                ...(effectiveName
+                  ? [{ classId: null, className: { equals: effectiveName, mode: 'insensitive' as const } }]
+                  : []),
+              ],
+              ...deptFilter,
+            }
+          : {
+              studentStatus: 'AKTIF',
+              className: { equals: fromClassName, mode: 'insensitive' },
+              ...deptFilter,
+            },
         include: {
           placement: true,
         },

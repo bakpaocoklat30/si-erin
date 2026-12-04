@@ -112,46 +112,84 @@ export async function GET(request: Request) {
       include: { academicYear: true }
     });
     
-    // Hitung status penempatan untuk Donut Chart
-    let targetClassNames = [...classNames];
-    
-    // Jika ada filter periodId atau academicYear
+    // Hitung status penempatan untuk Donut Chart (berbasis classId agar multi-tahun ajaran terisolasi)
+    let targetClassIds: string[] = [];
+    let legacyFallbackNames: string[] = [];
+
     if (periodIdFilter || academicYearFilter) {
       const classesInPeriod = await db.classRoom.findMany({
         where: {
           ...(classWhere),
-          ...(periodIdFilter 
-            ? { periodId: periodIdFilter } 
-            : { period: { academicYear: { year: academicYearFilter } } })
+          ...(periodIdFilter
+            ? { periodId: periodIdFilter }
+            : {
+                OR: [
+                  { academicYear: { year: academicYearFilter } },
+                  { period: { academicYear: { year: academicYearFilter } } },
+                ],
+              }),
         },
-        select: { name: true }
+        select: { id: true, name: true },
       });
-      const periodClassNames = classesInPeriod.map(c => c.name);
-      
-      if (targetClassNames.length > 0) {
-        // Intersect
-        targetClassNames = targetClassNames.filter(c => periodClassNames.includes(c));
-      } else {
-        targetClassNames = periodClassNames;
+      const filteredPeriodClasses =
+        classNames.length > 0
+          ? classesInPeriod.filter((c) => classNames.includes(c.name))
+          : classesInPeriod;
+
+      targetClassIds = filteredPeriodClasses.map((c) => c.id);
+      legacyFallbackNames = filteredPeriodClasses
+        .filter((c) => (nameCounts.get(c.name.toLowerCase().trim()) || 0) <= 1)
+        .map((c) => c.name);
+      if (targetClassIds.length === 0) {
+        targetClassIds = ['__NO_MATCH__'];
       }
-      
-      if (targetClassNames.length === 0) {
-        targetClassNames = ['__NO_MATCH__']; 
-      }
-    } else if (targetClassNames.length === 0 && isPokjaScoped) {
-      // DEFAULT: Jika tidak ada filter kelas spesifik, gunakan seluruh kelas milik jurusan Pokja
-      targetClassNames = classRooms.map(c => c.name);
-      if (targetClassNames.length === 0) {
-        targetClassNames = ['__NO_MATCH__'];
-      }
+    } else if (classNames.length > 0) {
+      const matched = classRooms.filter((c) => classNames.includes(c.name));
+      targetClassIds = matched.map((c) => c.id);
+      legacyFallbackNames = matched
+        .filter((c) => (nameCounts.get(c.name.toLowerCase().trim()) || 0) <= 1)
+        .map((c) => c.name);
+      if (targetClassIds.length === 0) targetClassIds = ['__NO_MATCH__'];
+    } else if (isPokjaScoped) {
+      targetClassIds = classRooms.map((c) => c.id);
+      legacyFallbackNames = classRooms
+        .filter((c) => (nameCounts.get(c.name.toLowerCase().trim()) || 0) <= 1)
+        .map((c) => c.name);
+      if (targetClassIds.length === 0) targetClassIds = ['__NO_MATCH__'];
     }
+
+    const studentClassFilter =
+      targetClassIds.length > 0
+        ? [
+            {
+              OR: [
+                { classId: { in: targetClassIds } },
+                ...(legacyFallbackNames.length > 0
+                  ? [{ classId: null, className: { in: legacyFallbackNames } }]
+                  : []),
+              ],
+            },
+          ]
+        : [];
+
+    const placementClassFilter =
+      targetClassIds.length > 0
+        ? [
+            {
+              OR: [
+                { student: { classId: { in: targetClassIds } } },
+                ...(legacyFallbackNames.length > 0
+                  ? [{ student: { classId: null, className: { in: legacyFallbackNames } } }]
+                  : []),
+              ],
+            },
+          ]
+        : [];
 
     const studentCondition: any = {
       AND: [
         { studentStatus: 'AKTIF' },
-        ...(targetClassNames.length > 0
-          ? [{ OR: targetClassNames.map(name => ({ className: { equals: name, mode: 'insensitive' } })) }]
-          : []),
+        ...studentClassFilter,
         ...(isPokjaScoped ? [{ department: { contains: userDepartment, mode: 'insensitive' } }] : [])
       ]
     };
@@ -159,9 +197,7 @@ export async function GET(request: Request) {
     const placementCondition: any = {
       AND: [
         { student: { studentStatus: 'AKTIF' } },
-        ...(targetClassNames.length > 0
-          ? [{ OR: targetClassNames.map(name => ({ student: { className: { equals: name, mode: 'insensitive' } } })) }]
-          : []),
+        ...placementClassFilter,
         ...(isPokjaScoped ? [{ student: { department: { contains: userDepartment, mode: 'insensitive' } } }] : [])
       ]
     };
