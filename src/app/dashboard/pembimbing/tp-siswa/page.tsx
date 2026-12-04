@@ -650,13 +650,7 @@ export default function PembimbingTpSiswaPage() {
                   return null;
                 }
                 return (
-                  {!selectedStudent.isWithdrawn && (
-                <div className="p-3.5 rounded-xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 text-xs font-medium">
-                  Siswa ini masih <strong>Sedang Berlangsung PKL</strong>. Pengisian TP 1–6 hanya aktif setelah siswa ditarik (Surat Penarikan diterbitkan).
-                </div>
-              )}
-
-              <div className="space-y-3">
+                  <div className="space-y-3">
                     <div className="flex items-center justify-between">
                       <h4 className="text-xs font-semibold text-slate-400">
                         Rincian Nilai & Deskripsi Kompetensi Industri
