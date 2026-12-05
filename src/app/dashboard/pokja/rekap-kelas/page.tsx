@@ -4,24 +4,108 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import PokjaSubNav from '@/components/pokja-subnav';
 import { useTheme } from '@/app/theme-provider';
-import { useSession } from 'next-auth/react';
-import { 
-  Loader2, Users, Search, AlertCircle, BarChart3, Filter, ArrowUpDown, ArrowUp, ArrowDown,
-  Download, FileSpreadsheet, CheckCircle2, Eye
+import {
+  Loader2,
+  Search,
+  AlertCircle,
+  BarChart3,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
+  Download,
+  FileSpreadsheet,
+  CheckCircle2,
+  Eye,
+  RotateCcw
 } from 'lucide-react';
 import { classifyPklStatus } from '@/lib/pkl-status';
 
+type StatusCategory =
+  | 'BELUM_MENDAFTAR'
+  | 'MENGAJUKAN'
+  | 'MENUNGGU_BALASAN'
+  | 'DITERIMA'
+  | 'SUDAH_DITARIK'
+  | 'SELESAI_PKL'
+  | 'DITOLAK';
+
+const STATUS_META: {
+  key: StatusCategory;
+  label: string;
+  barColor: string;
+  dotColor: string;
+  badgeLight: string;
+  badgeDark: string;
+}[] = [
+  {
+    key: 'SELESAI_PKL',
+    label: 'Selesai PKL',
+    barColor: 'bg-indigo-500',
+    dotColor: 'bg-indigo-500',
+    badgeLight: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    badgeDark: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
+  },
+  {
+    key: 'SUDAH_DITARIK',
+    label: 'Sudah Ditarik',
+    barColor: 'bg-sky-500',
+    dotColor: 'bg-sky-500',
+    badgeLight: 'bg-sky-50 text-sky-700 border-sky-200',
+    badgeDark: 'bg-sky-500/10 text-sky-400 border-sky-500/20'
+  },
+  {
+    key: 'DITERIMA',
+    label: 'Diterima Industri',
+    barColor: 'bg-emerald-500',
+    dotColor: 'bg-emerald-500',
+    badgeLight: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    badgeDark: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+  },
+  {
+    key: 'MENUNGGU_BALASAN',
+    label: 'Menunggu Balasan',
+    barColor: 'bg-amber-500',
+    dotColor: 'bg-amber-500',
+    badgeLight: 'bg-amber-50 text-amber-700 border-amber-200',
+    badgeDark: 'bg-amber-500/10 text-amber-400 border-amber-500/20'
+  },
+  {
+    key: 'MENGAJUKAN',
+    label: 'Mengajukan',
+    barColor: 'bg-blue-500',
+    dotColor: 'bg-blue-500',
+    badgeLight: 'bg-blue-50 text-blue-700 border-blue-200',
+    badgeDark: 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+  },
+  {
+    key: 'DITOLAK',
+    label: 'Ditolak',
+    barColor: 'bg-rose-500',
+    dotColor: 'bg-rose-500',
+    badgeLight: 'bg-rose-50 text-rose-700 border-rose-200',
+    badgeDark: 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+  },
+  {
+    key: 'BELUM_MENDAFTAR',
+    label: 'Belum Mendaftar',
+    barColor: 'bg-slate-400 dark:bg-slate-600',
+    dotColor: 'bg-slate-400',
+    badgeLight: 'bg-slate-100 text-slate-600 border-slate-200',
+    badgeDark: 'bg-slate-800 text-slate-400 border-slate-700'
+  }
+];
+
 export default function PokjaRekapKelasPage() {
   const { theme } = useTheme();
-  const { data: session } = useSession();
+  const isDark = theme === 'dark';
 
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState('');
-  
+
   const [students, setStudents] = useState<any[]>([]);
   const [academicYears, setAcademicYears] = useState<any[]>([]);
   const [classRooms, setClassRooms] = useState<any[]>([]);
-  
+
   const [selectedAcademicYear, setSelectedAcademicYear] = useState('ALL');
   const [selectedClassRoom, setSelectedClassRoom] = useState('ALL');
   const [selectedStatus, setSelectedStatus] = useState('ALL');
@@ -36,15 +120,11 @@ export default function PokjaRekapKelasPage() {
     if (sortField !== field) {
       setSortField(field);
       setSortDirection('asc');
+    } else if (sortDirection === 'asc') {
+      setSortDirection('desc');
     } else {
-      if (sortDirection === 'asc') {
-        setSortDirection('desc');
-      } else if (sortDirection === 'desc') {
-        setSortField(null);
-        setSortDirection(null);
-      } else {
-        setSortDirection('asc');
-      }
+      setSortField(null);
+      setSortDirection(null);
     }
   };
 
@@ -59,10 +139,10 @@ export default function PokjaRekapKelasPage() {
       const params = new URLSearchParams();
       if (academicYearId && academicYearId !== 'ALL') params.set('academicYearId', academicYearId);
       if (classId && classId !== 'ALL') params.set('classId', classId);
-      
+
       const res = await fetch(`/api/pokja/rekap-kelas?${params.toString()}`);
       const json = await res.json();
-      
+
       if (res.ok && json.success) {
         setStudents(json.data || []);
         if (json.filters) {
@@ -72,29 +152,46 @@ export default function PokjaRekapKelasPage() {
       } else {
         setErrorMsg(json.error || 'Gagal memuat rekap kelas');
       }
-    } catch (e: any) {
+    } catch {
       setErrorMsg('Terjadi kesalahan koneksi');
     } finally {
       setLoading(false);
     }
   };
 
+  const formatStatus = (status?: string) => {
+    const cat = classifyPklStatus(status);
+    if (cat === 'BELUM_MENDAFTAR') return 'Belum Mendaftar PKL';
+    if (cat === 'MENGAJUKAN') return 'Mengajukan PKL';
+    if (cat === 'MENUNGGU_BALASAN') return 'Menunggu Balasan PKL';
+    if (cat === 'DITERIMA') return 'Diterima Industri';
+    if (cat === 'SUDAH_DITARIK') return 'Sudah Ditarik';
+    if (cat === 'SELESAI_PKL') return 'Selesai PKL';
+    if (cat === 'DITOLAK') return 'Ditolak';
+    return String(status || '').replace(/_/g, ' ');
+  };
+
+  const getStatusBadgeClass = (status?: string) => {
+    const cat = classifyPklStatus(status);
+    const meta = STATUS_META.find(m => m.key === cat);
+    if (!meta) return isDark ? 'bg-slate-800 text-slate-300 border-slate-700' : 'bg-slate-100 text-slate-700 border-slate-200';
+    return isDark ? meta.badgeDark : meta.badgeLight;
+  };
+
   const filteredClassRooms = useMemo(() => {
     if (selectedAcademicYear === 'ALL') return classRooms;
     return classRooms.filter(
-      (c) => c.academicYearId === selectedAcademicYear || c.period?.academicYearId === selectedAcademicYear
+      c => c.academicYearId === selectedAcademicYear || c.period?.academicYearId === selectedAcademicYear
     );
   }, [classRooms, selectedAcademicYear]);
 
   const filteredStudents = useMemo(() => {
     let result = students;
 
-    // Filter status
     if (selectedStatus !== 'ALL') {
       result = result.filter(s => classifyPklStatus(s.placement?.status) === selectedStatus);
     }
 
-    // Filter pencarian (Nama, NIS, Industri, dan Guru Pembimbing)
     if (searchTerm) {
       const lowerSearch = searchTerm.toLowerCase();
       result = result.filter(s => {
@@ -106,7 +203,6 @@ export default function PokjaRekapKelasPage() {
       });
     }
 
-    // Pengurutan (Sort) Kolom
     if (sortField && sortDirection) {
       result = [...result].sort((a, b) => {
         let valA = '';
@@ -140,84 +236,46 @@ export default function PokjaRekapKelasPage() {
     return result;
   }, [students, selectedStatus, searchTerm, sortField, sortDirection]);
 
-  // Statistik
   const stats = useMemo(() => {
-    let belumMendaftar = 0;
-    let mengajukan = 0;
-    let menunggu = 0;
-    let diterima = 0;
-    let sudahDitarik = 0;
-    let selesaiPkl = 0;
-    let ditolak = 0;
+    const counts: Record<StatusCategory, number> = {
+      BELUM_MENDAFTAR: 0,
+      MENGAJUKAN: 0,
+      MENUNGGU_BALASAN: 0,
+      DITERIMA: 0,
+      SUDAH_DITARIK: 0,
+      SELESAI_PKL: 0,
+      DITOLAK: 0
+    };
 
     students.forEach(s => {
-      const cat = classifyPklStatus(s.placement?.status);
-      if (cat === 'BELUM_MENDAFTAR') belumMendaftar++;
-      else if (cat === 'MENGAJUKAN') mengajukan++;
-      else if (cat === 'MENUNGGU_BALASAN') menunggu++;
-      else if (cat === 'DITERIMA') diterima++;
-      else if (cat === 'SUDAH_DITARIK') sudahDitarik++;
-      else if (cat === 'SELESAI_PKL') selesaiPkl++;
-      else if (cat === 'DITOLAK') ditolak++;
+      const cat = classifyPklStatus(s.placement?.status) as StatusCategory;
+      if (cat in counts) counts[cat] += 1;
     });
 
-    const total = students.length || 1; // avoid div by 0
+    const total = students.length;
+    const divisor = total || 1;
+    const pct = (val: number) => (val / divisor) * 100;
+
     return {
-      total: students.length,
-      belumMendaftar,
-      mengajukan,
-      menunggu,
-      diterima,
-      sudahDitarik,
-      selesaiPkl,
-      ditolak,
-      pctBelumMendaftar: (belumMendaftar / total) * 100,
-      pctMengajukan: (mengajukan / total) * 100,
-      pctMenunggu: (menunggu / total) * 100,
-      pctDiterima: (diterima / total) * 100,
-      pctSudahDitarik: (sudahDitarik / total) * 100,
-      pctSelesaiPkl: (selesaiPkl / total) * 100,
-      pctDitolak: (ditolak / total) * 100,
+      total,
+      counts,
+      pct
     };
   }, [students]);
-
-  const formatStatus = (status?: string) => {
-    const cat = classifyPklStatus(status);
-    if (cat === 'BELUM_MENDAFTAR') return 'Belum Mendaftar PKL';
-    if (cat === 'MENGAJUKAN') return 'Mengajukan PKL';
-    if (cat === 'MENUNGGU_BALASAN') return 'Menunggu Balasan PKL';
-    if (cat === 'DITERIMA') return 'Diterima Industri';
-    if (cat === 'SUDAH_DITARIK') return 'Sudah Ditarik';
-    if (cat === 'SELESAI_PKL') return 'Selesai PKL';
-    if (cat === 'DITOLAK') return 'Ditolak';
-    return String(status || '').replace(/_/g, ' ');
-  };
-
-  const getStatusColor = (status?: string) => {
-    const cat = classifyPklStatus(status);
-    if (cat === 'BELUM_MENDAFTAR') return 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border-slate-300';
-    if (cat === 'MENGAJUKAN') return 'bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400 border-blue-200';
-    if (cat === 'MENUNGGU_BALASAN') return 'bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400 border-amber-200';
-    if (cat === 'DITERIMA') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400 border-emerald-200';
-    if (cat === 'SUDAH_DITARIK') return 'bg-sky-100 text-sky-700 dark:bg-sky-900/30 dark:text-sky-400 border-sky-200';
-    if (cat === 'SELESAI_PKL') return 'bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400 border-indigo-200';
-    if (cat === 'DITOLAK') return 'bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400 border-red-200';
-    return 'bg-slate-100 text-slate-700 border-slate-200';
-  };
 
   const getExportFilename = (extension: 'csv' | 'xls') => {
     const timestamp = new Date().toISOString().slice(0, 10);
     const parts = ['Rekap_Siswa_PKL'];
-    
+
     if (selectedAcademicYear !== 'ALL') {
       const ay = academicYears.find(a => a.id === selectedAcademicYear);
       if (ay) parts.push(ay.year.replace(/[^a-zA-Z0-9]/g, '_'));
     }
-    
+
     if (selectedClassRoom !== 'ALL') {
       parts.push(selectedClassRoom.replace(/[^a-zA-Z0-9]/g, '_'));
     }
-    
+
     if (selectedStatus !== 'ALL') {
       parts.push(selectedStatus.toLowerCase());
     }
@@ -275,9 +333,9 @@ export default function PokjaRekapKelasPage() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      setExportSuccessMsg(`Berhasil mengekspor ${filteredStudents.length} data siswa ke format CSV!`);
+      setExportSuccessMsg(`Berhasil mengekspor ${filteredStudents.length} data siswa ke format CSV.`);
       setTimeout(() => setExportSuccessMsg(''), 4000);
-    } catch (err) {
+    } catch {
       alert('Terjadi kesalahan saat mengekspor data CSV.');
     } finally {
       setExporting(null);
@@ -292,8 +350,8 @@ export default function PokjaRekapKelasPage() {
 
     setExporting('excel');
     try {
-      const academicYearLabel = selectedAcademicYear !== 'ALL' 
-        ? academicYears.find(a => a.id === selectedAcademicYear)?.year || selectedAcademicYear 
+      const academicYearLabel = selectedAcademicYear !== 'ALL'
+        ? academicYears.find(a => a.id === selectedAcademicYear)?.year || selectedAcademicYear
         : 'Semua Tahun Pelajaran';
       const classLabel = selectedClassRoom !== 'ALL' ? selectedClassRoom : 'Semua Kelas';
       const statusLabel = selectedStatus !== 'ALL' ? formatStatus(selectedStatus) : 'Semua Status';
@@ -309,23 +367,9 @@ export default function PokjaRekapKelasPage() {
         <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
         <head>
           <meta http-equiv="content-type" content="application/vnd.ms-excel; charset=UTF-8"/>
-          <!--[if gte mso 9]>
-          <xml>
-            <x:ExcelWorkbook>
-              <x:ExcelWorksheets>
-                <x:ExcelWorksheet>
-                  <x:Name>Rekap Siswa PKL</x:Name>
-                  <x:WorksheetOptions>
-                    <x:DisplayGridlines/>
-                  </x:WorksheetOptions>
-                </x:ExcelWorksheet>
-              </x:ExcelWorksheets>
-            </x:ExcelWorkbook>
-          </xml>
-          <![endif]-->
           <style>
             .header-title { font-size: 16pt; font-weight: bold; color: #1E1B4B; text-align: center; }
-            th { background-color: #4338CA; color: #FFFFFF; font-weight: bold; border: 1px solid #94A3B8; padding: 10px; font-size: 11pt; text-align: center; }
+            th { background-color: #059669; color: #FFFFFF; font-weight: bold; border: 1px solid #94A3B8; padding: 10px; font-size: 11pt; text-align: center; }
             td { border: 1px solid #CBD5E1; padding: 8px; font-size: 10pt; vertical-align: middle; }
             .center { text-align: center; }
             .text-num { mso-number-format:"\\@"; text-align: center; }
@@ -337,31 +381,22 @@ export default function PokjaRekapKelasPage() {
         </head>
         <body>
           <table style="width: 100%; margin-bottom: 20px;">
-            <tr>
-              <td colspan="10" class="header-title">REKAPITULASI PROGRES PENEMPATAN SISWA PKL</td>
-            </tr>
-            <tr>
-              <td colspan="10" style="text-align: center; font-size: 10pt; color: #64748B;">Sistem Informasi Prakerin (SI-ERIN)</td>
-            </tr>
+            <tr><td colspan="10" class="header-title">REKAPITULASI PROGRES PENEMPATAN SISWA PKL</td></tr>
+            <tr><td colspan="10" style="text-align: center; font-size: 10pt; color: #64748B;">Sistem Informasi Prakerin (SI-ERIN)</td></tr>
             <tr><td colspan="10"></td></tr>
             <tr>
-              <td colspan="2"><strong>Tahun Pelajaran:</strong></td>
-              <td colspan="3">${academicYearLabel}</td>
-              <td colspan="2"><strong>Waktu Ekspor:</strong></td>
-              <td colspan="3">${exportDate}</td>
+              <td colspan="2"><strong>Tahun Pelajaran:</strong></td><td colspan="3">${academicYearLabel}</td>
+              <td colspan="2"><strong>Waktu Ekspor:</strong></td><td colspan="3">${exportDate}</td>
             </tr>
             <tr>
-              <td colspan="2"><strong>Filter Kelas:</strong></td>
-              <td colspan="3">${classLabel}</td>
-              <td colspan="2"><strong>Filter Status:</strong></td>
-              <td colspan="3">${statusLabel}</td>
+              <td colspan="2"><strong>Filter Kelas:</strong></td><td colspan="3">${classLabel}</td>
+              <td colspan="2"><strong>Filter Status:</strong></td><td colspan="3">${statusLabel}</td>
             </tr>
             <tr>
               <td colspan="2"><strong>Total Siswa Terfilter:</strong></td>
-              <td colspan="8"><strong>${filteredStudents.length} Siswa</strong> (Diterima: ${stats.diterima}, Menunggu: ${stats.menunggu}, Mengajukan: ${stats.mengajukan}, Belum Mendaftar: ${stats.belumMendaftar})</td>
+              <td colspan="8"><strong>${filteredStudents.length} Siswa</strong> (Diterima: ${stats.counts.DITERIMA}, Menunggu: ${stats.counts.MENUNGGU_BALASAN}, Mengajukan: ${stats.counts.MENGAJUKAN}, Belum Mendaftar: ${stats.counts.BELUM_MENDAFTAR})</td>
             </tr>
           </table>
-
           <table border="1" style="width: 100%; border-collapse: collapse;">
             <thead>
               <tr>
@@ -381,14 +416,13 @@ export default function PokjaRekapKelasPage() {
       `;
 
       filteredStudents.forEach((s, idx) => {
-        const status = s.placement?.status;
+        const cat = classifyPklStatus(s.placement?.status);
         let statusClass = 'status-belum';
-        if (DITERIMA.includes(status)) statusClass = 'status-diterima';
-        else if (MENUNGGU_BALASAN.includes(status)) statusClass = 'status-menunggu';
-        else if (MENGAJUKAN.includes(status)) statusClass = 'status-mengajukan';
+        if (cat === 'DITERIMA' || cat === 'SUDAH_DITARIK' || cat === 'SELESAI_PKL') statusClass = 'status-diterima';
+        else if (cat === 'MENUNGGU_BALASAN') statusClass = 'status-menunggu';
+        else if (cat === 'MENGAJUKAN') statusClass = 'status-mengajukan';
 
         const rowBg = idx % 2 === 1 ? 'style="background-color: #F8FAFC;"' : '';
-
         excelHtml += `
           <tr ${rowBg}>
             <td class="center">${idx + 1}</td>
@@ -405,12 +439,7 @@ export default function PokjaRekapKelasPage() {
         `;
       });
 
-      excelHtml += `
-            </tbody>
-          </table>
-        </body>
-        </html>
-      `;
+      excelHtml += `</tbody></table></body></html>`;
 
       const blob = new Blob(['\uFEFF' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -422,412 +451,402 @@ export default function PokjaRekapKelasPage() {
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      setExportSuccessMsg(`Berhasil mengekspor ${filteredStudents.length} data siswa ke format Excel!`);
+      setExportSuccessMsg(`Berhasil mengekspor ${filteredStudents.length} data siswa ke format Excel.`);
       setTimeout(() => setExportSuccessMsg(''), 4000);
-    } catch (err) {
+    } catch {
       alert('Terjadi kesalahan saat mengekspor data Excel.');
     } finally {
       setExporting(null);
     }
   };
 
+  const hasActiveFilter =
+    selectedAcademicYear !== 'ALL' ||
+    selectedClassRoom !== 'ALL' ||
+    selectedStatus !== 'ALL' ||
+    searchTerm.trim() !== '';
+
+  const resetFilters = () => {
+    setSelectedAcademicYear('ALL');
+    setSelectedClassRoom('ALL');
+    setSelectedStatus('ALL');
+    setSearchTerm('');
+  };
+
+  const cardSurface = isDark
+    ? 'bg-slate-900 border-slate-800 text-slate-100'
+    : 'bg-white border-slate-200 text-slate-900 shadow-sm';
+  const inputSurface = isDark
+    ? 'bg-slate-950 border-slate-800 text-slate-100'
+    : 'bg-slate-50 border-slate-200 text-slate-900';
+  const mutedText = isDark ? 'text-slate-400' : 'text-slate-500';
+  const borderColor = isDark ? 'border-slate-800' : 'border-slate-200';
+
+  const renderSortIcon = (field: string) => {
+    if (sortField === field && sortDirection === 'asc') {
+      return <ArrowUp className="w-3.5 h-3.5 text-emerald-500" />;
+    }
+    if (sortField === field && sortDirection === 'desc') {
+      return <ArrowDown className="w-3.5 h-3.5 text-emerald-500" />;
+    }
+    return <ArrowUpDown className={`w-3.5 h-3.5 ${mutedText}`} />;
+  };
+
   return (
-    <div className={`min-h-screen p-6 sm:p-10 space-y-8 transition-colors duration-300 pb-28 ${
-      theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-100/80 text-slate-900'
+    <div className={`min-h-screen p-4 sm:p-6 lg:p-8 pb-24 transition-colors duration-200 ${
+      isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
     }`}>
-      <PokjaSubNav group="rekap" />
-      
-      {/* HEADER */}
-      <div className={`p-8 rounded-2xl border shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-6 ${
-        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-      }`}>
-        <div>
-          <h1 className="text-3xl font-semibold tracking-tight flex items-center space-x-3">
-            <div className="p-3 bg-indigo-600/10 rounded-2xl">
-              <BarChart3 className="w-8 h-8 text-indigo-600 dark:text-indigo-400" />
-            </div>
-            <span className="bg-blue-600 hover:bg-blue-700 bg-clip-text text-transparent">
-              Rekapitulasi Siswa Per Kelas
-            </span>
-          </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
-            Pantau progres penempatan PKL siswa berdasarkan tahun pelajaran dan kelas.
-          </p>
-        </div>
+      <div className="max-w-7xl mx-auto space-y-5">
+        <PokjaSubNav group="rekap" />
 
-        {/* TOMBOL EKSPOR DATA KE CSV DAN EXCEL */}
-        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-          <button
-            type="button"
-            onClick={handleExportExcel}
-            disabled={filteredStudents.length === 0 || exporting !== null}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
-            title="Unduh data dalam format Microsoft Excel (.xls)"
-          >
-            {exporting === 'excel' ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <FileSpreadsheet className="w-4 h-4" />
+        {/* Header Command Bar */}
+        <header className={`rounded-2xl border p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 ${cardSurface}`}>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs">
+              <span className={`px-2.5 py-0.5 rounded-full font-medium border ${
+                isDark
+                  ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                  : 'bg-emerald-50 text-emerald-700 border-emerald-200'
+              }`}>
+                Rekapitulasi Kelas
+              </span>
+              <span className={`${mutedText} tabular-nums`}>
+                {filteredStudents.length} dari {stats.total} siswa ditampilkan
+              </span>
+            </div>
+            <h1 className="text-xl sm:text-2xl font-semibold tracking-tight flex items-center gap-2.5">
+              <BarChart3 className="w-5 h-5 text-emerald-500 shrink-0" />
+              <span>Rekapitulasi Siswa Per Kelas</span>
+            </h1>
+            <p className={`text-xs ${mutedText}`}>
+              Pantau progres penempatan PKL siswa berdasarkan tahun pelajaran, kelas, dan status terbaru.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+            <button
+              type="button"
+              onClick={handleExportExcel}
+              disabled={filteredStudents.length === 0 || exporting !== null}
+              className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold text-xs transition-colors cursor-pointer"
+            >
+              {exporting === 'excel' ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileSpreadsheet className="w-4 h-4" />}
+              <span>{exporting === 'excel' ? 'Mengekspor...' : 'Ekspor Excel'}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={handleExportCSV}
+              disabled={filteredStudents.length === 0 || exporting !== null}
+              className={`flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border font-semibold text-xs transition-colors cursor-pointer disabled:opacity-50 ${
+                isDark
+                  ? 'border-slate-700 text-slate-200 hover:bg-slate-800'
+                  : 'border-slate-200 text-slate-700 hover:bg-slate-100'
+              }`}
+            >
+              {exporting === 'csv' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+              <span>{exporting === 'csv' ? 'Mengekspor...' : 'Ekspor CSV'}</span>
+            </button>
+          </div>
+        </header>
+
+        {exportSuccessMsg && (
+          <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-500 flex items-center gap-2 text-xs font-semibold">
+            <CheckCircle2 className="w-4 h-4 shrink-0" />
+            <span>{exportSuccessMsg}</span>
+          </div>
+        )}
+
+        {/* Filter Bar */}
+        <section className={`rounded-2xl border p-4 sm:p-5 space-y-3 ${cardSurface}`}>
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold">Filter Data Rekapitulasi</span>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex items-center gap-1 text-xs font-medium text-emerald-500 hover:text-emerald-400 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>Reset Filter</span>
+              </button>
             )}
-            <span>{exporting === 'excel' ? 'Mengekspor...' : 'Ekspor Excel'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleExportCSV}
-            disabled={filteredStudents.length === 0 || exporting !== null}
-            className="flex-1 sm:flex-none inline-flex items-center justify-center space-x-2 px-5 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold text-sm shadow-sm transition-colors cursor-pointer"
-            title="Unduh data dalam format CSV (.csv)"
-          >
-            {exporting === 'csv' ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
-            ) : (
-              <Download className="w-4 h-4" />
-            )}
-            <span>{exporting === 'csv' ? 'Mengekspor...' : 'Ekspor CSV'}</span>
-          </button>
-        </div>
-      </div>
-
-      {exportSuccessMsg && (
-        <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center space-x-2 animate-in fade-in">
-          <CheckCircle2 className="w-5 h-5 shrink-0" />
-          <span className="text-sm font-semibold">{exportSuccessMsg}</span>
-        </div>
-      )}
-
-      {/* FILTER BOX */}
-      <div className={`p-6 rounded-2xl border shadow-sm ${
-        theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-      }`}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Tahun Pelajaran</label>
-            <select
-              value={selectedAcademicYear}
-              onChange={(e) => {
-                setSelectedAcademicYear(e.target.value);
-                setSelectedClassRoom('ALL');
-              }}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
-                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <option value="ALL">-- Semua Tahun Pelajaran --</option>
-              {academicYears.map(ay => (
-                <option key={ay.id} value={ay.id}>{ay.year}</option>
-              ))}
-            </select>
-          </div>
-          
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Nama Kelas</label>
-            <select
-              value={selectedClassRoom}
-              onChange={(e) => setSelectedClassRoom(e.target.value)}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
-                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <option value="ALL">-- Semua Kelas --</option>
-              {filteredClassRooms.map(c => {
-                const yr = c.academicYear?.year || c.period?.academicYear?.year;
-                return (
-                  <option key={c.id} value={c.id}>
-                    {c.name}{yr ? ` (${yr})` : ''}
-                  </option>
-                );
-              })}
-            </select>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Status Penempatan PKL</label>
-            <select
-              value={selectedStatus}
-              onChange={(e) => setSelectedStatus(e.target.value)}
-              className={`w-full p-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
-                theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <option value="ALL">-- Semua Status --</option>
-              <option value="BELUM_MENDAFTAR">Belum Mendaftar PKL</option>
-              <option value="MENGAJUKAN">Mengajukan PKL</option>
-              <option value="MENUNGGU_BALASAN">Menunggu Balasan PKL</option>
-              <option value="DITERIMA">Diterima Industri</option>
-              <option value="SUDAH_DITARIK">Sudah Ditarik</option>
-              <option value="SELESAI_PKL">Selesai PKL</option>
-              <option value="DITOLAK">Ditolak</option>
-            </select>
-          </div>
-
-          <div>
-            <label className="block text-xs font-bold text-slate-500 mb-1">Cari Siswa / NIS / Industri</label>
-            <div className="relative">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input 
-                type="text" 
-                placeholder="Cari nama, NIS, atau industri..." 
-                value={searchTerm}
-                onChange={e => setSearchTerm(e.target.value)}
-                className={`w-full pl-9 pr-4 py-2.5 rounded-xl text-sm border focus:ring-2 focus:ring-indigo-500 transition-colors ${
-                  theme === 'dark' ? 'bg-slate-800 border-slate-700 text-white' : 'bg-slate-50 border-slate-200'
-                }`}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {errorMsg && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-700 flex items-center space-x-2">
-          <AlertCircle className="w-4 h-4" />
-          <span className="text-sm font-semibold">{errorMsg}</span>
-        </div>
-      )}
-
-      {loading ? (
-        <div className="flex flex-col items-center justify-center py-20 space-y-4">
-          <Loader2 className="w-10 h-10 text-indigo-600 animate-spin" />
-          <p className="font-bold text-slate-500">Memuat rekapitulasi kelas...</p>
-        </div>
-      ) : (
-        <>
-          {/* PROGRESS BAR & STATS */}
-          <div className={`p-6 rounded-2xl border shadow-sm ${
-            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-          }`}>
-            <h3 className="font-bold mb-4 text-lg">Statistik Kelas ({stats.total} Siswa)</h3>
-            
-            <div className="w-full h-6 rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-inner mb-6">
-              <div style={{ width: `${stats.pctSelesaiPkl}%` }} className="h-full bg-indigo-500 transition-colors duration-500" title="Selesai PKL"></div>
-              <div style={{ width: `${stats.pctSudahDitarik}%` }} className="h-full bg-sky-500 transition-colors duration-500" title="Sudah Ditarik"></div>
-              <div style={{ width: `${stats.pctDiterima}%` }} className="h-full bg-emerald-500 transition-colors duration-500" title="Diterima Industri"></div>
-              <div style={{ width: `${stats.pctMenunggu}%` }} className="h-full bg-amber-500 transition-colors duration-500" title="Menunggu Balasan PKL"></div>
-              <div style={{ width: `${stats.pctMengajukan}%` }} className="h-full bg-blue-500 transition-colors duration-500" title="Mengajukan PKL"></div>
-              <div style={{ width: `${stats.pctDitolak}%` }} className="h-full bg-red-500 transition-colors duration-500" title="Ditolak"></div>
-              <div style={{ width: `${stats.pctBelumMendaftar}%` }} className="h-full bg-slate-300 dark:bg-slate-600 transition-colors duration-500" title="Belum Mendaftar PKL"></div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label className={`block text-xs font-medium mb-1 ${mutedText}`}>Tahun Pelajaran</label>
+              <select
+                value={selectedAcademicYear}
+                onChange={e => {
+                  setSelectedAcademicYear(e.target.value);
+                  setSelectedClassRoom('ALL');
+                }}
+                className={`w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${inputSurface}`}
+              >
+                <option value="ALL">Semua Tahun Pelajaran</option>
+                {academicYears.map(ay => (
+                  <option key={ay.id} value={ay.id}>{ay.year}</option>
+                ))}
+              </select>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-              <div className="p-3.5 rounded-xl border bg-slate-50 dark:bg-slate-800 dark:border-slate-700 flex flex-col">
-                <span className="text-[11px] font-bold text-slate-500 mb-1">Belum Mendaftar</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-slate-700 dark:text-slate-300 tabular-nums">{stats.belumMendaftar}</span>
-                  <span className="text-xs font-medium text-slate-400 mb-0.5 tabular-nums">({stats.pctBelumMendaftar.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-blue-50 dark:bg-blue-900/10 border-blue-100 dark:border-blue-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400 mb-1">Mengajukan</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-blue-700 dark:text-blue-300 tabular-nums">{stats.mengajukan}</span>
-                  <span className="text-xs font-medium text-blue-500 mb-0.5 tabular-nums">({stats.pctMengajukan.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-amber-50 dark:bg-amber-900/10 border-amber-100 dark:border-amber-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">Menunggu Balasan</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-amber-700 dark:text-amber-300 tabular-nums">{stats.menunggu}</span>
-                  <span className="text-xs font-medium text-amber-500 mb-0.5 tabular-nums">({stats.pctMenunggu.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-emerald-50 dark:bg-emerald-900/10 border-emerald-100 dark:border-emerald-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">Diterima Industri</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-emerald-700 dark:text-emerald-300 tabular-nums">{stats.diterima}</span>
-                  <span className="text-xs font-medium text-emerald-500 mb-0.5 tabular-nums">({stats.pctDiterima.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-sky-50 dark:bg-sky-900/10 border-sky-100 dark:border-sky-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-sky-600 dark:text-sky-400 mb-1">Sudah Ditarik</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-sky-700 dark:text-sky-300 tabular-nums">{stats.sudahDitarik}</span>
-                  <span className="text-xs font-medium text-sky-500 mb-0.5 tabular-nums">({stats.pctSudahDitarik.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-indigo-50 dark:bg-indigo-900/10 border-indigo-100 dark:border-indigo-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mb-1">Selesai PKL</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-indigo-700 dark:text-indigo-300 tabular-nums">{stats.selesaiPkl}</span>
-                  <span className="text-xs font-medium text-indigo-500 mb-0.5 tabular-nums">({stats.pctSelesaiPkl.toFixed(1)}%)</span>
-                </div>
-              </div>
-              <div className="p-3.5 rounded-xl border bg-red-50 dark:bg-red-900/10 border-red-100 dark:border-red-900/30 flex flex-col">
-                <span className="text-[11px] font-bold text-red-600 dark:text-red-400 mb-1">Ditolak</span>
-                <div className="flex items-end gap-1.5">
-                  <span className="text-xl font-semibold text-red-700 dark:text-red-300 tabular-nums">{stats.ditolak}</span>
-                  <span className="text-xs font-medium text-red-500 mb-0.5 tabular-nums">({stats.pctDitolak.toFixed(1)}%)</span>
-                </div>
+            <div>
+              <label className={`block text-xs font-medium mb-1 ${mutedText}`}>Kelas</label>
+              <select
+                value={selectedClassRoom}
+                onChange={e => setSelectedClassRoom(e.target.value)}
+                className={`w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${inputSurface}`}
+              >
+                <option value="ALL">Semua Kelas</option>
+                {filteredClassRooms.map(c => {
+                  const yr = c.academicYear?.year || c.period?.academicYear?.year;
+                  return (
+                    <option key={c.id} value={c.id}>
+                      {c.name}{yr ? ` (${yr})` : ''}
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+
+            <div>
+              <label className={`block text-xs font-medium mb-1 ${mutedText}`}>Status PKL</label>
+              <select
+                value={selectedStatus}
+                onChange={e => setSelectedStatus(e.target.value)}
+                className={`w-full px-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${inputSurface}`}
+              >
+                <option value="ALL">Semua Status</option>
+                {STATUS_META.map(m => (
+                  <option key={m.key} value={m.key}>{m.label}</option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className={`block text-xs font-medium mb-1 ${mutedText}`}>Cari Siswa / NIS / DUDI</label>
+              <div className="relative">
+                <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${mutedText}`} />
+                <input
+                  type="text"
+                  placeholder="Nama, NIS, industri..."
+                  value={searchTerm}
+                  onChange={e => setSearchTerm(e.target.value)}
+                  className={`w-full pl-8 pr-3 py-2 rounded-xl text-xs border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${inputSurface}`}
+                />
               </div>
             </div>
           </div>
+        </section>
 
-          {/* TABEL SISWA */}
-          <div className={`rounded-2xl border shadow-sm overflow-hidden ${
-            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-          }`}>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
-                <thead className={`bg-slate-50 dark:bg-slate-800/50 border-b ${theme === 'dark' ? 'border-slate-800' : 'border-slate-200'}`}>
-                  <tr>
-                    <th className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 w-10 text-center">No</th>
-                    
-                    {/* Nama Siswa / NIS / Kelas */}
-                    <th 
-                      onClick={() => handleSort('name')}
-                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
-                      title="Klik untuk mengurutkan Nama Siswa"
+        {errorMsg && (
+          <div className="p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-500 flex items-center gap-2 text-xs font-semibold">
+            <AlertCircle className="w-4 h-4 shrink-0" />
+            <span>{errorMsg}</span>
+          </div>
+        )}
+
+        {loading ? (
+          <div className={`rounded-2xl border p-14 flex flex-col items-center justify-center gap-3 ${cardSurface}`}>
+            <Loader2 className="w-7 h-7 text-emerald-500 animate-spin" />
+            <p className={`text-xs font-medium ${mutedText}`}>Memuat rekapitulasi kelas...</p>
+          </div>
+        ) : (
+          <>
+            {/* Bento Progress & Interactive Status Filter Cards */}
+            <section className={`rounded-2xl border p-5 space-y-4 ${cardSurface}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-sm font-semibold">Distribusi Status Penempatan ({stats.total} Siswa)</h2>
+                  <p className={`text-xs ${mutedText}`}>Klik kartu status di bawah untuk menyaring tabel secara langsung</p>
+                </div>
+                {selectedStatus !== 'ALL' && (
+                  <button
+                    type="button"
+                    onClick={() => setSelectedStatus('ALL')}
+                    className="text-xs font-medium text-emerald-500 hover:text-emerald-400 cursor-pointer"
+                  >
+                    Tampilkan Semua Status
+                  </button>
+                )}
+              </div>
+
+              <div className={`w-full h-3 rounded-full overflow-hidden flex border ${
+                isDark ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+              }`}>
+                {STATUS_META.map(m => {
+                  const width = stats.pct(stats.counts[m.key]);
+                  if (width <= 0) return null;
+                  return (
+                    <div
+                      key={m.key}
+                      style={{ width: `${width}%` }}
+                      className={`h-full ${m.barColor} transition-all duration-300`}
+                      title={`${m.label}: ${stats.counts[m.key]} siswa (${width.toFixed(1)}%)`}
+                    />
+                  );
+                })}
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                {STATUS_META.map(m => {
+                  const count = stats.counts[m.key];
+                  const pctVal = stats.pct(count).toFixed(1);
+                  const isActive = selectedStatus === m.key;
+                  return (
+                    <button
+                      key={m.key}
+                      type="button"
+                      onClick={() => setSelectedStatus(isActive ? 'ALL' : m.key)}
+                      className={`p-3 rounded-xl border text-left transition-colors cursor-pointer ${
+                        isActive
+                          ? 'border-emerald-500 ring-1 ring-emerald-500/40 bg-emerald-500/5'
+                          : isDark
+                            ? 'bg-slate-950/60 border-slate-800 hover:border-slate-700'
+                            : 'bg-slate-50 border-slate-200 hover:border-slate-300'
+                      }`}
                     >
-                      <div className="flex items-center gap-1.5">
-                        <span>Siswa &amp; Kelas</span>
-                        {sortField === 'name' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'name' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
+                      <div className="flex items-center gap-1.5 text-xs">
+                        <span className={`w-2 h-2 rounded-full shrink-0 ${m.dotColor}`} />
+                        <span className={`truncate font-medium ${mutedText}`}>{m.label}</span>
                       </div>
-                    </th>
-
-                    {/* Status Terakhir */}
-                    <th 
-                      onClick={() => handleSort('status')}
-                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
-                      title="Klik untuk mengurutkan Status"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span>Status</span>
-                        {sortField === 'status' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'status' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
+                      <div className="flex items-baseline gap-1.5 mt-1.5">
+                        <span className="text-lg font-semibold tabular-nums">{count}</span>
+                        <span className={`text-xs tabular-nums ${mutedText}`}>({pctVal}%)</span>
                       </div>
-                    </th>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
 
-                    {/* Industri / Instansi Penempatan */}
-                    <th 
-                      onClick={() => handleSort('industry')}
-                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
-                      title="Klik untuk mengurutkan Industri / Instansi Penempatan"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span>Industri Penempatan</span>
-                        {sortField === 'industry' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'industry' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
-                      </div>
-                    </th>
-
-                    {/* Guru Pembimbing */}
-                    <th 
-                      onClick={() => handleSort('teacher')}
-                      className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 cursor-pointer select-none hover:text-indigo-600 transition-colors"
-                      title="Klik untuk mengurutkan Guru Pembimbing"
-                    >
-                      <div className="flex items-center gap-1.5">
-                        <span>Pembimbing</span>
-                        {sortField === 'teacher' && sortDirection === 'asc' ? (
-                          <ArrowUp className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : sortField === 'teacher' && sortDirection === 'desc' ? (
-                          <ArrowDown className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
-                        ) : (
-                          <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200" />
-                        )}
-                      </div>
-                    </th>
-
-                    {/* Aksi Detail */}
-                    <th className="px-3 py-3 font-semibold text-slate-500 dark:text-slate-400 text-center w-24">
-                      Aksi
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-                  {filteredStudents.length > 0 ? (
-                    filteredStudents.map((student, idx) => (
-                      <tr key={student.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
-                        <td className="px-3 py-3 text-center font-medium tabular-nums text-slate-400">{idx + 1}</td>
-                        <td className="px-3 py-3">
-                          <Link
-                            href={`/dashboard/pokja/rekap-kelas/${student.id}`}
-                            className="font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 hover:underline block leading-snug"
-                          >
-                            {student.name}
-                          </Link>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-1 text-[11px] text-slate-500 dark:text-slate-400">
-                            <span className="font-mono tabular-nums">{student.nis}</span>
-                            <span>·</span>
-                            <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-medium text-[10px]">
-                              {student.className}
+            {/* Operational Table */}
+            <section className={`rounded-2xl border overflow-hidden ${cardSurface}`}>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className={`border-b ${borderColor} ${
+                      isDark ? 'bg-slate-950/50 text-slate-400' : 'bg-slate-50 text-slate-500'
+                    }`}>
+                      <th className="px-4 py-3 font-medium w-12 text-center">No</th>
+                      <th
+                        onClick={() => handleSort('name')}
+                        className="px-4 py-3 font-medium cursor-pointer select-none hover:text-emerald-500 transition-colors"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span>Siswa &amp; Kelas</span>
+                          {renderSortIcon('name')}
+                        </div>
+                      </th>
+                      <th
+                        onClick={() => handleSort('status')}
+                        className="px-4 py-3 font-medium cursor-pointer select-none hover:text-emerald-500 transition-colors"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span>Status</span>
+                          {renderSortIcon('status')}
+                        </div>
+                      </th>
+                      <th
+                        onClick={() => handleSort('industry')}
+                        className="px-4 py-3 font-medium cursor-pointer select-none hover:text-emerald-500 transition-colors"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span>Industri Penempatan</span>
+                          {renderSortIcon('industry')}
+                        </div>
+                      </th>
+                      <th
+                        onClick={() => handleSort('teacher')}
+                        className="px-4 py-3 font-medium cursor-pointer select-none hover:text-emerald-500 transition-colors"
+                      >
+                        <div className="flex items-center gap-1.5">
+                          <span>Pembimbing</span>
+                          {renderSortIcon('teacher')}
+                        </div>
+                      </th>
+                      <th className="px-4 py-3 font-medium text-right w-24">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody className={`divide-y ${isDark ? 'divide-slate-800' : 'divide-slate-200'}`}>
+                    {filteredStudents.length > 0 ? (
+                      filteredStudents.map((student, idx) => (
+                        <tr
+                          key={student.id}
+                          className={`transition-colors ${isDark ? 'hover:bg-slate-800/40' : 'hover:bg-slate-50'}`}
+                        >
+                          <td className={`px-4 py-3 text-center tabular-nums ${mutedText}`}>{idx + 1}</td>
+                          <td className="px-4 py-3">
+                            <Link
+                              href={`/dashboard/pokja/rekap-kelas/${student.id}`}
+                              className="font-semibold hover:text-emerald-500 hover:underline block leading-snug"
+                            >
+                              {student.name}
+                            </Link>
+                            <div className={`flex flex-wrap items-center gap-1.5 mt-0.5 text-[11px] ${mutedText}`}>
+                              <span className="font-mono tabular-nums">{student.nis}</span>
+                              <span>·</span>
+                              <span>{student.className}</span>
+                            </div>
+                          </td>
+                          <td className="px-4 py-3">
+                            <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap ${getStatusBadgeClass(student.placement?.status)}`}>
+                              {formatStatus(student.placement?.status)}
                             </span>
-                          </div>
-                        </td>
-                        <td className="px-3 py-3">
-                          <span className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${getStatusColor(student.placement?.status)}`}>
-                            {formatStatus(student.placement?.status)}
-                          </span>
-                        </td>
-                        <td className="px-3 py-3">
-                          {student.placement?.industry?.name ? (
-                            student.placement?.industry?.id ? (
-                              <Link
-                                href={`/dashboard/pokja/industries/${student.placement.industry.id}`}
-                                className="font-medium text-indigo-600 dark:text-indigo-400 hover:underline leading-snug block"
-                                title="Lihat detail DUDI & riwayat PKL"
-                              >
-                                {student.placement.industry.name}
-                              </Link>
+                          </td>
+                          <td className="px-4 py-3">
+                            {student.placement?.industry?.name ? (
+                              student.placement?.industry?.id ? (
+                                <Link
+                                  href={`/dashboard/pokja/industries/${student.placement.industry.id}`}
+                                  className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline leading-snug block"
+                                >
+                                  {student.placement.industry.name}
+                                </Link>
+                              ) : (
+                                <span className="font-medium leading-snug block">{student.placement.industry.name}</span>
+                              )
                             ) : (
-                              <span className="font-medium text-indigo-600 dark:text-indigo-400 leading-snug block">
-                                {student.placement.industry.name}
-                              </span>
-                            )
-                          ) : (
-                            <span className="text-slate-400 italic">Belum ada instansi</span>
-                          )}
-                        </td>
-                        <td className="px-3 py-3">
-                          {student.teacher?.name ? (
-                            <span className="font-medium text-slate-700 dark:text-slate-300 leading-snug block">
-                              {student.teacher.name}
-                            </span>
-                          ) : (
-                            <span className="text-slate-400 italic">Belum ada pembimbing</span>
-                          )}
-                        </td>
-                        <td className="px-3 py-3 text-center">
-                          <Link
-                            href={`/dashboard/pokja/rekap-kelas/${student.id}`}
-                            className="inline-flex items-center space-x-1 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-blue-600 hover:bg-blue-700 text-white transition-colors whitespace-nowrap"
-                          >
-                            <Eye className="w-3.5 h-3.5" />
-                            <span>Detail</span>
-                          </Link>
+                              <span className={`${mutedText} italic`}>Belum ada instansi</span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3">
+                            {student.teacher?.name ? (
+                              <span className="font-medium leading-snug block">{student.teacher.name}</span>
+                            ) : (
+                              <span className={`${mutedText} italic`}>Belum ada pembimbing</span>
+                            )}
+                          </td>
+                          <td className="px-4 py-3 text-right">
+                            <Link
+                              href={`/dashboard/pokja/rekap-kelas/${student.id}`}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap ${
+                                isDark
+                                  ? 'border-slate-700 text-slate-200 hover:bg-slate-800'
+                                  : 'border-slate-200 text-slate-700 hover:bg-slate-100'
+                              }`}
+                            >
+                              <Eye className="w-3.5 h-3.5" />
+                              <span>Detail</span>
+                            </Link>
+                          </td>
+                        </tr>
+                      ))
+                    ) : (
+                      <tr>
+                        <td colSpan={6} className={`px-4 py-12 text-center text-xs ${mutedText}`}>
+                          Tidak ada data siswa yang sesuai filter.
                         </td>
                       </tr>
-                    ))
-                  ) : (
-                    <tr>
-                      <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
-                        Tidak ada data siswa yang sesuai filter
-                      </td>
-                    </tr>
-                  )}
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </>
-      )}
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </>
+        )}
+      </div>
     </div>
   );
 }
-
