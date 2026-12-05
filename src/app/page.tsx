@@ -1,10 +1,7 @@
 // ----------------------------------------------------------------------
 // 📋 CHANGELOG:
-// ✅ Perubahan: Merombak Total Halaman Utama (Landing Page http://localhost:3000/) Menjadi Portal Landing Page SI-ERIN Enterprise Ultra-Modern.
-// ✨ Fitur Baru: Dynamic School Identity Hydration (Fetch Logo PNG & Data Sekolah dari Database), Role Quick Access Cards, Interactive Feature Highlights, & Floating Glassmorphism Navigation.
-// 🎨 UI/UX Update: Gradient Text Effects, Ambient Background Glow, Interactive Card Elevate, Micro Animations, & Responsive Layouts.
-// 🔧 Bug Fix: Menjamin Logo PNG dan Identitas Sekolah dari Admin Settings langsung terrefleksi secara realtime dengan fallback protection.
-// 🚀 Inovasi: Enterprise Hybrid Landing Portal Engine.
+// ✅ Perubahan: Relayout Landing Page (/) dengan desain modern bersih (tanpa ambient purple blur/gradient text), memperbaiki literal markdown ** dan kelas CSS yang rusak.
+// ✨ Fitur Baru: Hero Split Asimetris dengan Kartu Identitas Sekolah & Ringkasan Alur PKL Terintegrasi.
 // ----------------------------------------------------------------------
 
 'use client';
@@ -12,36 +9,31 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
-import { 
-  GraduationCap, 
-  ShieldCheck, 
-  Building2, 
-  Users, 
-  ArrowRight, 
-  LogIn, 
-  LayoutDashboard, 
-  CheckCircle2, 
-  BookOpen, 
-  Sparkles, 
-  Award, 
-  MapPin, 
-  Phone, 
-  Mail, 
-  Sun, 
+import {
+  GraduationCap,
+  ShieldCheck,
+  Building2,
+  ArrowRight,
+  LogIn,
+  LayoutDashboard,
+  BookOpen,
+  Award,
+  MapPin,
+  Phone,
+  Mail,
+  Sun,
   Moon,
   ChevronRight,
-  Clock,
-  Briefcase,
-  FileCheck2,
-  Shield
+  Shield,
+  CheckCircle2
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
 export default function LandingPage() {
   const { data: session, status } = useSession();
   const { theme, toggleTheme } = useTheme();
+  const isDark = theme === 'dark';
 
-  // State Identitas Sekolah dari Database
   const [schoolInfo, setSchoolInfo] = useState({
     name: 'SMK Negeri 1 Adiwerna',
     shortName: 'SMKN 1 Adiwerna',
@@ -54,13 +46,10 @@ export default function LandingPage() {
     accreditation: 'A (Unggul)'
   });
 
-  const [loadingSchool, setLoadingSchool] = useState(true);
-
-  // Fetch Identitas Sekolah dari API Settings Database
   useEffect(() => {
     async function loadSchoolSettings() {
       try {
-        const res = await fetch('/api/settings/school?t=' + new Date().getTime());
+        const res = await fetch('/api/settings/school?t=' + Date.now());
         const json = await res.json();
         if (json.data) {
           setSchoolInfo({
@@ -75,95 +64,161 @@ export default function LandingPage() {
             accreditation: json.data.accreditation || 'A (Unggul)'
           });
         }
-      } catch (err) {
+      } catch {
         console.warn('Gagal memuat identitas sekolah dari database, menggunakan fallback SMKN 1 Adiwerna.');
-      } finally {
-        setLoadingSchool(false);
       }
     }
     loadSchoolSettings();
   }, []);
 
-  // Tentukan rute dashboard tujuan berdasarkan role user yang sedang login
   const getUserDashboardRoute = () => {
     if (!session?.user) return '/login';
     const role = (session.user as any)?.role;
-    if (role === 'ADMIN') return '/dashboard/admin';
-    if (role === 'POKJA') return '/dashboard/pokja';
-    if (role === 'PEMBIMBING') return '/dashboard/pembimbing';
-    if (role === 'SISWA') return '/dashboard/students';
+    if (role === 'ADMIN' || role === 'SUPER_ADMIN') return '/dashboard/admin';
+    if (role === 'POKJA' || role === 'TIM_POKJA') return '/dashboard/pokja';
+    if (role === 'PEMBIMBING' || role === 'TEACHER') return '/dashboard/pembimbing';
+    if (role === 'SISWA' || role === 'STUDENT') return '/dashboard/students';
     return '/dashboard';
   };
 
+  const pageBg = isDark ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900';
+  const cardSurface = isDark
+    ? 'bg-slate-900 border-slate-800 text-slate-100'
+    : 'bg-white border-slate-200 text-slate-900 shadow-sm';
+  const subSurface = isDark
+    ? 'bg-slate-950/70 border-slate-800'
+    : 'bg-slate-50 border-slate-200';
+  const mutedText = isDark ? 'text-slate-400' : 'text-slate-600';
+  const subtleBorder = isDark ? 'border-slate-800' : 'border-slate-200';
+
+  const roles = [
+    {
+      title: 'Siswa PKL',
+      desc: 'Pengajuan tempat PKL, melihat teman kelompok, cetak surat tugas, dan pembaruan berkas CV/BPJS.',
+      badge: 'Login NIS / Password',
+      icon: GraduationCap,
+      iconBg: 'bg-blue-500/10 text-blue-500 border-blue-500/20',
+      accentText: 'text-blue-500'
+    },
+    {
+      title: 'Guru Pembimbing',
+      desc: 'Monitoring siswa bimbingan di industri, rekap jam bimbingan, TP siswa, dan verifikasi nilai ujian.',
+      badge: 'Login NIP / Password',
+      icon: BookOpen,
+      iconBg: 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20',
+      accentText: 'text-emerald-500'
+    },
+    {
+      title: 'Tim Pokja Hubin',
+      desc: 'Verifikasi pengajuan PKL, kelola kuota mitra DUDI, manajemen periode, dan alokasi jam bimbingan.',
+      badge: 'Akses Manajemen Pokja',
+      icon: Building2,
+      iconBg: 'bg-amber-500/10 text-amber-500 border-amber-500/20',
+      accentText: 'text-amber-500'
+    },
+    {
+      title: 'Administrator',
+      desc: 'Pengaturan identitas & logo sekolah, impor master data CSV, manajemen akun, dan sinkronisasi tahun ajaran.',
+      badge: 'Kontrol Sistem Penuh',
+      icon: ShieldCheck,
+      iconBg: 'bg-slate-500/10 text-slate-400 border-slate-500/20',
+      accentText: isDark ? 'text-slate-300' : 'text-slate-700'
+    }
+  ];
+
+  const workflows = [
+    {
+      step: '01',
+      title: 'Pengajuan Online & Mandiri',
+      desc: 'Siswa mengajukan lokasi PKL mitra DUDI secara cepat melalui portal dengan pengecekan kuota langsung.',
+      accent: 'bg-blue-600 text-white'
+    },
+    {
+      step: '02',
+      title: 'Verifikasi Berjenjang Pokja',
+      desc: 'Tim Pokja memverifikasi berkas, menerbitkan Surat Tugas resmi, dan merekap Surat Balasan dari industri.',
+      accent: 'bg-emerald-600 text-white'
+    },
+    {
+      step: '03',
+      title: 'Monitoring Pembimbing & Nilai',
+      desc: 'Guru pembimbing memantau progres penarikan, mengisi TP siswa, nilai ujian, dan alokasi jam bimbingan.',
+      accent: 'bg-amber-600 text-white'
+    }
+  ];
+
   return (
-    <div className={`min-h-screen transition-colors duration-300 font-sans relative overflow-x-hidden ${
-      theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
-    }`}>
+    <div className={`min-h-screen transition-colors duration-200 font-sans relative overflow-x-hidden ${pageBg}`}>
+      {/* Subtle architectural grid background */}
+      <div
+        className={`absolute inset-0 pointer-events-none opacity-[0.035] ${
+          isDark
+            ? 'bg-[radial-gradient(#ffffff_1px,transparent_1px)]'
+            : 'bg-[radial-gradient(#0f172a_1px,transparent_1px)]'
+        } [background-size:24px_24px]`}
+      />
 
-      {/* 🔮 AMBIENT GLOW DEKORATIF BACKGROUND */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-tr from-indigo-600/20 via-purple-600/15 to-emerald-500/20 blur-[140px] pointer-events-none rounded-full" />
-      <div className="absolute top-[800px] -right-40 w-[600px] h-[600px] bg-blue-500/10 blur-[160px] pointer-events-none rounded-full" />
-
-      {/* 🌐 FLOATING GLASSMORPHISM NAVBAR */}
-      <header className="sticky top-0 z-50 px-4 sm:px-8 py-4">
-        <div className={`max-w-7xl mx-auto rounded-2xl border backdrop-blur-xl px-6 py-3.5 flex items-center justify-between shadow-sm transition-colors ${
-          theme === 'dark' 
-            ? 'bg-slate-900/80 border-slate-800/80 text-white' 
-            : 'bg-white/80 border-slate-200/80 text-slate-900'
-        }`}>
-          
-          {/* BRANDING LOGO & NAMA SEKOLAH DINAMIS */}
-          <Link href="/" className="flex items-center space-x-3.5 group cursor-pointer">
-            <div className={`w-11 h-11 rounded-2xl border p-1.5 flex items-center justify-center transition-transform group- ${
-              theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+      {/* Sticky Top Navbar */}
+      <header className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
+        isDark ? 'bg-slate-950/85 border-slate-800/80' : 'bg-white/85 border-slate-200/80'
+      }`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+          <Link href="/" className="flex items-center gap-3 min-w-0">
+            <div className={`w-10 h-10 rounded-xl border p-1.5 flex items-center justify-center shrink-0 ${
+              isDark ? 'bg-slate-900 border-slate-800' : 'bg-slate-50 border-slate-200'
             }`}>
-              <img 
-                src={schoolInfo.logoUrl} 
+              <img
+                src={schoolInfo.logoUrl}
                 alt={`Logo ${schoolInfo.name}`}
-                className="max-w-full max-h-full object-contain drop-shadow-[0_0_10px_rgba(99,102,241,0.3)]"
+                className="max-w-full max-h-full object-contain"
                 onError={(e: any) => {
                   e.target.onerror = null;
                   e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/1/15/Logo_SMK_Negeri_1_Adiwerna.png';
                 }}
               />
             </div>
-
-            <div>
-              <div className="flex items-center space-x-1.5">
+            <div className="min-w-0">
+              <div className="flex items-center gap-2">
                 <span className="font-semibold text-base tracking-tight leading-none">
-                  SI-<span className="text-blue-600 dark:text-blue-400">ERIN</span>
+                  SI-<span className="text-emerald-500">ERIN</span>
                 </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 border border-blue-500/20">
-                  v3.0
+                <span className={`text-[11px] font-medium px-2 py-0.5 rounded-md border ${
+                  isDark ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
+                }`}>
+                  Portal PKL
                 </span>
               </div>
-              <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate max-w-[200px] sm:max-w-xs mt-0.5">
+              <p className={`text-xs truncate max-w-[180px] sm:max-w-xs mt-0.5 ${mutedText}`}>
                 {schoolInfo.name}
               </p>
             </div>
           </Link>
 
-          {/* RIGHT ACTION BUTTONS */}
-          <div className="flex items-center space-x-3">
-            {/* THEME TOGGLE */}
+          <nav className={`hidden md:flex items-center gap-6 text-xs font-medium ${mutedText}`}>
+            <a href="#peran" className="hover:text-emerald-500 transition-colors">Akses Pengguna</a>
+            <a href="#fitur" className="hover:text-emerald-500 transition-colors">Alur Kerja</a>
+            <a href="#kontak" className="hover:text-emerald-500 transition-colors">Kontak</a>
+          </nav>
+
+          <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={toggleTheme}
-              className={`p-2.5 rounded-2xl border transition-colors cursor-pointer ${
-                theme === 'dark' 
-                  ? 'bg-slate-800/80 border-slate-700 text-amber-400 hover:bg-slate-800' 
-                  : 'bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200'
+              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
+                isDark
+                  ? 'bg-slate-900 border-slate-800 text-amber-400 hover:bg-slate-800'
+                  : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
               }`}
               title="Ganti Mode Tampilan"
+              aria-label="Ganti Mode Tampilan"
             >
-              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4 text-amber-500" />}
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            {/* DASHBOARD / LOGIN BUTTON */}
             {status === 'authenticated' ? (
               <Link
                 href={getUserDashboardRoute()}
-                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer active:scale-95"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-2 transition-colors"
               >
                 <LayoutDashboard className="w-4 h-4" />
                 <span className="hidden sm:inline">Buka Dashboard</span>
@@ -171,281 +226,216 @@ export default function LandingPage() {
             ) : (
               <Link
                 href="/login"
-                className="px-5 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs shadow-sm flex items-center space-x-2 transition-colors cursor-pointer active:scale-95"
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs flex items-center gap-2 transition-colors"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Masuk Portal</span>
               </Link>
             )}
           </div>
-
         </div>
       </header>
 
-      {/* 🚀 HERO SECTION UTAMA */}
-      <section className="px-4 sm:px-8 pt-12 pb-20 relative z-10">
-        <div className="max-w-6xl mx-auto text-center space-y-8">
-          
-          {/* BADGE SEKOLAH DINAMIS */}
-          <div className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold tracking-wide uppercase shadow-sm">
-            <Award className="w-4 h-4 text-emerald-500" />
-            <span>Akreditasi {schoolInfo.accreditation} — {schoolInfo.shortName}</span>
-          </div>
+      {/* Hero Section (Split 12-Col Layout) */}
+      <section className="px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 relative z-10">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Headline & CTA */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold ${
+              isDark
+                ? 'bg-emerald-500/10 border-emerald-500/25 text-emerald-400'
+                : 'bg-emerald-50 border-emerald-200 text-emerald-700'
+            }`}>
+              <Award className="w-3.5 h-3.5 text-emerald-500" />
+              <span>Akreditasi {schoolInfo.accreditation} · {schoolInfo.shortName}</span>
+            </div>
 
-          {/* MAIN HEADLINE */}
-          <div className="space-y-4 max-w-4xl mx-auto">
-            <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight leading-tight sm:leading-none">
-              Sistem Informasi Praktik Kerja Lapangan{' '}
-              <span className="bg-gradient-to-r from-blue-600 via-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
-                Digital & Terintegrasi
-              </span>
-            </h1>
-            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 font-medium max-w-2xl mx-auto leading-relaxed">
-              Portal resmi pengelolaan Praktik Kerja Lapangan (PKL/Prakerin) **{schoolInfo.name}**. Menghubungkan Siswa, Guru Pembimbing, Tim Pokja, dan Mitra Industri DUDI secara akurat & transparan.
-            </p>
-          </div>
+            <div className="space-y-4">
+              <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.15]">
+                Sistem Informasi Praktik Kerja Lapangan{' '}
+                <span className="text-emerald-500">Digital &amp; Terintegrasi</span>
+              </h1>
+              <p className={`text-sm sm:text-base max-w-2xl leading-relaxed ${mutedText}`}>
+                Portal resmi pengelolaan Praktik Kerja Lapangan (PKL/Prakerin){' '}
+                <strong className={isDark ? 'text-slate-100' : 'text-slate-900'}>
+                  {schoolInfo.name}
+                </strong>
+                . Menghubungkan Siswa, Guru Pembimbing, Tim Pokja, dan Mitra Industri DUDI secara akurat dan transparan.
+              </p>
+            </div>
 
-          {/* CALL TO ACTION BUTTONS */}
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            {status === 'authenticated' ? (
-              <Link
-                href={getUserDashboardRoute()}
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center space-x-3 transition-colors cursor-pointer active:scale-95"
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              {status === 'authenticated' ? (
+                <Link
+                  href={getUserDashboardRoute()}
+                  className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>Masuk ke Dashboard Saya</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : (
+                <Link
+                  href="/login"
+                  className="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Masuk ke Portal SI-ERIN</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              )}
+
+              <a
+                href="#fitur"
+                className={`px-6 py-3.5 rounded-xl border font-semibold text-sm transition-colors flex items-center justify-center gap-2 ${
+                  isDark
+                    ? 'bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800'
+                    : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
+                }`}
               >
-                <LayoutDashboard className="w-5 h-5" />
-                <span>Masuk ke Dashboard Saya</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            ) : (
-              <Link
-                href="/login"
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center space-x-3 transition-colors cursor-pointer active:scale-95"
-              >
-                <LogIn className="w-5 h-5" />
-                <span>Masuk ke Portal SI-ERIN</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            )}
-
-            <a
-              href="#fitur"
-              className={`w-full sm:w-auto px-8 py-4 rounded-2xl border font-bold text-sm transition-colors flex items-center justify-center space-x-2 ${
-                theme === 'dark' 
-                  ? 'bg-slate-900/80 border-slate-800 text-slate-200 hover:bg-slate-800' 
-                  : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
-              }`}
-            >
-              <Sparkles className="w-4 h-4 text-blue-500" />
-              <span>Jelajahi Fitur Utama</span>
-            </a>
-          </div>
-
-          {/* LOGO SEKOLAH BIG BANNER DISPLAY */}
-          <div className="pt-8 flex justify-center">
-            <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm backdrop-blur-xl flex flex-col sm:flex-row items-center gap-6 max-w-2xl text-left ${
-              theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white/90 border-slate-200'
-            }`}>
-              <div className="w-24 h-24 rounded-2xl bg-slate-950 p-3 border border-slate-800 flex items-center justify-center shrink-0">
-                <img 
-                  src={schoolInfo.logoUrl} 
-                  alt="Logo Sekolah" 
-                  className="max-w-full max-h-full object-contain drop-shadow-[0_0_12px_rgba(99,102,241,0.4)]"
-                  onError={(e: any) => {
-                    e.target.onerror = null;
-                    e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/1/15/Logo_SMK_Negeri_1_Adiwerna.png';
-                  }}
-                />
-              </div>
-              <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-blue-500">Instansi Penyelenggara</span>
-                <h3 className="text-lg font-semibold">{schoolInfo.name}</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed flex items-center space-x-1">
-                  <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
-                  <span>{schoolInfo.address}</span>
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center space-x-3 pt-1">
-                  <span className="flex items-center space-x-1"><Phone className="w-3 h-3 text-blue-400" /> <span>{schoolInfo.phone}</span></span>
-                  <span className="flex items-center space-x-1"><Mail className="w-3 h-3 text-blue-400" /> <span>{schoolInfo.email}</span></span>
-                </p>
-              </div>
+                <span>Lihat Alur Kerja</span>
+                <ChevronRight className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
+          {/* Right: Structured School Identity & Portal Summary Card */}
+          <div className="lg:col-span-5">
+            <div className={`rounded-2xl border p-6 space-y-5 ${cardSurface}`}>
+              <div className="flex items-center gap-4">
+                <div className={`w-16 h-16 rounded-2xl border p-2.5 flex items-center justify-center shrink-0 ${subSurface}`}>
+                  <img
+                    src={schoolInfo.logoUrl}
+                    alt={`Logo ${schoolInfo.name}`}
+                    className="max-w-full max-h-full object-contain"
+                    onError={(e: any) => {
+                      e.target.onerror = null;
+                      e.target.src = 'https://upload.wikimedia.org/wikipedia/commons/1/15/Logo_SMK_Negeri_1_Adiwerna.png';
+                    }}
+                  />
+                </div>
+                <div className="min-w-0">
+                  <span className="text-xs font-semibold text-emerald-500">Instansi Penyelenggara</span>
+                  <h2 className="text-base font-semibold truncate">{schoolInfo.name}</h2>
+                  <p className={`text-xs flex items-center gap-1 mt-0.5 truncate ${mutedText}`}>
+                    <MapPin className="w-3.5 h-3.5 shrink-0 text-emerald-500" />
+                    <span className="truncate">{schoolInfo.address}</span>
+                  </p>
+                </div>
+              </div>
+
+              <div className={`rounded-xl border p-4 space-y-2.5 text-xs ${subSurface}`}>
+                <div className="font-semibold">Layanan Terpadu dalam Satu Portal</div>
+                {[
+                  'Pengajuan tempat PKL & cek kuota DUDI',
+                  'Penerbitan surat tugas, pengantaran & penarikan',
+                  'Monitoring pembimbing, TP siswa & nilai ujian'
+                ].map(item => (
+                  <div key={item} className={`flex items-center gap-2 ${mutedText}`}>
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                    <span>{item}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className={`pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-xs ${subtleBorder} ${mutedText}`}>
+                <span className="inline-flex items-center gap-1.5">
+                  <Phone className="w-3.5 h-3.5 text-blue-500" />
+                  <span>{schoolInfo.phone}</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Mail className="w-3.5 h-3.5 text-blue-500" />
+                  <span>{schoolInfo.email}</span>
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 👥 KARTU AKSES ROLE PENGGUNA */}
-      <section id="roles" className="px-4 sm:px-8 py-16 relative z-10 border-t border-inherit">
-        <div className="max-w-6xl mx-auto space-y-10">
-          
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-semibold">Akses Pengguna SI-ERIN</h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-              Sistem ini dirancang khusus dengan pembagian hak akses terintegrasi sesuai kebutuhan ekosistem PKL SMK.
+      {/* Role Access Cards */}
+      <section id="peran" className={`px-4 sm:px-6 py-14 relative z-10 border-t ${subtleBorder}`}>
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <span className="text-xs font-semibold text-emerald-500">Hak Akses Terintegrasi</span>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Akses Pengguna SI-ERIN</h2>
+            </div>
+            <p className={`text-xs sm:text-sm max-w-md ${mutedText}`}>
+              Pembagian portal sesuai peran dalam ekosistem PKL sekolah dan mitra industri.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            
-            {/* ROLE 1: SISWA */}
-            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
-              theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="p-3.5 rounded-2xl bg-blue-500/10 text-blue-500 w-fit border border-blue-500/20 group- transition-transform">
-                <GraduationCap className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold">Siswa PKL</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Pengajuan tempat PKL, melihat teman kelompok, cetak surat tugas, dan pembaruan berkas CV/BPJS.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-inherit">
-                <span className="text-[11px] font-bold text-blue-500 flex items-center space-x-1">
-                  <span>Login NIS / Password</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-
-            {/* ROLE 2: GURU PEMBIMBING */}
-            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
-              theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="p-3.5 rounded-2xl bg-emerald-500/10 text-emerald-500 w-fit border border-emerald-500/20 group- transition-transform">
-                <BookOpen className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold">Guru Pembimbing</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Monitoring siswa bimbingan di industri, rekap jam bimbingan, dan verifikasi laporan kegiatan.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-inherit">
-                <span className="text-[11px] font-bold text-emerald-500 flex items-center space-x-1">
-                  <span>Login NIP / Password</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-
-            {/* ROLE 3: TIM POKJA */}
-            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
-              theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="p-3.5 rounded-2xl bg-amber-500/10 text-amber-500 w-fit border border-amber-500/20 group- transition-transform">
-                <Building2 className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold">Tim Pokja Hubin</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Verifikasi pengajuan PKL, kelola kuota mitra DUDI, manajemen periode, dan pembagian jam bimbingan.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-inherit">
-                <span className="text-[11px] font-bold text-amber-500 flex items-center space-x-1">
-                  <span>Akses Manajemen Pokja</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-
-            {/* ROLE 4: ADMIN SISTEM */}
-            <div className={`p-6 rounded-2xl border shadow-sm space-y-4 transition-colors hover:-translate-y-1 group ${
-              theme === 'dark' ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="p-3.5 rounded-2xl bg-purple-500/10 text-purple-500 w-fit border border-purple-500/20 group- transition-transform">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <div className="space-y-1">
-                <h3 className="text-base font-semibold">Administrator</h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                  Pengaturan identitas & logo sekolah, impor master data CSV, manajemen akun, dan backup data.
-                </p>
-              </div>
-              <div className="pt-2 border-t border-inherit">
-                <span className="text-[11px] font-bold text-purple-500 flex items-center space-x-1">
-                  <span>Full System Control</span>
-                  <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </div>
-            </div>
-
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {roles.map(role => {
+              const Icon = role.icon;
+              return (
+                <Link
+                  key={role.title}
+                  href={status === 'authenticated' ? getUserDashboardRoute() : '/login'}
+                  className={`p-5 rounded-2xl border space-y-4 flex flex-col justify-between transition-colors ${cardSurface} ${
+                    isDark ? 'hover:border-slate-700' : 'hover:border-slate-300'
+                  }`}
+                >
+                  <div className="space-y-3">
+                    <div className={`p-3 rounded-xl border w-fit ${role.iconBg}`}>
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-base font-semibold">{role.title}</h3>
+                      <p className={`text-xs leading-relaxed ${mutedText}`}>{role.desc}</p>
+                    </div>
+                  </div>
+                  <div className={`pt-3 border-t flex items-center justify-between text-xs font-semibold ${subtleBorder} ${role.accentText}`}>
+                    <span>{role.badge}</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
-
         </div>
       </section>
 
-      {/* 🌟 KEUNGGULAN FITUR UTAMA */}
-      <section id="fitur" className="px-4 sm:px-8 py-16 relative z-10 border-t border-inherit bg-indigo-500/5">
-        <div className="max-w-6xl mx-auto space-y-12">
-          
-          <div className="text-center space-y-2">
-            <span className="text-xs font-semibold text-blue-500">Fitur Unggulan</span>
-            <h2 className="text-2xl sm:text-3xl font-semibold">Alur Kerja Praktis & Transparan</h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-              Meminimalkan birokrasi manual dengan sistem verifikasi digital otomatis.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
-              theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
-                1
-              </div>
-              <h3 className="text-lg font-semibold">Pengajuan Online & Mandiri</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Siswa mengajukan lokasi PKL mitra DUDI secara cepat melalui portal dengan pengecekan kuota realtime.
-              </p>
-            </div>
-
-            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
-              theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="w-12 h-12 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
-                2
-              </div>
-              <h3 className="text-lg font-semibold">Verifikasi Berjenjang Pokja</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Tim Pokja memverifikasi berkas, menerbitkan Surat Tugas, dan merekap Surat Balasan dari industri.
-              </p>
-            </div>
-
-            <div className={`p-8 rounded-2xl border shadow-sm space-y-4 ${
-              theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
-            }`}>
-              <div className="w-12 h-12 rounded-2xl bg-amber-600 text-white flex items-center justify-center font-semibold text-lg shadow-sm">
-                3
-              </div>
-              <h3 className="text-lg font-semibold">Monitoring Pembimbing & Nilai</h3>
-              <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-                Guru pembimbing memantau kehadiran, jurnal harian, dan mengalokasikan jam bimbingan sesuai regulasi.
-              </p>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-      {/* 🏢 FOOTER IDENTITAS SEKOLAH & COPYRIGHT */}
-      <footer className={`border-t relative z-10 transition-colors duration-300 ${
-        theme === 'dark' ? 'bg-slate-950 border-slate-800 text-slate-400' : 'bg-slate-900 text-slate-300 border-slate-800'
+      {/* Workflow Highlights */}
+      <section id="fitur" className={`px-4 sm:px-6 py-14 relative z-10 border-t ${subtleBorder} ${
+        isDark ? 'bg-slate-900/40' : 'bg-white/60'
       }`}>
-        <div className="max-w-7xl mx-auto px-6 py-12 space-y-8">
-          
+        <div className="max-w-6xl mx-auto space-y-8">
+          <div className="space-y-1">
+            <span className="text-xs font-semibold text-emerald-500">Fitur Unggulan</span>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">Alur Kerja Praktis &amp; Transparan</h2>
+            <p className={`text-xs sm:text-sm max-w-xl ${mutedText}`}>
+              Meminimalkan administrasi manual dengan alur verifikasi digital yang terdokumentasi.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {workflows.map(wf => (
+              <div key={wf.step} className={`p-6 rounded-2xl border space-y-3 ${cardSurface}`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center font-semibold text-sm tabular-nums ${wf.accent}`}>
+                  {wf.step}
+                </div>
+                <h3 className="text-base font-semibold">{wf.title}</h3>
+                <p className={`text-xs leading-relaxed ${mutedText}`}>{wf.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="kontak" className={`border-t relative z-10 ${
+        isDark ? 'bg-slate-950 border-slate-800 text-slate-400' : 'bg-slate-900 text-slate-300 border-slate-800'
+      }`}>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-            
-            {/* BRANDING FOOTER */}
-            <div className="md:col-span-6 space-y-4">
-              <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 rounded-2xl bg-slate-900 border border-slate-700 p-1.5 flex items-center justify-center">
-                  <img 
-                    src={schoolInfo.logoUrl} 
-                    alt="Logo Sekolah" 
+            <div className="md:col-span-6 space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700 p-1.5 flex items-center justify-center">
+                  <img
+                    src={schoolInfo.logoUrl}
+                    alt="Logo Sekolah"
                     className="max-w-full max-h-full object-contain"
                     onError={(e: any) => {
                       e.target.onerror = null;
@@ -454,8 +444,8 @@ export default function LandingPage() {
                   />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-white">{schoolInfo.name}</h3>
-                  <p className="text-[11px] font-bold text-emerald-400">SI-ERIN (Sistem Informasi Prakerin v3.0)</p>
+                  <h3 className="text-sm font-semibold text-white">{schoolInfo.name}</h3>
+                  <p className="text-xs font-medium text-emerald-400">SI-ERIN · Sistem Informasi Prakerin</p>
                 </div>
               </div>
               <p className="text-xs text-slate-400 max-w-md leading-relaxed">
@@ -463,36 +453,31 @@ export default function LandingPage() {
               </p>
             </div>
 
-            {/* KONTAK RESMI */}
             <div className="md:col-span-6 space-y-2 text-xs">
               <h4 className="text-xs font-semibold text-white">Kontak Resmi Sekolah</h4>
-              <p className="flex items-center space-x-2 text-slate-400">
+              <p className="flex items-center gap-2 text-slate-400">
                 <Phone className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span>{schoolInfo.phone}</span>
               </p>
-              <p className="flex items-center space-x-2 text-slate-400">
+              <p className="flex items-center gap-2 text-slate-400">
                 <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
                 <span>{schoolInfo.email}</span>
               </p>
-              <p className="flex items-center space-x-2 text-slate-400 pt-1">
+              <p className="flex items-center gap-2 text-slate-400 pt-1">
                 <Shield className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                <span>Kepala Sekolah: <strong>{schoolInfo.headmaster}</strong> (NIP: {schoolInfo.headmasterNip})</span>
+                <span>
+                  Kepala Sekolah: <strong className="text-slate-200">{schoolInfo.headmaster}</strong> (NIP: {schoolInfo.headmasterNip})
+                </span>
               </p>
             </div>
-
           </div>
 
-          <div className="pt-8 border-t border-slate-800 text-center flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-2">
+          <div className="pt-6 border-t border-slate-800 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
             <p>&copy; 2026 {schoolInfo.name}. All rights reserved.</p>
-            <p className="font-semibold text-slate-400">Powered by Tekad Dev SMKN 1 Adiwerna</p>
+            <p className="font-medium text-slate-400">Powered by Tekad Dev {schoolInfo.shortName}</p>
           </div>
-
         </div>
       </footer>
-
     </div>
   );
 }
-
-
-

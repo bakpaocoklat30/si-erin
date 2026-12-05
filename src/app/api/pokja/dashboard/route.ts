@@ -46,42 +46,117 @@ export async function GET(request: Request) {
       }
     ];
 
+    const APPROVED_STATUSES = [
+      'DISETUJUI_INDUSTRI',
+      'SURAT_DITERBITKAN',
+      'MENUNGGU_PEMBERANGKATAN',
+      'MENUNGGU_PENARIKAN',
+      'APPROVED',
+      'ACCEPTED',
+      'Diterima',
+      'Disetujui'
+    ];
+
+    const PENDING_STATUSES = ['PENDING', 'Menunggu', 'SUBMITTED', 'PENGAJUAN_DIKIRIM', 'REVIEW_POKJA', 'PEMBUATAN_SURAT'];
+
     // 1. Hitung Total Siswa Murni (Bersih dari akun Admin & Pokja, hanya siswa aktif)
-    const totalStudents = await db.student.count({
-      where: { AND: [studentWhere, { studentStatus: 'AKTIF' }] }
+    const activeStudents = await db.student.findMany({
+      where: { AND: [studentWhere, { studentStatus: 'AKTIF' }] },
+      select: {
+        id: true,
+        className: true,
+        placement: {
+          select: {
+            status: true,
+            createdAt: true,
+            updatedAt: true
+          }
+        }
+      }
     });
 
-    // 2. Hitung Total Industri Mitra dari Database
-    const totalIndustries = await db.industry.count();
+    const totalStudents = activeStudents.length;
 
-    // 3. Hitung Pengajuan Pending khusus siswa murni
+    // 2. Hitung Total & Sebaran Wilayah Industri Mitra dari Database
+    const industries = await db.industry.findMany({
+      select: { id: true, regency: true }
+    });
+    const totalIndustries = industries.length;
+
+    const regencyCounts = new Map<string, number>();
+    for (const ind of industries) {
+      const label = ind.regency?.trim() || 'Lainnya';
+      regencyCounts.set(label, (regencyCounts.get(label) || 0) + 1);
+    }
+    const sortedRegencies = Array.from(regencyCounts.entries()).sort((a, b) => b[1] - a[1]);
+    const topRegencies = sortedRegencies.slice(0, 2).map(([label, count]) => ({ label, count }));
+    const otherCount = sortedRegencies.slice(2).reduce((sum, [, count]) => sum + count, 0);
+    const industryRegions = [
+      ...topRegencies,
+      ...(otherCount > 0 ? [{ label: 'Lainnya', count: otherCount }] : [])
+    ];
+
+    // 3. Hitung Pengajuan Pending & Penempatan Disetujui khusus siswa murni
     const pendingVerifications = await db.internshipPlacement.count({
       where: {
-        status: { in: ['PENDING', 'Menunggu', 'SUBMITTED', 'PEMBUATAN_SURAT'] },
+        status: { in: PENDING_STATUSES },
         student: studentWhere
       }
     });
 
-    // 4. Hitung Penempatan Disetujui khusus siswa murni
     const approvedPlacements = await db.internshipPlacement.count({
       where: {
-        status: { in: ['DISETUJUI_INDUSTRI', 'SURAT_DITERBITKAN', 'MENUNGGU_PEMBERANGKATAN', 'MENUNGGU_PENARIKAN', 'APPROVED', 'ACCEPTED', 'Diterima', 'Disetujui'] },
+        status: { in: APPROVED_STATUSES },
         student: studentWhere
       }
     });
 
-    // 5. Ambil SEMUA Periode yang berstatus AKTIF (Multi-Active Periods)
+    // 4. Progres Per Kelas (berdasarkan siswa aktif)
+    const classMap = new Map<string, { total: number; placed: number }>();
+    const approvedTimestamps: number[] = [];
+    for (const st of activeStudents) {
+      const cls = st.className?.trim() || 'Tanpa Kelas';
+      const entry = classMap.get(cls) || { total: 0, placed: 0 };
+      entry.total += 1;
+      if (st.placement && APPROVED_STATUSES.includes(st.placement.status)) {
+        entry.placed += 1;
+        approvedTimestamps.push(new Date(st.placement.updatedAt || st.placement.createdAt).getTime());
+      }
+      classMap.set(cls, entry);
+    }
+
+    const classProgress = Array.from(classMap.entries())
+      .map(([name, data]) => ({
+        name,
+        total: data.total,
+        placed: data.placed,
+        pct: data.total > 0 ? Math.round((data.placed / data.total) * 100) : 0
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+
+    // 5. Tren Penempatan 6 Minggu Terakhir (kumulatif per minggu + delta minggu ini)
+    const now = Date.now();
+    const weekMs = 7 * 24 * 60 * 60 * 1000;
+    const placementTrend: number[] = [];
+    for (let i = 5; i >= 0; i--) {
+      const cutoff = now - i * weekMs;
+      const cumulativeCount = approvedTimestamps.filter(ts => ts <= cutoff).length;
+      placementTrend.push(cumulativeCount);
+    }
+    const deltaThisWeek = approvedTimestamps.filter(ts => ts >= now - weekMs).length;
+
+    // 6. Ambil SEMUA Periode yang berstatus AKTIF (Multi-Active Periods)
     const activePeriods = await db.internshipPeriod.findMany({
       where: { isActive: true },
       orderBy: { createdAt: 'desc' }
     });
 
-    // 6. Ambil Pengajuan Terbaru
+    // 7. Ambil Pengajuan Terbaru (15 data agar filter tab & pencarian bekerja optimal)
     const recentApplications = await db.internshipPlacement.findMany({
       where: {
         student: studentWhere
       },
-      take: 5,
+      take: 15,
       orderBy: { createdAt: 'desc' },
       include: {
         student: {
@@ -101,8 +176,12 @@ export async function GET(request: Request) {
           totalStudents,
           totalIndustries,
           pendingVerifications,
-          approvedPlacements
+          approvedPlacements,
+          deltaThisWeek
         },
+        classProgress,
+        placementTrend,
+        industryRegions,
         activePeriods,
         recentApplications
       }
