@@ -1,8 +1,22 @@
 import { NextRequest, NextResponse } from 'next/server';
 import path from 'path';
 import fs from 'fs';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
+
+async function isPublicSchoolLogo(relPath: string): Promise<boolean> {
+  try {
+    const setting = await db.schoolSetting.findFirst({ select: { logoUrl: true } });
+    if (!setting?.logoUrl) return false;
+    const base = path.basename(relPath);
+    return setting.logoUrl.endsWith(`/${relPath}`) || setting.logoUrl.endsWith(`/${base}`);
+  } catch {
+    return false;
+  }
+}
 
 export async function GET(
   request: NextRequest,
@@ -14,6 +28,14 @@ export async function GET(
     // Prevent directory traversal attacks
     if (!filePathArray.length || filePathArray.some(p => p.includes('..') || p.includes('/') || p.includes('\\'))) {
       return new NextResponse('Invalid Path', { status: 400 });
+    }
+
+    const session = await getServerSession(authOptions);
+    if (!session || !session.user) {
+      const allowedPublic = await isPublicSchoolLogo(filePathArray.join('/'));
+      if (!allowedPublic) {
+        return NextResponse.json({ error: 'Unauthorized - Silakan login untuk mengakses berkas ini' }, { status: 401 });
+      }
     }
 
     // Try public/uploads first

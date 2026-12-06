@@ -10,6 +10,19 @@
 import { NextRequest, NextResponse } from 'next/server';
 import fs from 'fs';
 import path from 'path';
+import { getServerSession } from 'next-auth';
+import { authOptions } from '@/app/api/auth/[...nextauth]/route';
+import { db } from '@/lib/db';
+
+async function isPublicSchoolLogo(sanitizedFilename: string): Promise<boolean> {
+  try {
+    const setting = await db.schoolSetting.findFirst({ select: { logoUrl: true } });
+    if (!setting?.logoUrl) return false;
+    return setting.logoUrl.endsWith(`/${sanitizedFilename}`) || setting.logoUrl === sanitizedFilename;
+  } catch {
+    return false;
+  }
+}
 
 export async function GET(
   request: NextRequest,
@@ -20,6 +33,15 @@ export async function GET(
 
     // Hindari Directory Traversal attack
     const sanitizedFilename = path.basename(filename);
+
+    const session = await getServerSession(authOptions);
+    if (!session || !session.user) {
+      const allowedPublic = await isPublicSchoolLogo(sanitizedFilename);
+      if (!allowedPublic) {
+        return NextResponse.json({ error: 'Unauthorized - Silakan login untuk mengakses berkas ini' }, { status: 401 });
+      }
+    }
+
     let filePath = path.join(process.cwd(), 'public', 'uploads', sanitizedFilename);
 
     // Cek keberadaan berkas (dengan fallback ke ./uploads)
