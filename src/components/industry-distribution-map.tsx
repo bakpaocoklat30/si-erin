@@ -39,6 +39,15 @@ const REGION_DOT_COLORS = [
 const SCHOOL_LNG_LAT: [number, number] = [109.1365, -6.9412];
 const DETAIL_ZOOM_THRESHOLD = 10.8;
 
+function escapeHtml(raw: string): string {
+  return String(raw || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export default function IndustryDistributionMap({
   title,
   subtitle,
@@ -53,6 +62,7 @@ export default function IndustryDistributionMap({
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [mapLibreReady, setMapLibreReady] = useState(false);
   const [zoomLevel, setZoomLevel] = useState<number>(8.8);
+  const [renderTick, setRenderTick] = useState<number>(0);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
@@ -63,7 +73,7 @@ export default function IndustryDistributionMap({
     return mapPoints.filter(pt => pt.regency === selectedRegion);
   }, [mapPoints, selectedRegion]);
 
-  // Kelompokkan titik GPS berdasarkan Kabupaten/Kota untuk tampilan level wilayah
+  // Kelompokkan titik GPS berdasarkan Kabupaten/Kota
   const regencyClusters = useMemo(() => {
     const groups = new Map<string, { latSum: number; lngSum: number; count: number }>();
     for (const pt of visiblePoints) {
@@ -75,12 +85,14 @@ export default function IndustryDistributionMap({
       groups.set(key, cur);
     }
 
-    return Array.from(groups.entries()).map(([regency, data]) => ({
-      regency,
-      lat: data.latSum / data.count,
-      lng: data.lngSum / data.count,
-      count: data.count
-    }));
+    return Array.from(groups.entries())
+      .map(([regency, data]) => ({
+        regency,
+        lat: data.latSum / data.count,
+        lng: data.lngSum / data.count,
+        count: data.count
+      }))
+      .sort((a, b) => b.count - a.count);
   }, [visiblePoints]);
 
   const isDetailZoom = zoomLevel >= DETAIL_ZOOM_THRESHOLD;
@@ -150,15 +162,18 @@ export default function IndustryDistributionMap({
 
     map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
 
-    const handleZoom = () => {
+    const handleViewportChange = () => {
       setZoomLevel(map.getZoom());
+      setRenderTick(t => t + 1);
     };
-    map.on('zoom', handleZoom);
+    map.on('zoomend', handleViewportChange);
+    map.on('moveend', handleViewportChange);
 
     mapInstanceRef.current = map;
 
     return () => {
-      map.off('zoom', handleZoom);
+      map.off('zoomend', handleViewportChange);
+      map.off('moveend', handleViewportChange);
       map.remove();
       mapInstanceRef.current = null;
     };
@@ -202,7 +217,7 @@ export default function IndustryDistributionMap({
     }
   }, [mapLibreReady, selectedRegion, visiblePoints, mapPoints]);
 
-  // Render markers according to zoom level (Regency clusters when zoomed out, Industry pins when zoomed in)
+  // Render markers with dynamic screen-space merging for overlapping regency labels
   useEffect(() => {
     if (!mapLibreReady || !mapInstanceRef.current) return;
     const maplibregl = (window as any).maplibregl;
@@ -215,53 +230,121 @@ export default function IndustryDistributionMap({
     const schoolEl = document.createElement('div');
     schoolEl.style.cssText =
       'width:16px;height:16px;border-radius:9999px;background:#10b981;border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(16,185,129,0.55);cursor:pointer;';
+    const schoolPopup = new maplibregl.Popup({ offset: 12 }).setHTML(
+      `<div style="color:#0f172a;font-size:12px;line-height:1.4;"><strong>${escapeHtml(schoolShortName)}</strong><br/><span style="color:#475569;font-size:11px;">Pusat Koordinasi PKL</span></div>`
+    );
     const schoolMarker = new maplibregl.Marker({ element: schoolEl })
       .setLngLat(SCHOOL_LNG_LAT)
-      .setPopup(new maplibregl.Popup({ offset: 12 }).setHTML(`<strong>${schoolShortName}</strong><br/>Pusat Koordinasi PKL`))
+      .setPopup(schoolPopup)
       .addTo(map);
     markersRef.current.push(schoolMarker);
 
     // 2. Progressive Zoom Clustering
     if (!isDetailZoom) {
-      regencyClusters.forEach(cluster => {
+      // Gabungkan kabupaten/kota yang berdekatan di layar (< 95px) agar tidak menumpuk
+      const mergedGroups: {
+        latSum: number;
+        lngSum: number;
+        totalCount: number;
+        regencies: string[];
+        px: { x: number; y: number };
+      }[] = [];
+
+      for (const c of regencyClusters) {
+        const projected = map.project([c.lng, c.lat]);
+        const targetGroup = mergedGroups.find(g => {
+          const dx = g.px.x - projected.x;
+          const dy = g.px.y - projected.y;
+          return Math.hypot(dx, dy) < 95;
+        });
+
+        if (targetGroup) {
+          targetGroup.latSum += c.lat * c.count;
+          targetGroup.lngSum += c.lng * c.count;
+          targetGroup.totalCount += c.count;
+          targetGroup.regencies.push(c.regency);
+        } else {
+          mergedGroups.push({
+            latSum: c.lat * c.count,
+            lngSum: c.lng * c.count,
+            totalCount: c.count,
+            regencies: [c.regency],
+            px: { x: projected.x, y: projected.y }
+          });
+        }
+      }
+
+      mergedGroups.forEach(group => {
+        const centerLat = group.latSum / group.totalCount;
+        const centerLng = group.lngSum / group.totalCount;
+        const isMulti = group.regencies.length > 1;
+        const labelText = isMulti
+          ? `${group.regencies[0]} +${group.regencies.length - 1}`
+          : group.regencies[0];
+
         const el = document.createElement('button');
         el.type = 'button';
         el.style.cssText =
-          'display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1.5px solid #3b82f6;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);cursor:pointer;';
-        el.innerHTML = `<span>${cluster.regency}</span><span style="background:#2563eb;color:#fff;padding:1px 6px;border-radius:9999px;font-size:10px;">${cluster.count}</span>`;
-        el.title = `Klik untuk memperdekat ke ${cluster.regency}`;
+          'display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9999px;background:rgba(15,23,42,0.92);color:#f8fafc;border:1.5px solid #3b82f6;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);cursor:pointer;';
+        el.innerHTML = `<span>${escapeHtml(labelText)}</span><span style="background:#2563eb;color:#fff;padding:1px 6px;border-radius:9999px;font-size:10px;">${group.totalCount}</span>`;
+        el.title = isMulti
+          ? `${group.regencies.join(', ')} (${group.totalCount} titik) — Klik untuk memperdekat`
+          : `${group.regencies[0]} (${group.totalCount} titik) — Klik untuk memperdekat`;
+
         el.addEventListener('click', e => {
           e.stopPropagation();
+          const nextZoom = isMulti ? Math.max(zoomLevel + 1.4, 10.2) : 12.2;
           map.flyTo({
-            center: [cluster.lng, cluster.lat],
-            zoom: 12.2,
+            center: [centerLng, centerLat],
+            zoom: nextZoom,
             pitch: 50,
-            duration: 900
+            duration: 850
           });
         });
 
         const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([cluster.lng, cluster.lat])
+          .setLngLat([centerLng, centerLat])
           .addTo(map);
         markersRef.current.push(marker);
       });
     } else {
-      visiblePoints.forEach(pt => {
+      // Detail Zoom: Kelompokkan titik yang berada di koordinat persis sama agar semua nama DUDI terlihat saat diklik
+      const coordBuckets = new Map<string, { lat: number; lng: number; items: IndustryMapPoint[] }>();
+      for (const pt of visiblePoints) {
+        const key = `${pt.lat.toFixed(4)},${pt.lng.toFixed(4)}`;
+        const existing = coordBuckets.get(key);
+        if (existing) {
+          existing.items.push(pt);
+        } else {
+          coordBuckets.set(key, { lat: pt.lat, lng: pt.lng, items: [pt] });
+        }
+      }
+
+      coordBuckets.forEach(bucket => {
         const el = document.createElement('div');
         el.style.cssText =
-          'width:13px;height:13px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.4);cursor:pointer;';
-        const popupHtml = pt.label
-          ? `<strong>${pt.label}</strong><br/><span style="color:#64748b;font-size:11px;">${pt.regency}</span>`
-          : `<strong>${pt.regency}</strong>`;
+          'width:14px;height:14px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.45);cursor:pointer;';
+
+        const listHtml = bucket.items
+          .map(item => {
+            const name = escapeHtml(item.label || item.regency || 'Mitra Industri');
+            const reg = escapeHtml(item.regency || '');
+            return `<div style="margin-bottom:4px;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#475569;font-size:11px;">${reg}</span>` : ''}</div>`;
+          })
+          .join('');
+
+        const popup = new maplibregl.Popup({ offset: 12 }).setHTML(
+          `<div style="color:#0f172a;font-size:12px;line-height:1.4;max-width:220px;">${listHtml}</div>`
+        );
 
         const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([pt.lng, pt.lat])
-          .setPopup(new maplibregl.Popup({ offset: 10 }).setHTML(popupHtml))
+          .setLngLat([bucket.lng, bucket.lat])
+          .setPopup(popup)
           .addTo(map);
         markersRef.current.push(marker);
       });
     }
-  }, [mapLibreReady, isDetailZoom, regencyClusters, visiblePoints, schoolShortName]);
+  }, [mapLibreReady, isDetailZoom, regencyClusters, visiblePoints, schoolShortName, zoomLevel, renderTick]);
 
   const handleResetView = useCallback(() => {
     setSelectedRegion(null);
@@ -318,8 +401,8 @@ export default function IndustryDistributionMap({
         {/* Zoom Mode Indicator Overlay */}
         <div className="absolute bottom-2.5 left-2.5 z-10 rounded-lg bg-slate-950/85 backdrop-blur-md text-slate-100 px-2.5 py-1 text-[11px] border border-white/10 pointer-events-none">
           {isDetailZoom
-            ? 'Mode Detail: Titik Industri Aktif'
-            : 'Mode Wilayah: Klik Kab/Kota atau zoom masuk untuk lihat DUDI'}
+            ? 'Mode Detail: Klik titik biru untuk melihat nama industri'
+            : 'Mode Wilayah: Klik cluster wilayah atau zoom masuk untuk melihat DUDI'}
         </div>
 
         {!mapLibreReady && (
