@@ -26,7 +26,11 @@ export async function GET() {
           { name: { contains: 'pokja', mode: 'insensitive' as const } },
           { name: { contains: 'administrator', mode: 'insensitive' as const } }
         ]
-      }
+      },
+      OR: [
+        { userId: null },
+        { user: { role: { in: ['SISWA', 'STUDENT'] } } }
+      ]
     };
 
     const [activeStudents, industries, activePeriods] = await Promise.all([
@@ -60,20 +64,24 @@ export async function GET() {
       s => s.placement && APPROVED_STATUSES.includes(s.placement.status)
     ).length;
 
-    const deptMap = new Map<string, { total: number; placed: number }>();
+    const deptMap = new Map<string, { label: string; total: number; placed: number }>();
     for (const s of activeStudents) {
-      const dept = s.department?.trim() || 'Lainnya';
-      const cur = deptMap.get(dept) || { total: 0, placed: 0 };
+      const rawDept = (s.department || '').replace(/\s+/g, ' ').trim();
+      const upperDept = rawDept.toUpperCase();
+      if (!rawDept || ['-', 'ALL', 'SEMUA JURUSAN', 'UMUM', 'LAINNYA'].includes(upperDept)) {
+        continue;
+      }
+      const cur = deptMap.get(upperDept) || { label: rawDept, total: 0, placed: 0 };
       cur.total += 1;
       if (s.placement && APPROVED_STATUSES.includes(s.placement.status)) {
         cur.placed += 1;
       }
-      deptMap.set(dept, cur);
+      deptMap.set(upperDept, cur);
     }
 
-    const departmentStats = Array.from(deptMap.entries())
-      .map(([department, counts]) => ({
-        department,
+    const departmentStats = Array.from(deptMap.values())
+      .map((counts) => ({
+        department: counts.label,
         total: counts.total,
         placed: counts.placed,
         pct: counts.total > 0 ? Math.round((counts.placed / counts.total) * 100) : 0

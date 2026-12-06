@@ -19,11 +19,12 @@ function inferDepartmentFromClassName(className: string): string {
   if (!className) return 'Teknik Komputer dan Jaringan';
   const upperClass = className.toUpperCase();
 
-  if (upperClass.includes('TKJ')) return 'Teknik Komputer dan Jaringan';
-  if (upperClass.includes('RPL')) return 'Rekayasa Perangkat Lunak';
-  if (upperClass.includes('MM') || upperClass.includes('DKV')) return 'Desain Komunikasi Visual';
-  if (upperClass.includes('TKR')) return 'Teknik Kendaraan Ringan';
-  if (upperClass.includes('TAB') || upperClass.includes('AK')) return 'Akuntansi dan Keuangan';
+  if (/\b(TKJ|TJKT)\b/.test(upperClass)) return 'Teknik Komputer dan Jaringan';
+  if (/\b(RPL|PPLG)\b/.test(upperClass)) return 'Rekayasa Perangkat Lunak';
+  if (/\b(MM|DKV)\b/.test(upperClass)) return 'Desain Komunikasi Visual';
+  if (/\b(TKR|TKRO)\b/.test(upperClass)) return 'Teknik Kendaraan Ringan';
+  if (/\bTAB\b/.test(upperClass)) return 'Teknik Alat Berat';
+  if (/\b(AK|AKL)\b/.test(upperClass)) return 'Akuntansi dan Keuangan';
 
   return 'Teknik Komputer dan Jaringan'; // Fallback default
 }
@@ -84,17 +85,19 @@ export async function POST(request: Request) {
     ]);
     const targetAcademicYearId = activeAcademicYear?.id || null;
 
-    const resolveClassId = (clsName: string): string | null => {
+    const resolveClassRoom = (clsName: string) => {
       const norm = clsName.toLowerCase().trim();
       if (targetAcademicYearId) {
         const exact = allClassRooms.find(
           (c) => c.name.toLowerCase().trim() === norm && c.academicYearId === targetAcademicYearId
         );
-        if (exact) return exact.id;
+        if (exact) return exact;
       }
       const matches = allClassRooms.filter((c) => c.name.toLowerCase().trim() === norm);
-      return matches.length === 1 ? matches[0].id : (matches[0]?.id ?? null);
+      return matches[0] ?? null;
     };
+
+    const resolveClassId = (clsName: string): string | null => resolveClassRoom(clsName)?.id ?? null;
 
     for (let index = 0; index < rows.length; index++) {
       const row = rows[index];
@@ -113,10 +116,11 @@ export async function POST(request: Request) {
         continue;
       }
 
-      // Penentuan jurusan otomatis dari nama kelas jika tidak ada di CSV
-      const finalDepartment = departmentInput.trim() !== '' 
-        ? departmentInput.trim() 
-        : inferDepartmentFromClassName(className);
+      // Penentuan jurusan: prioritas kolom CSV -> jurusan dari ClassRoom -> tebak dari nama kelas
+      const matchedClassRoom = resolveClassRoom(className);
+      const finalDepartment = departmentInput.trim() !== ''
+        ? departmentInput.trim()
+        : matchedClassRoom?.department?.trim() || inferDepartmentFromClassName(className);
 
       const finalPhone = phoneInput.trim() !== '' ? phoneInput.trim() : '-';
 

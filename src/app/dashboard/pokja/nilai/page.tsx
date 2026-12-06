@@ -18,6 +18,8 @@ import {
   Building2,
   UserCheck,
   BookOpen,
+  Edit3,
+  Save,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -41,6 +43,96 @@ export default function PokjaNilaiSiswaPage() {
   // Preview modal sertifikat & TP
   const [previewModal, setPreviewModal] = useState<{ url: string; title: string; placement?: any } | null>(null);
   const [tpModalStudent, setTpModalStudent] = useState<any>(null);
+
+  // Modal Penilaian Khusus Pokja (meskipun PKL belum selesai)
+  const [gradeModalStudent, setGradeModalStudent] = useState<any>(null);
+  const [gradeForm, setGradeForm] = useState({
+    nilaiAkhirIndustri: '',
+    nilaiUjian: '',
+    kehadiranPersen: '',
+    catatanPenilaian: '',
+  });
+  const [savingGrade, setSavingGrade] = useState(false);
+  const [togglingEarlyId, setTogglingEarlyId] = useState<string | null>(null);
+  const [gradeError, setGradeError] = useState('');
+  const [gradeSuccessMsg, setGradeSuccessMsg] = useState('');
+
+  const handleToggleEarlyGrading = async (student: any) => {
+    const nextVal = !Boolean(student.placement?.allowEarlyGrading);
+    setTogglingEarlyId(student.id);
+    setErrorMsg('');
+    try {
+      const res = await fetch('/api/pokja/nilai', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentId: student.id,
+          allowEarlyGrading: nextVal,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        setErrorMsg(json.error || 'Gagal mengubah izin penilaian dini.');
+      } else {
+        setGradeSuccessMsg(
+          nextVal
+            ? `Penilaian dini untuk ${student.name} diaktifkan — Guru Pembimbing kini dapat mengisi nilai & TP.`
+            : `Izin penilaian dini untuk ${student.name} dinonaktifkan.`
+        );
+        await fetchNilai();
+        setTimeout(() => setGradeSuccessMsg(''), 4000);
+      }
+    } catch {
+      setErrorMsg('Terjadi kesalahan jaringan saat mengubah izin penilaian dini.');
+    } finally {
+      setTogglingEarlyId(null);
+    }
+  };
+
+  const openGradeModal = (student: any) => {
+    const pl = student.placement;
+    setGradeError('');
+    setGradeModalStudent(student);
+    setGradeForm({
+      nilaiAkhirIndustri: pl?.nilaiAkhirIndustri !== null && pl?.nilaiAkhirIndustri !== undefined ? String(pl.nilaiAkhirIndustri) : '',
+      nilaiUjian: pl?.nilaiUjian !== null && pl?.nilaiUjian !== undefined ? String(pl.nilaiUjian) : '',
+      kehadiranPersen: pl?.kehadiranPersen !== null && pl?.kehadiranPersen !== undefined ? String(pl.kehadiranPersen) : '',
+      catatanPenilaian: pl?.catatanPenilaian || '',
+    });
+  };
+
+  const handleSaveSpecialGrade = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!gradeModalStudent) return;
+    setSavingGrade(true);
+    setGradeError('');
+    try {
+      const res = await fetch('/api/pokja/nilai', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          studentId: gradeModalStudent.id,
+          nilaiAkhirIndustri: gradeForm.nilaiAkhirIndustri,
+          nilaiUjian: gradeForm.nilaiUjian,
+          kehadiranPersen: gradeForm.kehadiranPersen,
+          catatanPenilaian: gradeForm.catatanPenilaian,
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || !json.success) {
+        setGradeError(json.error || 'Gagal menyimpan nilai siswa.');
+      } else {
+        setGradeSuccessMsg(`Nilai khusus untuk ${gradeModalStudent.name} berhasil disimpan.`);
+        setGradeModalStudent(null);
+        await fetchNilai();
+        setTimeout(() => setGradeSuccessMsg(''), 4000);
+      }
+    } catch {
+      setGradeError('Terjadi kesalahan jaringan saat menyimpan nilai.');
+    } finally {
+      setSavingGrade(false);
+    }
+  };
 
   const fetchNilai = async () => {
     setLoading(true);
@@ -328,6 +420,13 @@ export default function PokjaNilaiSiswaPage() {
         </div>
       )}
 
+      {gradeSuccessMsg && (
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-semibold flex items-center space-x-2">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
+          <span>{gradeSuccessMsg}</span>
+        </div>
+      )}
+
       {/* Filter Bar */}
       <div
         className={`p-4 rounded-2xl border grid grid-cols-1 sm:grid-cols-12 gap-3 ${
@@ -423,12 +522,13 @@ export default function PokjaNilaiSiswaPage() {
                 <th className="py-3.5 px-4">Nilai Ujian</th>
                 <th className="py-3.5 px-4">Kehadiran</th>
                 <th className="py-3.5 px-4">TP Siswa</th>
+                <th className="py-3.5 px-4 text-right">Penilaian Pokja</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80 text-xs">
               {filteredStudents.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="py-12 text-center text-slate-400 font-semibold">
+                  <td colSpan={8} className="py-12 text-center text-slate-400 font-semibold">
                     Tidak ada data nilai siswa yang cocok dengan filter saat ini.
                   </td>
                 </tr>
@@ -549,6 +649,45 @@ export default function PokjaNilaiSiswaPage() {
                           </div>
                         ) : (
                           <span className="text-[11px] text-slate-400 italic">-</span>
+                        )}
+                      </td>
+
+                      <td className="py-3.5 px-4 text-right">
+                        {pl ? (
+                          <div className="flex flex-col items-end gap-1.5">
+                            <button
+                              type="button"
+                              onClick={() => handleToggleEarlyGrading(s)}
+                              disabled={togglingEarlyId === s.id}
+                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50 ${
+                                pl.allowEarlyGrading
+                                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/25'
+                                  : theme === 'dark'
+                                    ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+                                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                              }`}
+                              title="Izinkan Guru Pembimbing menilai siswa ini meskipun PKL belum selesai"
+                            >
+                              {togglingEarlyId === s.id ? (
+                                <Loader2 className="w-3 h-3 animate-spin" />
+                              ) : (
+                                <CheckCircle2 className="w-3 h-3" />
+                              )}
+                              <span>{pl.allowEarlyGrading ? 'Penilaian Dini Aktif ✓' : 'Izinkan Penilaian Dini'}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => openGradeModal(s)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-medium bg-emerald-600 hover:bg-emerald-500 text-white transition-colors cursor-pointer whitespace-nowrap"
+                              title="Input atau ubah nilai langsung oleh Pokja"
+                            >
+                              <Edit3 className="w-3 h-3" />
+                              <span>{s.isGraded ? 'Edit Nilai' : 'Input Nilai'}</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-[11px] text-slate-400 italic">Belum ada PKL</span>
                         )}
                       </td>
                     </tr>
@@ -695,6 +834,134 @@ export default function PokjaNilaiSiswaPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Penilaian Khusus Pokja (meskipun PKL belum selesai) */}
+      {gradeModalStudent && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div
+            className={`w-full max-w-lg rounded-2xl border shadow-sm overflow-hidden flex flex-col ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div>
+                <h3 className="text-sm font-bold">Penilaian Khusus Pokja</h3>
+                <p className="text-[11px] text-slate-400 mt-0.5">
+                  {gradeModalStudent.name} ({gradeModalStudent.className})
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setGradeModalStudent(null)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <form onSubmit={handleSaveSpecialGrade} className="p-5 space-y-4 text-xs">
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 leading-relaxed">
+                Gunakan menu ini untuk memberikan atau memperbarui nilai siswa dalam kondisi khusus meskipun masa PKL belum selesai atau belum ditarik.
+              </div>
+
+              {gradeError && (
+                <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-500 font-semibold">
+                  {gradeError}
+                </div>
+              )}
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block font-semibold mb-1 text-slate-500 dark:text-slate-400">
+                    Nilai Industri (0–100)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    step="0.1"
+                    placeholder="Contoh: 88"
+                    value={gradeForm.nilaiAkhirIndustri}
+                    onChange={(e) => setGradeForm({ ...gradeForm, nilaiAkhirIndustri: e.target.value })}
+                    className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+                      theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                    }`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold mb-1 text-slate-500 dark:text-slate-400">
+                    Nilai Ujian (0–100)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    step="0.1"
+                    placeholder="Contoh: 85"
+                    value={gradeForm.nilaiUjian}
+                    onChange={(e) => setGradeForm({ ...gradeForm, nilaiUjian: e.target.value })}
+                    className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+                      theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                    }`}
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-semibold mb-1 text-slate-500 dark:text-slate-400">
+                    Kehadiran (%)
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    step="0.1"
+                    placeholder="Contoh: 95"
+                    value={gradeForm.kehadiranPersen}
+                    onChange={(e) => setGradeForm({ ...gradeForm, kehadiranPersen: e.target.value })}
+                    className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+                      theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                    }`}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block font-semibold mb-1 text-slate-500 dark:text-slate-400">
+                  Catatan / Alasan Penilaian Khusus
+                </label>
+                <textarea
+                  rows={3}
+                  placeholder="Contoh: Siswa membutuhkan nilai lebih awal untuk keperluan administrasi kelulusan / kondisi khusus."
+                  value={gradeForm.catatanPenilaian}
+                  onChange={(e) => setGradeForm({ ...gradeForm, catatanPenilaian: e.target.value })}
+                  className={`w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+                    theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200 text-slate-900'
+                  }`}
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setGradeModalStudent(null)}
+                  className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-medium cursor-pointer"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingGrade}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold cursor-pointer"
+                >
+                  {savingGrade ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
+                  <span>{savingGrade ? 'Menyimpan...' : 'Simpan Nilai'}</span>
+                </button>
+              </div>
+            </form>
           </div>
         </div>
       )}

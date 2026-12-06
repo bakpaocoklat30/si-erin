@@ -107,6 +107,7 @@ export async function GET(request: Request) {
               izinHari: true,
               alpaHari: true,
               catatanPenilaian: true,
+              allowEarlyGrading: true,
               tujuanPembelajaran: true,
               tpUpdatedAt: true,
               industry: {
@@ -261,5 +262,99 @@ export async function GET(request: Request) {
   } catch (error: any) {
     console.error('Error GET /api/pokja/nilai:', error);
     return NextResponse.json({ error: error.message || 'Gagal memuat rekap nilai siswa' }, { status: 500 });
+  }
+}
+
+function parseOptionalScore(val: any, label: string): number | null | undefined {
+  if (val === undefined) return undefined;
+  if (val === null || val === '') return null;
+  const num = Number(val);
+  if (!Number.isFinite(num) || num < 0 || num > 100) {
+    throw new Error(`${label} harus berupa angka antara 0 hingga 100.`);
+  }
+  return Math.round(num * 10) / 10;
+}
+
+export async function PATCH(request: Request) {
+  try {
+    const session = await getServerSession(authOptions);
+    const userRole = String((session?.user as any)?.role || '').toUpperCase();
+    const userDepartment = (session?.user as any)?.department || '';
+
+    if (!session || !['ADMIN', 'POKJA', 'TIM_POKJA', 'SUPER_ADMIN'].includes(userRole)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const body = await request.json();
+    const { studentId, nilaiAkhirIndustri, nilaiUjian, kehadiranPersen, catatanPenilaian, allowEarlyGrading } = body || {};
+
+    if (!studentId) {
+      return NextResponse.json({ error: 'studentId wajib diisi' }, { status: 400 });
+    }
+
+    const student = await db.student.findUnique({
+      where: { id: String(studentId) },
+      include: { placement: true },
+    });
+
+    if (!student) {
+      return NextResponse.json({ error: 'Siswa tidak ditemukan' }, { status: 404 });
+    }
+
+    const isPokjaScoped =
+      (userRole === 'POKJA' || userRole === 'TIM_POKJA') &&
+      userDepartment &&
+      userDepartment.toLowerCase() !== 'semua jurusan' &&
+      userDepartment.toUpperCase() !== 'ALL';
+
+    if (isPokjaScoped && !student.department?.toLowerCase().includes(userDepartment.toLowerCase())) {
+      return NextResponse.json({ error: 'Siswa berada di luar cakupan jurusan Anda' }, { status: 403 });
+    }
+
+    if (!student.placement) {
+      return NextResponse.json(
+        { error: 'Siswa belum memiliki data penempatan PKL. Plot tempat PKL terlebih dahulu sebelum memberi nilai.' },
+        { status: 400 }
+      );
+    }
+
+    const parsedInd = parseOptionalScore(nilaiAkhirIndustri, 'Nilai Akhir Industri');
+    const parsedUjian = parseOptionalScore(nilaiUjian, 'Nilai Ujian');
+    const parsedHadir = parseOptionalScore(kehadiranPersen, 'Kehadiran (%)');
+
+    const updateData: any = {};
+    if (typeof allowEarlyGrading === 'boolean') {
+      updateData.allowEarlyGrading = allowEarlyGrading;
+    }
+    if (parsedInd !== undefined) updateData.nilaiAkhirIndustri = parsedInd;
+    if (parsedUjian !== undefined) updateData.nilaiUjian = parsedUjian;
+    if (parsedHadir !== undefined) updateData.kehadiranPersen = parsedHadir;
+    if (catatanPenilaian !== undefined) {
+      updateData.catatanPenilaian = catatanPenilaian ? String(catatanPenilaian).trim() : null;
+    }
+
+    const updated = await db.internshipPlacement.update({
+      where: { id: student.placement.id },
+      data: updateData,
+    });
+
+    const msg =
+      typeof allowEarlyGrading === 'boolean' &&
+      parsedInd === undefined &&
+      parsedUjian === undefined &&
+      parsedHadir === undefined
+        ? allowEarlyGrading
+          ? 'Penilaian dini untuk guru pembimbing berhasil diaktifkan.'
+          : 'Penilaian dini untuk guru pembimbing dinonaktifkan.'
+        : 'Nilai khusus siswa berhasil disimpan oleh Pokja.';
+
+    return NextResponse.json({
+      success: true,
+      message: msg,
+      placement: updated,
+    });
+  } catch (error: any) {
+    console.error('Error PATCH /api/pokja/nilai:', error);
+    return NextResponse.json({ error: error.message || 'Gagal menyimpan nilai siswa' }, { status: 400 });
   }
 }

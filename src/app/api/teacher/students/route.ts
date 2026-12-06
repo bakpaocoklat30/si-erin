@@ -88,6 +88,7 @@ export async function GET(request: Request) {
             periodId: true,
             suratPenarikanUrl: true,
             nomorPenarikan: true,
+            allowEarlyGrading: true,
             sertifikatDepanUrl: true,
             sertifikatBelakangUrl: true,
             sertifikatPdfUrl: true,

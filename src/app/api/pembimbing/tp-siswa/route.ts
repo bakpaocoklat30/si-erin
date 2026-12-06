@@ -72,6 +72,7 @@ export async function GET() {
             status: true,
             suratPenarikanUrl: true,
             nomorPenarikan: true,
+            allowEarlyGrading: true,
             startDate: true,
             endDate: true,
             industryId: true,
@@ -180,7 +181,7 @@ export async function PUT(req: Request) {
           industryId: targetPlacement.industryId,
           ...(isTeacherScoped ? { student: { teacherId } } : {}),
         },
-        select: { id: true, status: true, suratPenarikanUrl: true, nomorPenarikan: true },
+        select: { id: true, status: true, suratPenarikanUrl: true, nomorPenarikan: true, allowEarlyGrading: true },
       });
 
       const targetIds = siblingPlacements.filter((p) => isPlacementWithdrawn(p)).map((p) => p.id);

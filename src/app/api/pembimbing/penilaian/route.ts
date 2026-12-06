@@ -37,6 +37,7 @@ export async function GET() {
             status: true,
             suratPenarikanUrl: true,
             nomorPenarikan: true,
+            allowEarlyGrading: true,
             startDate: true,
             endDate: true,
             nilaiAkhirIndustri: true,

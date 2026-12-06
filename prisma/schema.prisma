@@ -256,6 +256,7 @@ model InternshipPlacement {
   alpaHari              Int?
   catatanPenilaian      String?   @db.Text
   nilaiUpdatedAt        DateTime?
+  allowEarlyGrading     Boolean   @default(false)
 
   startDate           DateTime?
   endDate             DateTime?
