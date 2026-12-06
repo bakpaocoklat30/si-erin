@@ -312,10 +312,42 @@ export async function GET(request: Request) {
 
     const dataRows: Array<Array<string | number>> = [];
 
+const LEGAL_PREFIXES = new Set(['PT', 'CV', 'UD', 'PD', 'FA', 'TBK', 'PERSERO']);
+
+function buildCompanyPrefix(name: string): string {
+  const words = (name || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  const meaningful = words.filter((w, idx) => !(idx === 0 && LEGAL_PREFIXES.has(w)) && w !== 'TBK');
+  const source = meaningful.length > 0 ? meaningful : words;
+  if (source.length === 0) return 'IND';
+
+  let abbr = source.slice(0, 3).map((w) => w[0]).join('');
+  if (abbr.length < 3) {
+    const joined = source.join('');
+    for (const ch of joined) {
+      if (abbr.length >= 3) break;
+      if (abbr.length === 0 || abbr[abbr.length - 1] !== ch) {
+        abbr += ch;
+      }
+    }
+    while (abbr.length < 3) {
+      abbr += source[0][0] || 'X';
+    }
+  }
+  return abbr.slice(0, 3);
+}
+
     // Urutkan industri berdasarkan nama ascending
     const sortedIndustries = Array.from(exportIndMap.values()).sort((a, b) => 
       (a.industry.name || '').localeCompare(b.industry.name || '')
     );
+
+    const prefixCounters = new Map<string, number>();
 
     for (const item of sortedIndustries) {
       const ind = item.industry;
@@ -334,7 +366,10 @@ export async function GET(request: Request) {
       }
 
       const fullAddress = formatFullAddress(ind);
-      const kodePerusahaan = ind.nib?.trim() || ind.id;
+      const prefix = buildCompanyPrefix(ind.name || '');
+      const nextSeq = (prefixCounters.get(prefix) || 0) + 1;
+      prefixCounters.set(prefix, nextSeq);
+      const kodePerusahaan = `${prefix}${String(nextSeq).padStart(3, '0')}`;
       const cleanPhone = (ind.phone && ind.phone.trim() !== '-') ? ind.phone.trim() : '';
       const cleanEmail = ind.email?.trim() || '';
       const cleanWebsite = ind.website?.trim() || '';
