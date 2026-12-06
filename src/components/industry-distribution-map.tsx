@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Compass, MapPin, RotateCcw } from 'lucide-react';
+import { Compass, MapPin, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
 
 export interface IndustryRegionStat {
   label: string;
@@ -63,7 +63,9 @@ export default function IndustryDistributionMap({
   const [mapLibreReady, setMapLibreReady] = useState(false);
   const [zoomLevel, setZoomLevel] = useState<number>(8.8);
   const [renderTick, setRenderTick] = useState<number>(0);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
 
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
@@ -358,11 +360,63 @@ export default function IndustryDistributionMap({
     });
   }, []);
 
+  // Sinkronkan state fullscreen dengan Fullscreen API browser & resize MapLibre
+  useEffect(() => {
+    const handleFsChange = () => {
+      const active = Boolean(document.fullscreenElement);
+      setIsFullscreen(active);
+      setTimeout(() => mapInstanceRef.current?.resize(), 120);
+    };
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isFullscreen && !document.fullscreenElement) {
+        setIsFullscreen(false);
+        setTimeout(() => mapInstanceRef.current?.resize(), 120);
+      }
+    };
+    document.addEventListener('fullscreenchange', handleFsChange);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('fullscreenchange', handleFsChange);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isFullscreen]);
+
+  const toggleFullscreen = useCallback(async () => {
+    const target = wrapperRef.current;
+    if (!target) return;
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (target.requestFullscreen) {
+        await target.requestFullscreen();
+      } else {
+        setIsFullscreen(prev => {
+          setTimeout(() => mapInstanceRef.current?.resize(), 120);
+          return !prev;
+        });
+      }
+    } catch {
+      setIsFullscreen(prev => {
+        setTimeout(() => mapInstanceRef.current?.resize(), 120);
+        return !prev;
+      });
+    }
+  }, []);
+
   const subSurface = isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200';
   const mutedText = isDark ? 'text-slate-400' : 'text-slate-500';
 
   return (
-    <div className="flex flex-col justify-between space-y-4 h-full">
+    <div
+      ref={wrapperRef}
+      className={
+        isFullscreen
+          ? `fixed inset-0 z-[100] flex flex-col justify-between p-4 sm:p-6 space-y-4 ${
+              isDark ? 'bg-slate-950 text-slate-100' : 'bg-white text-slate-900'
+            }`
+          : 'flex flex-col justify-between space-y-4 h-full'
+      }
+    >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-sm font-semibold flex items-center gap-2">
@@ -388,14 +442,25 @@ export default function IndustryDistributionMap({
             <RotateCcw className="w-3 h-3" />
             <span>Reset 3D</span>
           </button>
+          <button
+            type="button"
+            onClick={toggleFullscreen}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer transition-colors ${subSurface} ${
+              isDark ? 'text-slate-200 hover:border-slate-700' : 'text-slate-700 hover:border-slate-300'
+            }`}
+            title={isFullscreen ? 'Keluar dari layar penuh' : 'Tampilkan peta layar penuh'}
+          >
+            {isFullscreen ? <Minimize2 className="w-3 h-3" /> : <Maximize2 className="w-3 h-3" />}
+            <span>{isFullscreen ? 'Tutup Layar Penuh' : 'Layar Penuh'}</span>
+          </button>
         </div>
       </div>
 
       {/* MapLibre GL 3D Canvas */}
-      <div className={`relative rounded-xl border overflow-hidden z-0 ${subSurface}`}>
+      <div className={`relative rounded-xl border overflow-hidden z-0 ${subSurface} ${isFullscreen ? 'flex-1 min-h-0' : ''}`}>
         <div
           ref={mapContainerRef}
-          className={`w-full ${compact ? 'h-60 sm:h-64' : 'h-64 sm:h-72'}`}
+          className={`w-full ${isFullscreen ? 'h-full' : compact ? 'h-60 sm:h-64' : 'h-64 sm:h-72'}`}
         />
 
         {/* Zoom Mode Indicator Overlay */}
