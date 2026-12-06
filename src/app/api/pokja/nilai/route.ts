@@ -7,6 +7,7 @@ import { authOptions } from '@/app/api/auth/[...nextauth]/route';
 import { db } from '@/lib/db';
 import { loadPeriodContext, resolvePlacementPeriod } from '@/lib/period-resolver';
 import { buildXlsxBuffer } from '@/lib/xlsx-builder';
+import { classifyPklStatus } from '@/lib/pkl-status';
 
 const DEFAULT_TPS = [
   { id: 'tp-1', kode: 'TP 1', tujuan: 'Menerapkan soft skills yang dibutuhkan dalam dunia kerja', capaian: '' },
@@ -91,6 +92,8 @@ export async function GET(request: Request) {
             select: {
               id: true,
               status: true,
+              suratPenarikanUrl: true,
+              nomorPenarikan: true,
               startDate: true,
               endDate: true,
               groupId: true,
@@ -138,6 +141,10 @@ export async function GET(request: Request) {
       const isGraded = Boolean(pl && pl.nilaiUjian !== null && pl.nilaiUjian !== undefined);
       const hasCustomTp = Boolean(pl && pl.tpUpdatedAt);
       const hasLaporan = Boolean(pl && pl.laporanFileUrl);
+      const pklCat = classifyPklStatus(pl?.status);
+      const isNaturallyWithdrawn = Boolean(
+        pl && (pl.suratPenarikanUrl || pl.nomorPenarikan || pklCat === 'SUDAH_DITARIK' || pklCat === 'SELESAI_PKL')
+      );
       const tpList = pl ? normalizeTpList(pl.tujuanPembelajaran) : [];
 
       return {
@@ -148,6 +155,7 @@ export async function GET(request: Request) {
         isGraded,
         hasCustomTp,
         hasLaporan,
+        isNaturallyWithdrawn,
         placement: pl ? { ...pl, tpList } : null,
       };
     });

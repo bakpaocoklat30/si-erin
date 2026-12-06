@@ -493,6 +493,11 @@ export default function PembimbingPenilaianPage() {
                             <span>Sedang Berlangsung PKL</span>
                           </span>
                         )}
+                        {pl?.allowEarlyGrading && !(pl?.suratPenarikanUrl || pl?.nomorPenarikan) && (
+                          <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25">
+                            <span>Penilaian Dini (Pokja)</span>
+                          </span>
+                        )}
                         {isGraded && (
                           <span className="inline-flex items-center space-x-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25">
                             <Lock className="w-2.5 h-2.5" />

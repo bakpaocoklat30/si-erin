@@ -655,26 +655,28 @@ export default function PokjaNilaiSiswaPage() {
                       <td className="py-3.5 px-4 text-right">
                         {pl ? (
                           <div className="flex flex-col items-end gap-1.5">
-                            <button
-                              type="button"
-                              onClick={() => handleToggleEarlyGrading(s)}
-                              disabled={togglingEarlyId === s.id}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50 ${
-                                pl.allowEarlyGrading
-                                  ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/25'
-                                  : theme === 'dark'
-                                    ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
-                                    : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
-                              }`}
-                              title="Izinkan Guru Pembimbing menilai siswa ini meskipun PKL belum selesai"
-                            >
-                              {togglingEarlyId === s.id ? (
-                                <Loader2 className="w-3 h-3 animate-spin" />
-                              ) : (
-                                <CheckCircle2 className="w-3 h-3" />
-                              )}
-                              <span>{pl.allowEarlyGrading ? 'Penilaian Dini Aktif ✓' : 'Izinkan Penilaian Dini'}</span>
-                            </button>
+                            {!s.isNaturallyWithdrawn && (
+                              <button
+                                type="button"
+                                onClick={() => handleToggleEarlyGrading(s)}
+                                disabled={togglingEarlyId === s.id}
+                                className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer whitespace-nowrap disabled:opacity-50 ${
+                                  pl.allowEarlyGrading
+                                    ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 hover:bg-amber-500/25'
+                                    : theme === 'dark'
+                                      ? 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+                                      : 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200'
+                                }`}
+                                title="Izinkan Guru Pembimbing menilai siswa ini meskipun PKL belum selesai"
+                              >
+                                {togglingEarlyId === s.id ? (
+                                  <Loader2 className="w-3 h-3 animate-spin" />
+                                ) : (
+                                  <CheckCircle2 className="w-3 h-3" />
+                                )}
+                                <span>{pl.allowEarlyGrading ? 'Penilaian Dini Aktif ✓' : 'Izinkan Penilaian Dini'}</span>
+                              </button>
+                            )}
 
                             <button
                               type="button"
