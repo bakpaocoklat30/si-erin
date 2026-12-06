@@ -17,6 +17,7 @@ import {
   MapPin, CheckCircle2, Calculator, ExternalLink, Award, Eye 
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
+import IndustryDistributionMap, { IndustryMapPoint, IndustryRegionStat } from '@/components/industry-distribution-map';
 
 export default function TeacherDashboardPage() {
   const { data: session, status } = useSession();
@@ -138,6 +139,62 @@ export default function TeacherDashboardPage() {
     };
   }, [filteredClasses, periodFilter, classFilter, searchQuery, totalRealHours]);
 
+  const mentorshipMapData = useMemo(() => {
+    const students = filteredClasses.flatMap(cls => cls.students || []);
+    const uniqueIndustries = new Map<string, {
+      name: string;
+      regency: string;
+      latitude: string | null;
+      longitude: string | null;
+      studentCount: number;
+    }>();
+
+    for (const st of students) {
+      const ind = st.placement?.industry;
+      if (!ind?.id) continue;
+      const existing = uniqueIndustries.get(ind.id);
+      if (existing) {
+        existing.studentCount += 1;
+      } else {
+        uniqueIndustries.set(ind.id, {
+          name: ind.name || 'Mitra DUDI',
+          regency: ind.regency?.trim() || ind.province?.trim() || 'Wilayah Lainnya',
+          latitude: ind.latitude || null,
+          longitude: ind.longitude || null,
+          studentCount: 1
+        });
+      }
+    }
+
+    const regMap = new Map<string, number>();
+    const points: IndustryMapPoint[] = [];
+
+    for (const item of uniqueIndustries.values()) {
+      regMap.set(item.regency, (regMap.get(item.regency) || 0) + 1);
+      const lat = item.latitude ? parseFloat(item.latitude) : NaN;
+      const lng = item.longitude ? parseFloat(item.longitude) : NaN;
+      if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
+        points.push({
+          lat,
+          lng,
+          regency: item.regency,
+          label: `${item.name} (${item.studentCount} siswa)`
+        });
+      }
+    }
+
+    const sortedRegions = Array.from(regMap.entries()).sort((a, b) => b[1] - a[1]);
+    const topRegions: IndustryRegionStat[] = sortedRegions.slice(0, 4).map(([label, count]) => ({ label, count }));
+    const otherCount = sortedRegions.slice(4).reduce((sum, [, c]) => sum + c, 0);
+    if (otherCount > 0) topRegions.push({ label: 'Lainnya', count: otherCount });
+
+    return {
+      regions: topRegions,
+      mapPoints: points.slice(0, 40),
+      totalIndustries: uniqueIndustries.size
+    };
+  }, [filteredClasses]);
+
   if (status === 'loading' || loading) {
     return (
       <div className={`min-h-[80vh] p-8 flex flex-col justify-center items-center space-y-4 ${
@@ -228,6 +285,22 @@ export default function TeacherDashboardPage() {
           <span>{errorMsg}</span>
         </div>
       )}
+
+      {/* PETA SEBARAN INDUSTRI SISWA BIMBINGAN */}
+      <div className={`p-5 sm:p-6 rounded-2xl border shadow-sm ${
+        theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+      }`}>
+        <IndustryDistributionMap
+          title="Peta Sebaran Industri Siswa Bimbingan"
+          subtitle={`Menampilkan ${mentorshipMapData.totalIndustries} lokasi DUDI dari ${filteredMetrics.totalStudents} siswa bimbingan Anda`}
+          regions={mentorshipMapData.regions}
+          mapPoints={mentorshipMapData.mapPoints}
+          unitLabel="mitra"
+          emptyMessage="Belum ada siswa bimbingan yang ditempatkan di industri."
+          isDark={theme === 'dark'}
+          compact
+        />
+      </div>
 
       {/* SEARCH BAR & HEADER KELAS */}
       <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${

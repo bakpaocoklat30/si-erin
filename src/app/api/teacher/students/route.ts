@@ -100,6 +100,10 @@ export async function GET(request: Request) {
                 id: true,
                 name: true,
                 address: true,
+                regency: true,
+                province: true,
+                latitude: true,
+                longitude: true,
                 phone: true,
                 contactPerson: true
               }

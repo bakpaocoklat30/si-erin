@@ -77,20 +77,61 @@ export async function GET(request: Request) {
 
     const totalStudents = activeStudents.length;
 
-    // 2. Hitung Total & Sebaran Wilayah Industri Mitra dari Database
-    const industries = await db.industry.findMany({
-      select: { id: true, regency: true }
+    // 2. Hitung Total Industri & Sebaran Wilayah Industri Penempatan Siswa Jurusan Pokja
+    const totalIndustries = await db.industry.count();
+
+    const deptPlacements = await db.internshipPlacement.findMany({
+      where: {
+        status: { in: APPROVED_STATUSES },
+        student: studentWhere
+      },
+      select: {
+        industryId: true,
+        industry: {
+          select: {
+            id: true,
+            name: true,
+            regency: true,
+            province: true,
+            latitude: true,
+            longitude: true
+          }
+        }
+      }
     });
-    const totalIndustries = industries.length;
+
+    const uniqueIndustriesMap = new Map<string, {
+      name: string;
+      regency: string;
+      latitude: string | null;
+      longitude: string | null;
+    }>();
+    for (const p of deptPlacements) {
+      if (p.industry && !uniqueIndustriesMap.has(p.industryId)) {
+        uniqueIndustriesMap.set(p.industryId, {
+          name: p.industry.name,
+          regency: p.industry.regency?.trim() || p.industry.province?.trim() || 'Wilayah Lainnya',
+          latitude: p.industry.latitude,
+          longitude: p.industry.longitude
+        });
+      }
+    }
 
     const regencyCounts = new Map<string, number>();
-    for (const ind of industries) {
-      const label = ind.regency?.trim() || 'Lainnya';
-      regencyCounts.set(label, (regencyCounts.get(label) || 0) + 1);
+    const mapPoints: { lat: number; lng: number; regency: string; label: string }[] = [];
+
+    for (const ind of uniqueIndustriesMap.values()) {
+      regencyCounts.set(ind.regency, (regencyCounts.get(ind.regency) || 0) + 1);
+      const lat = ind.latitude ? parseFloat(ind.latitude) : NaN;
+      const lng = ind.longitude ? parseFloat(ind.longitude) : NaN;
+      if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
+        mapPoints.push({ lat, lng, regency: ind.regency, label: ind.name });
+      }
     }
+
     const sortedRegencies = Array.from(regencyCounts.entries()).sort((a, b) => b[1] - a[1]);
-    const topRegencies = sortedRegencies.slice(0, 2).map(([label, count]) => ({ label, count }));
-    const otherCount = sortedRegencies.slice(2).reduce((sum, [, count]) => sum + count, 0);
+    const topRegencies = sortedRegencies.slice(0, 4).map(([label, count]) => ({ label, count }));
+    const otherCount = sortedRegencies.slice(4).reduce((sum, [, count]) => sum + count, 0);
     const industryRegions = [
       ...topRegencies,
       ...(otherCount > 0 ? [{ label: 'Lainnya', count: otherCount }] : [])
@@ -182,6 +223,7 @@ export async function GET(request: Request) {
         classProgress,
         placementTrend,
         industryRegions,
+        mapPoints: mapPoints.slice(0, 40),
         activePeriods,
         recentApplications
       }

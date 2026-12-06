@@ -1,7 +1,7 @@
 // ----------------------------------------------------------------------
 // 📋 CHANGELOG:
-// ✅ Perubahan: Relayout Landing Page (/) dengan desain modern bersih (tanpa ambient purple blur/gradient text), memperbaiki literal markdown ** dan kelas CSS yang rusak.
-// ✨ Fitur Baru: Hero Split Asimetris dengan Kartu Identitas Sekolah & Ringkasan Alur PKL Terintegrasi.
+// ✅ Perubahan: Menambahkan seksi Infografis Data Real-Time (jumlah siswa, penempatan, sebaran jurusan, dan ilustrasi peta sebaran industri DUDI) pada Landing Page.
+// ✨ Fitur Baru: Live Public Stats Integration & Stylized SVG Industry Distribution Map.
 // ----------------------------------------------------------------------
 
 'use client';
@@ -25,9 +25,37 @@ import {
   Moon,
   ChevronRight,
   Shield,
-  CheckCircle2
+  CheckCircle2,
+  Users,
+  Layers,
+  TrendingUp
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
+import IndustryDistributionMap from '@/components/industry-distribution-map';
+
+interface PublicStats {
+  totalStudents: number;
+  totalIndustries: number;
+  approvedPlacements: number;
+  placementPercentage: number;
+  activePeriodsCount: number;
+  activePeriodName: string | null;
+  departmentStats: {
+    department: string;
+    total: number;
+    placed: number;
+    pct: number;
+  }[];
+  industryRegions: {
+    label: string;
+    count: number;
+  }[];
+  mapPoints: {
+    lat: number;
+    lng: number;
+    regency: string;
+  }[];
+}
 
 export default function LandingPage() {
   const { data: session, status } = useSession();
@@ -46,29 +74,43 @@ export default function LandingPage() {
     accreditation: 'A (Unggul)'
   });
 
+  const [publicStats, setPublicStats] = useState<PublicStats | null>(null);
+  const [statsLoading, setStatsLoading] = useState(true);
+
   useEffect(() => {
-    async function loadSchoolSettings() {
+    async function loadLandingData() {
       try {
-        const res = await fetch('/api/settings/school?t=' + Date.now());
-        const json = await res.json();
-        if (json.data) {
+        const [schoolRes, statsRes] = await Promise.all([
+          fetch('/api/settings/school?t=' + Date.now()),
+          fetch('/api/public/stats?t=' + Date.now())
+        ]);
+
+        const schoolJson = await schoolRes.json();
+        if (schoolJson.data) {
           setSchoolInfo({
-            name: json.data.name || 'SMK Negeri 1 Adiwerna',
-            shortName: json.data.shortName || 'SMKN 1 Adiwerna',
-            logoUrl: json.data.logoUrl || '/images/logo-sekolah.png',
-            address: json.data.address || 'Jl. Raya Adiwerna No. 15, Kabupaten Tegal',
-            phone: json.data.phone || '(0283) 442192',
-            email: json.data.email || 'info@smkn1adiwerna.sch.id',
-            headmaster: json.data.headmaster || 'Drs. Joko Purnomo, M.Pd.',
-            headmasterNip: json.data.headmasterNip || '196805121994031004',
-            accreditation: json.data.accreditation || 'A (Unggul)'
+            name: schoolJson.data.name || 'SMK Negeri 1 Adiwerna',
+            shortName: schoolJson.data.shortName || 'SMKN 1 Adiwerna',
+            logoUrl: schoolJson.data.logoUrl || '/images/logo-sekolah.png',
+            address: schoolJson.data.address || 'Jl. Raya Adiwerna No. 15, Kabupaten Tegal',
+            phone: schoolJson.data.phone || '(0283) 442192',
+            email: schoolJson.data.email || 'info@smkn1adiwerna.sch.id',
+            headmaster: schoolJson.data.headmaster || 'Drs. Joko Purnomo, M.Pd.',
+            headmasterNip: schoolJson.data.headmasterNip || '196805121994031004',
+            accreditation: schoolJson.data.accreditation || 'A (Unggul)'
           });
         }
+
+        const statsJson = await statsRes.json();
+        if (statsJson.success && statsJson.data) {
+          setPublicStats(statsJson.data);
+        }
       } catch {
-        console.warn('Gagal memuat identitas sekolah dari database, menggunakan fallback SMKN 1 Adiwerna.');
+        console.warn('Sebagian data landing gagal dimuat.');
+      } finally {
+        setStatsLoading(false);
       }
     }
-    loadSchoolSettings();
+    loadLandingData();
   }, []);
 
   const getUserDashboardRoute = () => {
@@ -90,6 +132,11 @@ export default function LandingPage() {
     : 'bg-slate-50 border-slate-200';
   const mutedText = isDark ? 'text-slate-400' : 'text-slate-600';
   const subtleBorder = isDark ? 'border-slate-800' : 'border-slate-200';
+
+  const placementPct = publicStats?.placementPercentage || 0;
+  const ringRadius = 38;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference - (placementPct / 100) * ringCircumference;
 
   const roles = [
     {
@@ -195,6 +242,7 @@ export default function LandingPage() {
           </Link>
 
           <nav className={`hidden md:flex items-center gap-6 text-xs font-medium ${mutedText}`}>
+            <a href="#infografis" className="hover:text-emerald-500 transition-colors">Data &amp; Peta DUDI</a>
             <a href="#peran" className="hover:text-emerald-500 transition-colors">Akses Pengguna</a>
             <a href="#fitur" className="hover:text-emerald-500 transition-colors">Alur Kerja</a>
             <a href="#kontak" className="hover:text-emerald-500 transition-colors">Kontak</a>
@@ -236,10 +284,9 @@ export default function LandingPage() {
         </div>
       </header>
 
-      {/* Hero Section (Split 12-Col Layout) */}
-      <section className="px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-20 relative z-10">
+      {/* Hero Section */}
+      <section className="px-4 sm:px-6 pt-12 pb-12 sm:pt-14 sm:pb-16 relative z-10">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Left: Headline & CTA */}
           <div className="lg:col-span-7 space-y-6">
             <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-semibold ${
               isDark
@@ -286,20 +333,19 @@ export default function LandingPage() {
               )}
 
               <a
-                href="#fitur"
+                href="#infografis"
                 className={`px-6 py-3.5 rounded-xl border font-semibold text-sm transition-colors flex items-center justify-center gap-2 ${
                   isDark
                     ? 'bg-slate-900 border-slate-800 text-slate-200 hover:bg-slate-800'
                     : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-100'
                 }`}
               >
-                <span>Lihat Alur Kerja</span>
+                <span>Lihat Sebaran &amp; Statistik</span>
                 <ChevronRight className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Right: Structured School Identity & Portal Summary Card */}
           <div className="lg:col-span-5">
             <div className={`rounded-2xl border p-6 space-y-5 ${cardSurface}`}>
               <div className="flex items-center gap-4">
@@ -346,6 +392,169 @@ export default function LandingPage() {
                 <span className="inline-flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-blue-500" />
                   <span>{schoolInfo.email}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Infografis Data & Peta Sebaran Industri */}
+      <section id="infografis" className={`px-4 sm:px-6 py-14 relative z-10 border-t ${subtleBorder}`}>
+        <div className="max-w-6xl mx-auto space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div className="space-y-1">
+              <span className="text-xs font-semibold text-emerald-500">Infografis Ekosistem PKL</span>
+              <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">
+                Sebaran Industri &amp; Statistik Penempatan
+              </h2>
+            </div>
+            <p className={`text-xs sm:text-sm max-w-md ${mutedText}`}>
+              Data agregat langsung dari basis data siswa aktif, mitra DUDI, dan gelombang Prakerin.
+            </p>
+          </div>
+
+          {/* 4 Live KPI Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className={`p-5 rounded-2xl border space-y-1.5 ${cardSurface}`}>
+              <div className="flex items-center justify-between">
+                <span className={`text-xs font-medium ${mutedText}`}>Siswa Aktif PKL</span>
+                <Users className="w-4 h-4 text-blue-500" />
+              </div>
+              <p className="text-2xl sm:text-3xl font-semibold tabular-nums">
+                {statsLoading ? '...' : (publicStats?.totalStudents ?? 0)}
+              </p>
+              <p className={`text-xs ${mutedText}`}>Peserta didik terdaftar</p>
+            </div>
+
+            <div className={`p-5 rounded-2xl border space-y-1.5 ${cardSurface}`}>
+              <div className="flex items-center justify-between">
+                <span className={`text-xs font-medium ${mutedText}`}>Mitra Industri DUDI</span>
+                <Building2 className="w-4 h-4 text-emerald-500" />
+              </div>
+              <p className="text-2xl sm:text-3xl font-semibold tabular-nums">
+                {statsLoading ? '...' : (publicStats?.totalIndustries ?? 0)}
+              </p>
+              <p className={`text-xs ${mutedText}`}>Perusahaan &amp; instansi mitra</p>
+            </div>
+
+            <div className={`p-5 rounded-2xl border space-y-1.5 ${cardSurface}`}>
+              <div className="flex items-center justify-between">
+                <span className={`text-xs font-medium ${mutedText}`}>Siswa Ditempatkan</span>
+                <TrendingUp className="w-4 h-4 text-emerald-500" />
+              </div>
+              <div className="flex items-baseline gap-2">
+                <p className="text-2xl sm:text-3xl font-semibold text-emerald-500 tabular-nums">
+                  {statsLoading ? '...' : (publicStats?.approvedPlacements ?? 0)}
+                </p>
+                <span className={`text-xs font-medium tabular-nums ${mutedText}`}>
+                  ({statsLoading ? '0' : placementPct}%)
+                </span>
+              </div>
+              <p className={`text-xs ${mutedText}`}>Telah disetujui industri</p>
+            </div>
+
+            <div className={`p-5 rounded-2xl border space-y-1.5 ${cardSurface}`}>
+              <div className="flex items-center justify-between">
+                <span className={`text-xs font-medium ${mutedText}`}>Gelombang Aktif</span>
+                <Layers className="w-4 h-4 text-amber-500" />
+              </div>
+              <p className="text-2xl sm:text-3xl font-semibold tabular-nums">
+                {statsLoading ? '...' : (publicStats?.activePeriodsCount ?? 0)}
+              </p>
+              <p className={`text-xs truncate ${mutedText}`}>
+                {publicStats?.activePeriodName || 'Periode berjalan'}
+              </p>
+            </div>
+          </div>
+
+          {/* Main 12-Col Bento Visual: Stylized Geo Map (7) + Ring & Department Breakdown (5) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+            {/* Stylized Industry Distribution Map */}
+            <div className={`lg:col-span-7 rounded-2xl border p-5 ${cardSurface}`}>
+              <IndustryDistributionMap
+                title="Peta Sebaran Jaringan Mitra Industri"
+                subtitle={`Visualisasi jangkauan penempatan DUDI dari pusat koordinasi ${schoolInfo.shortName}`}
+                schoolShortName={schoolInfo.shortName}
+                regions={publicStats?.industryRegions || []}
+                mapPoints={publicStats?.mapPoints || []}
+                unitLabel="mitra"
+                isDark={isDark}
+              />
+            </div>
+
+            {/* Right: Placement Gauge + Department Progress */}
+            <div className={`lg:col-span-5 rounded-2xl border p-5 flex flex-col justify-between space-y-5 ${cardSurface}`}>
+              <div className="flex items-center justify-between gap-4">
+                <div>
+                  <h3 className="text-sm font-semibold">Rasio Penempatan &amp; Jurusan</h3>
+                  <p className={`text-xs mt-0.5 ${mutedText}`}>
+                    Ketercapaian penempatan siswa per kompetensi keahlian
+                  </p>
+                </div>
+
+                {/* Circular SVG Gauge */}
+                <div className="relative w-24 h-24 shrink-0 flex items-center justify-center">
+                  <svg className="w-24 h-24 -rotate-90" viewBox="0 0 96 96">
+                    <circle
+                      cx="48"
+                      cy="48"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="8"
+                      className={isDark ? 'text-slate-800' : 'text-slate-100'}
+                    />
+                    <circle
+                      cx="48"
+                      cy="48"
+                      r={ringRadius}
+                      fill="none"
+                      stroke="#10b981"
+                      strokeWidth="8"
+                      strokeLinecap="round"
+                      strokeDasharray={ringCircumference}
+                      strokeDashoffset={ringOffset}
+                    />
+                  </svg>
+                  <div className="absolute text-center">
+                    <div className="text-base font-semibold tabular-nums leading-none">{placementPct}%</div>
+                    <div className={`text-[10px] mt-0.5 ${mutedText}`}>Terisi</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Department Breakdown Bars */}
+              <div className="space-y-3 flex-1">
+                {(publicStats?.departmentStats || []).length === 0 ? (
+                  <div className={`py-8 text-center text-xs ${mutedText}`}>
+                    Data sebaran jurusan belum tersedia.
+                  </div>
+                ) : (
+                  (publicStats?.departmentStats || []).map(dept => (
+                    <div key={dept.department} className="space-y-1">
+                      <div className="flex items-center justify-between text-xs gap-2">
+                        <span className="font-medium truncate">{dept.department}</span>
+                        <span className={`tabular-nums shrink-0 ${mutedText}`}>
+                          {dept.placed}/{dept.total} siswa ({dept.pct}%)
+                        </span>
+                      </div>
+                      <div className={`w-full h-2 rounded-full overflow-hidden ${isDark ? 'bg-slate-800' : 'bg-slate-100'}`}>
+                        <div
+                          className="h-full bg-emerald-500 rounded-full transition-all duration-300"
+                          style={{ width: `${dept.pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+
+              <div className={`pt-3 border-t flex items-center justify-between text-xs ${subtleBorder} ${mutedText}`}>
+                <span>Total Mitra Terdata</span>
+                <span className={`font-semibold tabular-nums ${isDark ? 'text-slate-200' : 'text-slate-800'}`}>
+                  {publicStats?.totalIndustries ?? 0} Perusahaan
                 </span>
               </div>
             </div>

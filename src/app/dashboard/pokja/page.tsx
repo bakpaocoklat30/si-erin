@@ -21,6 +21,7 @@ import {
   ClipboardCheck
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
+import IndustryDistributionMap, { IndustryMapPoint } from '@/components/industry-distribution-map';
 
 type StatusFilter = 'ALL' | 'PENDING' | 'APPROVED';
 
@@ -174,6 +175,7 @@ export default function PokjaDashboardPage() {
   const classProgress: ClassProgressItem[] = dashboardData?.classProgress || [];
   const placementTrend: number[] = dashboardData?.placementTrend || [];
   const industryRegions: IndustryRegionItem[] = dashboardData?.industryRegions || [];
+  const mapPoints: IndustryMapPoint[] = dashboardData?.mapPoints || [];
   const activePeriods: ActivePeriodItem[] = dashboardData?.activePeriods || [];
   const recentApplications: ApplicationItem[] = dashboardData?.recentApplications || [];
 
@@ -552,6 +554,20 @@ export default function PokjaDashboardPage() {
           </div>
         </section>
       </div>
+
+      {/* 2.5 Peta Sebaran Industri Jurusan Pokja */}
+      <section className={`rounded-2xl border p-5 ${cardSurface}`}>
+        <IndustryDistributionMap
+          title={`Peta Sebaran Industri (${userDepartment})`}
+          subtitle={`Lokasi mitra DUDI penempatan siswa untuk cakupan ${userDepartment}`}
+          regions={industryRegions}
+          mapPoints={mapPoints}
+          unitLabel="mitra"
+          emptyMessage="Belum ada penempatan industri tercatat pada jurusan ini."
+          isDark={isDark}
+          compact
+        />
+      </section>
 
       {/* 3. Bento Grid Row 2: Tabel Aktivitas (8) + Akses Cepat Operasional (4) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
