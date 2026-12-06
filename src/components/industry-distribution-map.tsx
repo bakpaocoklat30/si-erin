@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useRef, useMemo } from 'react';
-import { Compass, MapPin } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { Compass, MapPin, RotateCcw } from 'lucide-react';
 
 export interface IndustryRegionStat {
   label: string;
@@ -35,8 +35,9 @@ const REGION_DOT_COLORS = [
   'bg-slate-400'
 ];
 
-// Koordinat default SMKN 1 Adiwerna, Kab. Tegal
-const SCHOOL_CENTER: [number, number] = [-6.9412, 109.1365];
+// Koordinat default SMKN 1 Adiwerna, Kab. Tegal ([lng, lat] untuk MapLibre)
+const SCHOOL_LNG_LAT: [number, number] = [109.1365, -6.9412];
+const DETAIL_ZOOM_THRESHOLD = 10.8;
 
 export default function IndustryDistributionMap({
   title,
@@ -50,51 +51,74 @@ export default function IndustryDistributionMap({
   compact = false
 }: IndustryDistributionMapProps) {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
-  const [leafletReady, setLeafletReady] = useState(false);
+  const [mapLibreReady, setMapLibreReady] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState<number>(8.8);
 
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapInstanceRef = useRef<any>(null);
-  const layerGroupRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
 
   const visiblePoints = useMemo(() => {
     if (!selectedRegion) return mapPoints;
     return mapPoints.filter(pt => pt.regency === selectedRegion);
   }, [mapPoints, selectedRegion]);
 
-  // Load Leaflet CSS & JS from unpkg CDN (matching existing repo pattern & CSP)
+  // Kelompokkan titik GPS berdasarkan Kabupaten/Kota untuk tampilan level wilayah
+  const regencyClusters = useMemo(() => {
+    const groups = new Map<string, { latSum: number; lngSum: number; count: number }>();
+    for (const pt of visiblePoints) {
+      const key = pt.regency || 'Wilayah Lainnya';
+      const cur = groups.get(key) || { latSum: 0, lngSum: 0, count: 0 };
+      cur.latSum += pt.lat;
+      cur.lngSum += pt.lng;
+      cur.count += 1;
+      groups.set(key, cur);
+    }
+
+    return Array.from(groups.entries()).map(([regency, data]) => ({
+      regency,
+      lat: data.latSum / data.count,
+      lng: data.lngSum / data.count,
+      count: data.count
+    }));
+  }, [visiblePoints]);
+
+  const isDetailZoom = zoomLevel >= DETAIL_ZOOM_THRESHOLD;
+
+  // Load MapLibre GL CSS & JS from unpkg CDN
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    if (!document.getElementById('leaflet-css')) {
+    if (!document.getElementById('maplibre-css')) {
       const link = document.createElement('link');
-      link.id = 'leaflet-css';
+      link.id = 'maplibre-css';
       link.rel = 'stylesheet';
-      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      link.href = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css';
       document.head.appendChild(link);
     }
 
-    if ((window as any).L) {
-      setLeafletReady(true);
+    if ((window as any).maplibregl) {
+      setMapLibreReady(true);
       return;
     }
 
-    let script = document.getElementById('leaflet-js') as HTMLScriptElement | null;
+    let script = document.getElementById('maplibre-js') as HTMLScriptElement | null;
     if (!script) {
       script = document.createElement('script');
-      script.id = 'leaflet-js';
-      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.id = 'maplibre-js';
+      script.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js';
       script.async = true;
       document.head.appendChild(script);
     }
 
     const handleLoad = () => {
-      if ((window as any).L) setLeafletReady(true);
+      if ((window as any).maplibregl) setMapLibreReady(true);
     };
     script.addEventListener('load', handleLoad);
 
     const poll = window.setInterval(() => {
-      if ((window as any).L) {
-        setLeafletReady(true);
+      if ((window as any).maplibregl) {
+        setMapLibreReady(true);
         window.clearInterval(poll);
       }
     }, 200);
@@ -105,87 +129,151 @@ export default function IndustryDistributionMap({
     };
   }, []);
 
-  // Initialize Leaflet Map instance once ready
+  // Initialize MapLibre 3D instance
   useEffect(() => {
-    if (!leafletReady || !mapContainerRef.current || mapInstanceRef.current) return;
-    const L = (window as any).L;
-    if (!L) return;
+    if (!mapLibreReady || !mapContainerRef.current || mapInstanceRef.current) return;
+    const maplibregl = (window as any).maplibregl;
+    if (!maplibregl) return;
 
-    const map = L.map(mapContainerRef.current, {
-      center: SCHOOL_CENTER,
-      zoom: 10,
-      scrollWheelZoom: false
+    const styleUrl = isDark
+      ? 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
+      : 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+
+    const map = new maplibregl.Map({
+      container: mapContainerRef.current,
+      style: styleUrl,
+      center: SCHOOL_LNG_LAT,
+      zoom: 8.8,
+      pitch: 46,
+      bearing: -12
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap',
-      maxZoom: 18
-    }).addTo(map);
+    map.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'top-right');
 
-    const layerGroup = L.layerGroup().addTo(map);
+    const handleZoom = () => {
+      setZoomLevel(map.getZoom());
+    };
+    map.on('zoom', handleZoom);
+
     mapInstanceRef.current = map;
-    layerGroupRef.current = layerGroup;
 
     return () => {
+      map.off('zoom', handleZoom);
       map.remove();
       mapInstanceRef.current = null;
-      layerGroupRef.current = null;
     };
-  }, [leafletReady]);
+  }, [mapLibreReady]);
 
-  // Render markers & connection lines whenever points or filter change
+  // Switch vector style dynamically when user toggles light/dark theme
   useEffect(() => {
-    if (!leafletReady || !mapInstanceRef.current || !layerGroupRef.current) return;
-    const L = (window as any).L;
+    if (!mapInstanceRef.current) return;
+    const styleUrl = isDark
+      ? 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json'
+      : 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
+    mapInstanceRef.current.setStyle(styleUrl);
+  }, [isDark]);
+
+  // Fit bounds when points or selectedRegion changes
+  useEffect(() => {
+    if (!mapLibreReady || !mapInstanceRef.current) return;
+    const maplibregl = (window as any).maplibregl;
     const map = mapInstanceRef.current;
-    const layerGroup = layerGroupRef.current;
 
-    layerGroup.clearLayers();
+    if (selectedRegion && visiblePoints.length > 0) {
+      const bounds = new maplibregl.LngLatBounds();
+      visiblePoints.forEach(pt => bounds.extend([pt.lng, pt.lat]));
+      map.fitBounds(bounds, {
+        padding: 48,
+        maxZoom: 12.2,
+        pitch: 50,
+        duration: 850
+      });
+    } else if (!selectedRegion && mapPoints.length > 0) {
+      const bounds = new maplibregl.LngLatBounds();
+      bounds.extend(SCHOOL_LNG_LAT);
+      mapPoints.forEach(pt => bounds.extend([pt.lng, pt.lat]));
+      map.fitBounds(bounds, {
+        padding: 44,
+        maxZoom: 9.8,
+        pitch: 46,
+        bearing: -12,
+        duration: 750
+      });
+    }
+  }, [mapLibreReady, selectedRegion, visiblePoints, mapPoints]);
 
-    // School Hub marker
-    const schoolMarker = L.circleMarker(SCHOOL_CENTER, {
-      radius: 8,
-      color: '#ffffff',
-      weight: 2,
-      fillColor: '#10b981',
-      fillOpacity: 1
-    }).bindPopup(`<strong>${schoolShortName}</strong><br/>Pusat Koordinasi PKL`);
-    schoolMarker.addTo(layerGroup);
+  // Render markers according to zoom level (Regency clusters when zoomed out, Industry pins when zoomed in)
+  useEffect(() => {
+    if (!mapLibreReady || !mapInstanceRef.current) return;
+    const maplibregl = (window as any).maplibregl;
+    const map = mapInstanceRef.current;
 
-    const boundsCoords: [number, number][] = [SCHOOL_CENTER];
+    markersRef.current.forEach(m => m.remove());
+    markersRef.current = [];
 
-    visiblePoints.forEach(pt => {
-      const coord: [number, number] = [pt.lat, pt.lng];
-      boundsCoords.push(coord);
+    // 1. School Hub Marker (always visible)
+    const schoolEl = document.createElement('div');
+    schoolEl.style.cssText =
+      'width:16px;height:16px;border-radius:9999px;background:#10b981;border:2.5px solid #ffffff;box-shadow:0 2px 8px rgba(16,185,129,0.55);cursor:pointer;';
+    const schoolMarker = new maplibregl.Marker({ element: schoolEl })
+      .setLngLat(SCHOOL_LNG_LAT)
+      .setPopup(new maplibregl.Popup({ offset: 12 }).setHTML(`<strong>${schoolShortName}</strong><br/>Pusat Koordinasi PKL`))
+      .addTo(map);
+    markersRef.current.push(schoolMarker);
 
-      L.polyline([SCHOOL_CENTER, coord], {
-        color: '#10b981',
-        weight: 1.5,
-        opacity: 0.45,
-        dashArray: '4 4'
-      }).addTo(layerGroup);
+    // 2. Progressive Zoom Clustering
+    if (!isDetailZoom) {
+      regencyClusters.forEach(cluster => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.style.cssText =
+          'display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1.5px solid #3b82f6;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);cursor:pointer;';
+        el.innerHTML = `<span>${cluster.regency}</span><span style="background:#2563eb;color:#fff;padding:1px 6px;border-radius:9999px;font-size:10px;">${cluster.count}</span>`;
+        el.title = `Klik untuk memperdekat ke ${cluster.regency}`;
+        el.addEventListener('click', e => {
+          e.stopPropagation();
+          map.flyTo({
+            center: [cluster.lng, cluster.lat],
+            zoom: 12.2,
+            pitch: 50,
+            duration: 900
+          });
+        });
 
-      const titleText = pt.label ? `<strong>${pt.label}</strong><br/>${pt.regency}` : `<strong>${pt.regency}</strong>`;
-      L.circleMarker(coord, {
-        radius: 6,
-        color: '#ffffff',
-        weight: 1.5,
-        fillColor: '#2563eb',
-        fillOpacity: 0.95
-      })
-        .bindPopup(titleText)
-        .addTo(layerGroup);
-    });
-
-    if (boundsCoords.length > 1) {
-      map.fitBounds(L.latLngBounds(boundsCoords), {
-        padding: [28, 28],
-        maxZoom: 13
+        const marker = new maplibregl.Marker({ element: el })
+          .setLngLat([cluster.lng, cluster.lat])
+          .addTo(map);
+        markersRef.current.push(marker);
       });
     } else {
-      map.setView(SCHOOL_CENTER, 10);
+      visiblePoints.forEach(pt => {
+        const el = document.createElement('div');
+        el.style.cssText =
+          'width:13px;height:13px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.4);cursor:pointer;';
+        const popupHtml = pt.label
+          ? `<strong>${pt.label}</strong><br/><span style="color:#64748b;font-size:11px;">${pt.regency}</span>`
+          : `<strong>${pt.regency}</strong>`;
+
+        const marker = new maplibregl.Marker({ element: el })
+          .setLngLat([pt.lng, pt.lat])
+          .setPopup(new maplibregl.Popup({ offset: 10 }).setHTML(popupHtml))
+          .addTo(map);
+        markersRef.current.push(marker);
+      });
     }
-  }, [leafletReady, visiblePoints, schoolShortName]);
+  }, [mapLibreReady, isDetailZoom, regencyClusters, visiblePoints, schoolShortName]);
+
+  const handleResetView = useCallback(() => {
+    setSelectedRegion(null);
+    if (!mapInstanceRef.current) return;
+    mapInstanceRef.current.flyTo({
+      center: SCHOOL_LNG_LAT,
+      zoom: 8.8,
+      pitch: 46,
+      bearing: -12,
+      duration: 800
+    });
+  }, []);
 
   const subSurface = isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200';
   const mutedText = isDark ? 'text-slate-400' : 'text-slate-500';
@@ -201,32 +289,42 @@ export default function IndustryDistributionMap({
           <p className={`text-xs mt-0.5 ${mutedText}`}>{subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium tabular-nums ${subSurface} ${mutedText}`}>
             <MapPin className="w-3 h-3 text-blue-500" />
             <span>{visiblePoints.length} titik GPS</span>
           </span>
-          {selectedRegion && (
-            <button
-              type="button"
-              onClick={() => setSelectedRegion(null)}
-              className="text-xs font-medium text-emerald-500 hover:text-emerald-400 cursor-pointer"
-            >
-              Semua Wilayah
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={handleResetView}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer transition-colors ${subSurface} ${
+              isDark ? 'text-slate-200 hover:border-slate-700' : 'text-slate-700 hover:border-slate-300'
+            }`}
+            title="Kembalikan tampilan peta 3D ke awal"
+          >
+            <RotateCcw className="w-3 h-3" />
+            <span>Reset 3D</span>
+          </button>
         </div>
       </div>
 
-      {/* Real OpenStreetMap Leaflet Canvas */}
+      {/* MapLibre GL 3D Canvas */}
       <div className={`relative rounded-xl border overflow-hidden z-0 ${subSurface}`}>
         <div
           ref={mapContainerRef}
-          className={`w-full ${compact ? 'h-56 sm:h-64' : 'h-64 sm:h-72'}`}
+          className={`w-full ${compact ? 'h-60 sm:h-64' : 'h-64 sm:h-72'}`}
         />
-        {!leafletReady && (
+
+        {/* Zoom Mode Indicator Overlay */}
+        <div className="absolute bottom-2.5 left-2.5 z-10 rounded-lg bg-slate-950/85 backdrop-blur-md text-slate-100 px-2.5 py-1 text-[11px] border border-white/10 pointer-events-none">
+          {isDetailZoom
+            ? 'Mode Detail: Titik Industri Aktif'
+            : 'Mode Wilayah: Klik Kab/Kota atau zoom masuk untuk lihat DUDI'}
+        </div>
+
+        {!mapLibreReady && (
           <div className={`absolute inset-0 flex items-center justify-center text-xs ${mutedText} ${subSurface}`}>
-            Memuat peta interaktif OpenStreetMap...
+            Memuat peta vektor 3D MapLibre...
           </div>
         )}
       </div>
