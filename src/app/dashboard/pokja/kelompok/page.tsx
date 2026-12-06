@@ -226,15 +226,14 @@ export default function PokjaKelompokPrakerinPage() {
 
   const [loadingStage, setLoadingStage] = useState('Memuat awal...');
 
-  // Fetch Data Kelompok dari API Pokja (Dukung query periodId & status)
-  const fetchGroupsData = useCallback(async (periodId = selectedPeriodId, status = selectedStatus) => {
+  // Fetch Data Kelompok dari API Pokja (Dukung query periodId)
+  const fetchGroupsData = useCallback(async (periodId = selectedPeriodId) => {
     setLoading(true);
     setLoadingStage('Membangun koneksi ke server...');
     setErrorMsg('');
     try {
       const params = new URLSearchParams();
       if (periodId && periodId !== 'ALL') params.set('periodId', periodId);
-      if (status && status !== 'ALL') params.set('status', status);
       const queryString = params.toString();
       const url = queryString ? `/api/pokja/groups?${queryString}` : '/api/pokja/groups';
 
@@ -301,21 +300,20 @@ export default function PokjaKelompokPrakerinPage() {
       setLoading(false);
       setLoadingStage('Memuat awal...');
     }
-  }, [selectedPeriodId, selectedStatus]);
+  }, [selectedPeriodId]);
 
   useEffect(() => {
     fetchGroupsData();
   }, [fetchGroupsData]);
 
-  // Handler Ganti Filter Periode & Status
+  // Handler Ganti Filter Periode & Status Tahap
   const handlePeriodChange = (newPeriodId: string) => {
     setSelectedPeriodId(newPeriodId);
-    fetchGroupsData(newPeriodId, selectedStatus);
+    fetchGroupsData(newPeriodId);
   };
 
   const handleStatusChange = (newStatus: string) => {
     setSelectedStatus(newStatus);
-    fetchGroupsData(selectedPeriodId, newStatus);
   };
 
   // Cek kelayakan kelompok untuk Menu Penerjunan PKL:
@@ -394,11 +392,75 @@ export default function PokjaKelompokPrakerinPage() {
     return groups.filter(isGroupFullyCompleted).length;
   }, [groups, isGroupFullyCompleted]);
 
-  // Filter Pencarian Berdasarkan Kata Kunci (Industri, Periode, Nomor Surat, Nama Siswa, NIS) & Tab Mode
+  const getGroupStageCategory = useCallback((g: any): 'SURAT' | 'PENERJUNAN' | 'AKTIF_PKL' | 'SUDAH_DITARIK' | 'SELESAI' => {
+    if (isGroupFullyCompleted(g)) return 'SELESAI';
+    const studentsList = g.students || g.placements || [];
+    const placementsList = g.placements || [];
+    const allItems = [...studentsList, ...placementsList];
+    const statuses = allItems.map((p: any) => String((p.student || p).status || p.status || '').toUpperCase());
+
+    const hasPenarikan =
+      Boolean(g.suratPenarikanUrl) ||
+      allItems.some((p: any) => Boolean(p.suratPenarikanUrl || p.nomorPenarikan)) ||
+      statuses.some((st: string) => ['TELAH_DITARIK', 'SUDAH_DITARIK', 'PENARIKAN_DITERBITKAN'].includes(st));
+    if (hasPenarikan) return 'SUDAH_DITARIK';
+
+    const hasPengantaran =
+      Boolean(g.suratPengantaranUrl) ||
+      allItems.some((p: any) => Boolean(p.suratPengantaranUrl || p.nomorPengantaran)) ||
+      statuses.some((st: string) => ['MENUNGGU_PEMBERANGKATAN', 'PENGANTARAN_DITERBITKAN', 'REQUEST_PENARIKAN', 'MENUNGGU_PENARIKAN'].includes(st));
+    if (hasPengantaran) return 'AKTIF_PKL';
+
+    const isAccepted =
+      Boolean(g.suratBalasanUrl) ||
+      allItems.some((p: any) => Boolean(p.suratBalasanUrl)) ||
+      statuses.some((st: string) => ['DISETUJUI_INDUSTRI', 'REQUEST_PENGANTARAN', 'APPROVED', 'ACCEPTED'].includes(st));
+    if (isAccepted) return 'PENERJUNAN';
+
+    return 'SURAT';
+  }, [isGroupFullyCompleted]);
+
+  const stageCounts = useMemo(() => {
+    let aktif = 0;
+    let surat = 0;
+    let penerjunan = 0;
+    let aktifPkl = 0;
+    let sudahDitarik = 0;
+    let selesai = 0;
+
+    groups.forEach((g) => {
+      const stage = getGroupStageCategory(g);
+      if (stage === 'SELESAI') {
+        selesai++;
+      } else {
+        aktif++;
+        if (stage === 'SURAT') surat++;
+        else if (stage === 'PENERJUNAN') penerjunan++;
+        else if (stage === 'AKTIF_PKL') aktifPkl++;
+        else if (stage === 'SUDAH_DITARIK') sudahDitarik++;
+      }
+    });
+
+    return {
+      ALL: aktif,
+      SURAT: surat,
+      PENERJUNAN: penerjunan,
+      AKTIF_PKL: aktifPkl,
+      SUDAH_DITARIK: sudahDitarik,
+      SELESAI: selesai
+    };
+  }, [groups, getGroupStageCategory]);
+
+  // Filter Pencarian Berdasarkan Kata Kunci (Industri, Periode, Nomor Surat, Nama Siswa, NIS) & Tahap
   const filteredGroups = useMemo(() => {
     return groups.filter((g) => {
-      // Secara default sembunyikan kelompok yang semua anggotanya sudah selesai PKL / sudah dinilai + TP
-      if (!showCompletedGroups && statusFilter !== 'COMPLETED' && isGroupFullyCompleted(g)) {
+      const stage = getGroupStageCategory(g);
+
+      if (selectedStatus === 'SELESAI') {
+        if (stage !== 'SELESAI') return false;
+      } else if (selectedStatus !== 'ALL') {
+        if (stage !== selectedStatus) return false;
+      } else if (!showCompletedGroups && stage === 'SELESAI') {
         return false;
       }
 
@@ -430,7 +492,7 @@ export default function PokjaKelompokPrakerinPage() {
 
       return matchInd || matchPeriod || matchSurat || matchStudent;
     });
-  }, [groups, searchTerm, activeTabMode, showCompletedGroups, statusFilter, isGroupFullyCompleted, isGroupEligibleForPenerjunan, isGroupEligibleForPenarikan]);
+  }, [groups, searchTerm, activeTabMode, showCompletedGroups, selectedStatus, getGroupStageCategory, isGroupEligibleForPenerjunan, isGroupEligibleForPenarikan]);
 
   // Kunci semua kelompok yang saat ini tampil di filter
   const allFilteredGroupKeys = useMemo(() => {
@@ -2037,31 +2099,43 @@ export default function PokjaKelompokPrakerinPage() {
             </select>
           </div>
 
-          {/* FILTER STATUS TERVERIFIKASI */}
-          <div className="flex items-center space-x-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-400">
-              Status:
-            </span>
-            <select
-              value={selectedStatus}
-              onChange={(e) => handleStatusChange(e.target.value)}
-              className={`px-3.5 py-2 rounded-2xl text-xs font-semibold border outline-none cursor-pointer transition-colors ${
-                theme === 'dark'
-                  ? 'bg-slate-950 border-slate-800 text-emerald-300 focus:border-emerald-500'
-                  : 'bg-slate-50 border-slate-300 text-emerald-900 focus:border-emerald-600 shadow-sm'
-              }`}
-            >
-              <option value="ALL">Semua Status Terverifikasi</option>
-              <option value="PEMBUATAN_SURAT">Pembuatan Surat (Menunggu No/File Surat)</option>
-              <option value="SURAT_DITERBITKAN">Surat Diterbitkan</option>
-              <option value="DISETUJUI_INDUSTRI">Disetujui Industri</option>
-              <option value="REQUEST_PENGANTARAN">Menunggu Surat Penerjunan</option>
-              <option value="MENUNGGU_PEMBERANGKATAN">Menunggu Pemberangkatan</option>
-              <option value="REQUEST_PENARIKAN">Menunggu Surat Penarikan</option>
-              <option value="TELAH_DITARIK">Telah Ditarik (Surat Terbit)</option>
-              <option value="COMPLETED">Selesai PKL / Completed</option>
-              </select>
+          {/* PILLS 5 TAHAP UTAMA + COUNTER */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {([
+              { key: 'ALL', label: 'Semua Aktif', count: stageCounts.ALL },
+              { key: 'SURAT', label: '1. Permohonan & Balasan', count: stageCounts.SURAT },
+              { key: 'PENERJUNAN', label: '2. Siap Penerjunan', count: stageCounts.PENERJUNAN },
+              { key: 'AKTIF_PKL', label: '3. Sudah Penerjunan', count: stageCounts.AKTIF_PKL },
+              { key: 'SUDAH_DITARIK', label: '4. Sudah Ditarik', count: stageCounts.SUDAH_DITARIK },
+              { key: 'SELESAI', label: '5. Selesai', count: stageCounts.SELESAI }
+            ] as const).map((pill) => {
+              const active = selectedStatus === pill.key;
+              return (
+                <button
+                  key={pill.key}
+                  type="button"
+                  onClick={() => handleStatusChange(pill.key)}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                    active
+                      ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+                      : theme === 'dark'
+                        ? 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'
+                        : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  <span>{pill.label}</span>
+                  <span className={`px-1.5 py-0.5 rounded-md text-[10px] tabular-nums leading-none ${
+                    active
+                      ? 'bg-white/20 text-white'
+                      : theme === 'dark'
+                        ? 'bg-slate-800 text-slate-300'
+                        : 'bg-slate-200/80 text-slate-700'
+                  }`}>
+                    {pill.count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -2099,7 +2173,7 @@ export default function PokjaKelompokPrakerinPage() {
             </label>
           )}
           <span>Menampilkan <strong>{filteredGroups.length}</strong> Kelompok Terverifikasi ({pokjaDepartment})</span>
-          {completedGroupsCount > 0 && statusFilter !== 'COMPLETED' && (
+          {completedGroupsCount > 0 && selectedStatus === 'ALL' && (
             <button
               type="button"
               onClick={() => setShowCompletedGroups(prev => !prev)}
