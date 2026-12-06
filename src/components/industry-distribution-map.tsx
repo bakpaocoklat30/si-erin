@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { Compass } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { Compass, MapPin } from 'lucide-react';
 
 export interface IndustryRegionStat {
   label: string;
@@ -35,23 +35,8 @@ const REGION_DOT_COLORS = [
   'bg-slate-400'
 ];
 
-function projectGeoPoint(lat: number, lng: number): { x: number; y: number } {
-  const minLng = 105.0;
-  const maxLng = 115.0;
-  const minLat = -8.8;
-  const maxLat = -5.5;
-
-  const normX = (lng - minLng) / (maxLng - minLng);
-  const normY = (maxLat - lat) / (maxLat - minLat);
-
-  const clampedX = Math.max(0.08, Math.min(0.92, normX));
-  const clampedY = Math.max(0.14, Math.min(0.86, normY));
-
-  return {
-    x: Math.round(clampedX * 520),
-    y: Math.round(clampedY * 250)
-  };
-}
+// Koordinat default SMKN 1 Adiwerna, Kab. Tegal
+const SCHOOL_CENTER: [number, number] = [-6.9412, 109.1365];
 
 export default function IndustryDistributionMap({
   title,
@@ -65,38 +50,143 @@ export default function IndustryDistributionMap({
   compact = false
 }: IndustryDistributionMapProps) {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
+  const [leafletReady, setLeafletReady] = useState(false);
 
-  const plottedMapNodes = useMemo(() => {
-    if (mapPoints.length > 0) {
-      return mapPoints.map((pt, idx) => {
-        const coords = projectGeoPoint(pt.lat, pt.lng);
-        return {
-          id: `geo-${idx}`,
-          x: coords.x,
-          y: coords.y,
-          regency: pt.regency,
-          label: pt.label
-        };
-      });
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapInstanceRef = useRef<any>(null);
+  const layerGroupRef = useRef<any>(null);
+
+  const visiblePoints = useMemo(() => {
+    if (!selectedRegion) return mapPoints;
+    return mapPoints.filter(pt => pt.regency === selectedRegion);
+  }, [mapPoints, selectedRegion]);
+
+  // Load Leaflet CSS & JS from unpkg CDN (matching existing repo pattern & CSP)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    if (!document.getElementById('leaflet-css')) {
+      const link = document.createElement('link');
+      link.id = 'leaflet-css';
+      link.rel = 'stylesheet';
+      link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+      document.head.appendChild(link);
     }
 
-    const fallbackCoords = [
-      { x: 225, y: 122 },
-      { x: 248, y: 108 },
-      { x: 165, y: 102 },
-      { x: 310, y: 118 },
-      { x: 380, y: 145 }
-    ];
-    return regions.map((reg, idx) => ({
-      id: `reg-${idx}`,
-      x: fallbackCoords[idx % fallbackCoords.length].x,
-      y: fallbackCoords[idx % fallbackCoords.length].y,
-      regency: reg.label,
-      label: reg.label
-    }));
-  }, [mapPoints, regions]);
+    if ((window as any).L) {
+      setLeafletReady(true);
+      return;
+    }
 
-  const schoolHub = { x: 228, y: 120 };
+    let script = document.getElementById('leaflet-js') as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = 'leaflet-js';
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.async = true;
+      document.head.appendChild(script);
+    }
+
+    const handleLoad = () => {
+      if ((window as any).L) setLeafletReady(true);
+    };
+    script.addEventListener('load', handleLoad);
+
+    const poll = window.setInterval(() => {
+      if ((window as any).L) {
+        setLeafletReady(true);
+        window.clearInterval(poll);
+      }
+    }, 200);
+
+    return () => {
+      script?.removeEventListener('load', handleLoad);
+      window.clearInterval(poll);
+    };
+  }, []);
+
+  // Initialize Leaflet Map instance once ready
+  useEffect(() => {
+    if (!leafletReady || !mapContainerRef.current || mapInstanceRef.current) return;
+    const L = (window as any).L;
+    if (!L) return;
+
+    const map = L.map(mapContainerRef.current, {
+      center: SCHOOL_CENTER,
+      zoom: 10,
+      scrollWheelZoom: false
+    });
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 18
+    }).addTo(map);
+
+    const layerGroup = L.layerGroup().addTo(map);
+    mapInstanceRef.current = map;
+    layerGroupRef.current = layerGroup;
+
+    return () => {
+      map.remove();
+      mapInstanceRef.current = null;
+      layerGroupRef.current = null;
+    };
+  }, [leafletReady]);
+
+  // Render markers & connection lines whenever points or filter change
+  useEffect(() => {
+    if (!leafletReady || !mapInstanceRef.current || !layerGroupRef.current) return;
+    const L = (window as any).L;
+    const map = mapInstanceRef.current;
+    const layerGroup = layerGroupRef.current;
+
+    layerGroup.clearLayers();
+
+    // School Hub marker
+    const schoolMarker = L.circleMarker(SCHOOL_CENTER, {
+      radius: 8,
+      color: '#ffffff',
+      weight: 2,
+      fillColor: '#10b981',
+      fillOpacity: 1
+    }).bindPopup(`<strong>${schoolShortName}</strong><br/>Pusat Koordinasi PKL`);
+    schoolMarker.addTo(layerGroup);
+
+    const boundsCoords: [number, number][] = [SCHOOL_CENTER];
+
+    visiblePoints.forEach(pt => {
+      const coord: [number, number] = [pt.lat, pt.lng];
+      boundsCoords.push(coord);
+
+      L.polyline([SCHOOL_CENTER, coord], {
+        color: '#10b981',
+        weight: 1.5,
+        opacity: 0.45,
+        dashArray: '4 4'
+      }).addTo(layerGroup);
+
+      const titleText = pt.label ? `<strong>${pt.label}</strong><br/>${pt.regency}` : `<strong>${pt.regency}</strong>`;
+      L.circleMarker(coord, {
+        radius: 6,
+        color: '#ffffff',
+        weight: 1.5,
+        fillColor: '#2563eb',
+        fillOpacity: 0.95
+      })
+        .bindPopup(titleText)
+        .addTo(layerGroup);
+    });
+
+    if (boundsCoords.length > 1) {
+      map.fitBounds(L.latLngBounds(boundsCoords), {
+        padding: [28, 28],
+        maxZoom: 13
+      });
+    } else {
+      map.setView(SCHOOL_CENTER, 10);
+    }
+  }, [leafletReady, visiblePoints, schoolShortName]);
+
   const subSurface = isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200';
   const mutedText = isDark ? 'text-slate-400' : 'text-slate-500';
 
@@ -110,137 +200,35 @@ export default function IndustryDistributionMap({
           </h3>
           <p className={`text-xs mt-0.5 ${mutedText}`}>{subtitle}</p>
         </div>
-        {selectedRegion && (
-          <button
-            type="button"
-            onClick={() => setSelectedRegion(null)}
-            className="text-xs font-medium text-emerald-500 hover:text-emerald-400 cursor-pointer"
-          >
-            Tampilkan Semua Wilayah
-          </button>
-        )}
+
+        <div className="flex items-center gap-2">
+          <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium tabular-nums ${subSurface} ${mutedText}`}>
+            <MapPin className="w-3 h-3 text-blue-500" />
+            <span>{visiblePoints.length} titik GPS</span>
+          </span>
+          {selectedRegion && (
+            <button
+              type="button"
+              onClick={() => setSelectedRegion(null)}
+              className="text-xs font-medium text-emerald-500 hover:text-emerald-400 cursor-pointer"
+            >
+              Semua Wilayah
+            </button>
+          )}
+        </div>
       </div>
 
-      {/* Vector Map Canvas */}
-      <div className={`relative rounded-xl border overflow-hidden ${subSurface}`}>
-        <svg
-          viewBox="0 0 520 250"
-          className={`w-full block ${compact ? 'h-48 sm:h-52' : 'h-56 sm:h-64'}`}
-          role="img"
-          aria-label={title}
-        >
-          <defs>
-            <pattern id="sierinMapGrid" width="26" height="26" patternUnits="userSpaceOnUse">
-              <path
-                d="M 26 0 L 0 0 0 26"
-                fill="none"
-                stroke={isDark ? '#1e293b' : '#e2e8f0'}
-                strokeWidth="0.8"
-              />
-            </pattern>
-            <radialGradient id="sierinHubRadar" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
-              <stop offset="100%" stopColor="#10b981" stopOpacity="0" />
-            </radialGradient>
-          </defs>
-
-          <rect width="520" height="250" fill="url(#sierinMapGrid)" />
-
-          {/* Stylized Java / Regional Landmass Silhouette */}
-          <path
-            d="M 28,118 Q 75,88 135,96 T 230,92 Q 290,94 345,108 T 455,130 Q 485,142 496,158 L 478,176 Q 420,164 360,166 T 245,156 Q 170,152 105,158 T 32,142 Z"
-            fill={isDark ? '#0f172a' : '#e2e8f0'}
-            fillOpacity={isDark ? '0.9' : '0.65'}
-            stroke={isDark ? '#334155' : '#cbd5e1'}
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 65,62 Q 150,48 245,56 T 420,66"
-            fill="none"
-            stroke={isDark ? '#1e293b' : '#cbd5e1'}
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-
-          {/* Radar Rings */}
-          <circle cx={schoolHub.x} cy={schoolHub.y} r="72" fill="url(#sierinHubRadar)" />
-          <circle
-            cx={schoolHub.x}
-            cy={schoolHub.y}
-            r="44"
-            fill="none"
-            stroke="#10b981"
-            strokeOpacity="0.3"
-            strokeWidth="1"
-            strokeDasharray="3 3"
-          />
-          <circle
-            cx={schoolHub.x}
-            cy={schoolHub.y}
-            r="86"
-            fill="none"
-            stroke="#3b82f6"
-            strokeOpacity="0.2"
-            strokeWidth="1"
-            strokeDasharray="4 4"
-          />
-
-          {/* Connection Arcs & Industry Nodes */}
-          {plottedMapNodes.map(node => {
-            const isHighlighted = !selectedRegion || node.regency === selectedRegion;
-            const midX = (schoolHub.x + node.x) / 2;
-            const midY = Math.min(schoolHub.y, node.y) - 18;
-            return (
-              <g key={node.id} opacity={isHighlighted ? 1 : 0.2}>
-                <path
-                  d={`M ${schoolHub.x},${schoolHub.y} Q ${midX},${midY} ${node.x},${node.y}`}
-                  fill="none"
-                  stroke="#10b981"
-                  strokeOpacity="0.45"
-                  strokeWidth="1.2"
-                />
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r="4.5"
-                  fill="#3b82f6"
-                  stroke={isDark ? '#020617' : '#ffffff'}
-                  strokeWidth="1.5"
-                >
-                  {node.label && <title>{`${node.label} (${node.regency})`}</title>}
-                </circle>
-              </g>
-            );
-          })}
-
-          {/* School Hub Marker */}
-          <g>
-            <circle
-              cx={schoolHub.x}
-              cy={schoolHub.y}
-              r="7"
-              fill="#10b981"
-              stroke={isDark ? '#020617' : '#ffffff'}
-              strokeWidth="2"
-            />
-            <text
-              x={schoolHub.x + 11}
-              y={schoolHub.y + 4}
-              fontSize="10"
-              fontWeight="600"
-              fill={isDark ? '#e2e8f0' : '#0f172a'}
-            >
-              {schoolShortName}
-            </text>
-          </g>
-
-          <text x="12" y="20" fontSize="9" fill={isDark ? '#64748b' : '#94a3b8'}>
-            6.9° LS · 109.1° BT
-          </text>
-          <text x="415" y="238" fontSize="9" fill={isDark ? '#64748b' : '#94a3b8'}>
-            KORIDOR MITRA DUDI
-          </text>
-        </svg>
+      {/* Real OpenStreetMap Leaflet Canvas */}
+      <div className={`relative rounded-xl border overflow-hidden z-0 ${subSurface}`}>
+        <div
+          ref={mapContainerRef}
+          className={`w-full ${compact ? 'h-56 sm:h-64' : 'h-64 sm:h-72'}`}
+        />
+        {!leafletReady && (
+          <div className={`absolute inset-0 flex items-center justify-center text-xs ${mutedText} ${subSurface}`}>
+            Memuat peta interaktif OpenStreetMap...
+          </div>
+        )}
       </div>
 
       {/* Region Filter Pills */}
