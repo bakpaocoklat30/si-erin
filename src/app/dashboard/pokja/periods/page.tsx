@@ -641,10 +641,10 @@ export default function PokjaPeriodsPage() {
                         type="button"
                         onClick={() => openExportModal(p)}
                         className="px-3 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500 hover:text-white text-amber-500 dark:text-amber-400 font-bold transition-colors inline-flex items-center space-x-1 cursor-pointer shadow-sm"
-                        title="Ekspor CSV Industri yang Ditempati Siswa PKL pada Periode Ini"
+                        title="Ekspor Data Industri & Relasi Siswa pada Periode Ini"
                       >
                         <FileSpreadsheet className="w-3.5 h-3.5" />
-                        <span>Ekspor Industri pada Periode Ini</span>
+                        <span>Ekspor Data</span>
                       </button>
                       <button
                         type="button"
@@ -1074,7 +1074,7 @@ export default function PokjaPeriodsPage() {
                 </div>
                 <div>
                   <span className="text-[10px] font-bold text-amber-500">Ekspor Data Penempatan</span>
-                  <h3 className="text-base font-semibold">Ekspor Industri PKL — {activeExportPeriod.name}</h3>
+                  <h3 className="text-base font-semibold">Ekspor Data PKL — {activeExportPeriod.name}</h3>
                 </div>
               </div>
               <button 
@@ -1164,7 +1164,7 @@ export default function PokjaPeriodsPage() {
                             ) : (
                               <>
                                 <Download className="w-3.5 h-3.5" />
-                                <span>Unduh XLSX</span>
+                                <span>Ekspor Industri Periode Ini</span>
                               </>
                             )}
                           </button>
@@ -1183,7 +1183,7 @@ export default function PokjaPeriodsPage() {
                             ) : (
                               <>
                                 <Download className="w-3.5 h-3.5" />
-                                <span>Unduh Assignment</span>
+                                <span>Ekspor Relasi Siswa</span>
                               </>
                             )}
                           </button>

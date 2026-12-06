@@ -34,20 +34,47 @@ function parseHariKerja(raw: string | null | undefined): string {
   return String(raw).trim();
 }
 
-function parseJadwalKerja(rawDetail: string | null | undefined, fallbackType: string): string {
+const ALL_DAYS = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+
+function parseJadwalKerja(
+  rawDetail: string | null | undefined,
+  rawHariAktif: string | null | undefined,
+  fallbackType: string
+): string {
+  let obj: Record<string, string> = {};
   if (rawDetail) {
     try {
-      const obj = JSON.parse(rawDetail);
-      if (obj && typeof obj === 'object' && !Array.isArray(obj)) {
-        const entries = Object.entries(obj)
-          .map(([day, mode]) => `${day}: ${mode}`)
-          .join(', ');
-        if (entries) return entries;
+      const parsed = JSON.parse(rawDetail);
+      if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+        obj = parsed;
       }
     } catch {
-      // fallback
+      // ignore
     }
   }
+
+  let activeDays: string[] = [];
+  if (rawHariAktif) {
+    try {
+      const parsed = JSON.parse(rawHariAktif);
+      if (Array.isArray(parsed)) {
+        activeDays = parsed.map((d) => String(d).trim());
+      }
+    } catch {
+      activeDays = String(rawHariAktif).split(',').map((s) => s.trim()).filter(Boolean);
+    }
+  }
+
+  if (Object.keys(obj).length > 0 || activeDays.length > 0) {
+    const activeSet = new Set(activeDays);
+    const defaultMode = fallbackType?.toLowerCase() === 'remote' ? 'WFH' : 'On Site';
+    return ALL_DAYS.map((day) => {
+      if (obj[day]) return `${day}: ${obj[day]}`;
+      if (activeSet.has(day)) return `${day}: ${defaultMode}`;
+      return `${day}: Libur`;
+    }).join(', ');
+  }
+
   return fallbackType || 'On Site';
 }
 
@@ -188,7 +215,7 @@ export async function GET(request: Request) {
       }
 
       const tipePkl = pl.pklType?.trim() || pl.industry.workType?.trim() || 'On Site';
-      const jadwalKerja = parseJadwalKerja(pl.jadwalDetail, tipePkl);
+      const jadwalKerja = parseJadwalKerja(pl.jadwalDetail, pl.jadwalHariAktif, tipePkl);
       const hariKerja = parseHariKerja(pl.jadwalHariAktif);
       const wajibGps = tipePkl.toLowerCase() === 'remote' ? 'Tidak' : 'Ya';
       const koordinatRumah =
