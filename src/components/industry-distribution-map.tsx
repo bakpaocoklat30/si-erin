@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
-import { Compass, MapPin, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
+import { Compass, MapPin, RotateCcw, Maximize2, Minimize2, Flame } from 'lucide-react';
 
 export interface IndustryRegionStat {
   label: string;
@@ -13,6 +13,9 @@ export interface IndustryMapPoint {
   lng: number;
   regency: string;
   label?: string;
+  studentNames?: string[];
+  quotaRemaining?: number;
+  quotaTotal?: number;
 }
 
 interface IndustryDistributionMapProps {
@@ -48,6 +51,17 @@ function escapeHtml(raw: string): string {
     .replace(/'/g, '&#39;');
 }
 
+export function calcDistanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 export default function IndustryDistributionMap({
   title,
   subtitle,
@@ -64,6 +78,7 @@ export default function IndustryDistributionMap({
   const [zoomLevel, setZoomLevel] = useState<number>(8.8);
   const [renderTick, setRenderTick] = useState<number>(0);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [showHeatmap, setShowHeatmap] = useState<boolean>(false);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -170,6 +185,7 @@ export default function IndustryDistributionMap({
     };
     map.on('zoomend', handleViewportChange);
     map.on('moveend', handleViewportChange);
+    map.on('styledata', () => setRenderTick(t => t + 1));
 
     mapInstanceRef.current = map;
 
@@ -189,6 +205,68 @@ export default function IndustryDistributionMap({
       : 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
     mapInstanceRef.current.setStyle(styleUrl);
   }, [isDark]);
+
+  // Sync Heatmap Layer
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!mapLibreReady || !map || !map.isStyleLoaded()) return;
+
+    const sourceId = 'sierin-heatmap-src';
+    const layerId = 'sierin-heatmap-layer';
+
+    if (!showHeatmap) {
+      if (map.getLayer(layerId)) map.removeLayer(layerId);
+      if (map.getSource(sourceId)) map.removeSource(sourceId);
+      return;
+    }
+
+    const geojson = {
+      type: 'FeatureCollection',
+      features: visiblePoints.map(pt => ({
+        type: 'Feature',
+        properties: {
+          weight: pt.studentNames && pt.studentNames.length > 0 ? Math.min(5, pt.studentNames.length) : 1
+        },
+        geometry: {
+          type: 'Point',
+          coordinates: [pt.lng, pt.lat]
+        }
+      }))
+    };
+
+    const existingSource = map.getSource(sourceId);
+    if (existingSource) {
+      existingSource.setData(geojson);
+    } else {
+      map.addSource(sourceId, { type: 'geojson', data: geojson });
+      map.addLayer({
+        id: layerId,
+        type: 'heatmap',
+        source: sourceId,
+        paint: {
+          'heatmap-weight': ['get', 'weight'],
+          'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 7, 1, 13, 2.5],
+          'heatmap-color': [
+            'interpolate',
+            ['linear'],
+            ['heatmap-density'],
+            0,
+            'rgba(16,185,129,0)',
+            0.25,
+            'rgba(16,185,129,0.55)',
+            0.55,
+            'rgba(59,130,246,0.75)',
+            0.8,
+            'rgba(245,158,11,0.85)',
+            1,
+            'rgba(239,68,68,0.95)'
+          ],
+          'heatmap-radius': ['interpolate', ['linear'], ['zoom'], 7, 18, 13, 34],
+          'heatmap-opacity': 0.8
+        }
+      });
+    }
+  }, [mapLibreReady, showHeatmap, visiblePoints, renderTick]);
 
   // Fit bounds when points or selectedRegion changes
   useEffect(() => {
@@ -243,7 +321,6 @@ export default function IndustryDistributionMap({
 
     // 2. Progressive Zoom Clustering
     if (!isDetailZoom) {
-      // Gabungkan kabupaten/kota yang berdekatan di layar (< 95px) agar tidak menumpuk
       const mergedGroups: {
         latSum: number;
         lngSum: number;
@@ -310,7 +387,6 @@ export default function IndustryDistributionMap({
         markersRef.current.push(marker);
       });
     } else {
-      // Detail Zoom: Kelompokkan titik yang berada di koordinat persis sama agar semua nama DUDI terlihat saat diklik
       const coordBuckets = new Map<string, { lat: number; lng: number; items: IndustryMapPoint[] }>();
       for (const pt of visiblePoints) {
         const key = `${pt.lat.toFixed(4)},${pt.lng.toFixed(4)}`;
@@ -327,16 +403,33 @@ export default function IndustryDistributionMap({
         el.style.cssText =
           'width:14px;height:14px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.45);cursor:pointer;';
 
+        const distKm = calcDistanceKm(SCHOOL_LNG_LAT[1], SCHOOL_LNG_LAT[0], bucket.lat, bucket.lng);
+        const mapsUrl = `https://www.google.com/maps?q=${bucket.lat},${bucket.lng}`;
+
         const listHtml = bucket.items
           .map(item => {
             const name = escapeHtml(item.label || item.regency || 'Mitra Industri');
             const reg = escapeHtml(item.regency || '');
-            return `<div style="margin-bottom:4px;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#475569;font-size:11px;">${reg}</span>` : ''}</div>`;
+            const quotaHtml =
+              typeof item.quotaRemaining === 'number' && typeof item.quotaTotal === 'number'
+                ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:2px;">Sisa kuota: ${item.quotaRemaining} / ${item.quotaTotal}</div>`
+                : '';
+
+            let studentsHtml = '';
+            if (item.studentNames && item.studentNames.length > 0) {
+              const previewNames = item.studentNames.slice(0, 4).map(escapeHtml).join(', ');
+              const extra = item.studentNames.length > 4 ? ` (+${item.studentNames.length - 4} lainnya)` : '';
+              studentsHtml = `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa (${item.studentNames.length}):</strong> ${previewNames}${extra}</div>`;
+            }
+
+            return `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#64748b;font-size:11px;">${reg}</span>` : ''}${quotaHtml}${studentsHtml}</div>`;
           })
           .join('');
 
+        const footerHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-top:2px;"><span style="color:#64748b;">~${distKm.toFixed(1)} km dr sekolah</span><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;text-decoration:none;">Google Maps &#8599;</a></div>`;
+
         const popup = new maplibregl.Popup({ offset: 12 }).setHTML(
-          `<div style="color:#0f172a;font-size:12px;line-height:1.4;max-width:220px;">${listHtml}</div>`
+          `<div style="color:#0f172a;font-size:12px;line-height:1.4;max-width:240px;">${listHtml}${footerHtml}</div>`
         );
 
         const marker = new maplibregl.Marker({ element: el })
@@ -360,7 +453,6 @@ export default function IndustryDistributionMap({
     });
   }, []);
 
-  // Sinkronkan state fullscreen dengan Fullscreen API browser & resize MapLibre
   useEffect(() => {
     const handleFsChange = () => {
       const active = Boolean(document.fullscreenElement);
@@ -433,6 +525,19 @@ export default function IndustryDistributionMap({
           </span>
           <button
             type="button"
+            onClick={() => setShowHeatmap(prev => !prev)}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer transition-colors ${
+              showHeatmap
+                ? 'border-amber-500/50 bg-amber-500/15 text-amber-500'
+                : `${subSurface} ${isDark ? 'text-slate-200 hover:border-slate-700' : 'text-slate-700 hover:border-slate-300'}`
+            }`}
+            title="Tampilkan kepadatan penempatan (Heatmap)"
+          >
+            <Flame className="w-3 h-3" />
+            <span>Heatmap</span>
+          </button>
+          <button
+            type="button"
             onClick={handleResetView}
             className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer transition-colors ${subSurface} ${
               isDark ? 'text-slate-200 hover:border-slate-700' : 'text-slate-700 hover:border-slate-300'
@@ -463,10 +568,9 @@ export default function IndustryDistributionMap({
           className={`w-full ${isFullscreen ? 'h-full' : compact ? 'h-60 sm:h-64' : 'h-64 sm:h-72'}`}
         />
 
-        {/* Zoom Mode Indicator Overlay */}
         <div className="absolute bottom-2.5 left-2.5 z-10 rounded-lg bg-slate-950/85 backdrop-blur-md text-slate-100 px-2.5 py-1 text-[11px] border border-white/10 pointer-events-none">
           {isDetailZoom
-            ? 'Mode Detail: Klik titik biru untuk melihat nama industri'
+            ? 'Mode Detail: Klik titik biru untuk melihat nama industri & jarak'
             : 'Mode Wilayah: Klik cluster wilayah atau zoom masuk untuk melihat DUDI'}
         </div>
 

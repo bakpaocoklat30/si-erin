@@ -87,6 +87,10 @@ export async function GET(request: Request) {
       },
       select: {
         industryId: true,
+        nilaiAkhirIndustri: true,
+        student: {
+          select: { name: true }
+        },
         industry: {
           select: {
             id: true,
@@ -94,40 +98,105 @@ export async function GET(request: Request) {
             regency: true,
             province: true,
             latitude: true,
-            longitude: true
+            longitude: true,
+            totalQuota: true
           }
         }
       }
     });
 
     const uniqueIndustriesMap = new Map<string, {
+      id: string;
       name: string;
       regency: string;
       latitude: string | null;
       longitude: string | null;
+      totalQuota: number;
+      studentNames: string[];
+      scores: number[];
     }>();
     for (const p of deptPlacements) {
-      if (p.industry && !uniqueIndustriesMap.has(p.industryId)) {
-        uniqueIndustriesMap.set(p.industryId, {
+      if (!p.industry) continue;
+      let entry = uniqueIndustriesMap.get(p.industryId);
+      if (!entry) {
+        entry = {
+          id: p.industry.id,
           name: p.industry.name,
           regency: p.industry.regency?.trim() || p.industry.province?.trim() || 'Wilayah Lainnya',
           latitude: p.industry.latitude,
-          longitude: p.industry.longitude
-        });
+          longitude: p.industry.longitude,
+          totalQuota: p.industry.totalQuota || 0,
+          studentNames: [],
+          scores: []
+        };
+        uniqueIndustriesMap.set(p.industryId, entry);
       }
+      if (p.student?.name) entry.studentNames.push(p.student.name);
+      if (typeof p.nilaiAkhirIndustri === 'number') entry.scores.push(p.nilaiAkhirIndustri);
     }
 
     const regencyCounts = new Map<string, number>();
-    const mapPoints: { lat: number; lng: number; regency: string; label: string }[] = [];
+    const mapPoints: {
+      lat: number;
+      lng: number;
+      regency: string;
+      label: string;
+      studentNames: string[];
+      studentCount: number;
+      quotaRemaining: number | null;
+    }[] = [];
 
     for (const ind of uniqueIndustriesMap.values()) {
       regencyCounts.set(ind.regency, (regencyCounts.get(ind.regency) || 0) + 1);
       const lat = ind.latitude ? parseFloat(ind.latitude) : NaN;
       const lng = ind.longitude ? parseFloat(ind.longitude) : NaN;
+      const quotaRemaining = ind.totalQuota > 0 ? Math.max(0, ind.totalQuota - ind.studentNames.length) : null;
       if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
-        mapPoints.push({ lat, lng, regency: ind.regency, label: ind.name });
+        mapPoints.push({
+          lat,
+          lng,
+          regency: ind.regency,
+          label: ind.name,
+          studentNames: ind.studentNames,
+          studentCount: ind.studentNames.length,
+          quotaRemaining
+        });
       }
     }
+
+    const threeDaysAgo = new Date(Date.now() - 3 * 24 * 60 * 60 * 1000);
+    const stalePendingCount = await db.internshipPlacement.count({
+      where: {
+        status: { in: PENDING_STATUSES },
+        createdAt: { lt: threeDaysAgo },
+        student: studentWhere
+      }
+    });
+
+    const nearFullIndustries = Array.from(uniqueIndustriesMap.values())
+      .filter(ind => ind.totalQuota > 0 && ind.studentNames.length >= Math.ceil(ind.totalQuota * 0.8))
+      .map(ind => ({
+        id: ind.id,
+        name: ind.name,
+        placed: ind.studentNames.length,
+        totalQuota: ind.totalQuota
+      }))
+      .sort((a, b) => b.placed / b.totalQuota - a.placed / a.totalQuota)
+      .slice(0, 5);
+
+    const dudiHistorySummary = Array.from(uniqueIndustriesMap.values())
+      .map(ind => ({
+        id: ind.id,
+        name: ind.name,
+        regency: ind.regency,
+        placed: ind.studentNames.length,
+        totalQuota: ind.totalQuota,
+        avgScore: ind.scores.length > 0
+          ? Math.round((ind.scores.reduce((s, v) => s + v, 0) / ind.scores.length) * 10) / 10
+          : null
+      }))
+      .sort((a, b) => b.placed - a.placed)
+      .slice(0, 5);
 
     const sortedRegencies = Array.from(regencyCounts.entries()).sort((a, b) => b[1] - a[1]);
     const topRegencies = sortedRegencies.slice(0, 4).map(([label, count]) => ({ label, count }));
@@ -224,6 +293,12 @@ export async function GET(request: Request) {
         placementTrend,
         industryRegions,
         mapPoints: mapPoints.slice(0, 40),
+        actionCenter: {
+          stalePendingCount,
+          nearFullIndustries,
+          unplacedStudents: Math.max(0, totalStudents - approvedPlacements)
+        },
+        dudiHistorySummary,
         activePeriods,
         recentApplications
       }

@@ -147,6 +147,7 @@ export default function TeacherDashboardPage() {
       latitude: string | null;
       longitude: string | null;
       studentCount: number;
+      studentNames: string[];
     }>();
 
     for (const st of students) {
@@ -155,13 +156,15 @@ export default function TeacherDashboardPage() {
       const existing = uniqueIndustries.get(ind.id);
       if (existing) {
         existing.studentCount += 1;
+        if (st.name) existing.studentNames.push(st.name);
       } else {
         uniqueIndustries.set(ind.id, {
           name: ind.name || 'Mitra DUDI',
           regency: ind.regency?.trim() || ind.province?.trim() || 'Wilayah Lainnya',
           latitude: ind.latitude || null,
           longitude: ind.longitude || null,
-          studentCount: 1
+          studentCount: 1,
+          studentNames: st.name ? [st.name] : []
         });
       }
     }
@@ -178,7 +181,9 @@ export default function TeacherDashboardPage() {
           lat,
           lng,
           regency: item.regency,
-          label: `${item.name} (${item.studentCount} siswa)`
+          label: item.name,
+          studentNames: item.studentNames,
+          studentCount: item.studentCount
         });
       }
     }
@@ -193,6 +198,31 @@ export default function TeacherDashboardPage() {
       mapPoints: points.slice(0, 40),
       totalIndustries: uniqueIndustries.size
     };
+  }, [filteredClasses]);
+
+  // Matriks Kesiapan Penarikan & Ujian per siswa bimbingan
+  const readinessRows = useMemo(() => {
+    const students = filteredClasses.flatMap(cls => cls.students || []);
+    return students.map((st: any) => {
+      const p = st.placement;
+      const hasCert = Boolean(st.hasUploadedCert);
+      const hasReport = Boolean(p?.laporanFileUrl || p?.laporanLinkUrl);
+      const hasTp = Boolean(p?.tpUpdatedAt);
+      const hasIndScore = p?.nilaiAkhirIndustri !== null && p?.nilaiAkhirIndustri !== undefined;
+      const hasExamScore = Boolean(st.isGraded);
+      const completed = [hasCert, hasReport, hasTp, hasIndScore, hasExamScore].filter(Boolean).length;
+      return {
+        id: st.id,
+        name: st.name,
+        className: st.className,
+        hasCert,
+        hasReport,
+        hasTp,
+        hasIndScore,
+        hasExamScore,
+        completed
+      };
+    });
   }, [filteredClasses]);
 
   if (status === 'loading' || loading) {
@@ -301,6 +331,62 @@ export default function TeacherDashboardPage() {
           compact
         />
       </div>
+
+      {/* MATRIKS KESIAPAN PENARIKAN & UJIAN */}
+      <section className={`p-5 sm:p-6 rounded-2xl border shadow-sm space-y-4 ${
+        theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+      }`}>
+        <div>
+          <h3 className="text-sm font-semibold">Matriks Kesiapan Penarikan &amp; Ujian</h3>
+          <p className="text-xs text-slate-400">Kelengkapan dokumen &amp; nilai per siswa bimbingan</p>
+        </div>
+
+        <div className="overflow-x-auto max-h-60 overflow-y-auto">
+          <table className="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr className={`border-b text-[11px] ${theme === 'dark' ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-500'}`}>
+                <th className="py-2 pr-3 font-medium">Siswa</th>
+                <th className="py-2 px-2 font-medium text-center">Sertifikat</th>
+                <th className="py-2 px-2 font-medium text-center">Laporan</th>
+                <th className="py-2 px-2 font-medium text-center">TP</th>
+                <th className="py-2 px-2 font-medium text-center">N. Ind</th>
+                <th className="py-2 px-2 font-medium text-center">Ujian</th>
+                <th className="py-2 pl-2 font-medium text-right">Skor</th>
+              </tr>
+            </thead>
+            <tbody className={`divide-y ${theme === 'dark' ? 'divide-slate-800' : 'divide-slate-200'}`}>
+              {readinessRows.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                    Belum ada data siswa bimbingan.
+                  </td>
+                </tr>
+              ) : (
+                readinessRows.map(row => (
+                  <tr key={row.id}>
+                    <td className="py-2 pr-3">
+                      <div className="font-medium truncate max-w-[200px]">{row.name}</div>
+                      <div className="text-[10px] text-slate-400">{row.className}</div>
+                    </td>
+                    {[row.hasCert, row.hasReport, row.hasTp, row.hasIndScore, row.hasExamScore].map((ok, i) => (
+                      <td key={i} className="py-2 px-2 text-center">
+                        <span className={`inline-block w-5 h-5 leading-5 rounded-full text-[10px] font-bold ${
+                          ok ? 'bg-emerald-500/15 text-emerald-500' : 'bg-slate-500/10 text-slate-400'
+                        }`}>
+                          {ok ? '✓' : '–'}
+                        </span>
+                      </td>
+                    ))}
+                    <td className="py-2 pl-2 text-right font-semibold tabular-nums">
+                      {row.completed}/5
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* SEARCH BAR & HEADER KELAS */}
       <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 ${

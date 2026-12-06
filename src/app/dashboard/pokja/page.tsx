@@ -178,6 +178,19 @@ export default function PokjaDashboardPage() {
   const mapPoints: IndustryMapPoint[] = dashboardData?.mapPoints || [];
   const activePeriods: ActivePeriodItem[] = dashboardData?.activePeriods || [];
   const recentApplications: ApplicationItem[] = dashboardData?.recentApplications || [];
+  const actionCenter = dashboardData?.actionCenter || {
+    stalePendingCount: 0,
+    nearFullIndustries: [],
+    unplacedStudents: 0
+  };
+  const dudiHistorySummary: {
+    id: string;
+    name: string;
+    regency: string;
+    placed: number;
+    totalQuota: number;
+    avgScore: number | null;
+  }[] = dashboardData?.dudiHistorySummary || [];
 
   const unplacedStudents = Math.max(0, stats.totalStudents - stats.approvedPlacements);
   const placementPercentage = stats.totalStudents > 0
@@ -568,6 +581,115 @@ export default function PokjaDashboardPage() {
           compact
         />
       </section>
+
+      {/* 2.8 Pusat Peringatan Dini & Rekam Jejak Mitra DUDI */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <section className={`lg:col-span-6 rounded-2xl border p-5 space-y-3 ${cardSurface}`}>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-sm font-semibold">Pusat Peringatan Dini</h2>
+              <p className={`text-xs ${mutedText}`}>Hal mendesak yang perlu tindak lanjut Tim Pokja</p>
+            </div>
+            <Link
+              href="/dashboard/pokja/verifikasi"
+              className="text-xs font-medium text-emerald-500 hover:text-emerald-400"
+            >
+              Buka Verifikasi →
+            </Link>
+          </div>
+
+          <div className="space-y-2 text-xs">
+            <div className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${subSurface}`}>
+              <span>Pengajuan tertunda &gt; 3 hari</span>
+              <span className={`px-2 py-0.5 rounded-full font-semibold tabular-nums ${
+                actionCenter.stalePendingCount > 0 ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'
+              }`}>
+                {actionCenter.stalePendingCount} antrean
+              </span>
+            </div>
+
+            <div className={`p-3 rounded-xl border flex items-center justify-between gap-2 ${subSurface}`}>
+              <span>Siswa aktif belum memiliki penempatan</span>
+              <Link
+                href="/dashboard/pokja/rekap-kelas"
+                className="px-2 py-0.5 rounded-full font-semibold tabular-nums bg-rose-500/15 text-rose-500 hover:underline"
+              >
+                {actionCenter.unplacedStudents} siswa
+              </Link>
+            </div>
+
+            <div className={`p-3 rounded-xl border space-y-1.5 ${subSurface}`}>
+              <div className="flex items-center justify-between">
+                <span>DUDI kuota &ge; 80% terisi</span>
+                <span className={`font-semibold tabular-nums ${mutedText}`}>
+                  {actionCenter.nearFullIndustries.length} mitra
+                </span>
+              </div>
+              {actionCenter.nearFullIndustries.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {actionCenter.nearFullIndustries.map((ind: any) => (
+                    <Link
+                      key={ind.id}
+                      href={`/dashboard/pokja/industries/${ind.id}`}
+                      className={`px-2 py-0.5 rounded-md border text-[11px] hover:border-emerald-500/40 ${
+                        isDark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+                      }`}
+                    >
+                      {ind.name} ({ind.placed}/{ind.totalQuota})
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+
+        <section className={`lg:col-span-6 rounded-2xl border p-5 space-y-3 ${cardSurface}`}>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-sm font-semibold">Rekam Jejak Mitra DUDI</h2>
+              <p className={`text-xs ${mutedText}`}>Penempatan aktif &amp; rata-rata nilai industri</p>
+            </div>
+            <Link
+              href="/dashboard/pokja/industries"
+              className="text-xs font-medium text-emerald-500 hover:text-emerald-400"
+            >
+              Semua DUDI →
+            </Link>
+          </div>
+
+          <div className="space-y-2 text-xs">
+            {dudiHistorySummary.length === 0 ? (
+              <div className={`py-8 text-center ${mutedText}`}>
+                Belum ada rekam jejak penempatan mitra DUDI.
+              </div>
+            ) : (
+              dudiHistorySummary.map(ind => (
+                <Link
+                  key={ind.id}
+                  href={`/dashboard/pokja/industries/${ind.id}`}
+                  className={`p-3 rounded-xl border flex items-center justify-between gap-3 transition-colors ${subSurface} ${
+                    isDark ? 'hover:border-slate-700' : 'hover:border-slate-300'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="font-semibold truncate">{ind.name}</div>
+                    <div className={`${mutedText} truncate`}>{ind.regency}</div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0 tabular-nums">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-blue-500 font-medium">
+                      {ind.placed}{ind.totalQuota > 0 ? `/${ind.totalQuota}` : ''} siswa
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-500 font-semibold">
+                      {ind.avgScore !== null ? `Nilai ${ind.avgScore}` : 'Belum ada nilai'}
+                    </span>
+                  </div>
+                </Link>
+              ))
+            )}
+          </div>
+        </section>
+      </div>
 
       {/* 3. Bento Grid Row 2: Tabel Aktivitas (8) + Akses Cepat Operasional (4) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">

@@ -200,19 +200,40 @@ export default function StudentDashboardPage() {
   }, [activePlacement?.startDate, activePlacement?.endDate, activePeriod?.startDate, activePeriod?.endDate]);
 
   // Helper nomor langkah aktif (1 - 6)
-  const getStepNumber = (statusStr: string) => {
+  const getStepNumber = (placement: any, progress: any) => {
+    if (!placement) return 0;
+    const statusStr = String(placement.status || '').toUpperCase();
+
+    if (statusStr === 'COMPLETED' || statusStr === 'SELESAI_PKL') return 9;
+    if (
+      statusStr === 'MENUNGGU_PENARIKAN' ||
+      statusStr === 'PENARIKAN' ||
+      statusStr === 'SUDAH_DITARIK' ||
+      Boolean(placement.suratPenarikanUrl) ||
+      (placement.nilaiUjian !== null && placement.nilaiUjian !== undefined)
+    ) {
+      return 8;
+    }
+    if (
+      statusStr === 'DISETUJUI_INDUSTRI' ||
+      statusStr === 'REQUEST_PENGANTARAN' ||
+      statusStr === 'MENUNGGU_PEMBERANGKATAN' ||
+      statusStr === 'PENGANTARAN_DITERBITKAN' ||
+      statusStr === 'APPROVED' ||
+      statusStr === 'ACCEPTED'
+    ) {
+      if (progress?.status === 'COMPLETED') return 8;
+      if (progress?.status === 'ONGOING') return 7;
+      return 6;
+    }
+
     switch (statusStr) {
       case 'PENGAJUAN_DIKIRIM': return 1;
       case 'REVIEW_POKJA': return 2;
       case 'PEMBUATAN_SURAT': return 3;
       case 'SURAT_DITERBITKAN': return 4;
-      case 'KIRIM_SURAT': return 5;
-      case 'DISETUJUI_INDUSTRI':
-      case 'REQUEST_PENGANTARAN':
-      case 'MENUNGGU_PEMBERANGKATAN':
-      case 'PENGANTARAN_DITERBITKAN':
-      case 'COMPLETED':
-      case 'SELESAI_PKL': return 6;
+      case 'KIRIM_SURAT':
+      case 'SENT_DUDI': return 5;
       default: return 1;
     }
   };
@@ -412,15 +433,18 @@ export default function StudentDashboardPage() {
   // Ambil objek Guru Pembimbing Sekolah jika di-assign oleh Pokja
   const schoolTeacher = studentInfo?.teacher || activePlacement?.teacher || null;
   const statusConfig = activePlacement ? getStatusDisplayConfig(activePlacement.status) : null;
-  const currentStep = activePlacement ? getStepNumber(activePlacement.status) : 0;
+  const currentStep = activePlacement ? getStepNumber(activePlacement, pklProgress) : 0;
 
   const stepperSteps = [
     { num: 1, label: 'Pengajuan' },
     { num: 2, label: 'Review Pokja' },
-    { num: 3, label: 'Cetak Surat' },
+    { num: 3, label: 'Pembuatan Surat' },
     { num: 4, label: 'Surat Terbit' },
-    { num: 5, label: 'Kirim DUDI' },
-    { num: 6, label: 'Diterima PKL' }
+    { num: 5, label: 'Balasan DUDI' },
+    { num: 6, label: 'Penerjunan PKL' },
+    { num: 7, label: 'Aktif PKL' },
+    { num: 8, label: 'Penarikan & Ujian' },
+    { num: 9, label: 'Selesai' }
   ];
 
   return (
@@ -429,31 +453,39 @@ export default function StudentDashboardPage() {
     }`}>
       
       {/* 🌟 BANNER UTAMA DENGAN UCAPAN & IDENTITAS */}
-      <div className={`p-6 sm:p-8 rounded-2xl border shadow-sm flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative overflow-hidden transition-colors ${
-        theme === 'dark' 
-          ? 'bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border-slate-800 text-slate-100' 
-          : 'bg-white border-slate-200/80 text-slate-900'
+      <div className={`p-6 sm:p-7 rounded-2xl border shadow-sm flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 relative overflow-hidden transition-colors ${
+        theme === 'dark'
+          ? 'bg-slate-900 border-slate-800 text-slate-100'
+          : 'bg-white border-slate-200 text-slate-900'
       }`}>
         <div className="space-y-3 z-10">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`px-3.5 py-1 rounded-full text-xs font-bold border flex items-center space-x-1.5 w-fit ${
+            <span className={`px-3 py-1 rounded-full text-xs font-semibold border flex items-center space-x-1.5 w-fit ${
               theme === 'dark'
-                ? 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'
-                : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+                ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                : 'bg-emerald-50 text-emerald-700 border-emerald-200'
             }`}>
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Portal Siswa Praktik Kerja Lapangan (PKL)</span>
             </span>
 
             {studentInfo?.department && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 flex items-center space-x-1">
-                <GraduationCap className="w-3.5 h-3.5" />
+              <span className={`px-3 py-1 rounded-full text-xs font-medium border flex items-center space-x-1 ${
+                theme === 'dark'
+                  ? 'bg-slate-800 text-slate-200 border-slate-700'
+                  : 'bg-slate-100 text-slate-700 border-slate-200'
+              }`}>
+                <GraduationCap className="w-3.5 h-3.5 text-emerald-500" />
                 <span>{studentInfo.department}</span>
               </span>
             )}
 
             {studentInfo?.className && (
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border border-indigo-500/20">
+              <span className={`px-3 py-1 rounded-full text-xs font-medium border ${
+                theme === 'dark'
+                  ? 'bg-slate-800 text-slate-300 border-slate-700'
+                  : 'bg-slate-100 text-slate-700 border-slate-200'
+              }`}>
                 {studentInfo.className}
               </span>
             )}
@@ -462,12 +494,11 @@ export default function StudentDashboardPage() {
           <div className="space-y-1">
             <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight flex items-center flex-wrap gap-2">
               <span>{greetingText},</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500">
+              <span className="text-emerald-500">
                 {studentInfo?.name || session?.user?.name || 'Siswa'}
               </span>
-              <span>👋</span>
             </h1>
-            <p className={`text-xs sm:text-sm max-w-2xl font-medium leading-relaxed ${
+            <p className={`text-xs sm:text-sm max-w-2xl leading-relaxed ${
               theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
             }`}>
               Pantau status pengajuan DUDI, progres durasi hari PKL Anda, kontak guru pembimbing, serta berkas administrasi resmi sekolah secara terpusat.
@@ -809,32 +840,34 @@ export default function StudentDashboardPage() {
           )}
         </div>
 
-        {/* STEPPER 6 TAHAP PROGRES SELEKSI / VERIFIKASI */}
+        {/* STEPPER 9 TAHAP PROGRES PKL */}
         {isAlreadyApplied && (
-          <div className="py-2">
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-4 relative">
+          <div className={`p-4 rounded-2xl border ${
+            theme === 'dark' ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+          }`}>
+            <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-3 relative">
               {stepperSteps.map((s) => {
                 const isPassed = currentStep > s.num;
                 const isCurrent = currentStep === s.num;
                 return (
-                  <div key={s.num} className="flex flex-col items-center text-center space-y-2 relative group">
-                    <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-2xl flex items-center justify-center font-semibold text-xs transition-colors shadow-sm ${
+                  <div key={s.num} className="flex flex-col items-center text-center gap-2 relative">
+                    <div className={`w-9 h-9 rounded-xl flex items-center justify-center font-semibold text-xs tabular-nums transition-colors ${
                       isPassed
                         ? 'bg-emerald-600 text-white'
                         : isCurrent
-                        ? 'bg-indigo-600 text-white ring-4 ring-indigo-500/30 scale-110'
+                        ? 'bg-blue-600 text-white ring-4 ring-blue-500/25'
                         : theme === 'dark'
-                        ? 'bg-slate-800 text-slate-500 border border-slate-700'
-                        : 'bg-slate-100 text-slate-400 border border-slate-200'
+                        ? 'bg-slate-900 text-slate-500 border border-slate-800'
+                        : 'bg-white text-slate-400 border border-slate-200'
                     }`}>
-                      {isPassed ? <Check className="w-4 h-4 stroke-[3]" /> : s.num}
+                      {isPassed ? <Check className="w-4 h-4 stroke-[2.5]" /> : s.num}
                     </div>
-                    <span className={`text-[10px] sm:text-[11px] font-bold line-clamp-1 ${
-                      isCurrent 
-                        ? 'text-indigo-600 dark:text-indigo-400 font-semibold' 
-                        : isPassed 
-                        ? 'text-slate-800 dark:text-slate-200' 
-                        : 'text-slate-400 dark:text-slate-600'
+                    <span className={`text-[11px] leading-tight ${
+                      isCurrent
+                        ? 'text-blue-600 dark:text-blue-400 font-semibold'
+                        : isPassed
+                        ? 'text-slate-800 dark:text-slate-200 font-medium'
+                        : 'text-slate-400 dark:text-slate-500 font-medium'
                     }`}>
                       {s.label}
                     </span>
