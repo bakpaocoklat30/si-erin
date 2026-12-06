@@ -102,13 +102,16 @@ export async function GET(request: Request) {
               select: {
                 id: true,
                 name: true,
+                sector: true,
                 address: true,
                 regency: true,
                 province: true,
                 latitude: true,
                 longitude: true,
                 phone: true,
-                contactPerson: true
+                contactPerson: true,
+                contactPersonPhone: true,
+                workType: true
               }
             }
           }

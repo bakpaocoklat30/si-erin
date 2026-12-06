@@ -142,8 +142,15 @@ export default function TeacherDashboardPage() {
   const mentorshipMapData = useMemo(() => {
     const students = filteredClasses.flatMap(cls => cls.students || []);
     const uniqueIndustries = new Map<string, {
+      id: string;
       name: string;
+      sector: string | null;
+      address: string | null;
       regency: string;
+      phone: string | null;
+      contactPerson: string | null;
+      contactPersonPhone: string | null;
+      workType: string | null;
       latitude: string | null;
       longitude: string | null;
       studentCount: number;
@@ -159,8 +166,15 @@ export default function TeacherDashboardPage() {
         if (st.name) existing.studentNames.push(st.name);
       } else {
         uniqueIndustries.set(ind.id, {
+          id: ind.id,
           name: ind.name || 'Mitra DUDI',
+          sector: ind.sector || null,
+          address: ind.address || null,
           regency: ind.regency?.trim() || ind.province?.trim() || 'Wilayah Lainnya',
+          phone: ind.phone || null,
+          contactPerson: ind.contactPerson || null,
+          contactPersonPhone: ind.contactPersonPhone || null,
+          workType: ind.workType || null,
           latitude: ind.latitude || null,
           longitude: ind.longitude || null,
           studentCount: 1,
@@ -178,10 +192,17 @@ export default function TeacherDashboardPage() {
       const lng = item.longitude ? parseFloat(item.longitude) : NaN;
       if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
         points.push({
+          id: item.id,
           lat,
           lng,
           regency: item.regency,
           label: item.name,
+          sector: item.sector,
+          address: item.address,
+          phone: item.phone,
+          contactPerson: item.contactPerson,
+          contactPersonPhone: item.contactPersonPhone,
+          workType: item.workType,
           studentNames: item.studentNames,
           studentCount: item.studentCount
         });

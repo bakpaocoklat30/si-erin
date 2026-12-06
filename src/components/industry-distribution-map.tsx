@@ -9,12 +9,21 @@ export interface IndustryRegionStat {
 }
 
 export interface IndustryMapPoint {
+  id?: string;
   lat: number;
   lng: number;
   regency: string;
   label?: string;
+  sector?: string | null;
+  address?: string | null;
+  phone?: string | null;
+  contactPerson?: string | null;
+  contactPersonPhone?: string | null;
+  workType?: string | null;
+  detailHref?: string | null;
   studentNames?: string[];
-  quotaRemaining?: number;
+  studentCount?: number;
+  quotaRemaining?: number | null;
   quotaTotal?: number;
 }
 
@@ -410,9 +419,31 @@ export default function IndustryDistributionMap({
           .map(item => {
             const name = escapeHtml(item.label || item.regency || 'Mitra Industri');
             const reg = escapeHtml(item.regency || '');
+            const sector = item.sector ? escapeHtml(item.sector) : '';
+            const workType = item.workType ? escapeHtml(item.workType) : '';
+            const address = item.address ? escapeHtml(item.address) : '';
+            const phone = item.phone ? escapeHtml(item.phone) : '';
+            const pic = item.contactPerson ? escapeHtml(item.contactPerson) : '';
+            const picPhone = item.contactPersonPhone ? escapeHtml(item.contactPersonPhone) : '';
+
+            const badgeParts = [sector, workType].filter(Boolean);
+            const metaHtml = badgeParts.length > 0
+              ? `<div style="color:#4f46e5;font-size:10px;font-weight:600;margin-top:2px;">${badgeParts.join(' · ')}</div>`
+              : '';
+            const addressHtml = address
+              ? `<div style="color:#475569;font-size:11px;margin-top:3px;">Alamat: ${address}</div>`
+              : '';
+            const contactLine = [
+              phone ? `Telp: ${phone}` : '',
+              pic ? `PIC: ${pic}${picPhone ? ` (${picPhone})` : ''}` : ''
+            ].filter(Boolean).join(' · ');
+            const contactHtml = contactLine
+              ? `<div style="color:#475569;font-size:11px;margin-top:2px;">${contactLine}</div>`
+              : '';
+
             const quotaHtml =
-              typeof item.quotaRemaining === 'number' && typeof item.quotaTotal === 'number'
-                ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:2px;">Sisa kuota: ${item.quotaRemaining} / ${item.quotaTotal}</div>`
+              typeof item.quotaRemaining === 'number'
+                ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:3px;">Sisa kuota: ${item.quotaRemaining}${typeof item.quotaTotal === 'number' ? ` / ${item.quotaTotal}` : ''}</div>`
                 : '';
 
             let studentsHtml = '';
@@ -422,7 +453,11 @@ export default function IndustryDistributionMap({
               studentsHtml = `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa (${item.studentNames.length}):</strong> ${previewNames}${extra}</div>`;
             }
 
-            return `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#64748b;font-size:11px;">${reg}</span>` : ''}${quotaHtml}${studentsHtml}</div>`;
+            const detailHtml = item.detailHref
+              ? `<div style="margin-top:4px;"><a href="${escapeHtml(item.detailHref)}" style="color:#059669;font-size:11px;font-weight:600;text-decoration:none;">Detail Profil DUDI →</a></div>`
+              : '';
+
+            return `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#64748b;font-size:11px;">${reg}</span>` : ''}${metaHtml}${addressHtml}${contactHtml}${quotaHtml}${studentsHtml}${detailHtml}</div>`;
           })
           .join('');
 

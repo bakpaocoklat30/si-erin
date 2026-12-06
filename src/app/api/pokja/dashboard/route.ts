@@ -95,8 +95,14 @@ export async function GET(request: Request) {
           select: {
             id: true,
             name: true,
+            sector: true,
+            address: true,
             regency: true,
             province: true,
+            phone: true,
+            contactPerson: true,
+            contactPersonPhone: true,
+            workType: true,
             latitude: true,
             longitude: true,
             totalQuota: true
@@ -108,7 +114,13 @@ export async function GET(request: Request) {
     const uniqueIndustriesMap = new Map<string, {
       id: string;
       name: string;
+      sector: string | null;
+      address: string | null;
       regency: string;
+      phone: string | null;
+      contactPerson: string | null;
+      contactPersonPhone: string | null;
+      workType: string | null;
       latitude: string | null;
       longitude: string | null;
       totalQuota: number;
@@ -122,7 +134,13 @@ export async function GET(request: Request) {
         entry = {
           id: p.industry.id,
           name: p.industry.name,
+          sector: p.industry.sector || null,
+          address: p.industry.address || null,
           regency: p.industry.regency?.trim() || p.industry.province?.trim() || 'Wilayah Lainnya',
+          phone: p.industry.phone || null,
+          contactPerson: p.industry.contactPerson || null,
+          contactPersonPhone: p.industry.contactPersonPhone || null,
+          workType: p.industry.workType || null,
           latitude: p.industry.latitude,
           longitude: p.industry.longitude,
           totalQuota: p.industry.totalQuota || 0,
@@ -137,10 +155,18 @@ export async function GET(request: Request) {
 
     const regencyCounts = new Map<string, number>();
     const mapPoints: {
+      id: string;
       lat: number;
       lng: number;
       regency: string;
       label: string;
+      sector: string | null;
+      address: string | null;
+      phone: string | null;
+      contactPerson: string | null;
+      contactPersonPhone: string | null;
+      workType: string | null;
+      detailHref: string;
       studentNames: string[];
       studentCount: number;
       quotaRemaining: number | null;
@@ -153,10 +179,18 @@ export async function GET(request: Request) {
       const quotaRemaining = ind.totalQuota > 0 ? Math.max(0, ind.totalQuota - ind.studentNames.length) : null;
       if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
         mapPoints.push({
+          id: ind.id,
           lat,
           lng,
           regency: ind.regency,
           label: ind.name,
+          sector: ind.sector,
+          address: ind.address,
+          phone: ind.phone,
+          contactPerson: ind.contactPerson,
+          contactPersonPhone: ind.contactPersonPhone,
+          workType: ind.workType,
+          detailHref: `/dashboard/pokja/industries/${ind.id}`,
           studentNames: ind.studentNames,
           studentCount: ind.studentNames.length,
           quotaRemaining
