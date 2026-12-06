@@ -199,6 +199,7 @@ export default function PokjaPeriodsPage() {
   const [exportLoading, setExportLoading] = useState(false);
   const [exportSummary, setExportSummary] = useState<any>(null);
   const [downloadingDept, setDownloadingDept] = useState<string | null>(null);
+  const [downloadingAssignmentDept, setDownloadingAssignmentDept] = useState<string | null>(null);
 
   const [formData, setFormData] = useState({
     id: '',
@@ -469,6 +470,27 @@ export default function PokjaPeriodsPage() {
     setTimeout(() => {
       setDownloadingDept(null);
       setSuccessMsg(`Berhasil mengunduh file Excel (.xlsx) industri periode "${activeExportPeriod.name}"!`);
+      setTimeout(() => setSuccessMsg(''), 4000);
+    }, 1200);
+  };
+
+  const handleDownloadAssignmentXlsx = (deptName?: string) => {
+    if (!activeExportPeriod) return;
+    const targetDept = deptName || '';
+    setDownloadingAssignmentDept(targetDept || 'ALL');
+
+    const downloadUrl = `/api/pokja/periods/export-assignments?periodId=${encodeURIComponent(activeExportPeriod.id)}&department=${encodeURIComponent(targetDept)}`;
+
+    const link = document.createElement('a');
+    link.href = downloadUrl;
+    link.setAttribute('download', '');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    setTimeout(() => {
+      setDownloadingAssignmentDept(null);
+      setSuccessMsg(`Berhasil mengunduh file Excel (.xlsx) assignment siswa periode "${activeExportPeriod.name}"!`);
       setTimeout(() => setSuccessMsg(''), 4000);
     }, 1200);
   };
@@ -1127,40 +1149,71 @@ export default function PokjaPeriodsPage() {
                           </div>
                         </div>
 
-                        <button
-                          type="button"
-                          onClick={() => handleDownloadXlsx(dept.name)}
-                          disabled={downloadingDept === dept.name}
-                          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-semibold text-xs shadow-sm flex items-center justify-center space-x-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
-                        >
-                          {downloadingDept === dept.name ? (
-                            <>
-                              <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                              <span>Mengunduh...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Download className="w-3.5 h-3.5" />
-                              <span>Unduh XLSX</span>
-                            </>
-                          )}
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2 shrink-0">
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadXlsx(dept.name)}
+                            disabled={downloadingDept === dept.name}
+                            className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-semibold text-xs shadow-sm flex items-center justify-center space-x-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                          >
+                            {downloadingDept === dept.name ? (
+                              <>
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <span>Mengunduh...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Download className="w-3.5 h-3.5" />
+                                <span>Unduh XLSX</span>
+                              </>
+                            )}
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadAssignmentXlsx(dept.name)}
+                            disabled={downloadingAssignmentDept === dept.name}
+                            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-semibold text-xs shadow-sm flex items-center justify-center space-x-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                          >
+                            {downloadingAssignmentDept === dept.name ? (
+                              <>
+                                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                                <span>Mengunduh...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Download className="w-3.5 h-3.5" />
+                                <span>Unduh Assignment</span>
+                              </>
+                            )}
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>
                 </div>
               )}
 
-              {/* Informasi Struktur 15 Kolom XLSX */}
-              <div className={`p-4 rounded-2xl border text-[11px] space-y-1.5 ${
+              {/* Informasi Struktur Kolom XLSX */}
+              <div className={`p-4 rounded-2xl border text-[11px] space-y-2 ${
                 theme === 'dark' ? 'bg-slate-950/40 border-slate-800/80 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
               }`}>
-                <span className="font-bold text-slate-300 block text-[10px]">
-                  Urutan 15 Kolom Excel (.xlsx) Standar:
-                </span>
-                <p className="font-mono text-[10px] leading-relaxed text-slate-400">
-                  Nama Perusahaan, Kode Perusahaan, Alamat, Telepon, Email, Website, Latitude, Longitude, Radius (meter), Jenis Industri, Deskripsi, Nama Kontak Person, Telepon Kontak Person, Email Kontak Person, Maksimal Siswa
-                </p>
+                <div>
+                  <span className="font-bold text-slate-300 block text-[10px]">
+                    Urutan 15 Kolom Industri (.xlsx):
+                  </span>
+                  <p className="font-mono text-[10px] leading-relaxed text-slate-400">
+                    Nama Perusahaan, Kode Perusahaan, Alamat, Telepon, Email, Website, Latitude, Longitude, Radius (meter), Jenis Industri, Deskripsi, Nama Kontak Person, Telepon Kontak Person, Email Kontak Person, Maksimal Siswa
+                  </p>
+                </div>
+                <div>
+                  <span className="font-bold text-slate-300 block text-[10px]">
+                    Urutan 16 Kolom Assignment (.xlsx):
+                  </span>
+                  <p className="font-mono text-[10px] leading-relaxed text-slate-400">
+                    NIS, NISN Siswa, Nama Perusahaan, Nama Pembimbing, Tanggal Mulai, Tanggal Selesai, Nama Pembimbing Lapangan, Telepon Pembimbing Lapangan, Email Pembimbing Lapangan, Tipe PKL, Jadwal Kerja, Jam Masuk, Jam Pulang, Wajib GPS, Hari Kerja, Koordinat Rumah
+                  </p>
+                </div>
               </div>
             </div>
 
