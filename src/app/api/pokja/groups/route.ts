@@ -143,6 +143,8 @@ export async function GET(request: Request) {
         letterUploadedAt: true,
         nomorPengantaran: true,
         nomorPenarikan: true,
+        nilaiUjian: true,
+        tpUpdatedAt: true,
         // SURAT URL DIBLOKIR AGAR MEMORI SERVER TIDAK CRASH (OOM)
         student: {
           select: {
@@ -317,6 +319,10 @@ export async function GET(request: Request) {
         };
       }
 
+      const isGraded = placement.nilaiUjian !== null && placement.nilaiUjian !== undefined;
+      const hasCustomTp = Boolean(placement.tpUpdatedAt);
+      const isCompletedStatus = ['COMPLETED', 'SELESAI_PKL'].includes(String(placement.status || '').toUpperCase());
+
       const formattedStudent = {
         id: student?.id,
         nis: student?.nis,
@@ -333,7 +339,10 @@ export async function GET(request: Request) {
         letterNumber: savedLetterNumber,
         suratBalasanUrl: buildProxyUrl('balasan', placement),
         nomorPengantaran: placement.nomorPengantaran || null,
-        nomorPenarikan: placement.nomorPenarikan || null
+        nomorPenarikan: placement.nomorPenarikan || null,
+        isGraded,
+        hasCustomTp,
+        isCompletedAll: isCompletedStatus || (isGraded && hasCustomTp)
       };
 
       groupedMap[groupKey].placements.push({

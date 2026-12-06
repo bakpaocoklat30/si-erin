@@ -152,6 +152,7 @@ export default function PokjaKelompokPrakerinPage() {
   const [selectedPeriodId, setSelectedPeriodId] = useState<string>('ALL');
   const [selectedStatus, setSelectedStatus] = useState<string>('ALL');
   const [searchTerm, setSearchTerm] = useState('');
+  const [showCompletedGroups, setShowCompletedGroups] = useState(false);
   const [selectedGroups, setSelectedGroups] = useState<string[]>([]);
   const [isSubmittingBulkPenerjunan, setIsSubmittingBulkPenerjunan] = useState(false);
   const [isSubmittingBulkPenarikan, setIsSubmittingBulkPenarikan] = useState(false);
@@ -374,9 +375,33 @@ export default function PokjaKelompokPrakerinPage() {
     [groups, isGroupEligibleForPenarikan]
   );
 
+  const isGroupFullyCompleted = useCallback((g: any) => {
+    const studentsList = g.students || g.placements || [];
+    if (studentsList.length === 0) return false;
+    return studentsList.every((p: any) => {
+      const s = p.student || p;
+      const statusUpper = String(s.status || p.status || '').toUpperCase();
+      return (
+        Boolean(s.isCompletedAll) ||
+        statusUpper === 'COMPLETED' ||
+        statusUpper === 'SELESAI_PKL' ||
+        (Boolean(s.isGraded) && Boolean(s.hasCustomTp))
+      );
+    });
+  }, []);
+
+  const completedGroupsCount = useMemo(() => {
+    return groups.filter(isGroupFullyCompleted).length;
+  }, [groups, isGroupFullyCompleted]);
+
   // Filter Pencarian Berdasarkan Kata Kunci (Industri, Periode, Nomor Surat, Nama Siswa, NIS) & Tab Mode
   const filteredGroups = useMemo(() => {
     return groups.filter((g) => {
+      // Secara default sembunyikan kelompok yang semua anggotanya sudah selesai PKL / sudah dinilai + TP
+      if (!showCompletedGroups && statusFilter !== 'COMPLETED' && isGroupFullyCompleted(g)) {
+        return false;
+      }
+
       // 🌟 Filter Tab Menu: Semua | Tahap Penerjunan | Tahap Penarikan
       const studentsList = g.students || g.placements || [];
       if (activeTabMode === 'PENERJUNAN') {
@@ -405,7 +430,7 @@ export default function PokjaKelompokPrakerinPage() {
 
       return matchInd || matchPeriod || matchSurat || matchStudent;
     });
-  }, [groups, searchTerm, activeTabMode, isGroupEligibleForPenerjunan, isGroupEligibleForPenarikan]);
+  }, [groups, searchTerm, activeTabMode, showCompletedGroups, statusFilter, isGroupFullyCompleted, isGroupEligibleForPenerjunan, isGroupEligibleForPenarikan]);
 
   // Kunci semua kelompok yang saat ini tampil di filter
   const allFilteredGroupKeys = useMemo(() => {
@@ -2074,6 +2099,26 @@ export default function PokjaKelompokPrakerinPage() {
             </label>
           )}
           <span>Menampilkan <strong>{filteredGroups.length}</strong> Kelompok Terverifikasi ({pokjaDepartment})</span>
+          {completedGroupsCount > 0 && statusFilter !== 'COMPLETED' && (
+            <button
+              type="button"
+              onClick={() => setShowCompletedGroups(prev => !prev)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-xl border text-[11px] font-semibold transition-colors cursor-pointer ${
+                showCompletedGroups
+                  ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border-emerald-500/30'
+                  : theme === 'dark'
+                    ? 'bg-slate-900 text-slate-300 border-slate-700 hover:bg-slate-800'
+                    : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'
+              }`}
+            >
+              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />
+              <span>
+                {showCompletedGroups
+                  ? `Sembunyikan Kelompok Selesai (${completedGroupsCount})`
+                  : `Tampilkan Kelompok Selesai (${completedGroupsCount})`}
+              </span>
+            </button>
+          )}
         </div>
         <span>Total Siswa Terverifikasi: <strong>{filteredGroups.reduce((acc, g) => acc + (g.students || g.placements || []).length, 0)}</strong> Orang</span>
       </div>
