@@ -284,6 +284,7 @@ export async function GET(request: Request) {
           groupKey: groupKey,
           industryId: industryId,
           industryName: industryName,
+          industryLogoUrl: industry?.logoUrl || null,
           industryAddress: completeAddress,
           rawAddress: industry?.address || '-',
           jalan: industry?.address || '-',

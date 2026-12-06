@@ -63,6 +63,7 @@ import {
 } from 'lucide-react';
 import { detectDateFromPdfSource } from '@/lib/pdf-date-detector';
 import { parseSafeDate, toSafeIsoString, formatDateIndonesia, calculateDurationMonths } from '@/lib/date-utils';
+import { getFileUrl } from '@/lib/utils';
 
 interface TeacherItem {
   id: string;
@@ -96,6 +97,7 @@ interface GroupItem {
   groupKey?: string;
   industryId?: string;
   industryName?: string;
+  industryLogoUrl?: string | null;
   industryAddress?: string;
   rawAddress?: string;
   jalan?: string;
@@ -2185,23 +2187,56 @@ export default function PokjaKelompokPrakerinPage() {
             const isTelahDitarik = Boolean(group.suratPenarikanUrl) || Boolean(group.placements?.some((p: any) => Boolean(p.suratPenarikanUrl) || ['TELAH_DITARIK', 'MENUNGGU_PENARIKAN', 'PENARIKAN_DITERBITKAN'].includes(p.status)));
             const studentList = group.students || group.placements || [];
             const groupDeptName = group.departmentName || pokjaDepartment;
+            const logoSrc = group.industryLogoUrl ? getFileUrl(group.industryLogoUrl) : null;
 
             return (
               <div
                 key={groupKey}
-                className={`p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 transition-colors ${
+                className={`relative overflow-hidden p-6 sm:p-8 rounded-2xl border shadow-sm space-y-6 transition-colors ${
                   theme === 'dark'
-                    ? 'bg-slate-900 border-slate-800 hover:border-slate-700'
-                    : 'bg-white border-slate-200/90 hover:border-indigo-300'
+                    ? 'bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800/80 border-slate-800 hover:border-slate-700'
+                    : 'bg-gradient-to-br from-white via-white to-slate-50 border-slate-200/90 hover:border-indigo-300'
                 }`}
               >
+                {/* SILUET LOGO PERUSAHAAN DI LATAR BELAKANG */}
+                {logoSrc && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -right-4 -top-4 w-44 h-44 sm:w-56 sm:h-56 opacity-[0.07] dark:opacity-[0.09] flex items-center justify-center"
+                  >
+                    <img
+                      src={logoSrc}
+                      alt=""
+                      className="w-full h-full object-contain grayscale contrast-125"
+                      onError={(e) => {
+                        (e.currentTarget as HTMLImageElement).style.display = 'none';
+                      }}
+                    />
+                  </div>
+                )}
+
                 {/* HEADER KELOMPOK INDUSTRI */}
-                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-inherit pb-5">
+                <div className="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-inherit pb-5">
                   <div className="flex items-start gap-3.5">
                     <div className="space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <input type="checkbox" checked={selectedGroups.includes(groupKey)} onChange={() => toggleGroupSelection(groupKey)} className="w-5 h-5 rounded cursor-pointer accent-indigo-600 shrink-0" />
-                        <Building2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        {logoSrc ? (
+                          <div className={`w-9 h-9 rounded-xl border p-1 flex items-center justify-center shrink-0 ${
+                            theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
+                          }`}>
+                            <img
+                              src={logoSrc}
+                              alt={`Logo ${group.industryName || 'Industri'}`}
+                              className="max-w-full max-h-full object-contain"
+                              onError={(e) => {
+                                (e.currentTarget as HTMLImageElement).style.display = 'none';
+                              }}
+                            />
+                          </div>
+                        ) : (
+                          <Building2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                        )}
                         <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
                           {group.industryName}
                         </h3>
