@@ -63,7 +63,6 @@ import {
 } from 'lucide-react';
 import { detectDateFromPdfSource } from '@/lib/pdf-date-detector';
 import { parseSafeDate, toSafeIsoString, formatDateIndonesia, calculateDurationMonths } from '@/lib/date-utils';
-import { getFileUrl } from '@/lib/utils';
 
 interface TeacherItem {
   id: string;
@@ -2187,7 +2186,13 @@ export default function PokjaKelompokPrakerinPage() {
             const isTelahDitarik = Boolean(group.suratPenarikanUrl) || Boolean(group.placements?.some((p: any) => Boolean(p.suratPenarikanUrl) || ['TELAH_DITARIK', 'MENUNGGU_PENARIKAN', 'PENARIKAN_DITERBITKAN'].includes(p.status)));
             const studentList = group.students || group.placements || [];
             const groupDeptName = group.departmentName || pokjaDepartment;
-            const logoSrc = group.industryLogoUrl ? getFileUrl(group.industryLogoUrl) : null;
+            const rawLogo = typeof group.industryLogoUrl === 'string' ? group.industryLogoUrl.trim() : '';
+            const logoSrc =
+              rawLogo && rawLogo.toLowerCase() !== 'null' && rawLogo.toLowerCase() !== 'undefined'
+                ? rawLogo.startsWith('http://') || rawLogo.startsWith('https://') || rawLogo.startsWith('data:') || rawLogo.startsWith('/')
+                  ? rawLogo.replace(/\\/g, '/')
+                  : `/${rawLogo.replace(/\\/g, '/')}`
+                : null;
 
             return (
               <div
@@ -2209,7 +2214,14 @@ export default function PokjaKelompokPrakerinPage() {
                       alt=""
                       className="w-full h-full object-contain grayscale contrast-125"
                       onError={(e) => {
-                        (e.currentTarget as HTMLImageElement).style.display = 'none';
+                        const img = e.currentTarget as HTMLImageElement;
+                        const cur = img.getAttribute('src') || '';
+                        if (cur.startsWith('/uploads/') && !img.dataset.retried) {
+                          img.dataset.retried = '1';
+                          img.src = `/api/uploads/${cur.slice('/uploads/'.length)}`;
+                          return;
+                        }
+                        img.style.display = 'none';
                       }}
                     />
                   </div>
@@ -2222,7 +2234,7 @@ export default function PokjaKelompokPrakerinPage() {
                       <div className="flex flex-wrap items-center gap-2.5">
                         <input type="checkbox" checked={selectedGroups.includes(groupKey)} onChange={() => toggleGroupSelection(groupKey)} className="w-5 h-5 rounded cursor-pointer accent-indigo-600 shrink-0" />
                         {logoSrc ? (
-                          <div className={`w-9 h-9 rounded-xl border p-1 flex items-center justify-center shrink-0 ${
+                          <div className={`w-9 h-9 rounded-xl border p-1 flex items-center justify-center shrink-0 overflow-hidden ${
                             theme === 'dark' ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
                           }`}>
                             <img
@@ -2230,9 +2242,21 @@ export default function PokjaKelompokPrakerinPage() {
                               alt={`Logo ${group.industryName || 'Industri'}`}
                               className="max-w-full max-h-full object-contain"
                               onError={(e) => {
-                                (e.currentTarget as HTMLImageElement).style.display = 'none';
+                                const img = e.currentTarget as HTMLImageElement;
+                                const cur = img.getAttribute('src') || '';
+                                if (cur.startsWith('/uploads/') && !img.dataset.retried) {
+                                  img.dataset.retried = '1';
+                                  img.src = `/api/uploads/${cur.slice('/uploads/'.length)}`;
+                                  return;
+                                }
+                                img.style.display = 'none';
+                                const fallback = img.nextElementSibling as HTMLElement | null;
+                                if (fallback) fallback.style.display = 'flex';
                               }}
                             />
+                            <span className="hidden items-center justify-center w-full h-full text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                              {group.industryName?.[0]?.toUpperCase() || 'D'}
+                            </span>
                           </div>
                         ) : (
                           <Building2 className="w-5 h-5 text-indigo-600 dark:text-indigo-400 shrink-0" />
