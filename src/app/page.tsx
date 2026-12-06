@@ -468,11 +468,11 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Main 12-Col Bento Visual: Stylized Geo Map (7) + Ring & Department Breakdown (5) */}
+          {/* Main Wide Bento Visual: Full-Width Map + Rasio Penempatan & Jurusan */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
-            {/* Stylized Industry Distribution Map */}
-            <div className={`lg:col-span-7 rounded-2xl border p-5 ${cardSurface}`}>
+            {/* Full-Width MapLibre 3D Distribution Map */}
+            <div className={`lg:col-span-12 rounded-2xl border p-5 ${cardSurface}`}>
               <IndustryDistributionMap
                 title="Peta Sebaran Jaringan Mitra Industri"
                 subtitle={`Visualisasi jangkauan penempatan DUDI dari pusat koordinasi ${schoolInfo.shortName}`}
@@ -485,8 +485,8 @@ export default function LandingPage() {
               />
             </div>
 
-            {/* Right: Placement Gauge + Department Progress */}
-            <div className={`lg:col-span-5 rounded-2xl border p-5 flex flex-col justify-between space-y-5 ${cardSurface}`}>
+            {/* Bottom: Placement Gauge + Department Progress */}
+            <div className={`lg:col-span-12 rounded-2xl border p-5 flex flex-col justify-between space-y-5 ${cardSurface}`}>
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <h3 className="text-sm font-semibold">Rasio Penempatan &amp; Jurusan</h3>

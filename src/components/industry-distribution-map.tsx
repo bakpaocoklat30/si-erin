@@ -50,7 +50,7 @@ const REGION_DOT_COLORS = [
 
 // Koordinat default SMKN 1 Adiwerna, Kab. Tegal ([lng, lat] untuk MapLibre)
 const SCHOOL_LNG_LAT: [number, number] = [109.1365, -6.9412];
-const DETAIL_ZOOM_THRESHOLD = 10.8;
+const DETAIL_ZOOM_THRESHOLD = 10.0;
 
 function escapeHtml(raw: string): string {
   return String(raw || '')
@@ -89,7 +89,7 @@ export default function IndustryDistributionMap({
   const [zoomLevel, setZoomLevel] = useState<number>(8.8);
   const [renderTick, setRenderTick] = useState<number>(0);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
-  const [showHeatmap, setShowHeatmap] = useState<boolean>(false);
+  const [showHeatmap, setShowHeatmap] = useState<boolean>(true);
 
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
@@ -375,8 +375,8 @@ export default function IndustryDistributionMap({
         const el = document.createElement('button');
         el.type = 'button';
         el.style.cssText =
-          'display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:9999px;background:rgba(15,23,42,0.92);color:#f8fafc;border:1.5px solid #3b82f6;font-size:11px;font-weight:600;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,0.35);cursor:pointer;';
-        el.innerHTML = `<span>${escapeHtml(labelText)}</span><span style="background:#2563eb;color:#fff;padding:1px 6px;border-radius:9999px;font-size:10px;">${group.totalCount}</span>`;
+          'display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:9999px;background:rgba(15,23,42,0.88);color:#f8fafc;border:1px solid #3b82f6;font-size:10px;font-weight:600;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3);cursor:pointer;';
+        el.innerHTML = `<span>${escapeHtml(labelText)}</span><span style="background:#2563eb;color:#fff;padding:0 5px;border-radius:9999px;font-size:9px;line-height:14px;">${group.totalCount}</span>`;
         el.title = isMulti
           ? `${group.regencies.join(', ')} (${group.totalCount} titik) — Klik untuk memperdekat`
           : `${group.regencies[0]} (${group.totalCount} titik) — Klik untuk memperdekat`;
@@ -453,12 +453,10 @@ export default function IndustryDistributionMap({
                   ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:3px;">Sisa kuota: ${item.quotaRemaining}${typeof item.quotaTotal === 'number' ? ` / ${item.quotaTotal}` : ''}</div>`
                   : '';
 
-              let studentsHtml = '';
-              if (item.studentNames && item.studentNames.length > 0) {
-                const previewNames = item.studentNames.slice(0, 4).map(escapeHtml).join(', ');
-                const extra = item.studentNames.length > 4 ? ` (+${item.studentNames.length - 4} lainnya)` : '';
-                studentsHtml = `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa (${item.studentNames.length}):</strong> ${previewNames}${extra}</div>`;
-              }
+              const countVal = item.studentCount ?? item.studentNames?.length ?? 0;
+              const studentsHtml = countVal > 0
+                ? `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa Ditempatkan:</strong> ${countVal} siswa</div>`
+                : '';
 
               const detailHtml = item.detailHref
                 ? `<div style="margin-top:4px;"><a href="${escapeHtml(item.detailHref)}" style="color:#059669;font-size:11px;font-weight:600;text-decoration:none;">Detail Profil DUDI →</a></div>`
@@ -606,7 +604,7 @@ export default function IndustryDistributionMap({
       <div className={`relative rounded-xl border overflow-hidden z-0 ${subSurface} ${isFullscreen ? 'flex-1 min-h-0' : ''}`}>
         <div
           ref={mapContainerRef}
-          className={`w-full ${isFullscreen ? 'h-full' : compact ? 'h-60 sm:h-64' : 'h-64 sm:h-72'}`}
+          className={`w-full ${isFullscreen ? 'h-full' : compact ? 'h-72 sm:h-80' : 'h-80 sm:h-96'}`}
         />
 
         <div className="absolute bottom-2.5 left-2.5 z-10 rounded-lg bg-slate-950/85 backdrop-blur-md text-slate-100 px-2.5 py-1 text-[11px] border border-white/10 pointer-events-none">

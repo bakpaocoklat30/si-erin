@@ -349,7 +349,6 @@ export default function TeacherDashboardPage() {
           unitLabel="mitra"
           emptyMessage="Belum ada siswa bimbingan yang ditempatkan di industri."
           isDark={theme === 'dark'}
-          compact
         />
       </div>
 

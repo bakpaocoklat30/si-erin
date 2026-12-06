@@ -578,7 +578,6 @@ export default function PokjaDashboardPage() {
           unitLabel="mitra"
           emptyMessage="Belum ada penempatan industri tercatat pada jurusan ini."
           isDark={isDark}
-          compact
         />
       </section>
 
