@@ -481,6 +481,7 @@ export default function LandingPage() {
                 mapPoints={publicStats?.mapPoints || []}
                 unitLabel="mitra"
                 isDark={isDark}
+                hidePointPopups
               />
             </div>
 

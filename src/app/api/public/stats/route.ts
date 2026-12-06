@@ -45,7 +45,6 @@ export async function GET() {
       }),
       db.industry.findMany({
         select: {
-          name: true,
           regency: true,
           province: true,
           latitude: true,
@@ -90,7 +89,7 @@ export async function GET() {
       .slice(0, 5);
 
     const regencyMap = new Map<string, number>();
-    const mapPoints: { lat: number; lng: number; regency: string; label: string }[] = [];
+    const mapPoints: { lat: number; lng: number; regency: string }[] = [];
 
     for (const ind of industries) {
       const reg = ind.regency?.trim() || ind.province?.trim() || 'Wilayah Lainnya';
@@ -99,7 +98,7 @@ export async function GET() {
       const lat = ind.latitude ? parseFloat(ind.latitude) : NaN;
       const lng = ind.longitude ? parseFloat(ind.longitude) : NaN;
       if (Number.isFinite(lat) && Number.isFinite(lng) && lat >= -11 && lat <= 6 && lng >= 95 && lng <= 141) {
-        mapPoints.push({ lat, lng, regency: reg, label: ind.name });
+        mapPoints.push({ lat, lng, regency: reg });
       }
     }
 

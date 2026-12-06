@@ -37,6 +37,7 @@ interface IndustryDistributionMapProps {
   emptyMessage?: string;
   isDark: boolean;
   compact?: boolean;
+  hidePointPopups?: boolean;
 }
 
 const REGION_DOT_COLORS = [
@@ -80,7 +81,8 @@ export default function IndustryDistributionMap({
   unitLabel = 'mitra',
   emptyMessage = 'Belum ada data wilayah industri yang tercatat.',
   isDark,
-  compact = false
+  compact = false,
+  hidePointPopups = false
 }: IndustryDistributionMapProps) {
   const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [mapLibreReady, setMapLibreReady] = useState(false);
@@ -409,72 +411,76 @@ export default function IndustryDistributionMap({
 
       coordBuckets.forEach(bucket => {
         const el = document.createElement('div');
-        el.style.cssText =
-          'width:14px;height:14px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.45);cursor:pointer;';
-
-        const distKm = calcDistanceKm(SCHOOL_LNG_LAT[1], SCHOOL_LNG_LAT[0], bucket.lat, bucket.lng);
-        const mapsUrl = `https://www.google.com/maps?q=${bucket.lat},${bucket.lng}`;
-
-        const listHtml = bucket.items
-          .map(item => {
-            const name = escapeHtml(item.label || item.regency || 'Mitra Industri');
-            const reg = escapeHtml(item.regency || '');
-            const sector = item.sector ? escapeHtml(item.sector) : '';
-            const workType = item.workType ? escapeHtml(item.workType) : '';
-            const address = item.address ? escapeHtml(item.address) : '';
-            const phone = item.phone ? escapeHtml(item.phone) : '';
-            const pic = item.contactPerson ? escapeHtml(item.contactPerson) : '';
-            const picPhone = item.contactPersonPhone ? escapeHtml(item.contactPersonPhone) : '';
-
-            const badgeParts = [sector, workType].filter(Boolean);
-            const metaHtml = badgeParts.length > 0
-              ? `<div style="color:#4f46e5;font-size:10px;font-weight:600;margin-top:2px;">${badgeParts.join(' · ')}</div>`
-              : '';
-            const addressHtml = address
-              ? `<div style="color:#475569;font-size:11px;margin-top:3px;">Alamat: ${address}</div>`
-              : '';
-            const contactLine = [
-              phone ? `Telp: ${phone}` : '',
-              pic ? `PIC: ${pic}${picPhone ? ` (${picPhone})` : ''}` : ''
-            ].filter(Boolean).join(' · ');
-            const contactHtml = contactLine
-              ? `<div style="color:#475569;font-size:11px;margin-top:2px;">${contactLine}</div>`
-              : '';
-
-            const quotaHtml =
-              typeof item.quotaRemaining === 'number'
-                ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:3px;">Sisa kuota: ${item.quotaRemaining}${typeof item.quotaTotal === 'number' ? ` / ${item.quotaTotal}` : ''}</div>`
-                : '';
-
-            let studentsHtml = '';
-            if (item.studentNames && item.studentNames.length > 0) {
-              const previewNames = item.studentNames.slice(0, 4).map(escapeHtml).join(', ');
-              const extra = item.studentNames.length > 4 ? ` (+${item.studentNames.length - 4} lainnya)` : '';
-              studentsHtml = `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa (${item.studentNames.length}):</strong> ${previewNames}${extra}</div>`;
-            }
-
-            const detailHtml = item.detailHref
-              ? `<div style="margin-top:4px;"><a href="${escapeHtml(item.detailHref)}" style="color:#059669;font-size:11px;font-weight:600;text-decoration:none;">Detail Profil DUDI →</a></div>`
-              : '';
-
-            return `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#64748b;font-size:11px;">${reg}</span>` : ''}${metaHtml}${addressHtml}${contactHtml}${quotaHtml}${studentsHtml}${detailHtml}</div>`;
-          })
-          .join('');
-
-        const footerHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-top:2px;"><span style="color:#64748b;">~${distKm.toFixed(1)} km dr sekolah</span><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;text-decoration:none;">Google Maps &#8599;</a></div>`;
-
-        const popup = new maplibregl.Popup({ offset: 12 }).setHTML(
-          `<div style="color:#0f172a;font-size:12px;line-height:1.4;max-width:240px;">${listHtml}${footerHtml}</div>`
-        );
+        el.style.cssText = hidePointPopups
+          ? 'width:12px;height:12px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.4);'
+          : 'width:14px;height:14px;border-radius:9999px;background:#2563eb;border:2px solid #ffffff;box-shadow:0 2px 6px rgba(0,0,0,0.45);cursor:pointer;';
 
         const marker = new maplibregl.Marker({ element: el })
-          .setLngLat([bucket.lng, bucket.lat])
-          .setPopup(popup)
-          .addTo(map);
+          .setLngLat([bucket.lng, bucket.lat]);
+
+        if (!hidePointPopups) {
+          const distKm = calcDistanceKm(SCHOOL_LNG_LAT[1], SCHOOL_LNG_LAT[0], bucket.lat, bucket.lng);
+          const mapsUrl = `https://www.google.com/maps?q=${bucket.lat},${bucket.lng}`;
+
+          const listHtml = bucket.items
+            .map(item => {
+              const name = escapeHtml(item.label || item.regency || 'Mitra Industri');
+              const reg = escapeHtml(item.regency || '');
+              const sector = item.sector ? escapeHtml(item.sector) : '';
+              const workType = item.workType ? escapeHtml(item.workType) : '';
+              const address = item.address ? escapeHtml(item.address) : '';
+              const phone = item.phone ? escapeHtml(item.phone) : '';
+              const pic = item.contactPerson ? escapeHtml(item.contactPerson) : '';
+              const picPhone = item.contactPersonPhone ? escapeHtml(item.contactPersonPhone) : '';
+
+              const badgeParts = [sector, workType].filter(Boolean);
+              const metaHtml = badgeParts.length > 0
+                ? `<div style="color:#4f46e5;font-size:10px;font-weight:600;margin-top:2px;">${badgeParts.join(' · ')}</div>`
+                : '';
+              const addressHtml = address
+                ? `<div style="color:#475569;font-size:11px;margin-top:3px;">Alamat: ${address}</div>`
+                : '';
+              const contactLine = [
+                phone ? `Telp: ${phone}` : '',
+                pic ? `PIC: ${pic}${picPhone ? ` (${picPhone})` : ''}` : ''
+              ].filter(Boolean).join(' · ');
+              const contactHtml = contactLine
+                ? `<div style="color:#475569;font-size:11px;margin-top:2px;">${contactLine}</div>`
+                : '';
+
+              const quotaHtml =
+                typeof item.quotaRemaining === 'number'
+                  ? `<div style="color:#059669;font-size:11px;font-weight:600;margin-top:3px;">Sisa kuota: ${item.quotaRemaining}${typeof item.quotaTotal === 'number' ? ` / ${item.quotaTotal}` : ''}</div>`
+                  : '';
+
+              let studentsHtml = '';
+              if (item.studentNames && item.studentNames.length > 0) {
+                const previewNames = item.studentNames.slice(0, 4).map(escapeHtml).join(', ');
+                const extra = item.studentNames.length > 4 ? ` (+${item.studentNames.length - 4} lainnya)` : '';
+                studentsHtml = `<div style="color:#334155;font-size:11px;margin-top:3px;"><strong>Siswa (${item.studentNames.length}):</strong> ${previewNames}${extra}</div>`;
+              }
+
+              const detailHtml = item.detailHref
+                ? `<div style="margin-top:4px;"><a href="${escapeHtml(item.detailHref)}" style="color:#059669;font-size:11px;font-weight:600;text-decoration:none;">Detail Profil DUDI →</a></div>`
+                : '';
+
+              return `<div style="margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #e2e8f0;"><strong>${name}</strong>${item.label && reg ? `<br/><span style="color:#64748b;font-size:11px;">${reg}</span>` : ''}${metaHtml}${addressHtml}${contactHtml}${quotaHtml}${studentsHtml}${detailHtml}</div>`;
+            })
+            .join('');
+
+          const footerHtml = `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-top:2px;"><span style="color:#64748b;">~${distKm.toFixed(1)} km dr sekolah</span><a href="${mapsUrl}" target="_blank" rel="noopener noreferrer" style="color:#2563eb;font-weight:600;text-decoration:none;">Google Maps &#8599;</a></div>`;
+
+          const popup = new maplibregl.Popup({ offset: 12 }).setHTML(
+            `<div style="color:#0f172a;font-size:12px;line-height:1.4;max-width:240px;">${listHtml}${footerHtml}</div>`
+          );
+          marker.setPopup(popup);
+        }
+
+        marker.addTo(map);
         markersRef.current.push(marker);
       });
     }
-  }, [mapLibreReady, isDetailZoom, regencyClusters, visiblePoints, schoolShortName, zoomLevel, renderTick]);
+  }, [mapLibreReady, isDetailZoom, regencyClusters, visiblePoints, schoolShortName, zoomLevel, renderTick, hidePointPopups]);
 
   const handleResetView = useCallback(() => {
     setSelectedRegion(null);
@@ -605,8 +611,10 @@ export default function IndustryDistributionMap({
 
         <div className="absolute bottom-2.5 left-2.5 z-10 rounded-lg bg-slate-950/85 backdrop-blur-md text-slate-100 px-2.5 py-1 text-[11px] border border-white/10 pointer-events-none">
           {isDetailZoom
-            ? 'Mode Detail: Klik titik biru untuk melihat nama industri & jarak'
-            : 'Mode Wilayah: Klik cluster wilayah atau zoom masuk untuk melihat DUDI'}
+            ? hidePointPopups
+              ? 'Mode Detail: Sebaran titik lokasi mitra DUDI'
+              : 'Mode Detail: Klik titik biru untuk melihat nama industri & jarak'
+            : 'Mode Wilayah: Klik cluster wilayah atau zoom masuk untuk melihat sebaran titik'}
         </div>
 
         {!mapLibreReady && (
