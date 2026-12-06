@@ -162,6 +162,7 @@ export async function GET(request: Request) {
           select: {
             id: true,
             name: true,
+            logoUrl: true,
             address: true,
             rt: true,
             rw: true,

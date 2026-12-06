@@ -2202,7 +2202,7 @@ export default function PokjaKelompokPrakerinPage() {
                 {logoSrc && (
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none select-none absolute -right-4 -top-4 w-44 h-44 sm:w-56 sm:h-56 opacity-[0.07] dark:opacity-[0.09] flex items-center justify-center"
+                    className="pointer-events-none select-none absolute -right-4 -top-4 w-44 h-44 sm:w-56 sm:h-56 opacity-[0.12] dark:opacity-[0.14] flex items-center justify-center"
                   >
                     <img
                       src={logoSrc}
