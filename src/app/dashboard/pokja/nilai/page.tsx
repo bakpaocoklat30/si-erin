@@ -21,6 +21,9 @@ import {
   BookOpen,
   Edit3,
   Save,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -35,11 +38,26 @@ export default function PokjaNilaiSiswaPage() {
   const [periods, setPeriods] = useState<{ id: string; name: string; isActive: boolean }[]>([]);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Filter state
+  // Filter & Sort state
   const [searchQuery, setSearchQuery] = useState('');
   const [periodFilter, setPeriodFilter] = useState('ALL');
   const [classFilter, setClassFilter] = useState('ALL');
   const [statusFilter, setStatusFilter] = useState('ALL');
+  const [sortKey, setSortKey] = useState<
+    'student' | 'industry' | 'certScore' | 'examScore' | 'attendance' | 'tp' | 'pokjaStatus' | null
+  >(null);
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+
+  const handleSort = (
+    key: 'student' | 'industry' | 'certScore' | 'examScore' | 'attendance' | 'tp' | 'pokjaStatus'
+  ) => {
+    if (sortKey === key) {
+      setSortDir((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortKey(key);
+      setSortDir('asc');
+    }
+  };
 
   // Preview modal sertifikat & TP
   const [previewModal, setPreviewModal] = useState<{ url: string; title: string; placement?: any } | null>(null);
@@ -193,6 +211,66 @@ export default function PokjaNilaiSiswaPage() {
       return true;
     });
   }, [students, searchQuery, periodFilter, classFilter, statusFilter]);
+
+  const sortedStudents = useMemo(() => {
+    if (!sortKey) return filteredStudents;
+    const dir = sortDir === 'asc' ? 1 : -1;
+
+    const compareNullableNumber = (aVal: any, bVal: any) => {
+      const aNum = aVal !== null && aVal !== undefined && !isNaN(Number(aVal)) ? Number(aVal) : null;
+      const bNum = bVal !== null && bVal !== undefined && !isNaN(Number(bVal)) ? Number(bVal) : null;
+      if (aNum === null && bNum === null) return 0;
+      if (aNum === null) return 1;
+      if (bNum === null) return -1;
+      return (aNum - bNum) * dir;
+    };
+
+    return [...filteredStudents].sort((a, b) => {
+      switch (sortKey) {
+        case 'student':
+          return (a.name || '').localeCompare(b.name || '', 'id') * dir;
+        case 'industry':
+          return (
+            (a.placement?.industry?.name || '').localeCompare(
+              b.placement?.industry?.name || '',
+              'id'
+            ) * dir
+          );
+        case 'certScore':
+          return compareNullableNumber(
+            a.placement?.nilaiAkhirIndustri,
+            b.placement?.nilaiAkhirIndustri
+          );
+        case 'examScore':
+          return compareNullableNumber(a.placement?.nilaiUjian, b.placement?.nilaiUjian);
+        case 'attendance':
+          return compareNullableNumber(
+            a.placement?.kehadiranPersen,
+            b.placement?.kehadiranPersen
+          );
+        case 'tp':
+          return ((a.hasCustomTp ? 1 : 0) - (b.hasCustomTp ? 1 : 0)) * dir;
+        case 'pokjaStatus': {
+          const scoreA = a.isGraded ? 2 : a.placement?.allowEarlyGrading ? 1 : 0;
+          const scoreB = b.isGraded ? 2 : b.placement?.allowEarlyGrading ? 1 : 0;
+          return (scoreA - scoreB) * dir;
+        }
+        default:
+          return 0;
+      }
+    });
+  }, [filteredStudents, sortKey, sortDir]);
+
+  const renderSortIcon = (
+    key: 'student' | 'industry' | 'certScore' | 'examScore' | 'attendance' | 'tp' | 'pokjaStatus'
+  ) => {
+    if (sortKey !== key) return <ArrowUpDown className="w-3 h-3 opacity-45 shrink-0" />;
+    return sortDir === 'asc' ? (
+      <ArrowUp className="w-3 h-3 text-indigo-500 shrink-0" />
+    ) : (
+      <ArrowDown className="w-3 h-3 text-indigo-500 shrink-0" />
+    );
+  };
 
   const stats = useMemo(() => {
     const total = filteredStudents.length;
@@ -517,24 +595,87 @@ export default function PokjaNilaiSiswaPage() {
                 }`}
               >
                 <th className="py-3.5 px-4">No</th>
-                <th className="py-3.5 px-4">Siswa & Kelas</th>
-                <th className="py-3.5 px-4">Industri & Pembimbing</th>
-                <th className="py-3.5 px-4">Sertifikat & Nilai Industri</th>
-                <th className="py-3.5 px-4">Nilai Ujian</th>
-                <th className="py-3.5 px-4">Kehadiran</th>
-                <th className="py-3.5 px-4">TP Siswa</th>
-                <th className="py-3.5 px-4 text-right">Penilaian Pokja</th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('student')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Siswa &amp; Kelas</span>
+                    {renderSortIcon('student')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('industry')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Industri &amp; Pembimbing</span>
+                    {renderSortIcon('industry')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('certScore')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Sertifikat &amp; Nilai Industri</span>
+                    {renderSortIcon('certScore')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('examScore')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Nilai Ujian</span>
+                    {renderSortIcon('examScore')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('attendance')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>Kehadiran</span>
+                    {renderSortIcon('attendance')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('tp')}
+                    className="inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                  >
+                    <span>TP Siswa</span>
+                    {renderSortIcon('tp')}
+                  </button>
+                </th>
+                <th className="py-3.5 px-4 text-right">
+                  <button
+                    type="button"
+                    onClick={() => handleSort('pokjaStatus')}
+                    className="inline-flex items-center justify-end gap-1 hover:text-slate-900 dark:hover:text-white cursor-pointer ml-auto"
+                  >
+                    <span>Penilaian Pokja</span>
+                    {renderSortIcon('pokjaStatus')}
+                  </button>
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800/80 text-xs">
-              {filteredStudents.length === 0 ? (
+              {sortedStudents.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="py-12 text-center text-slate-400 font-semibold">
                     Tidak ada data nilai siswa yang cocok dengan filter saat ini.
                   </td>
                 </tr>
               ) : (
-                filteredStudents.map((s, idx) => {
+                sortedStudents.map((s, idx) => {
                   const pl = s.placement;
                   const hasCertScore = pl && pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined;
                   const hasExamScore = pl && pl.nilaiUjian !== null && pl.nilaiUjian !== undefined;
@@ -548,7 +689,13 @@ export default function PokjaNilaiSiswaPage() {
                       <td className="py-3.5 px-4 font-mono text-slate-400">{idx + 1}</td>
 
                       <td className="py-3.5 px-4">
-                        <p className="font-bold text-slate-900 dark:text-white">{s.name}</p>
+                        <Link
+                          href={`/dashboard/pokja/rekap-kelas/${s.id}`}
+                          className="font-bold text-slate-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors"
+                          title={`Lihat detail profil ${s.name}`}
+                        >
+                          {s.name}
+                        </Link>
                         <p className="text-[11px] font-mono text-slate-400 mt-0.5">
                           NIS: {s.nis} • {s.className}
                         </p>
@@ -562,9 +709,19 @@ export default function PokjaNilaiSiswaPage() {
                       <td className="py-3.5 px-4 space-y-1">
                         <div className="flex items-start gap-1.5">
                           <Building2 className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
-                          <span className="font-semibold text-slate-700 dark:text-slate-200">
-                            {pl?.industry?.name || 'Belum Ditempatkan'}
-                          </span>
+                          {pl?.industry?.id && pl?.industry?.name ? (
+                            <Link
+                              href={`/dashboard/pokja/industries/${pl.industry.id}`}
+                              className="font-semibold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 hover:underline transition-colors"
+                              title={`Lihat detail industri ${pl.industry.name}`}
+                            >
+                              {pl.industry.name}
+                            </Link>
+                          ) : (
+                            <span className="font-semibold text-slate-700 dark:text-slate-200">
+                              {pl?.industry?.name || 'Belum Ditempatkan'}
+                            </span>
+                          )}
                         </div>
                         <div className="flex items-start gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                           <UserCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
