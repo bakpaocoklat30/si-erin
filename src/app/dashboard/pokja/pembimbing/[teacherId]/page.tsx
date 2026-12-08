@@ -61,12 +61,15 @@ export default function TeacherProfileDetailPage() {
   const periodBreakdown: any[] = data?.periodBreakdown || [];
   const students: any[] = data?.students || [];
   const auditLogs: any[] = data?.auditLogs || [];
-  const teacherHours: any[] = data?.teacherHours || [];
 
-  const totalAllocatedHours = useMemo(
-    () => teacherHours.reduce((sum, h) => sum + (Number(h.totalHours) || 0), 0),
-    [teacherHours]
-  );
+  const activePeriodStats = useMemo(() => {
+    if (selectedPeriodId !== 'ALL') {
+      return periodBreakdown.find(p => p.periodId === selectedPeriodId) || null;
+    }
+    return periodBreakdown.find(p => p.isActive) || periodBreakdown[0] || null;
+  }, [periodBreakdown, selectedPeriodId]);
+
+  const periodTeacherHours = activePeriodStats ? Number(activePeriodStats.periodHours || 0) : 0;
 
   const filteredStudents = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -189,9 +192,11 @@ export default function TeacherProfileDetailPage() {
                 </div>
               </div>
               <div className={`p-3 rounded-xl border text-center ${subSurface}`}>
-                <div className={mutedText}>Alokasi Jam</div>
+                <div className={mutedText}>
+                  Jam Guru{activePeriodStats ? ` (${activePeriodStats.periodName})` : ''}
+                </div>
                 <div className="text-lg font-semibold text-blue-500 tabular-nums mt-0.5">
-                  {totalAllocatedHours} Jam
+                  {periodTeacherHours} Jam
                 </div>
               </div>
             </div>
@@ -278,12 +283,20 @@ export default function TeacherProfileDetailPage() {
                       )}
                     </div>
                     <div className="flex items-baseline justify-between">
-                      <span className="text-xl font-semibold tabular-nums">{p.totalStudents}</span>
-                      <span className={mutedText}>siswa</span>
+                      <div>
+                        <span className="text-xl font-semibold tabular-nums">{p.totalStudents}</span>
+                        <span className={`ml-1 ${mutedText}`}>siswa</span>
+                      </div>
+                      <span className="text-xs font-semibold text-blue-500 tabular-nums">
+                        {p.periodHours} Jam
+                      </span>
                     </div>
                     <div className={`flex items-center justify-between text-[11px] pt-1 border-t ${borderColor} ${mutedText}`}>
                       <span>Dinilai: <strong className="text-emerald-500 tabular-nums">{p.gradedCount}</strong></span>
                       <span>TP: <strong className="text-blue-500 tabular-nums">{p.tpCount}</strong></span>
+                      {p.coefficient > 0 && (
+                        <span>Koef: <strong className="tabular-nums">{p.coefficient}</strong></span>
+                      )}
                     </div>
                   </button>
                 );
@@ -301,17 +314,35 @@ export default function TeacherProfileDetailPage() {
                 Menampilkan {filteredStudents.length} siswa bimbingan
               </p>
             </div>
-            <div className="relative w-full sm:w-64">
-              <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${mutedText}`} />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Cari nama, NIS, kelas, DUDI..."
-                className={`w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <select
+                value={selectedPeriodId}
+                onChange={e => setSelectedPeriodId(e.target.value)}
+                aria-label="Filter Periode Prakerin"
+                className={`px-3 py-1.5 rounded-xl border text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
                   isDark ? 'bg-slate-950 border-slate-800 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-900'
                 }`}
-              />
+              >
+                <option value="ALL">Semua Periode Prakerin ({students.length})</option>
+                {periodBreakdown.map(p => (
+                  <option key={p.periodId} value={p.periodId}>
+                    {p.periodName}{p.isActive ? ' (Aktif)' : ''} ({p.totalStudents})
+                  </option>
+                ))}
+              </select>
+
+              <div className="relative flex-1 sm:w-64">
+                <Search className={`w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 ${mutedText}`} />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={e => setSearchQuery(e.target.value)}
+                  placeholder="Cari nama, NIS, kelas, DUDI..."
+                  className={`w-full pl-8 pr-3 py-1.5 rounded-xl border text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500/40 ${
+                    isDark ? 'bg-slate-950 border-slate-800 text-slate-100' : 'bg-slate-50 border-slate-200 text-slate-900'
+                  }`}
+                />
+              </div>
             </div>
           </div>
 

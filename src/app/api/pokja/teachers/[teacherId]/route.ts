@@ -55,7 +55,7 @@ export async function GET(
       return NextResponse.json({ error: 'Profil guru tidak ditemukan' }, { status: 404 });
     }
 
-    const [rawStudents, periodCtx, auditLogs, teacherHours] = await Promise.all([
+    const [rawStudents, periodCtx, auditLogs, periodCoefficients] = await Promise.all([
       db.student.findMany({
         where: {
           teacherId: teacher.id,
@@ -112,17 +112,21 @@ export async function GET(
           createdAt: true,
         },
       }),
-      db.teacherHourAllocation.findMany({
-        where: { teacherId: teacher.id },
+      db.internshipCoefficient.findMany({
         select: {
-          id: true,
-          className: true,
-          totalHours: true,
-          academicYear: true,
+          periodId: true,
+          coefficient: true,
         },
-        orderBy: { className: 'asc' },
       }),
     ]);
+
+    const coefMap = new Map<string, number>();
+    for (const c of periodCoefficients) {
+      coefMap.set(c.periodId, c.coefficient);
+    }
+    const defaultCoefficient = periodCtx.activePeriod?.id
+      ? (coefMap.get(periodCtx.activePeriod.id) ?? 1.0)
+      : 1.0;
 
     const periodMap = new Map<
       string,
@@ -188,10 +192,22 @@ export async function GET(
       };
     });
 
-    const periodBreakdown = Array.from(periodMap.values()).sort((a, b) => {
-      if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
-      return a.periodName.localeCompare(b.periodName, 'id');
-    });
+    const periodBreakdown = Array.from(periodMap.values())
+      .map(p => {
+        const coefficient =
+          p.periodId === 'UNASSIGNED'
+            ? 0
+            : (coefMap.get(p.periodId) ?? defaultCoefficient);
+        return {
+          ...p,
+          coefficient,
+          periodHours: Number((p.totalStudents * coefficient).toFixed(2)),
+        };
+      })
+      .sort((a, b) => {
+        if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
+        return a.periodName.localeCompare(b.periodName, 'id');
+      });
 
     return NextResponse.json({
       success: true,
@@ -200,7 +216,6 @@ export async function GET(
         periodBreakdown,
         students,
         auditLogs,
-        teacherHours,
       },
     });
   } catch (error: any) {
