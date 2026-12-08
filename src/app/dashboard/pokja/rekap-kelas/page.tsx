@@ -813,7 +813,17 @@ export default function PokjaRekapKelasPage() {
                           </td>
                           <td className="px-4 py-3">
                             {student.teacher?.name ? (
-                              <span className="font-medium leading-snug block">{student.teacher.name}</span>
+                              student.teacher?.id ? (
+                                <Link
+                                  href={`/dashboard/pokja/pembimbing/${student.teacher.id}`}
+                                  className="font-medium text-emerald-600 dark:text-emerald-400 hover:underline leading-snug block"
+                                  title={`Lihat profil & log ${student.teacher.name}`}
+                                >
+                                  {student.teacher.name}
+                                </Link>
+                              ) : (
+                                <span className="font-medium leading-snug block">{student.teacher.name}</span>
+                              )
                             ) : (
                               <span className={`${mutedText} italic`}>Belum ada pembimbing</span>
                             )}

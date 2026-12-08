@@ -2,6 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import PokjaSubNav from '@/components/pokja-subnav';
 import {
   Award,
@@ -567,7 +568,17 @@ export default function PokjaNilaiSiswaPage() {
                         </div>
                         <div className="flex items-start gap-1.5 text-[11px] text-slate-500 dark:text-slate-400">
                           <UserCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
-                          <span>{s.teacher?.name || 'Belum Diplot Pembimbing'}</span>
+                          {s.teacher?.id && s.teacher?.name ? (
+                            <Link
+                              href={`/dashboard/pokja/pembimbing/${s.teacher.id}`}
+                              className="hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline font-medium"
+                              title={`Lihat profil & log ${s.teacher.name}`}
+                            >
+                              {s.teacher.name}
+                            </Link>
+                          ) : (
+                            <span>{s.teacher?.name || 'Belum Diplot Pembimbing'}</span>
+                          )}
                         </div>
                       </td>
 

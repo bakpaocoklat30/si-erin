@@ -115,6 +115,7 @@ export async function GET(request: Request) {
         phone: true,
         teacher: {
           select: {
+            id: true,
             name: true
           }
         },

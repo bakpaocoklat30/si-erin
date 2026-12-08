@@ -15,6 +15,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import Link from 'next/link';
 import PokjaSubNav from '@/components/pokja-subnav';
 import { useSession } from 'next-auth/react';
 import { useTheme } from '@/app/theme-provider';
@@ -2531,9 +2532,19 @@ export default function PokjaKelompokPrakerinPage() {
                           }`}
                         >
                           <div className="space-y-1.5 overflow-hidden pr-6">
-                            <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 block truncate">
-                              {student.name || student.studentName || 'Nama Siswa'}
-                            </span>
+                            {student.id ? (
+                              <Link
+                                href={`/dashboard/pokja/rekap-kelas/${student.id}`}
+                                className="font-semibold text-xs text-slate-900 dark:text-slate-100 hover:text-emerald-600 dark:hover:text-emerald-400 hover:underline block truncate"
+                                title={`Lihat detail profil ${student.name || student.studentName || 'Siswa'}`}
+                              >
+                                {student.name || student.studentName || 'Nama Siswa'}
+                              </Link>
+                            ) : (
+                              <span className="font-semibold text-xs text-slate-900 dark:text-slate-100 block truncate">
+                                {student.name || student.studentName || 'Nama Siswa'}
+                              </span>
+                            )}
                             <p className="text-[11px] text-slate-700 dark:text-slate-400 font-bold">
                               NIS: {student.nis || '-'} • {student.className || '-'}
                             </p>
@@ -2616,14 +2627,25 @@ export default function PokjaKelompokPrakerinPage() {
                           {/* GURU PEMBIMBING ASSIGNMENT */}
                           <div className="pt-2.5 border-t border-slate-300 dark:border-slate-800 flex items-center justify-between text-[11px]">
                             <span className="text-[10px] text-slate-700 dark:text-slate-400 font-bold uppercase">Pembimbing:</span>
-                            <span className={`font-bold px-2 py-0.5 rounded-lg text-[10px] flex items-center space-x-1 truncate max-w-[130px] ${
-                              teacherName 
-                                ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30' 
-                                : 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30'
-                            }`} title={teacherName || 'Belum Di-assign'}>
-                              <User className="w-3 h-3 shrink-0" />
-                              <span className="truncate">{teacherName || 'Belum Di-assign'}</span>
-                            </span>
+                            {student.teacher?.id && teacherName ? (
+                              <Link
+                                href={`/dashboard/pokja/pembimbing/${student.teacher.id}`}
+                                className="font-bold px-2 py-0.5 rounded-lg text-[10px] flex items-center space-x-1 truncate max-w-[130px] bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/20 hover:underline"
+                                title={`Lihat profil & log ${teacherName}`}
+                              >
+                                <User className="w-3 h-3 shrink-0" />
+                                <span className="truncate">{teacherName}</span>
+                              </Link>
+                            ) : (
+                              <span className={`font-bold px-2 py-0.5 rounded-lg text-[10px] flex items-center space-x-1 truncate max-w-[130px] ${
+                                teacherName
+                                  ? 'bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 border border-emerald-500/30'
+                                  : 'bg-amber-500/10 text-amber-800 dark:text-amber-400 border border-amber-500/30'
+                              }`} title={teacherName || 'Belum Di-assign'}>
+                                <User className="w-3 h-3 shrink-0" />
+                                <span className="truncate">{teacherName || 'Belum Di-assign'}</span>
+                              </span>
+                            )}
                           </div>
                         </div>
                       );

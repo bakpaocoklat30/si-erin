@@ -409,7 +409,17 @@ export default function PokjaStudentDetailPage() {
                 <p className={labelCls}>Guru Pembimbing Sekolah</p>
                 <p className="font-medium mt-0.5 flex items-center space-x-1.5">
                   <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>{student.teacher?.name || 'Belum diplot'}</span>
+                  {student.teacher?.id && student.teacher?.name ? (
+                    <Link
+                      href={`/dashboard/pokja/pembimbing/${student.teacher.id}`}
+                      className="text-emerald-600 dark:text-emerald-400 hover:underline"
+                      title={`Lihat profil & log ${student.teacher.name}`}
+                    >
+                      {student.teacher.name}
+                    </Link>
+                  ) : (
+                    <span>{student.teacher?.name || 'Belum diplot'}</span>
+                  )}
                 </p>
                 {student.teacher?.phone && (
                   <p className="text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">{student.teacher.phone}</p>
