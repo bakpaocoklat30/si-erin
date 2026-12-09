@@ -164,14 +164,11 @@ export async function GET(request: Request) {
       const filteredForExport = students.filter((s: any) => {
         if (filterPeriodId !== 'ALL' && s.periodId !== filterPeriodId) return false;
         if (filterClass !== 'ALL' && s.className !== filterClass) return false;
-        if (filterStatus === 'SUDAH_DINILAI' && !s.isGraded) return false;
-        if (filterStatus === 'BELUM_DINILAI' && s.isGraded) return false;
-        if (filterStatus === 'SUDAH_SERTIFIKAT' && !s.hasUploadedCert) return false;
-        if (filterStatus === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
-        if (filterStatus === 'SUDAH_TP' && !s.hasCustomTp) return false;
-        if (filterStatus === 'BELUM_TP' && s.hasCustomTp) return false;
-        if (filterStatus === 'SUDAH_LAPORAN' && !s.hasLaporan) return false;
-        if (filterStatus === 'BELUM_LAPORAN' && s.hasLaporan) return false;
+        if (filterStatus === 'AKTIF_PKL' && (!s.placement || s.isNaturallyWithdrawn)) return false;
+        if (filterStatus === 'BELUM_UPLOAD_LAPORAN' && (!s.isNaturallyWithdrawn || s.hasLaporan)) return false;
+        if (filterStatus === 'SIAP_DIUJI' && (!s.isNaturallyWithdrawn || !s.hasLaporan)) return false;
+        if (filterStatus === 'TP_NILAI_KURANG' && (!s.hasLaporan || (s.hasCustomTp && s.isGraded))) return false;
+        if (filterStatus === 'SELESAI_PKL' && !(s.hasLaporan && s.hasUploadedCert && s.hasCustomTp && s.isGraded)) return false;
         if (searchQuery) {
           const match =
             s.name?.toLowerCase().includes(searchQuery) ||

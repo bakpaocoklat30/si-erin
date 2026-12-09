@@ -191,14 +191,11 @@ export default function PokjaNilaiSiswaPage() {
     return students.filter((s) => {
       if (periodFilter !== 'ALL' && s.periodId !== periodFilter) return false;
       if (classFilter !== 'ALL' && s.className !== classFilter) return false;
-      if (statusFilter === 'SUDAH_DINILAI' && !s.isGraded) return false;
-      if (statusFilter === 'BELUM_DINILAI' && s.isGraded) return false;
-      if (statusFilter === 'SUDAH_SERTIFIKAT' && !s.hasUploadedCert) return false;
-      if (statusFilter === 'BELUM_SERTIFIKAT' && s.hasUploadedCert) return false;
-      if (statusFilter === 'SUDAH_TP' && !s.hasCustomTp) return false;
-      if (statusFilter === 'BELUM_TP' && s.hasCustomTp) return false;
-      if (statusFilter === 'SUDAH_LAPORAN' && !s.hasLaporan) return false;
-      if (statusFilter === 'BELUM_LAPORAN' && s.hasLaporan) return false;
+      if (statusFilter === 'AKTIF_PKL' && (!s.placement || s.isNaturallyWithdrawn)) return false;
+      if (statusFilter === 'BELUM_UPLOAD_LAPORAN' && (!s.isNaturallyWithdrawn || s.hasLaporan)) return false;
+      if (statusFilter === 'SIAP_DIUJI' && (!s.isNaturallyWithdrawn || !s.hasLaporan)) return false;
+      if (statusFilter === 'TP_NILAI_KURANG' && (!s.hasLaporan || (s.hasCustomTp && s.isGraded))) return false;
+      if (statusFilter === 'SELESAI_PKL' && !(s.hasLaporan && s.hasUploadedCert && s.hasCustomTp && s.isGraded)) return false;
 
       if (q) {
         const match =
@@ -567,15 +564,12 @@ export default function PokjaNilaiSiswaPage() {
               theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
             }`}
           >
-            <option value="ALL">Semua Status Nilai & Sertifikat</option>
-            <option value="SUDAH_DINILAI">Sudah Dinilai Ujian</option>
-            <option value="BELUM_DINILAI">Belum Dinilai Ujian</option>
-            <option value="SUDAH_SERTIFIKAT">Sudah Upload Sertifikat</option>
-            <option value="BELUM_SERTIFIKAT">Belum Upload Sertifikat</option>
-            <option value="SUDAH_TP">TP Sudah Diisi</option>
-            <option value="BELUM_TP">TP Belum Diisi</option>
-            <option value="SUDAH_LAPORAN">Sudah Upload Laporan/PPT</option>
-            <option value="BELUM_LAPORAN">Belum Upload Laporan/PPT</option>
+            <option value="ALL">Semua Status PKL &amp; Penilaian</option>
+            <option value="AKTIF_PKL">Aktif PKL (Belum Ditarik)</option>
+            <option value="BELUM_UPLOAD_LAPORAN">Belum Upload Laporan (Sudah Ditarik)</option>
+            <option value="SIAP_DIUJI">Sudah Upload Laporan &amp; Sertifikat / Siap Diuji</option>
+            <option value="TP_NILAI_KURANG">TP / Nilai Kurang</option>
+            <option value="SELESAI_PKL">Selesai PKL (Berkas &amp; TP Lengkap)</option>
           </select>
         </div>
       </div>
