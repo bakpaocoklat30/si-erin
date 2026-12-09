@@ -44,7 +44,8 @@ import {
   SlidersHorizontal,
   Zap,
   UserCheck,
-  UserX
+  UserX,
+  Trash2
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -111,6 +112,9 @@ export default function PokjaStudentsPage() {
   const [customPasswordInput, setCustomPasswordInput] = useState('');
   const [resetSuccessData, setResetSuccessData] = useState<{ name: string; pass: string } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // State Modal Konfirmasi Hapus Siswa
+  const [targetStudentForDelete, setTargetStudentForDelete] = useState<any | null>(null);
 
   // Fetch Data Siswa Pokja
   const fetchStudents = async (statusOverride?: 'AKTIF' | 'LULUS' | 'ALL') => {
@@ -472,6 +476,34 @@ export default function PokjaStudentsPage() {
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+  };
+
+  // Submit Hapus Siswa
+  const handleDeleteStudentSubmit = async () => {
+    if (!targetStudentForDelete) return;
+    setSubmitting(true);
+    setErrorMsg('');
+    setSuccessMsg('');
+    try {
+      const res = await fetch(`/api/pokja/students?id=${encodeURIComponent(targetStudentForDelete.id)}`, {
+        method: 'DELETE',
+      });
+      const json = await res.json();
+      if (res.ok && json.success) {
+        setSuccessMsg(`Siswa ${targetStudentForDelete.name} (${targetStudentForDelete.nis}) berhasil dihapus.`);
+        setSelectedStudentIds((prev) => prev.filter((id) => id !== targetStudentForDelete.id));
+        if (selectedStudent?.id === targetStudentForDelete.id) setSelectedStudent(null);
+        setTargetStudentForDelete(null);
+        await fetchStudents();
+      } else {
+        setErrorMsg(json.error || 'Gagal menghapus data siswa.');
+      }
+    } catch (err: any) {
+      console.error('Error deleting student:', err);
+      setErrorMsg('Terjadi kesalahan koneksi saat menghapus siswa.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (status === 'loading' || loading) {
@@ -894,6 +926,16 @@ export default function PokjaStudentsPage() {
                           >
                             <KeyRound className="w-3.5 h-3.5" />
                             <span>Reset Pass</span>
+                          </button>
+
+                          <button
+                            type="button"
+                            onClick={() => setTargetStudentForDelete(s)}
+                            className="bg-rose-600/90 hover:bg-rose-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold shadow-md transition-colors flex items-center space-x-1 cursor-pointer"
+                            title="Hapus Data Siswa"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Hapus</span>
                           </button>
                         </div>
                       </td>
@@ -1659,6 +1701,63 @@ export default function PokjaStudentsPage() {
           </div>
         </div>
       )}
+      {/* MODAL KONFIRMASI HAPUS SISWA */}
+      {targetStudentForDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
+          <div className={`w-full max-w-md rounded-2xl border shadow-sm overflow-hidden ${
+            theme === 'dark' ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+          }`}>
+            <div className="p-6 border-b border-inherit flex justify-between items-center">
+              <h3 className="font-bold text-base text-rose-500 flex items-center space-x-2">
+                <Trash2 className="w-5 h-5" />
+                <span>Hapus Data Siswa</span>
+              </h3>
+              <button
+                type="button"
+                onClick={() => setTargetStudentForDelete(null)}
+                className="p-1.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5 text-xs">
+              <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1">
+                <span className="text-[10px] uppercase font-bold text-slate-400">Siswa yang akan dihapus:</span>
+                <h4 className="font-semibold text-sm text-rose-400">{targetStudentForDelete.name}</h4>
+                <p className="text-[11px] text-slate-400 font-mono">
+                  NIS: {targetStudentForDelete.nis} | Kelas: {targetStudentForDelete.className || '-'}
+                </p>
+              </div>
+
+              <p className={theme === 'dark' ? 'text-slate-300 leading-relaxed' : 'text-slate-600 leading-relaxed'}>
+                Tindakan ini akan menghapus data siswa, akun login terkait, serta riwayat penempatan PKL siswa tersebut secara permanen.
+              </p>
+
+              <div className="pt-2 flex justify-end space-x-3">
+                <button
+                  type="button"
+                  onClick={() => setTargetStudentForDelete(null)}
+                  disabled={submitting}
+                  className="px-4 py-2.5 rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 font-bold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDeleteStudentSubmit}
+                  disabled={submitting}
+                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold transition-colors shadow-sm flex items-center space-x-1.5 cursor-pointer disabled:opacity-50"
+                >
+                  {submitting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                  <span>Hapus Permanen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       </div>
     );
 }
