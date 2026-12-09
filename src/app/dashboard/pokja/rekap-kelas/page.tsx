@@ -159,8 +159,20 @@ export default function PokjaRekapKelasPage() {
     }
   };
 
-  const formatStatus = (status?: string) => {
-    const cat = classifyPklStatus(status);
+  const getEffectiveStatusCategory = (placement?: any): StatusCategory => {
+    if (
+      placement &&
+      placement.nilaiUjian !== null &&
+      placement.nilaiUjian !== undefined &&
+      Boolean(placement.tpUpdatedAt)
+    ) {
+      return 'SELESAI_PKL';
+    }
+    return classifyPklStatus(placement?.status) as StatusCategory;
+  };
+
+  const formatStatus = (placement?: any) => {
+    const cat = getEffectiveStatusCategory(placement);
     if (cat === 'BELUM_MENDAFTAR') return 'Belum Mendaftar PKL';
     if (cat === 'MENGAJUKAN') return 'Mengajukan PKL';
     if (cat === 'MENUNGGU_BALASAN') return 'Menunggu Balasan PKL';
@@ -168,11 +180,11 @@ export default function PokjaRekapKelasPage() {
     if (cat === 'SUDAH_DITARIK') return 'Sudah Ditarik';
     if (cat === 'SELESAI_PKL') return 'Selesai PKL';
     if (cat === 'DITOLAK') return 'Ditolak';
-    return String(status || '').replace(/_/g, ' ');
+    return String(placement?.status || '').replace(/_/g, ' ');
   };
 
-  const getStatusBadgeClass = (status?: string) => {
-    const cat = classifyPklStatus(status);
+  const getStatusBadgeClass = (placement?: any) => {
+    const cat = getEffectiveStatusCategory(placement);
     const meta = STATUS_META.find(m => m.key === cat);
     if (!meta) return isDark ? 'bg-slate-800 text-slate-300 border-slate-700' : 'bg-slate-100 text-slate-700 border-slate-200';
     return isDark ? meta.badgeDark : meta.badgeLight;
@@ -189,7 +201,7 @@ export default function PokjaRekapKelasPage() {
     let result = students;
 
     if (selectedStatus !== 'ALL') {
-      result = result.filter(s => classifyPklStatus(s.placement?.status) === selectedStatus);
+      result = result.filter(s => getEffectiveStatusCategory(s.placement) === selectedStatus);
     }
 
     if (searchTerm) {
@@ -218,8 +230,8 @@ export default function PokjaRekapKelasPage() {
           valA = a.className || '';
           valB = b.className || '';
         } else if (sortField === 'status') {
-          valA = formatStatus(a.placement?.status) || '';
-          valB = formatStatus(b.placement?.status) || '';
+          valA = formatStatus(a.placement) || '';
+          valB = formatStatus(b.placement) || '';
         } else if (sortField === 'industry') {
           valA = a.placement?.industry?.name || '';
           valB = b.placement?.industry?.name || '';
@@ -248,7 +260,7 @@ export default function PokjaRekapKelasPage() {
     };
 
     students.forEach(s => {
-      const cat = classifyPklStatus(s.placement?.status) as StatusCategory;
+      const cat = getEffectiveStatusCategory(s.placement);
       if (cat in counts) counts[cat] += 1;
     });
 
@@ -313,7 +325,7 @@ export default function PokjaRekapKelasPage() {
         s.className || '-',
         s.department || '-',
         s.phone || '-',
-        formatStatus(s.placement?.status),
+        formatStatus(s.placement),
         s.placement?.industry?.name || 'Belum ada instansi',
         s.teacher?.name || 'Belum ada pembimbing'
       ]);
@@ -416,7 +428,7 @@ export default function PokjaRekapKelasPage() {
       `;
 
       filteredStudents.forEach((s, idx) => {
-        const cat = classifyPklStatus(s.placement?.status);
+        const cat = getEffectiveStatusCategory(s.placement);
         let statusClass = 'status-belum';
         if (cat === 'DITERIMA' || cat === 'SUDAH_DITARIK' || cat === 'SELESAI_PKL') statusClass = 'status-diterima';
         else if (cat === 'MENUNGGU_BALASAN') statusClass = 'status-menunggu';
@@ -432,7 +444,7 @@ export default function PokjaRekapKelasPage() {
             <td class="center">${s.className || '-'}</td>
             <td>${s.department || '-'}</td>
             <td class="text-num">${s.phone || '-'}</td>
-            <td class="${statusClass}">${formatStatus(s.placement?.status)}</td>
+            <td class="${statusClass}">${formatStatus(s.placement)}</td>
             <td>${s.placement?.industry?.name ? `<strong>${s.placement.industry.name}</strong>` : '<em>Belum ada instansi</em>'}</td>
             <td>${s.teacher?.name || '<em>Belum ada pembimbing</em>'}</td>
           </tr>
@@ -791,8 +803,8 @@ export default function PokjaRekapKelasPage() {
                             </div>
                           </td>
                           <td className="px-4 py-3">
-                            <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap ${getStatusBadgeClass(student.placement?.status)}`}>
-                              {formatStatus(student.placement?.status)}
+                            <span className={`inline-block px-2.5 py-0.5 rounded-full text-[11px] font-medium border whitespace-nowrap ${getStatusBadgeClass(student.placement)}`}>
+                              {formatStatus(student.placement)}
                             </span>
                           </td>
                           <td className="px-4 py-3">

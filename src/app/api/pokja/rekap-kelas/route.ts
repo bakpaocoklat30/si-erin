@@ -122,6 +122,8 @@ export async function GET(request: Request) {
         placement: {
           select: {
             status: true,
+            nilaiUjian: true,
+            tpUpdatedAt: true,
             industry: {
               select: {
                 id: true,
