@@ -17,6 +17,7 @@ import {
   ShieldCheck,
   Building2,
   Users,
+  UserCheck,
   CalendarRange,
   ClipboardCheck
 } from 'lucide-react';
@@ -796,6 +797,24 @@ export default function PokjaDashboardPage() {
                 <div className="min-w-0">
                   <div className="font-semibold truncate">Kelompok &amp; Penempatan</div>
                   <div className={`${mutedText} truncate`}>Atur pembimbing &amp; plotting manual</div>
+                </div>
+              </div>
+              <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${mutedText}`} />
+            </Link>
+
+            <Link
+              href="/dashboard/pokja/pembimbing"
+              className={`p-3 rounded-xl border flex items-center justify-between text-left transition-colors ${
+                isDark
+                  ? 'border-slate-800 hover:border-emerald-500/40 hover:bg-slate-800/50'
+                  : 'border-slate-200 hover:border-emerald-500/50 hover:bg-slate-50'
+              }`}
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                <div className="min-w-0">
+                  <div className="font-semibold truncate">Guru Pembimbing</div>
+                  <div className={`${mutedText} truncate`}>Profil, progres siswa, jam &amp; log</div>
                 </div>
               </div>
               <ArrowRight className={`w-3.5 h-3.5 shrink-0 ${mutedText}`} />

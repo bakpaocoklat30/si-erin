@@ -14,6 +14,7 @@ import {
   Layers,
   Calendar,
   Clock,
+  UserCheck,
 } from 'lucide-react';
 
 export type PokjaSubNavGroup = 'rekap' | 'kelompok' | 'industri' | 'siswa' | 'pengaturan';
@@ -38,6 +39,7 @@ const SUB_NAV_ITEMS: Record<
   kelompok: [
     { label: 'Kelompok & Pembimbing', href: '/dashboard/pokja/kelompok', icon: Users },
     { label: 'Penempatan Manual', href: '/dashboard/pokja/placements/manual', icon: ShieldCheck },
+    { label: 'Guru Pembimbing', href: '/dashboard/pokja/pembimbing', icon: UserCheck },
   ],
   industri: [
     { label: 'Daftar Industri Mitra', href: '/dashboard/pokja/industries', icon: Building2 },

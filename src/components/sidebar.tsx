@@ -195,6 +195,12 @@ export default function Sidebar({ isOpen, setIsOpen, isCollapsed = false, setIsC
           matchPaths: ['/dashboard/pokja/kelompok', '/dashboard/pokja/placements'],
         },
         {
+          name: 'Guru Pembimbing',
+          href: '/dashboard/pokja/pembimbing',
+          icon: UserCheck,
+          matchPaths: ['/dashboard/pokja/pembimbing'],
+        },
+        {
           name: 'Manajemen Jam & Periode PKL',
           href: '/dashboard/pokja/periods',
           icon: Calendar,
