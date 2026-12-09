@@ -776,7 +776,7 @@ export default function PokjaDashboardPage() {
         </section>
 
         {/* Bento Card E: Akses Cepat Operasional */}
-        <aside className={`lg:col-span-4 rounded-2xl border p-5 space-y-3 flex flex-col justify-between ${cardSurface}`}>
+        <aside className={`lg:col-span-4 rounded-2xl border p-5 space-y-4 flex flex-col ${cardSurface}`}>
           <div>
             <h2 className="text-sm font-semibold">Akses Cepat Operasional</h2>
             <p className={`text-xs ${mutedText}`}>Pintasan menu harian Tim Pokja</p>
