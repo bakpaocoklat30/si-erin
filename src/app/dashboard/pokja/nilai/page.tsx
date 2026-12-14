@@ -255,11 +255,22 @@ export default function PokjaNilaiSiswaPage() {
           );
         case 'examScore':
           return compareNullableNumber(a.placement?.nilaiUjian, b.placement?.nilaiUjian);
-        case 'attendance':
+        case 'attendance': {
+          const getAttendanceMetric = (pl: any) => {
+            if (!pl) return null;
+            if (pl.kehadiranPersen !== null && pl.kehadiranPersen !== undefined && !isNaN(Number(pl.kehadiranPersen))) {
+              return Number(pl.kehadiranPersen);
+            }
+            if (pl.sakitHari !== null || pl.izinHari !== null || pl.alpaHari !== null || pl.hadirHari !== null) {
+              return -((pl.sakitHari ?? 0) + (pl.izinHari ?? 0) + (pl.alpaHari ?? 0));
+            }
+            return null;
+          };
           return compareNullableNumber(
-            a.placement?.kehadiranPersen,
-            b.placement?.kehadiranPersen
+            getAttendanceMetric(a.placement),
+            getAttendanceMetric(b.placement)
           );
+        }
         case 'tp':
           return ((a.hasCustomTp ? 1 : 0) - (b.hasCustomTp ? 1 : 0)) * dir;
         case 'pokjaStatus': {
@@ -799,7 +810,15 @@ export default function PokjaNilaiSiswaPage() {
                   const pl = s.placement;
                   const hasCertScore = pl && pl.nilaiAkhirIndustri !== null && pl.nilaiAkhirIndustri !== undefined;
                   const hasExamScore = pl && pl.nilaiUjian !== null && pl.nilaiUjian !== undefined;
-                  const hasAttendance = pl && pl.kehadiranPersen !== null && pl.kehadiranPersen !== undefined;
+                  const hasAttendancePercent = pl && pl.kehadiranPersen !== null && pl.kehadiranPersen !== undefined;
+                  const hasAttendanceDays = Boolean(
+                    pl &&
+                      ((pl.hadirHari !== null && pl.hadirHari !== undefined) ||
+                        (pl.sakitHari !== null && pl.sakitHari !== undefined) ||
+                        (pl.izinHari !== null && pl.izinHari !== undefined) ||
+                        (pl.alpaHari !== null && pl.alpaHari !== undefined))
+                  );
+                  const hasAttendance = Boolean(hasAttendancePercent || hasAttendanceDays);
 
                   return (
                     <tr
@@ -897,13 +916,16 @@ export default function PokjaNilaiSiswaPage() {
 
                       <td className="py-3.5 px-4">
                         {hasAttendance ? (
-                          <div>
-                            <span className="font-semibold text-emerald-600 dark:text-emerald-400">
-                              {pl.kehadiranPersen}%
-                            </span>
-                            {(pl.hadirHari !== null || pl.sakitHari !== null || pl.izinHari !== null || pl.alpaHari !== null) && (
-                              <p className="text-[10px] text-slate-400 mt-0.5">
-                                H:{pl.hadirHari ?? 0} S:{pl.sakitHari ?? 0} I:{pl.izinHari ?? 0} A:{pl.alpaHari ?? 0}
+                          <div className="space-y-0.5">
+                            {hasAttendancePercent && (
+                              <span className="font-semibold text-emerald-600 dark:text-emerald-400 block">
+                                {pl.kehadiranPersen}%
+                              </span>
+                            )}
+                            {hasAttendanceDays && (
+                              <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">
+                                {pl.hadirHari !== null && pl.hadirHari !== undefined ? `H:${pl.hadirHari} ` : ''}
+                                S:{pl.sakitHari ?? 0} I:{pl.izinHari ?? 0} A:{pl.alpaHari ?? 0}
                               </p>
                             )}
                           </div>
