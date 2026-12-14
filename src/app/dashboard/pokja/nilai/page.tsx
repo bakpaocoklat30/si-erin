@@ -1,7 +1,7 @@
 'use client';
 
 import { useSession } from 'next-auth/react';
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import PokjaSubNav from '@/components/pokja-subnav';
 import {
@@ -24,6 +24,7 @@ import {
   ArrowUpDown,
   ArrowUp,
   ArrowDown,
+  ChevronDown,
 } from 'lucide-react';
 import { useTheme } from '@/app/theme-provider';
 
@@ -41,7 +42,9 @@ export default function PokjaNilaiSiswaPage() {
   // Filter & Sort state
   const [searchQuery, setSearchQuery] = useState('');
   const [periodFilter, setPeriodFilter] = useState('ALL');
-  const [classFilter, setClassFilter] = useState('ALL');
+  const [selectedClasses, setSelectedClasses] = useState<string[]>([]);
+  const [classDropdownOpen, setClassDropdownOpen] = useState(false);
+  const classDropdownRef = useRef<HTMLDivElement>(null);
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [sortKey, setSortKey] = useState<
     'student' | 'industry' | 'certScore' | 'examScore' | 'attendance' | 'tp' | 'pokjaStatus' | null
@@ -62,6 +65,8 @@ export default function PokjaNilaiSiswaPage() {
   // Preview modal sertifikat & TP
   const [previewModal, setPreviewModal] = useState<{ url: string; title: string; placement?: any } | null>(null);
   const [tpModalStudent, setTpModalStudent] = useState<any>(null);
+  const [tpExportModalOpen, setTpExportModalOpen] = useState(false);
+  const [selectedExportClasses, setSelectedExportClasses] = useState<string[]>([]);
 
   // Modal Penilaian Khusus Pokja (meskipun PKL belum selesai)
   const [gradeModalStudent, setGradeModalStudent] = useState<any>(null);
@@ -178,6 +183,16 @@ export default function PokjaNilaiSiswaPage() {
     }
   }, [status]);
 
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (classDropdownRef.current && !classDropdownRef.current.contains(e.target as Node)) {
+        setClassDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
   const classList = useMemo(() => {
     const clsSet = new Set<string>();
     students.forEach((s) => {
@@ -190,7 +205,7 @@ export default function PokjaNilaiSiswaPage() {
     const q = searchQuery.toLowerCase().trim();
     return students.filter((s) => {
       if (periodFilter !== 'ALL' && s.periodId !== periodFilter) return false;
-      if (classFilter !== 'ALL' && s.className !== classFilter) return false;
+      if (selectedClasses.length > 0 && !selectedClasses.includes(s.className)) return false;
       if (statusFilter === 'AKTIF_PKL' && (!s.placement || s.isNaturallyWithdrawn)) return false;
       if (statusFilter === 'BELUM_UPLOAD_LAPORAN' && (!s.isNaturallyWithdrawn || s.hasLaporan)) return false;
       if (statusFilter === 'SIAP_DIUJI' && (!s.isNaturallyWithdrawn || !s.hasLaporan)) return false;
@@ -207,7 +222,7 @@ export default function PokjaNilaiSiswaPage() {
       }
       return true;
     });
-  }, [students, searchQuery, periodFilter, classFilter, statusFilter]);
+  }, [students, searchQuery, periodFilter, selectedClasses, statusFilter]);
 
   const sortedStudents = useMemo(() => {
     if (!sortKey) return filteredStudents;
@@ -300,10 +315,58 @@ export default function PokjaNilaiSiswaPage() {
     const params = new URLSearchParams({
       export: 'xlsx',
       periodId: periodFilter,
-      className: classFilter,
+      className: selectedClasses.length === 1 ? selectedClasses[0] : 'ALL',
+      ...(selectedClasses.length > 0 ? { classNames: selectedClasses.join(',') } : {}),
       status: statusFilter,
       q: searchQuery,
     });
+    window.location.href = `/api/pokja/nilai?${params.toString()}`;
+  };
+
+  const toggleClassFilter = (clsName: string) => {
+    setSelectedClasses((prev) =>
+      prev.includes(clsName) ? prev.filter((c) => c !== clsName) : [...prev, clsName]
+    );
+  };
+
+  const classExportOptions = useMemo(() => {
+    const counts = new Map<string, number>();
+    students.forEach((s) => {
+      if (periodFilter !== 'ALL' && s.periodId !== periodFilter) return;
+      if (!s.className) return;
+      counts.set(s.className, (counts.get(s.className) || 0) + 1);
+    });
+    return Array.from(counts.entries())
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+  }, [students, periodFilter]);
+
+  const openTpExportModal = () => {
+    if (selectedClasses.length > 0) {
+      const validSet = new Set(classExportOptions.map((c) => c.name));
+      setSelectedExportClasses(selectedClasses.filter((c) => validSet.has(c)));
+    } else {
+      setSelectedExportClasses([]);
+    }
+    setTpExportModalOpen(true);
+  };
+
+  const toggleExportClass = (clsName: string) => {
+    setSelectedExportClasses((prev) =>
+      prev.includes(clsName) ? prev.filter((c) => c !== clsName) : [...prev, clsName]
+    );
+  };
+
+  const handleExportTpXlsx = () => {
+    if (selectedExportClasses.length === 0) return;
+    const params = new URLSearchParams({
+      export: 'tp_xlsx',
+      periodId: periodFilter,
+      classNames: selectedExportClasses.join(','),
+      status: statusFilter,
+      q: searchQuery,
+    });
+    setTpExportModalOpen(false);
     window.location.href = `/api/pokja/nilai?${params.toString()}`;
   };
 
@@ -414,14 +477,25 @@ export default function PokjaNilaiSiswaPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleExportXlsx}
-          className="px-5 py-3 rounded-2xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center space-x-2 shadow-sm cursor-pointer shrink-0"
-        >
-          <Download className="w-4 h-4" />
-          <span>Ekspor XLSX</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={openTpExportModal}
+            className="px-4 py-3 rounded-2xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>Ekspor TP Siswa</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleExportXlsx}
+            className="px-5 py-3 rounded-2xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors flex items-center space-x-2 shadow-sm cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Ekspor XLSX</span>
+          </button>
+        </div>
       </div>
 
       {/* Ringkasan Statistik */}
@@ -539,21 +613,73 @@ export default function PokjaNilaiSiswaPage() {
           </select>
         </div>
 
-        <div className="sm:col-span-2">
-          <select
-            value={classFilter}
-            onChange={(e) => setClassFilter(e.target.value)}
-            className={`w-full px-3 py-2.5 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 ${
+        <div className="sm:col-span-2 relative" ref={classDropdownRef}>
+          <button
+            type="button"
+            onClick={() => setClassDropdownOpen((o) => !o)}
+            className={`w-full px-3 py-2.5 rounded-xl border text-xs font-bold outline-none focus:ring-2 focus:ring-indigo-500 flex items-center justify-between gap-1.5 cursor-pointer ${
               theme === 'dark' ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
             }`}
           >
-            <option value="ALL">Semua Kelas ({students.length})</option>
-            {classList.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
+            <span className="truncate">
+              {selectedClasses.length === 0
+                ? `Semua Kelas (${classList.length})`
+                : selectedClasses.length === 1
+                  ? selectedClasses[0]
+                  : `${selectedClasses.length} Kelas Dipilih`}
+            </span>
+            <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform ${classDropdownOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {classDropdownOpen && (
+            <div
+              className={`absolute left-0 right-0 sm:w-64 mt-1.5 z-30 rounded-2xl border shadow-lg p-3 space-y-2 ${
+                theme === 'dark' ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-200 text-slate-900'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 text-[11px]">
+                <button
+                  type="button"
+                  onClick={() => setSelectedClasses([])}
+                  className="font-semibold text-slate-500 hover:text-indigo-500 cursor-pointer"
+                >
+                  Semua Kelas
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedClasses([...classList])}
+                  className="font-semibold text-indigo-500 hover:underline cursor-pointer"
+                >
+                  Pilih Semua
+                </button>
+              </div>
+              <div className="max-h-60 overflow-y-auto space-y-1 pr-1 text-xs">
+                {classList.map((c) => {
+                  const checked = selectedClasses.includes(c);
+                  return (
+                    <label
+                      key={c}
+                      className={`flex items-center gap-2 px-2.5 py-1.5 rounded-xl cursor-pointer transition-colors ${
+                        checked
+                          ? 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 font-semibold'
+                          : theme === 'dark'
+                            ? 'hover:bg-slate-800/70'
+                            : 'hover:bg-slate-100'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => toggleClassFilter(c)}
+                        className="rounded border-slate-400 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      <span className="truncate">{c}</span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
 
         <div className="sm:col-span-3">
@@ -1126,6 +1252,119 @@ export default function PokjaNilaiSiswaPage() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Modal Pilih Kelas untuk Ekspor TP Per Siswa */}
+      {tpExportModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <div
+            className={`w-full max-w-lg rounded-2xl border shadow-sm overflow-hidden flex flex-col max-h-[85vh] ${
+              theme === 'dark' ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-indigo-500" />
+                <h3 className="text-sm font-bold">Ekspor TP Per Siswa</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTpExportModalOpen(false)}
+                className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-5 space-y-4 overflow-y-auto text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className={theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}>
+                  Pilih kelas yang akan diekspor data TP 1–6 &amp; capaian per siswa:
+                </p>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExportClasses(classExportOptions.map((c) => c.name))}
+                    className="px-2.5 py-1 rounded-lg font-semibold bg-indigo-500/10 text-indigo-500 hover:bg-indigo-500/20 cursor-pointer"
+                  >
+                    Pilih Semua
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedExportClasses([])}
+                    className="px-2.5 py-1 rounded-lg font-semibold bg-slate-500/10 text-slate-500 hover:bg-slate-500/20 cursor-pointer"
+                  >
+                    Kosongkan
+                  </button>
+                </div>
+              </div>
+
+              {classExportOptions.length === 0 ? (
+                <div className="py-8 text-center text-slate-400">
+                  Tidak ada kelas yang tersedia untuk periode ini.
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1">
+                  {classExportOptions.map((cls) => {
+                    const checked = selectedExportClasses.includes(cls.name);
+                    return (
+                      <label
+                        key={cls.name}
+                        className={`flex items-center justify-between gap-2 p-2.5 rounded-xl border cursor-pointer transition-colors ${
+                          checked
+                            ? 'border-indigo-500 bg-indigo-500/10 text-indigo-500 dark:text-indigo-300'
+                            : theme === 'dark'
+                              ? 'border-slate-800 bg-slate-950/60 hover:border-slate-700'
+                              : 'border-slate-200 bg-slate-50 hover:border-slate-300'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2 font-semibold truncate">
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={() => toggleExportClass(cls.name)}
+                            className="rounded border-slate-400 text-indigo-600 focus:ring-indigo-500"
+                          />
+                          <span className="truncate">{cls.name}</span>
+                        </span>
+                        <span className="text-[11px] font-mono opacity-75 shrink-0">{cls.count}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+
+              <div className="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Terpilih: <strong>{selectedExportClasses.length}</strong> kelas (
+                  <strong>
+                    {classExportOptions
+                      .filter((c) => selectedExportClasses.includes(c.name))
+                      .reduce((sum, c) => sum + c.count, 0)}
+                  </strong>{' '}
+                  siswa)
+                </span>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setTpExportModalOpen(false)}
+                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-medium cursor-pointer"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExportTpXlsx}
+                    disabled={selectedExportClasses.length === 0}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>Download XLSX TP</span>
+                  </button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       )}

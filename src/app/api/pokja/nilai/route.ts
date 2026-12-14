@@ -59,6 +59,13 @@ export async function GET(request: Request) {
     const exportType = searchParams.get('export');
     const filterPeriodId = searchParams.get('periodId') || 'ALL';
     const filterClass = searchParams.get('className') || 'ALL';
+    const filterClassesParam = searchParams.get('classNames') || '';
+    const selectedClassSet = new Set(
+      filterClassesParam
+        .split(',')
+        .map((c) => c.trim())
+        .filter(Boolean)
+    );
     const filterStatus = searchParams.get('status') || 'ALL';
     const searchQuery = (searchParams.get('q') || '').toLowerCase().trim();
 
@@ -160,10 +167,14 @@ export async function GET(request: Request) {
       };
     });
 
-    if (exportType === 'xlsx') {
+    if (exportType === 'xlsx' || exportType === 'tp_xlsx') {
       const filteredForExport = students.filter((s: any) => {
         if (filterPeriodId !== 'ALL' && s.periodId !== filterPeriodId) return false;
-        if (filterClass !== 'ALL' && s.className !== filterClass) return false;
+        if (selectedClassSet.size > 0) {
+          if (!selectedClassSet.has(s.className)) return false;
+        } else if (filterClass !== 'ALL' && s.className !== filterClass) {
+          return false;
+        }
         if (filterStatus === 'AKTIF_PKL' && (!s.placement || s.isNaturallyWithdrawn)) return false;
         if (filterStatus === 'BELUM_UPLOAD_LAPORAN' && (!s.isNaturallyWithdrawn || s.hasLaporan)) return false;
         if (filterStatus === 'SIAP_DIUJI' && (!s.isNaturallyWithdrawn || !s.hasLaporan)) return false;
@@ -179,6 +190,73 @@ export async function GET(request: Request) {
         }
         return true;
       });
+
+      const ts = new Date().toISOString().slice(0, 10);
+
+      if (exportType === 'tp_xlsx') {
+        const tpHeaders = [
+          'No',
+          'NIS',
+          'Nama Siswa',
+          'Kelas',
+          'Jurusan',
+          'Periode Prakerin',
+          'Industri',
+          'Guru Pembimbing',
+          'Status TP',
+          'TP 1',
+          'Capaian TP 1',
+          'TP 2',
+          'Capaian TP 2',
+          'TP 3',
+          'Capaian TP 3',
+          'TP 4',
+          'Capaian TP 4',
+          'TP 5',
+          'Capaian TP 5',
+          'TP 6',
+          'Capaian TP 6',
+        ];
+
+        const sortedTpStudents = [...filteredForExport].sort((a: any, b: any) => {
+          const clsCmp = (a.className || '').localeCompare(b.className || '', 'id', { numeric: true });
+          if (clsCmp !== 0) return clsCmp;
+          return (a.name || '').localeCompare(b.name || '', 'id');
+        });
+
+        const tpRows = sortedTpStudents.map((s: any, idx: number) => {
+          const pl = s.placement;
+          const tpList = pl?.tpList || DEFAULT_TPS;
+          const tpPairs = [0, 1, 2, 3, 4, 5].flatMap((i) => {
+            const tp = tpList[i];
+            return [tp?.tujuan || '-', tp?.capaian || '-'];
+          });
+          return [
+            idx + 1,
+            s.nis || '-',
+            s.name || '-',
+            s.className || '-',
+            s.department || '-',
+            s.periodName || '-',
+            pl?.industry?.name || 'Belum Ditempatkan',
+            s.teacher?.name || 'Belum Diplot',
+            s.hasCustomTp ? 'Sudah Diisi' : 'Default',
+            ...tpPairs,
+          ];
+        });
+
+        const xlsxBuffer = buildXlsxBuffer('TP Siswa PKL', tpHeaders, tpRows);
+        const filename = `Ekspor_TP_Siswa_PKL_${ts}.xlsx`;
+
+        return new Response(new Uint8Array(xlsxBuffer), {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            'Content-Disposition': `attachment; filename="${filename}"`,
+            'Cache-Control': 'no-store',
+          },
+        });
+      }
 
       const headers = [
         'No',
@@ -240,7 +318,6 @@ export async function GET(request: Request) {
       });
 
       const xlsxBuffer = buildXlsxBuffer('Rekap Nilai Siswa PKL', headers, rows);
-      const ts = new Date().toISOString().slice(0, 10);
       const filename = `Rekap_Nilai_Siswa_PKL_${ts}.xlsx`;
 
       return new Response(new Uint8Array(xlsxBuffer), {
